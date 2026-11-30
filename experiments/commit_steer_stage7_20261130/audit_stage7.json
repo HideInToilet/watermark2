@@ -1,0 +1,75 @@
+{
+  "mismatches": 0,
+  "checks": [
+    {
+      "name": "baseline_repro_stage6a_coco1k",
+      "ok": true,
+      "detail": "972 vs 972"
+    },
+    {
+      "name": "baseline_repro_stage4b_gs100",
+      "ok": true,
+      "detail": "96/100, 613"
+    },
+    {
+      "name": "baseline_repro_stage5b_rem",
+      "ok": true,
+      "detail": "w8=94, rg=64"
+    },
+    {
+      "name": "baseline_repro_stage4b_rp108",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "baseline_repro_stage5b_srp24",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "baseline_repro_stage6b_imp10",
+      "ok": true,
+      "detail": "cross=0, same=5"
+    },
+    {
+      "name": "baseline_repro_null2000",
+      "ok": true,
+      "detail": "joint=0"
+    },
+    {
+      "name": "recompute_hyb_additive_orig",
+      "ok": true,
+      "detail": "k1=972, g9=613, si=5/10, ci=0/10, sr=2/24, cr=2/108"
+    },
+    {
+      "name": "recompute_hyb_dualgate_all95",
+      "ok": true,
+      "detail": "k1=972, g9=661, si=5/10, ci=2/10, sr=7/24, cr=3/108"
+    },
+    {
+      "name": "recompute_hyb_dualgate_gs95",
+      "ok": true,
+      "detail": "k1=835, g9=388, si=0/10, ci=0/10, sr=0/24, cr=0/108"
+    },
+    {
+      "name": "recompute_hyb_conj_veto_gs95",
+      "ok": true,
+      "detail": "k1=796, g9=385, si=0/10, ci=0/10, sr=0/24, cr=0/108"
+    },
+    {
+      "name": "recompute_hyb_conj_veto_gs98",
+      "ok": true,
+      "detail": "k1=883, g9=461, si=1/10, ci=0/10, sr=0/24, cr=2/108"
+    },
+    {
+      "name": "recompute_hyb_additive_gs95",
+      "ok": true,
+      "detail": "k1=820, g9=336, si=0/10, ci=0/10, sr=0/24, cr=0/108"
+    },
+    {
+      "name": "s7b_counts",
+      "ok": true,
+      "detail": "N_qr=20000"
+    }
+  ]
+}
