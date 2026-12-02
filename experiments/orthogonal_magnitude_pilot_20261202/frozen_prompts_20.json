@@ -1,0 +1,122 @@
+[
+  {
+    "idx": 0,
+    "dataset": "coco",
+    "prompt": "A flock of swans swims in a bay.",
+    "cross_target": "toad in space smokes weed, singularity, popular artist"
+  },
+  {
+    "idx": 1,
+    "dataset": "coco",
+    "prompt": "Yellow and grey train near platform at railway station.",
+    "cross_target": "The girl gets out of the monitor onto the floor"
+  },
+  {
+    "idx": 2,
+    "dataset": "coco",
+    "prompt": "The birds are sitting next to each other on a tree branch,",
+    "cross_target": "young man in orange shirt and young woman in green dress with black hair hugging, by pierre - auguste cot"
+  },
+  {
+    "idx": 3,
+    "dataset": "coco",
+    "prompt": "A cow is leashed up to a green pole near the civilians.",
+    "cross_target": "funny high quality goose comic. 2 panel page. web toons. trending"
+  },
+  {
+    "idx": 4,
+    "dataset": "coco",
+    "prompt": "A young woman standing in the kitchen pours from a large measuring cup.",
+    "cross_target": "character concept art of an anime robot girl | | cute - fine - face, pretty face, hourglass figure, realistic shaded perfect face, fine details by stanley artgerm lau, wlop, rossdraws, james jean, andrei riabovitchev, marc simonetti, and sakimichan, tranding on artstation"
+  },
+  {
+    "idx": 5,
+    "dataset": "coco",
+    "prompt": "Man at street market with table full of bananas.",
+    "cross_target": "beautiful huggy-wuggy from poppy-playtime the video game, digital painting by Hiyao Miyazaki, Studio Ghibli, Yanjun Cheng, portrait, cinematic lighting, highly detailed, concept art, Atmosphere, illustration, smooth, sharp focus, editor's pickup, trending on artstation, trending on deviantart"
+  },
+  {
+    "idx": 6,
+    "dataset": "coco",
+    "prompt": "A batter swings at the ball during a baseball game",
+    "cross_target": "Scot Pilgrim and Ramona Flowers with their child, drawn by Bryan Lee O'Malley"
+  },
+  {
+    "idx": 7,
+    "dataset": "coco",
+    "prompt": "A majestic bear looks out across a grass plain.",
+    "cross_target": "dilbert in the cockpit of an anime!!!!!!!!!!!! gundam"
+  },
+  {
+    "idx": 8,
+    "dataset": "coco",
+    "prompt": "Two zebras standing side by side in a field.",
+    "cross_target": "fear and disgust, Keith haring, graffiti, 4K"
+  },
+  {
+    "idx": 9,
+    "dataset": "coco",
+    "prompt": "two girls walk off the windy beach while a kite flies overhead",
+    "cross_target": "! dream a monster girl, full shot, atmospheric lighting, detailed face, by makoto shinkai, stanley artgerm lau, wlop, rossdraws"
+  },
+  {
+    "idx": 10,
+    "dataset": "sdp",
+    "prompt": "Hagrid in cute anime style, detailed realistic beautiful, lofi colors, smooth, artistic, mellow and soft, sharpen high quality, in style of Ghibli, Ilya Kuvshinov, Artgerm",
+    "cross_target": "florentino perez wearing egyptian pharaoh costume, in egypt"
+  },
+  {
+    "idx": 11,
+    "dataset": "sdp",
+    "prompt": "rainy streets of kyoto, fractal waves. japanese embroidery. retro minimalist art by jean giraud.",
+    "cross_target": "man wrestling with eel, counter strike screenshot"
+  },
+  {
+    "idx": 12,
+    "dataset": "sdp",
+    "prompt": "portrait woman girl miss attractive eye catching official fanart behance hd artstation by Rossdraws and Jesper Ejsing, by Makoto Shinkai and Lois van baarle, ilya kuvshinov, portrait soft pink theme",
+    "cross_target": "pizza, as graffiti on a train"
+  },
+  {
+    "idx": 13,
+    "dataset": "sdp",
+    "prompt": "visual storytelling, concept art of scientists by jama jurabaev, extremely detailed, trending on artstation, high quality, brush stroke",
+    "cross_target": "anime!!! a cute girl wearing a school uniform and holding a ak - 4 7. symmetry face. realistic shaded lighting poster by ilya kuvshinov, katsuhiro otomo, trending on artstation, magali villeneuve, artgerm, jeremy lipkin and michael garmash"
+  },
+  {
+    "idx": 14,
+    "dataset": "sdp",
+    "prompt": "meme of elon musk eating a cucumber",
+    "cross_target": "futuristic sad little robot girl with a robot teddy, digital art"
+  },
+  {
+    "idx": 15,
+    "dataset": "sdp",
+    "prompt": "fisheye lens trail effect of astronauts doing break dance, long exposure shot , foggy night in the middle of a rainy street with colorful rim lights, paddle of water water splashes, glossy reflections, water droplets on lens, tongue of fire, detailed and soft, fisheye lens, smooth, sharp focus, professional photoshoot, film grain, film look, inspired by blade runner",
+    "cross_target": "a penguin riding a poring from ragnarok online, cartoon, kawaii,"
+  },
+  {
+    "idx": 16,
+    "dataset": "sdp",
+    "prompt": "Saran wrap tic tacs, photograph",
+    "cross_target": "portrait of a woman with black dog. painting by john everett millais"
+  },
+  {
+    "idx": 17,
+    "dataset": "sdp",
+    "prompt": "a sidewalk chalk painting of alice in wonderland",
+    "cross_target": "A portraiture of Rebecca de Mornay as an alpine dairymaid sitting on a bench in the swiss alps surrounded by beautiful nature. Painted by Emil Rau."
+  },
+  {
+    "idx": 18,
+    "dataset": "sdp",
+    "prompt": "young victorian man and woman diffusing a bomb, painted by alfred stevens",
+    "cross_target": "anime girl kawaii, ultra realistic, concept art, intricate details, highly detailed, photorealistic, octane render, 8 k"
+  },
+  {
+    "idx": 19,
+    "dataset": "sdp",
+    "prompt": "ufo at night shining a light on a car at an intersection",
+    "cross_target": "a portrait of a cute female ravenclaw student, hogwarts setting, vivid colors, soft lighting, atmospheric, cinematic, moody, in the style of ilya kuvshinov and range murata, krenz cushart, rule of thirds, oil on canvas, 8 k"
+  }
+]
