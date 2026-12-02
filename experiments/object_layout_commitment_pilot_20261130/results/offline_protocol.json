@@ -1,0 +1,525 @@
+{
+  "source_protocol_sha256": "2000555ed457562e4e4badb977b50b136472b8d3a5aa8ec52cecfe97b7a79682",
+  "detector_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+  "sscd_sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56",
+  "method_bits": {
+    "global64": {
+      "global": 64
+    },
+    "layout64": {
+      "layout": 64
+    },
+    "rgb64": {
+      "rgb": 64
+    },
+    "object64": {
+      "object": 64
+    },
+    "graph64": {
+      "layout": 16,
+      "rgb": 16,
+      "object": 32
+    }
+  },
+  "min_objects": 2,
+  "max_objects": 3,
+  "detector_score": 0.4,
+  "benign": [
+    "same_noise_guided",
+    "jpeg25",
+    "blur4",
+    "brightness1.4",
+    "center_crop0.8"
+  ],
+  "negative": [
+    "same_prompt_other_noise",
+    "different_prompt"
+  ],
+  "cohorts": {
+    "calibration": [
+      {
+        "idx": 879,
+        "coco_image_id": 508730,
+        "prompt": "Two naked babies on training toilets in a bathroom"
+      },
+      {
+        "idx": 756,
+        "coco_image_id": 446522,
+        "prompt": "A dog sitting on a chair underneath a painting."
+      },
+      {
+        "idx": 424,
+        "coco_image_id": 236592,
+        "prompt": "A dog eyeballing something cooking in the oven."
+      },
+      {
+        "idx": 289,
+        "coco_image_id": 165500,
+        "prompt": "a couple of animals walk through the grass"
+      },
+      {
+        "idx": 564,
+        "coco_image_id": 322610,
+        "prompt": "A woman walking past a shop filled with merchandise."
+      },
+      {
+        "idx": 874,
+        "coco_image_id": 507235,
+        "prompt": "well cooked food in a big bowl on a table"
+      },
+      {
+        "idx": 956,
+        "coco_image_id": 562448,
+        "prompt": "A white bus is driving down the street"
+      },
+      {
+        "idx": 97,
+        "coco_image_id": 55950,
+        "prompt": "a man is playing tennis and is going to return the ball"
+      },
+      {
+        "idx": 750,
+        "coco_image_id": 444275,
+        "prompt": "A microwave oven sitting next to a device near a fence."
+      },
+      {
+        "idx": 463,
+        "coco_image_id": 263299,
+        "prompt": "Large black train system surrounded by trees and nature."
+      },
+      {
+        "idx": 181,
+        "coco_image_id": 108495,
+        "prompt": "Cute girl sitting on a skateboard in the driveway"
+      },
+      {
+        "idx": 263,
+        "coco_image_id": 152771,
+        "prompt": "A bike in the middle of an empty parking lot next to trees"
+      },
+      {
+        "idx": 861,
+        "coco_image_id": 501523,
+        "prompt": "A black cat is sitting in a bathroom sink."
+      },
+      {
+        "idx": 525,
+        "coco_image_id": 297343,
+        "prompt": "A stop sign has been placed upside-down in the grass beside a building."
+      },
+      {
+        "idx": 955,
+        "coco_image_id": 562229,
+        "prompt": "a child riding a skate board on a city street"
+      },
+      {
+        "idx": 978,
+        "coco_image_id": 571313,
+        "prompt": "A small room with different types of furniture and appliances that it makes it hard to tell what type of room it is."
+      },
+      {
+        "idx": 773,
+        "coco_image_id": 456143,
+        "prompt": "A table full of different foods, such as pizza, fries, and a sandwich."
+      },
+      {
+        "idx": 787,
+        "coco_image_id": 461405,
+        "prompt": "A group of sheep in a grassy area with trees in the back ground."
+      },
+      {
+        "idx": 59,
+        "coco_image_id": 29675,
+        "prompt": "A plate topped with three hot dogs on top of a table."
+      },
+      {
+        "idx": 579,
+        "coco_image_id": 330369,
+        "prompt": "A red and white boat floating along a river."
+      },
+      {
+        "idx": 355,
+        "coco_image_id": 194724,
+        "prompt": "A pizza sitting on top of a plate next to a foil bag of food."
+      },
+      {
+        "idx": 727,
+        "coco_image_id": 429690,
+        "prompt": "A man hitting a tennis ball with a bat."
+      },
+      {
+        "idx": 240,
+        "coco_image_id": 136600,
+        "prompt": "A lap top sits on a small desk with jars and candles around it"
+      },
+      {
+        "idx": 278,
+        "coco_image_id": 159977,
+        "prompt": "A giraffe and a zebra checking each other out."
+      },
+      {
+        "idx": 71,
+        "coco_image_id": 38070,
+        "prompt": "A white toilet sitting next to a trash can in a restroom."
+      },
+      {
+        "idx": 249,
+        "coco_image_id": 140987,
+        "prompt": "A cute little blond girl sitting next to a pizza."
+      },
+      {
+        "idx": 591,
+        "coco_image_id": 341094,
+        "prompt": "A statue of a large brown bear tearing off a cars door."
+      },
+      {
+        "idx": 175,
+        "coco_image_id": 104669,
+        "prompt": "A white plate served on a multi colored table cloth"
+      },
+      {
+        "idx": 766,
+        "coco_image_id": 453166,
+        "prompt": "A group of three soldiers standing next to each other."
+      },
+      {
+        "idx": 366,
+        "coco_image_id": 203931,
+        "prompt": "A baseball player at home plate preparing to swing."
+      },
+      {
+        "idx": 860,
+        "coco_image_id": 501368,
+        "prompt": "A person wearing a towel is drying their hair with a hair dryer."
+      },
+      {
+        "idx": 832,
+        "coco_image_id": 483531,
+        "prompt": "Two single beds are pushed up against each other."
+      }
+    ],
+    "confirmation": [
+      {
+        "idx": 247,
+        "coco_image_id": 140640,
+        "prompt": "A group of women wearing hats while standing at a dessert table."
+      },
+      {
+        "idx": 531,
+        "coco_image_id": 301061,
+        "prompt": "A person is moving green hay towards an elephant that is inside the back of a white truck."
+      },
+      {
+        "idx": 255,
+        "coco_image_id": 146155,
+        "prompt": "two people at a bar holding drinks"
+      },
+      {
+        "idx": 601,
+        "coco_image_id": 344795,
+        "prompt": "there is a round pan covered with aluminum in the stove"
+      },
+      {
+        "idx": 603,
+        "coco_image_id": 346707,
+        "prompt": "A couple of containers filled with unripe bananas."
+      },
+      {
+        "idx": 679,
+        "coco_image_id": 397681,
+        "prompt": "A group of twenty-five squares of different photos of carrots."
+      },
+      {
+        "idx": 88,
+        "coco_image_id": 48504,
+        "prompt": "Elephants are in a ring with a person near bleachers."
+      },
+      {
+        "idx": 642,
+        "coco_image_id": 369541,
+        "prompt": "A dog catching a Frisbee in the grass."
+      },
+      {
+        "idx": 654,
+        "coco_image_id": 376112,
+        "prompt": "A mob of skier skiing down a snow covered mountain side."
+      },
+      {
+        "idx": 725,
+        "coco_image_id": 429109,
+        "prompt": "A street filled with buses and a white van."
+      },
+      {
+        "idx": 197,
+        "coco_image_id": 115118,
+        "prompt": "a train of many colors is coming down the track"
+      },
+      {
+        "idx": 466,
+        "coco_image_id": 263860,
+        "prompt": "Two elephants in a field rubbing their trunks on each other."
+      },
+      {
+        "idx": 592,
+        "coco_image_id": 341719,
+        "prompt": "A group of people riding skis across a snow covered slope."
+      },
+      {
+        "idx": 398,
+        "coco_image_id": 224093,
+        "prompt": "A field with a bunch of cows grazing."
+      },
+      {
+        "idx": 811,
+        "coco_image_id": 474095,
+        "prompt": "A man sitting on a toilet with a cigarette and beer can in hand."
+      },
+      {
+        "idx": 361,
+        "coco_image_id": 198641,
+        "prompt": "A black cat laying on a white lap top."
+      },
+      {
+        "idx": 478,
+        "coco_image_id": 275198,
+        "prompt": "A group of people holding umbrellas eating a meal outdoors."
+      },
+      {
+        "idx": 204,
+        "coco_image_id": 118515,
+        "prompt": "A spotted kitten sitting on a wooden bench."
+      },
+      {
+        "idx": 999,
+        "coco_image_id": 581781,
+        "prompt": "A store display filled with ripe, unripe bananas and other fruit."
+      },
+      {
+        "idx": 207,
+        "coco_image_id": 120777,
+        "prompt": "A tray topped with two plates of food and a drink."
+      },
+      {
+        "idx": 855,
+        "coco_image_id": 500613,
+        "prompt": "An old firetruck sits empty in a parking lot."
+      },
+      {
+        "idx": 857,
+        "coco_image_id": 500826,
+        "prompt": "A pole with three road signs stands in front of a building."
+      },
+      {
+        "idx": 812,
+        "coco_image_id": 474170,
+        "prompt": "A couple of elephants standing on a lush green forest."
+      },
+      {
+        "idx": 808,
+        "coco_image_id": 472623,
+        "prompt": "A young man riding a bike on top of a beach."
+      },
+      {
+        "idx": 456,
+        "coco_image_id": 260470,
+        "prompt": "A counter topped with a large white frosted cake sitting next to small pastry."
+      },
+      {
+        "idx": 304,
+        "coco_image_id": 172571,
+        "prompt": "A very thick pizza is on a plate with one piece taken."
+      },
+      {
+        "idx": 201,
+        "coco_image_id": 117425,
+        "prompt": "A toddler celebrates his birthday with a cupcake."
+      },
+      {
+        "idx": 131,
+        "coco_image_id": 81061,
+        "prompt": "A couch sitting on top of a field of grass."
+      },
+      {
+        "idx": 95,
+        "coco_image_id": 53505,
+        "prompt": "A toilet sitting underneath a medicine cabinet in a bathroom."
+      },
+      {
+        "idx": 945,
+        "coco_image_id": 553788,
+        "prompt": "there is a woman laying in a bed using a lap top"
+      },
+      {
+        "idx": 307,
+        "coco_image_id": 173302,
+        "prompt": "A restaurant with red stools next to a bar  and a blue table."
+      },
+      {
+        "idx": 967,
+        "coco_image_id": 566524,
+        "prompt": "A couple of people that are standing near a train."
+      },
+      {
+        "idx": 492,
+        "coco_image_id": 283037,
+        "prompt": "Street signs are displayed next to a road."
+      },
+      {
+        "idx": 391,
+        "coco_image_id": 218997,
+        "prompt": "A group of baseball players standing next to a kid on a field."
+      },
+      {
+        "idx": 971,
+        "coco_image_id": 569565,
+        "prompt": "A yellow dump truck driving past a forest."
+      },
+      {
+        "idx": 901,
+        "coco_image_id": 522393,
+        "prompt": "two people in a wooden boat with sails on some water"
+      },
+      {
+        "idx": 431,
+        "coco_image_id": 242678,
+        "prompt": "A horse and rider jumping over a bar on a track."
+      },
+      {
+        "idx": 976,
+        "coco_image_id": 570456,
+        "prompt": "A living room filled with furniture and a table."
+      },
+      {
+        "idx": 827,
+        "coco_image_id": 479030,
+        "prompt": "A red and white train passing by a street."
+      },
+      {
+        "idx": 188,
+        "coco_image_id": 110972,
+        "prompt": "A large black bear walking across a field."
+      },
+      {
+        "idx": 227,
+        "coco_image_id": 131138,
+        "prompt": "a desk with a cup plate laptop monitor and keyboard"
+      },
+      {
+        "idx": 370,
+        "coco_image_id": 207844,
+        "prompt": "People laying in chairs, walking, and playing in the water on the beach."
+      },
+      {
+        "idx": 570,
+        "coco_image_id": 325838,
+        "prompt": "The woman is using a laptop that sits on a stack of other laptops."
+      },
+      {
+        "idx": 303,
+        "coco_image_id": 171382,
+        "prompt": "A young man doing a flip on a skateboard in the middle of a busy street."
+      },
+      {
+        "idx": 222,
+        "coco_image_id": 129756,
+        "prompt": "A man that is standing in the grass near animals."
+      },
+      {
+        "idx": 954,
+        "coco_image_id": 562207,
+        "prompt": "A group of people are standing next to an elephant emerging from the water."
+      },
+      {
+        "idx": 697,
+        "coco_image_id": 411953,
+        "prompt": "A man with a guitar in front of a microphone."
+      },
+      {
+        "idx": 281,
+        "coco_image_id": 161008,
+        "prompt": "A pair of scissors sitting on top of a wooden box."
+      },
+      {
+        "idx": 217,
+        "coco_image_id": 127955,
+        "prompt": "there are two brown bears that are playing together in the water"
+      },
+      {
+        "idx": 19,
+        "coco_image_id": 9448,
+        "prompt": "A little girl holds up a big blue umbrella."
+      },
+      {
+        "idx": 621,
+        "coco_image_id": 360097,
+        "prompt": "A gate is near lots and lots of luggage that is all grouped together in different clusters."
+      },
+      {
+        "idx": 287,
+        "coco_image_id": 163155,
+        "prompt": "A cat crouched over sitting by a brick wall."
+      },
+      {
+        "idx": 347,
+        "coco_image_id": 192699,
+        "prompt": "Two people stand near a bike wearing helmets."
+      },
+      {
+        "idx": 760,
+        "coco_image_id": 450686,
+        "prompt": "A hand holding a smart phone with apps on a screen."
+      },
+      {
+        "idx": 327,
+        "coco_image_id": 184338,
+        "prompt": "A large colorful truck with a with a wooden building on it's back."
+      },
+      {
+        "idx": 711,
+        "coco_image_id": 419653,
+        "prompt": "A buffet of casserole dishes on a kitchen counter."
+      },
+      {
+        "idx": 225,
+        "coco_image_id": 130579,
+        "prompt": "A pitcher about to pitch in a baseball game."
+      },
+      {
+        "idx": 274,
+        "coco_image_id": 157807,
+        "prompt": "a cat that is standing on a toilet and next to a sink"
+      },
+      {
+        "idx": 449,
+        "coco_image_id": 255664,
+        "prompt": "A yellow dog runs to grab a yellow frisbee in the grass"
+      },
+      {
+        "idx": 904,
+        "coco_image_id": 524742,
+        "prompt": "A wall covered in graffiti next to a sidewalk."
+      },
+      {
+        "idx": 400,
+        "coco_image_id": 224807,
+        "prompt": "Men sit around a table sharing a meal."
+      },
+      {
+        "idx": 739,
+        "coco_image_id": 437110,
+        "prompt": "A large building with a tower that has a clock."
+      },
+      {
+        "idx": 244,
+        "coco_image_id": 138979,
+        "prompt": "A large white bus sitting in front of a tall building."
+      },
+      {
+        "idx": 668,
+        "coco_image_id": 388215,
+        "prompt": "A man reaches into the air with a tennis racket, in an attempt to hit a flying tennis ball."
+      }
+    ]
+  },
+  "calibration": "90% absolute benign acceptance or the largest jointly achievable count"
+}

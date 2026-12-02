@@ -1,0 +1,278 @@
+{
+  "calibration": {
+    "target_90pct_n": 144,
+    "common_calibration_n": 82,
+    "calibration_total": 160,
+    "valid_by_method": {
+      "global64": 160,
+      "layout64": 82,
+      "rgb64": 82,
+      "object64": 82,
+      "graph64": 82
+    },
+    "thresholds": {
+      "global64": 0.2644096158350613,
+      "layout64": 1.0515754176689904,
+      "rgb64": 0.5280667233381786,
+      "object64": 0.9469902178446852,
+      "graph64": 0.6951203797686352
+    }
+  },
+  "confirmation": {
+    "global64": {
+      "same_noise_guided": {
+        "accepted": 2,
+        "valid": 64,
+        "total": 64,
+        "median_distance": 0.3798166787972684,
+        "mean_hamming": 0.2197265625
+      },
+      "jpeg25": {
+        "accepted": 51,
+        "valid": 64,
+        "total": 64,
+        "median_distance": 0.22563757188696332,
+        "mean_hamming": 0.08447265625
+      },
+      "blur4": {
+        "accepted": 49,
+        "valid": 64,
+        "total": 64,
+        "median_distance": 0.23170737949309717,
+        "mean_hamming": 0.1015625
+      },
+      "brightness1.4": {
+        "accepted": 53,
+        "valid": 64,
+        "total": 64,
+        "median_distance": 0.21883886529164015,
+        "mean_hamming": 0.084228515625
+      },
+      "center_crop0.8": {
+        "accepted": 7,
+        "valid": 64,
+        "total": 64,
+        "median_distance": 0.325566852581996,
+        "mean_hamming": 0.182373046875
+      },
+      "same_prompt_other_noise": {
+        "accepted": 0,
+        "valid": 64,
+        "total": 64,
+        "median_distance": 0.8557659665903117,
+        "mean_hamming": 0.447509765625
+      },
+      "different_prompt": {
+        "accepted": 0,
+        "valid": 64,
+        "total": 64,
+        "median_distance": 1.0287528024190733,
+        "mean_hamming": 0.507568359375
+      }
+    },
+    "layout64": {
+      "same_noise_guided": {
+        "accepted": 41,
+        "valid": 41,
+        "total": 64,
+        "median_distance": 0.22425820998311186,
+        "mean_hamming": 0.11204268292682927
+      },
+      "jpeg25": {
+        "accepted": 42,
+        "valid": 42,
+        "total": 64,
+        "median_distance": 0.21439652593453967,
+        "mean_hamming": 0.05282738095238095
+      },
+      "blur4": {
+        "accepted": 32,
+        "valid": 32,
+        "total": 64,
+        "median_distance": 0.2501061885436492,
+        "mean_hamming": 0.146484375
+      },
+      "brightness1.4": {
+        "accepted": 42,
+        "valid": 42,
+        "total": 64,
+        "median_distance": 0.22236825714864472,
+        "mean_hamming": 0.08779761904761904
+      },
+      "center_crop0.8": {
+        "accepted": 39,
+        "valid": 39,
+        "total": 64,
+        "median_distance": 0.2304316062700127,
+        "mean_hamming": 0.125
+      },
+      "same_prompt_other_noise": {
+        "accepted": 36,
+        "valid": 36,
+        "total": 64,
+        "median_distance": 0.39786457685412474,
+        "mean_hamming": 0.22569444444444445
+      },
+      "different_prompt": {
+        "accepted": 24,
+        "valid": 25,
+        "total": 64,
+        "median_distance": 0.44993132928618196,
+        "mean_hamming": 0.27375
+      }
+    },
+    "rgb64": {
+      "same_noise_guided": {
+        "accepted": 39,
+        "valid": 41,
+        "total": 64,
+        "median_distance": 0.24257634230344083,
+        "mean_hamming": 0.07393292682926829
+      },
+      "jpeg25": {
+        "accepted": 41,
+        "valid": 42,
+        "total": 64,
+        "median_distance": 0.23996207473229414,
+        "mean_hamming": 0.03273809523809524
+      },
+      "blur4": {
+        "accepted": 30,
+        "valid": 32,
+        "total": 64,
+        "median_distance": 0.24214055150991864,
+        "mean_hamming": 0.095703125
+      },
+      "brightness1.4": {
+        "accepted": 41,
+        "valid": 42,
+        "total": 64,
+        "median_distance": 0.2556444626219174,
+        "mean_hamming": 0.11011904761904762
+      },
+      "center_crop0.8": {
+        "accepted": 38,
+        "valid": 39,
+        "total": 64,
+        "median_distance": 0.2445179812705437,
+        "mean_hamming": 0.07612179487179487
+      },
+      "same_prompt_other_noise": {
+        "accepted": 30,
+        "valid": 36,
+        "total": 64,
+        "median_distance": 0.2967303257240414,
+        "mean_hamming": 0.17838541666666666
+      },
+      "different_prompt": {
+        "accepted": 19,
+        "valid": 25,
+        "total": 64,
+        "median_distance": 0.345093283984088,
+        "mean_hamming": 0.21875
+      }
+    },
+    "object64": {
+      "same_noise_guided": {
+        "accepted": 41,
+        "valid": 41,
+        "total": 64,
+        "median_distance": 0.34571089025417123,
+        "mean_hamming": 0.19969512195121952
+      },
+      "jpeg25": {
+        "accepted": 42,
+        "valid": 42,
+        "total": 64,
+        "median_distance": 0.33463280554686464,
+        "mean_hamming": 0.19791666666666666
+      },
+      "blur4": {
+        "accepted": 31,
+        "valid": 32,
+        "total": 64,
+        "median_distance": 0.4551295412467351,
+        "mean_hamming": 0.26611328125
+      },
+      "brightness1.4": {
+        "accepted": 42,
+        "valid": 42,
+        "total": 64,
+        "median_distance": 0.25912377473138126,
+        "mean_hamming": 0.13950892857142858
+      },
+      "center_crop0.8": {
+        "accepted": 39,
+        "valid": 39,
+        "total": 64,
+        "median_distance": 0.28896313726868916,
+        "mean_hamming": 0.19631410256410256
+      },
+      "same_prompt_other_noise": {
+        "accepted": 34,
+        "valid": 36,
+        "total": 64,
+        "median_distance": 0.6915294392826732,
+        "mean_hamming": 0.3624131944444444
+      },
+      "different_prompt": {
+        "accepted": 12,
+        "valid": 25,
+        "total": 64,
+        "median_distance": 0.9489494452748177,
+        "mean_hamming": 0.4775
+      }
+    },
+    "graph64": {
+      "same_noise_guided": {
+        "accepted": 40,
+        "valid": 41,
+        "total": 64,
+        "median_distance": 0.2614689252161323,
+        "mean_hamming": 0.13795731707317074
+      },
+      "jpeg25": {
+        "accepted": 41,
+        "valid": 42,
+        "total": 64,
+        "median_distance": 0.24989555912610273,
+        "mean_hamming": 0.10602678571428571
+      },
+      "blur4": {
+        "accepted": 30,
+        "valid": 32,
+        "total": 64,
+        "median_distance": 0.28556296912624846,
+        "mean_hamming": 0.1845703125
+      },
+      "brightness1.4": {
+        "accepted": 41,
+        "valid": 42,
+        "total": 64,
+        "median_distance": 0.2237310777715451,
+        "mean_hamming": 0.11421130952380952
+      },
+      "center_crop0.8": {
+        "accepted": 37,
+        "valid": 39,
+        "total": 64,
+        "median_distance": 0.2416046927573547,
+        "mean_hamming": 0.1374198717948718
+      },
+      "same_prompt_other_noise": {
+        "accepted": 34,
+        "valid": 36,
+        "total": 64,
+        "median_distance": 0.49434151689674133,
+        "mean_hamming": 0.2556423611111111
+      },
+      "different_prompt": {
+        "accepted": 14,
+        "valid": 25,
+        "total": 64,
+        "median_distance": 0.6846129001204564,
+        "mean_hamming": 0.336875
+      }
+    }
+  }
+}

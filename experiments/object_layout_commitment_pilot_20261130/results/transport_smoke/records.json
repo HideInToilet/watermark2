@@ -1,0 +1,47 @@
+[
+  {
+    "case": 0,
+    "prompt": "A red bicycle on a sidewalk next to a parked blue car, both fully visible, realistic photography",
+    "preview_objects": [
+      {
+        "label": "bicycle",
+        "center": [
+          0.8799490928649902,
+          0.7171604037284851
+        ],
+        "score": 0.6170153617858887
+      },
+      {
+        "label": "car",
+        "center": [
+          0.244100296869874,
+          0.6170497983694077
+        ],
+        "score": 0.9730409979820251
+      }
+    ],
+    "methods": {
+      "graph64": {
+        "status": "complete",
+        "objects": [
+          {
+            "label": "bicycle",
+            "center": [
+              0.4861186817288399,
+              0.6382477283477783
+            ],
+            "score": 0.9972701668739319
+          }
+        ],
+        "latent_codec_ber": 0.0,
+        "direct_consistency": null,
+        "whole_image_preview_cosine": 0.16792729496955872,
+        "auth_ba": 1.0,
+        "auth_ok": true,
+        "native_full_ba": 1.0,
+        "payload_ber": 0.0,
+        "blind": null
+      }
+    }
+  }
+]

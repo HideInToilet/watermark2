@@ -1,0 +1,18 @@
+{
+  "prompts": {
+    "0": "A red bicycle on a sidewalk next to a parked blue car, both fully visible, realistic photography"
+  },
+  "preview_steps": 12,
+  "output_steps": 8,
+  "inverse_steps": 8,
+  "steering": false,
+  "device": "cpu",
+  "gpu_index": null,
+  "method_bits": {
+    "graph64": 64
+  },
+  "auth_bits": 192,
+  "auth_threshold": 0.7083333333333334,
+  "native_gs_threshold": 0.70703125,
+  "confirmation_role": "mechanism smoke test on independently specified prompts"
+}

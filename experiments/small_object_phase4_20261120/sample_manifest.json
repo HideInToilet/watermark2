@@ -1,0 +1,1224 @@
+[
+  {
+    "id": 36,
+    "scene": "103966",
+    "instruction": "replace the tennis rackets with a shovel",
+    "area": 0.2011127471923828,
+    "sha256": {
+      "source_img": "9626b94f92e0b4e8be584813b3f7cd07597956b16e7ba3c60f885e9d7cc3e62c",
+      "target_img": "33c6c3f8f67172fd0c2428a224442507ba354e9a0df46bb428fe2ce34ad7b2f1",
+      "mask_img": "3af3bbc0f370e02b00e778d5db427a10f2734d45fcd54ebf4fe8451ca5c1231d"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 45,
+    "scene": "221187",
+    "instruction": "Change the banana to a microphone.",
+    "area": 0.06783580780029297,
+    "sha256": {
+      "source_img": "fd4737d6d78b7b4bdbf17e2b106e33ba37267570786a2807051e010cf59524e9",
+      "target_img": "9b67e3b7fcd7e0d96c3b74faa94df6aef7b8662736dcc2dec63c41851c0ca297",
+      "mask_img": "5f54e365e1eea84b8cf4b83e37196c8ea2539800e49d4f5476b6911498863219"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 52,
+    "scene": "171328",
+    "instruction": "change the brick wall into a tower",
+    "area": 0.14864540100097656,
+    "sha256": {
+      "source_img": "0c7c571e9d577d6f15001156d64726c3ca3da57169d7decc202c2607b9eb5775",
+      "target_img": "cb95e7c1688341fc8725a39804ed4c57bf1fc581fe88e9226bd8b2bfc8c5577f",
+      "mask_img": "d2a083b13e0657c391c4f2a0f23f75a53d306a564d2e8ed01868e778a66b6285"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 55,
+    "scene": "398772",
+    "instruction": "change the chair into a wheel chair.",
+    "area": 0.06821632385253906,
+    "sha256": {
+      "source_img": "65d45f44cd9dc5f40866142c8f401a6950226077ef01e13ec6612eca18dffb8f",
+      "target_img": "b7ac8950f2b9248ede08df606d73621a9c8dd01f42624fcbb39b89410c5a139c",
+      "mask_img": "cfa3b61e034b66f9b0ae172fdb0380d6acd11d8e86d819612361cee1495ea8fc"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 59,
+    "scene": "3259",
+    "instruction": "replace the phone with a table lamp",
+    "area": 0.08339977264404297,
+    "sha256": {
+      "source_img": "171b47ac5df74b3015a2f594a12ddb781527bea2a118d614ba0778e39c2f0494",
+      "target_img": "3fc19174af4199d0c38bd2fb5a1f385913790c961db866291777f155633fb0b1",
+      "mask_img": "0b0997b20f3b2943591d2500dc993f4a277c817b4d25b8f94d8f86801330993b"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 76,
+    "scene": "25485",
+    "instruction": "Replace the dove with an owl.",
+    "area": 0.025960922241210938,
+    "sha256": {
+      "source_img": "e4e7de4a52d9f0dd436fd4a93aa63d695a930149892c8a233e353577972a7cbb",
+      "target_img": "ad763bd7364f7060aac651f8723d96356cd6c840953752b3cc4360a470b43dcd",
+      "mask_img": "ae752aeaedd1179a0fa792a1f117f52c4f7d059aa7d875c256feafe43ab0ff67"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 86,
+    "scene": "151050",
+    "instruction": "change the stop sign into a no entry sign",
+    "area": 0.23027610778808594,
+    "sha256": {
+      "source_img": "8b02405b3be0bf6045e60dfb634aa0ceabeb477777a7ad3d523fa8f1a5cb53e0",
+      "target_img": "841660e51bc050c0b020c52c3737fb4b1ae03f835a2cee9217cfc1499eadf0f2",
+      "mask_img": "e817f0a9893db585e9f27f3b7aa62e2ace5a28676ec3371342678de12538a7d2"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 89,
+    "scene": "222015",
+    "instruction": "turn the clock into an eye",
+    "area": 0.110321044921875,
+    "sha256": {
+      "source_img": "40cac6dc72ff7263d6b8609a8fb06d89be8d0f61105986142663df6cc6ae9782",
+      "target_img": "2f8c5790042828c01c4689386d22cb8d854d01ed06896b8d407e26d8b30a717e",
+      "mask_img": "4e54eea3602dd775378f3e5183608f4107634855bc4c5550982bb7d99525bee2"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 101,
+    "scene": "393403",
+    "instruction": "change the bus into a train",
+    "area": 0.5791921615600586,
+    "sha256": {
+      "source_img": "711171f68872ebd4ef310d130ff5de6bad3265f80b258582cd363cd523664ba5",
+      "target_img": "ac5367b4f60da85954c1eafeed3a1b80ad2eb2728cb5032057fa797e9cdd0480",
+      "mask_img": "4809467f7432a355be427baac65dd4f9dc5500d569fcde50cf98d58cf3e43259"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 102,
+    "scene": "459898",
+    "instruction": "change a zebra into a wolf",
+    "area": 0.052514076232910156,
+    "sha256": {
+      "source_img": "23739f1587ca628d198316e5fc1b86557dcecc42c3305723e59761d60930200c",
+      "target_img": "f49bbbe97e1298980d5c312e196d4670c28b7ddcd7dbac7c670d1599c47cbbc3",
+      "mask_img": "c9d111895eeb4e7f57adcfa2c5ebfae9e79a617f72d79bae51d79598922e9126"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 107,
+    "scene": "482545",
+    "instruction": "Change the cat to an iguana",
+    "area": 0.060944557189941406,
+    "sha256": {
+      "source_img": "e756cb0ade22e560be8f320c933c71a7bb6b083257f1cc2a422122b01f42f994",
+      "target_img": "bd6b157daef496062d717577d5ebff8b5b0c4cac09be1f1da4c9805e1d4e771f",
+      "mask_img": "e22901f702585fb692b445c76f2e70df2045735eccee5f3efb791411fb9ef869"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 119,
+    "scene": "338924",
+    "instruction": "change the basil plant into a geranium plant",
+    "area": 0.14928436279296875,
+    "sha256": {
+      "source_img": "53b16e7f34567e8cdce20fb1382650ce182c2db9c9403448a3ce03680f881a08",
+      "target_img": "225d31e11afc09330cc89014307fc655290a847bcdb40174bf4181d5f75072ca",
+      "mask_img": "d13791e16642235b3a61c36ed4b7be1bac0c8625b15e919e4a926abc88010452"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 125,
+    "scene": "360510",
+    "instruction": "change the car to a truck",
+    "area": 0.3210258483886719,
+    "sha256": {
+      "source_img": "b2c8f921593b419fcb07f6bd8027a09addff6436021e06a586b278ae8e28fcd9",
+      "target_img": "95edc76780c7b0c1491f3dcf790adad79cf9a05016effe9f3e94454dc491e8fd",
+      "mask_img": "4128487cd76c7f489c3a39840aefe2a88fac766b7f04c34e9c923ef1e5fe41eb"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 134,
+    "scene": "262710",
+    "instruction": "replace the cap with a cowboy hat",
+    "area": 0.049752235412597656,
+    "sha256": {
+      "source_img": "c195862b9f1ea16c3ac8af1da10be0a43d7afc537d81e95e510c1b8c8d488d4f",
+      "target_img": "e58f28f78df75a7d512256112a95eba6948bf4a62138443c52b44e68828f6845",
+      "mask_img": "0a988d2baddec678765d2bfd68be87dcb224a304144ebff1be653ebc193f4979"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 139,
+    "scene": "161128",
+    "instruction": "change the no cursing sign to a parking sign",
+    "area": 0.11187458038330078,
+    "sha256": {
+      "source_img": "e287b283f11bb74a39199f3939d4c8b2eb3f7083e8cdabb6cf86a42605d0e4a2",
+      "target_img": "2dbf9cf817ffe305e47de2d810abc3864a579bfbbbe3372b1d0adf6999965d60",
+      "mask_img": "f17e88e3c11c858dd170fd7bac21455d741d8b8665b5df2b4612fd9f237e3b35"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 171,
+    "scene": "376990",
+    "instruction": "Replace the hot dog with a sandwich.",
+    "area": 0.28084850311279297,
+    "sha256": {
+      "source_img": "65756b02e04e5d66c2fad46a801a90c6bd2f83a8486bf5a92d53234e3464a8b6",
+      "target_img": "ba75b6b20c110848badd04c7a4c8bd979dbae2f09fe04a404fda715d7238b66e",
+      "mask_img": "5f8e28b5b7f3c0d69a4840e45d8a2ee471e54f71a9408fbc14c75b7e4e55f256"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 199,
+    "scene": "396260",
+    "instruction": "change the backpack into a trash can",
+    "area": 0.22170162200927734,
+    "sha256": {
+      "source_img": "a187f3dc7abe85143f73c9978b45a59137a33f4f1b269053da7595378e71fe32",
+      "target_img": "297f63b8231b72e15237ceda779e2bf24d1003e3b0be6f62264e35ebe061140b",
+      "mask_img": "cac26ab93777e9e9b05bfb3862573fc2b9f2e38239454e8b7d2ca9f4b739f503"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 206,
+    "scene": "550000",
+    "instruction": "swap the boys for a girl",
+    "area": 0.44449901580810547,
+    "sha256": {
+      "source_img": "b4925204d96e9c3bd1951c7d96548447193d0a54eef008fb03823d70438f15f8",
+      "target_img": "4b82f40db68e39d83b613db58e1b3d6a8848a0f4c30aca4e9de95978511b5d70",
+      "mask_img": "7f124e37f0e368622f5794a3a611084e0f843d31805162d89f3b821ed0b67d35"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 230,
+    "scene": "528488",
+    "instruction": "Change the frisbee to a bone",
+    "area": 0.18957996368408203,
+    "sha256": {
+      "source_img": "bb45f5b5955239371ee72ad8183a2076129938460d5b521874b3f48373ddc70b",
+      "target_img": "0101a333022407ea117b09150a86090ec0cbb073945cf858ed67c81d9d946cac",
+      "mask_img": "f6393ae189916fdadbeaa4db08931b3f64069b404e2be195d2a38215ebdd9b93"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 232,
+    "scene": "401433",
+    "instruction": "change the elephant into a leopard",
+    "area": 0.16556358337402344,
+    "sha256": {
+      "source_img": "e0e86e3c6f9166e6cb0e5fe395b3371ae3814284a0a43f60bd62acf7425e4da0",
+      "target_img": "3f0dbda72fc01b852e89689735f6f46e1eb7863be30e2af53c286fa71141392e",
+      "mask_img": "ab34e896f2b86e2defe6d483c3a9ecfa3d5997864cef807529c5a6d5c63fb48c"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 248,
+    "scene": "253538",
+    "instruction": "change the frisbee into a volley ball",
+    "area": 0.018469810485839844,
+    "sha256": {
+      "source_img": "6fa55c292c4cf2cb7cf22e791915dab59210ec4750859b16a818fde049caf09b",
+      "target_img": "5c0bbafadd0affc87a33afc7e796eaf2981094833785251ad96390ce51fe6512",
+      "mask_img": "e4d9f1ad1d2925e4cc92e4128a3a85df4d5d1941250c8b066a5015eef8b4f557"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 259,
+    "scene": "360535",
+    "instruction": "change flowers to television",
+    "area": 0.1838521957397461,
+    "sha256": {
+      "source_img": "9176cd15bac5eab05b065d5636fa75e6fccb3c27c9fc399295499d9f16b39e99",
+      "target_img": "0c2dba6a359283f158928785937a83801623cc3d1b21edc74ad3650f964f8ce4",
+      "mask_img": "eff92fada544cee09b336573238603ad2e4f14a717178fa82844a6509ceb1bc8"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 262,
+    "scene": "429227",
+    "instruction": "replace a zebra with a tiger",
+    "area": 0.15473556518554688,
+    "sha256": {
+      "source_img": "add1a93ea4986af88af601988c58e8f4a115257261a387adfd76f8abad620262",
+      "target_img": "b819255887627b307e6c8ab07e02bba6815bd75283ada776dedcdc2fd0727ceb",
+      "mask_img": "d260a167682a50155867d7bbb94acdd34f3db863cccba5e3602d374ceee28ada"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 265,
+    "scene": "174896",
+    "instruction": "replace the laptop with a microwave",
+    "area": 0.29148006439208984,
+    "sha256": {
+      "source_img": "cdacd4a598440457c457abf0b4856ca3200462cd3ad41190fcd860aa918c7e5a",
+      "target_img": "543a9185330651c2a25b33b79f8d9359d24af0d75a1ae16322ca374d5acc0d42",
+      "mask_img": "f215c0f71bba40e78ae3e87bff44c13132d64caf2f4e6b9a13bea981e3072f53"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 273,
+    "scene": "318189",
+    "instruction": "change the American flag into a Canadian flag",
+    "area": 0.010266304016113281,
+    "sha256": {
+      "source_img": "bc579d0c9c841d346d3007bd113d64691d12c35536ea7371173472cd4950bc35",
+      "target_img": "acf230d4f410732f48ce28f4f8255794d6eeb3dd2f7c9567c039041dda1f7969",
+      "mask_img": "5fbcdeb1c3e82bb8559fd182aa84c839695adf442997ec8dd471fa59b613a897"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 290,
+    "scene": "27616",
+    "instruction": "Let the bag be replaced by a brown leather luggage bag.",
+    "area": 0.1409463882446289,
+    "sha256": {
+      "source_img": "043b346629784bf3fd784fef90117379dadaf56daf51e7d0b52e1b48b453fcab",
+      "target_img": "f73778411f4977984b3499087693d7c55d60b45962abe6cd1867d3f86c9a3cb9",
+      "mask_img": "8aeff906292f1ba9914fff5eb07344eb7f21e0d88c59b5640c436a4c7b718bf0"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 303,
+    "scene": "274629",
+    "instruction": "change the stop sign to a parking sign",
+    "area": 0.2761697769165039,
+    "sha256": {
+      "source_img": "261e3fd42c72a7121bc958d1384d5416c0fc568b66d477d8d4e89eb2136dd4b2",
+      "target_img": "27ca67ca6f778d81b521c5d7fbaee38d175e4263358aa8ec1756f60d91681dc7",
+      "mask_img": "e4332f7ee133920a5e43373043f040776df5a3048bf7d89e53cf42c471f4889c"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 309,
+    "scene": "350054",
+    "instruction": "change the cat to a raccoon",
+    "area": 0.05928611755371094,
+    "sha256": {
+      "source_img": "099ab0a8c9b01885fb33e2aaf8b02fc79138b5735c653c1774d49d57be5057e6",
+      "target_img": "fbe5c2c25866932ee613c1e60503554e9bdec4498fcf782da2eeaa6bebcd9852",
+      "mask_img": "6433bb13ceeeb2794343a0ec4f74ea0fce4580e634dca8fde638fc4c8e7dadad"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 320,
+    "scene": "196876",
+    "instruction": "swap the beans for milk",
+    "area": 0.11513423919677734,
+    "sha256": {
+      "source_img": "ab6b67fc7e85d48ad74956da0c3b051e51cf0879b0329836d5e8a9571659a797",
+      "target_img": "1b3aa99fa1bfdc4cad8992318e28c0b347c86cbd66aa7c93bba11a0551d49aac",
+      "mask_img": "bcd52e0804ab614c4d34665f265be0a506fa921e26d502ea55bacb75a4c2024d"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 333,
+    "scene": "78468",
+    "instruction": "Replace the truck with a tractor.",
+    "area": 0.2435302734375,
+    "sha256": {
+      "source_img": "0dade8dc1520d09b163ee174a924a044735c5f9a09a4b58f0039c4b9c5ffa186",
+      "target_img": "0f948b4a1274fadbaa5507feb580ef6d845130f04ea0f41ea0971b16c75c35a9",
+      "mask_img": "b728a4a3b6dcc0bd5b0b091e3098a55fd82049d86114cc91a66ab945a40ba34a"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 361,
+    "scene": "163431",
+    "instruction": "change the shoes into stilettos",
+    "area": 0.09700298309326172,
+    "sha256": {
+      "source_img": "fc7b47a8b81c7855cc2abd55db30c94d23800cee1e8e37e47803485b00d56d84",
+      "target_img": "b32b6a7b2b6b26ddacb0dbd1b37b1c68bacd4a78cf4082d0fe1a14e95d7c5181",
+      "mask_img": "e59700d5651910f30fcba6adefcb872f2e9601ab9ac61eb7f3173dead8f4548e"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 382,
+    "scene": "465335",
+    "instruction": "Replace the ball with a tennis ball.",
+    "area": 0.006873130798339844,
+    "sha256": {
+      "source_img": "c1d254d417eddbac919e5fb49a910dba7e10047d7fe0e1df5d79acaaea64406d",
+      "target_img": "1d75c71ade470e42e81f4c8206033f1435d948ee654cec2ef51502c87a6a67d4",
+      "mask_img": "d50bedf245975464e026aeee52ab4fc2f7c4dc3ee214f61b2f049744ce2edeb0"
+    },
+    "stratum": "lt1",
+    "split": "pilot"
+  },
+  {
+    "id": 388,
+    "scene": "456610",
+    "instruction": "replace the salad with hotdogs",
+    "area": 0.13427257537841797,
+    "sha256": {
+      "source_img": "c978b9fa69e2f3abf17c3ceb5d7dc1a72a4dae8d272fe2a97c33a2ba1868d081",
+      "target_img": "ddd2d7eba988f8bce026dea8ccf424ff5a6d9e28b6a8f40bd3bbfb1018bb1620",
+      "mask_img": "b8a1e0e7868b71b25f0d9dbe6676e0f0015a38b9743f40f386cf9667411dde1d"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 390,
+    "scene": "25551",
+    "instruction": "change the ambulance into a food truck",
+    "area": 0.13613605499267578,
+    "sha256": {
+      "source_img": "62dec2189b358dc5bff6d84e3352d1bc881a0bfcba8610d1e01838814f27fd5e",
+      "target_img": "ea394e896ea75c5f014a712aab0025c8618ae99d78f76cf22cca3089ebcef35b",
+      "mask_img": "fa876280e6dc83a6acca6f62fa481e27fb1a3b24fc52a614d2b1943506285fba"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 404,
+    "scene": "298318",
+    "instruction": "change the rubber boat into a galley",
+    "area": 0.10499095916748047,
+    "sha256": {
+      "source_img": "5948cf271ff3432b8e2e6d2d827fc98480c4f75a239b50ec97479a3d94c9863f",
+      "target_img": "8c3000a5469fa0d000f815f5fc1acab314f50ea81846195227c0d4e0aafe8f27",
+      "mask_img": "857e5ac247471b8551ec6425b17e76c1651595c56bf6b42435d6facbdedec089"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 407,
+    "scene": "1401",
+    "instruction": "Let the lemon be replaced by an orange.",
+    "area": 0.020051956176757812,
+    "sha256": {
+      "source_img": "27c1e425adae1a98a64cd0292fbeb453926b56f258704a50698e738957fffad2",
+      "target_img": "f70452255b90e428170024d66b5e1077ab7975c7bb39b3a9a5a00a525405d8fb",
+      "mask_img": "30e4cc435305bc47b7ed74c6953fb5a2da9039511df900f5daeb9e10b4742fcd"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 408,
+    "scene": "74583",
+    "instruction": "Swap the cat for a parrot.",
+    "area": 0.061748504638671875,
+    "sha256": {
+      "source_img": "4be951f593686e66b1d5e8e73ca97a51196ee258b7455ee4e46e76783a2544a8",
+      "target_img": "fe4ae07eae37d86809038e2ac4c7e26b8d1b06102ab466090fe11c9be84e4ce1",
+      "mask_img": "556c31d6bef334990ed1d9366b574161d38d9cf5ddcb7bc6f3ac0acf2e63a11d"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 441,
+    "scene": "182673",
+    "instruction": "Replace the gray chairs with an upright piano",
+    "area": 0.10646724700927734,
+    "sha256": {
+      "source_img": "134d80b90c520263280918943a74ab42845d68f5407fff62d28336ee42e3eee7",
+      "target_img": "392ec9fd901b4adcaf4560651fb45f53eae17e46e9e5e5038ac30dff538fd5ab",
+      "mask_img": "da83b34db7501392c361770653196f8f132cb12e322a1bb965981ac37892135d"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 444,
+    "scene": "367107",
+    "instruction": "replace the stop sign with a painting",
+    "area": 0.18397808074951172,
+    "sha256": {
+      "source_img": "56ffd20fbb7ee6f431cfbd50e72d2b75dc471575493753d61d9157407cc5aecf",
+      "target_img": "cecd28ddf98b526e65c848f8a0e92e8b485443f6c266cdb32ae6d31db7b6c207",
+      "mask_img": "407a9b8fbe489183182863020bb9151ee6f03a56b3f20eb764085c1eace1583b"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 459,
+    "scene": "196878",
+    "instruction": "change the flower for another glass of wine",
+    "area": 0.20574474334716797,
+    "sha256": {
+      "source_img": "f24d34ec142004ec3bc3a46a5c28c5c06f0fa3c4a660e76aaa34e5323dffa442",
+      "target_img": "fad4f52fc6aa96ca796d3075bdf0b1d8d5341155b4783fe84d186985d09ed523",
+      "mask_img": "e184cdecefdd9d384f2243e4e14585c156c08b39e9425936b650ace59e329190"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 464,
+    "scene": "516000",
+    "instruction": "Replace the noodles with rice.",
+    "area": 0.2760190963745117,
+    "sha256": {
+      "source_img": "2d66aceaed22cb1e25d8560dcdd138936401cca545590f6aeeb56bd7d10d2e3c",
+      "target_img": "f3ee6496c9504884c83194285246f56aa9eefa124746923d2968abf3be69c327",
+      "mask_img": "d4e2b9b750951e2044c9c563a97c3adcef9a4121b44d4e64a906815cfe25aea3"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 477,
+    "scene": "286656",
+    "instruction": "turn the bottle into a syringe",
+    "area": 0.17702960968017578,
+    "sha256": {
+      "source_img": "91614ef32af6e2c5b7a8b16b94164aa48016d9ab4e06aea84a75cbe570981d64",
+      "target_img": "d7595fcbaf07e07d2a3988929797a337773f8d273fc249af9e82f289d77a6893",
+      "mask_img": "5c9ec913f795ace1be1db24330c7cb04dbe140fbf67e59ad6f6d4778f529fdaf"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 480,
+    "scene": "342387",
+    "instruction": "change the hats into chef hats",
+    "area": 0.1400766372680664,
+    "sha256": {
+      "source_img": "098cb144c43dbf62e7b1733cc336bf5f6f756a4a227456ae8baf1c4c4ae8acec",
+      "target_img": "4d0eb1c2c0c52f41e4f1dde7cdcaadab98c86eeac1a1fc6994783dd181521be7",
+      "mask_img": "51948148c864f68cb6293563508b427f060b94088325fd22d41a66835a3643c8"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 494,
+    "scene": "442414",
+    "instruction": "change the horse to a lion",
+    "area": 0.14318561553955078,
+    "sha256": {
+      "source_img": "73e2a8cfa20dfa17d75e8b82f4a7c149809d1714351278b8ffc57f566a19349b",
+      "target_img": "ece0c8ecc5d5e0e0c16b7c345946123548606f23630b4096d59fe053637ecc10",
+      "mask_img": "a321d77e51ac3ed8d851c1acc820aa5f4955ae853b3dd524c56831398f3d4e60"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 502,
+    "scene": "540100",
+    "instruction": "change the chicken, broccoli and cheese into rice",
+    "area": 0.3135843276977539,
+    "sha256": {
+      "source_img": "002dfedad80887dd12ed3e0102a7a2838ba6de34b695101a434e93fd61a928cd",
+      "target_img": "a80ecb948f4564f2374f94b1222c8bfbdbb55b6eccd88a1a1ac9965f7e9ee7db",
+      "mask_img": "c7edb9aa164e0497dc108518f3e4b9667194bc73c56d06d9a20aa749aebae62e"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 509,
+    "scene": "377772",
+    "instruction": "replace the bunk bed with a single bed",
+    "area": 0.4205598831176758,
+    "sha256": {
+      "source_img": "33317b19c2811864bbd47e56447167087d3a05bcedac1d3c2eb3adc1388fbf9e",
+      "target_img": "e42c7dec863c0e76f64aa78dbc4c6848913a76fefa2c020c6c6c53b102304797",
+      "mask_img": "98a0d9e0f49ace067188a8a7ec7e9c15d6383b33f1a0b1f74b5d53ef3113c1e5"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 522,
+    "scene": "558538",
+    "instruction": "change the stop sign into an exit sign",
+    "area": 0.013901710510253906,
+    "sha256": {
+      "source_img": "0ab2288fceef05662a94ba018536bb599f4ac7c3336d0958285f716c70f3fbd2",
+      "target_img": "0f73d80a09ea71287695bc5c339442ed27666cf7acd121dc0371a828fb4cd3d3",
+      "mask_img": "1a5da2b02edda4466aff870e59f5eb793b8b893af30fdfea85e5de89fd8eca3e"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 542,
+    "scene": "455879",
+    "instruction": "change the military hats into sombrero hats",
+    "area": 0.16184329986572266,
+    "sha256": {
+      "source_img": "5b404191725eacba94c0cc3e11a5325908f91107ccdd8318da427fae5ecc91a6",
+      "target_img": "039a255297bf041c1a6ac0ffe756bd78b1778f82efd93c51e4a448261a89ace0",
+      "mask_img": "6936a48d54fd50a531f418d48775be55a10b5681b08e50c1a25be0ed3fbf54df"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 550,
+    "scene": "524311",
+    "instruction": "change his outfit into a tuxedo",
+    "area": 0.13082599639892578,
+    "sha256": {
+      "source_img": "99201eafec235d812a6b0ce826f86dec3147d0cbc41627456084c02246d29f2e",
+      "target_img": "b6bd40222a5eb87982436dacda68629122cbdee337a0ea9ddcae66759aad4de9",
+      "mask_img": "8580ee127a1104a0b1d944c87be41d25593f7b89802a769a7114aefcd295002d"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 553,
+    "scene": "246787",
+    "instruction": "let there be a painting instead of a sign",
+    "area": 0.06035423278808594,
+    "sha256": {
+      "source_img": "48083875de089799f534d4ac419cd5c930400023414cd427d9a51d5bcfca4c74",
+      "target_img": "2ed962ed45032e6d6300f526a718b0775d4f3c5ab11606550d1314ab233492b1",
+      "mask_img": "dbb42d2792f038809a6e1534ed86af4fcad30b2e327c2958fd15fba6ca0170bc"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 565,
+    "scene": "432216",
+    "instruction": "change one of the people for a brown bear",
+    "area": 0.10863780975341797,
+    "sha256": {
+      "source_img": "e8c0d40ff70debfc771aacdaf84165e32873d36765eea77ae1fe2fa115648e25",
+      "target_img": "b5df2d86bdcb4bb37554fd3534c4558c939b38e8979f72135e3dda969ce31155",
+      "mask_img": "c9d6503e0e5ced9a8959575786567746458a1044661221780fb20d29fb3b8985"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 571,
+    "scene": "547637",
+    "instruction": "Have an orange instead of a baseball.",
+    "area": 0.10635948181152344,
+    "sha256": {
+      "source_img": "f1751c20354435580cbe8fd819de4ef0341b30a83e65abd6ca49ac017f2e09ed",
+      "target_img": "2dc10a9fd52f9f9a3e037a367ee445da71f03801304171ab6bed4ce322c80812",
+      "mask_img": "d71b6a873868fa3a99743d29e86339c11834ea1fa3a9068307549286dd64ba91"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 580,
+    "scene": "91080",
+    "instruction": "swap the kettle for a pan",
+    "area": 0.025320053100585938,
+    "sha256": {
+      "source_img": "07c1cf1a480de62714047380245ececb3142519ca4a7faa3686bc5baba7a797a",
+      "target_img": "0e9a5061106f0aa1c66a9964c893b69973c7186b371269516f0d634f91c63dbb",
+      "mask_img": "5f5bdb91f14df66258032865d01c5a7f3ef854b261b0e88a8effe698a8899044"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 597,
+    "scene": "62745",
+    "instruction": "Replace the angry birds with flowers.",
+    "area": 0.26840782165527344,
+    "sha256": {
+      "source_img": "7a7035838febf38a0b191f6bc7f06041b4e023d0611d6430d2e05adcfa0f38d7",
+      "target_img": "bf8782e6d9876bfb180b0517a6a7c6a10cb5fb90dee9c7b6f21dd1cd066b6026",
+      "mask_img": "40bc90fd12c8abc5574029044afd56909c35c4a44bc44de10d609943394c2f01"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 622,
+    "scene": "523599",
+    "instruction": "replace the plane with a super hero",
+    "area": 0.2326364517211914,
+    "sha256": {
+      "source_img": "95bbbc43b22fe391e9701032e66d75e86182c040b241a4be88d23094ba978205",
+      "target_img": "70692048d9a10a01a76dcaec91025035d8b34e6fe80365d27a4afaf91141ad84",
+      "mask_img": "e799560c24ffa1a338ebc333112567e266b18b1a40ce90f8989bb67d2707deb1"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 636,
+    "scene": "100547",
+    "instruction": "turn the cheese burgers into donuts",
+    "area": 0.1826028823852539,
+    "sha256": {
+      "source_img": "35dad1d1ea859ba4f30192b3a78031714bd56cc0ab57a157694ed06a30b3e22e",
+      "target_img": "e2ad247e0bc32cb1386e606a84d06132ae5027fcf4f6401fc0c02aceb171df9c",
+      "mask_img": "dcce0375efbc513c21ff2a4bb694062278a9c3d2ad5b6eb156fe6d658120c29c"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 646,
+    "scene": "315219",
+    "instruction": "Replace the cord with a pendulum.",
+    "area": 0.4868936538696289,
+    "sha256": {
+      "source_img": "20f7ccd0f2d6e6d8b17cfd671e031266f9a7a86e9c903821ac26b7b53699e055",
+      "target_img": "4dbef354675039b553030b52563aede26f5fa16ed03561601c76da72c876e61a",
+      "mask_img": "1fa774882166809dce8de234a633072b8c609db722b1ae2e20d7a09cf3d816d5"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 662,
+    "scene": "231682",
+    "instruction": "change the motorcycle into a bicycle",
+    "area": 0.26976966857910156,
+    "sha256": {
+      "source_img": "15080de46ce24e888b907e701e8dd002daf05bcc25276612a52b3195b78af1c6",
+      "target_img": "418b57d2a2e50dba1d481d40c0d64d157fe77135ce3f299f4df28dbb4b882206",
+      "mask_img": "b92310e5616feebf4664a81f44fcd9a0c02e4573295930e31b47c16e5b388f5c"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 677,
+    "scene": "457572",
+    "instruction": "change the glasses into sunglasses",
+    "area": 0.07974720001220703,
+    "sha256": {
+      "source_img": "c9ab3e98f1c2fe05572ab71328cc0b1180f05b363a7567d6ad955cfd82589dfb",
+      "target_img": "820ac75682f1df70da605a419f3703f669f727e1d5ad5375c8a92c9f3c6d0a5c",
+      "mask_img": "0a0596a3ab6c1832025f170ab6c2c397b426da63e15440f0fe170fe299019dd6"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 690,
+    "scene": "417804",
+    "instruction": "Change the mouse to a rodent mouse.",
+    "area": 0.32385921478271484,
+    "sha256": {
+      "source_img": "40816b304db603fe997529622d03376a14b66bbde46a272b9e365fb6bce0a5f0",
+      "target_img": "455f716158d9d7e95da997a6a4628d313d6cf417ec1629a41445f0f46b697165",
+      "mask_img": "a6e4d63c8c2f333bf1ad0e1d7be0c53ffb18a327081562f3c1900790ddd3f91b"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 697,
+    "scene": "127028",
+    "instruction": "replace orange with banana",
+    "area": 0.2608070373535156,
+    "sha256": {
+      "source_img": "29ba461765e8414b2039454c6c3ba8170a3d48c5b3d95b993bd1782c853b623b",
+      "target_img": "0f5565363dae4f59efb6b68afeae0a109d27345133114475d9525a423a5fe781",
+      "mask_img": "c0ad0e8eb13a274cd20d356a15a6e191c299dae490f0b5e58b51b0a13ddfa7ff"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 713,
+    "scene": "231822",
+    "instruction": "Replace the glasses with cans of beer.",
+    "area": 0.1407308578491211,
+    "sha256": {
+      "source_img": "03af7e2164cd2945a561e21eab8e3300d98461da9bac11917df96e60e65550bc",
+      "target_img": "c68b8b69237c2da355c2a0f8a96988856baaf1dd48456fc13c723b005f587b22",
+      "mask_img": "a16c50d6179188cc0b48c3463c423a53e79eaf244bb6a95552783d90da9ec99b"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 719,
+    "scene": "131388",
+    "instruction": "change the animals for kids",
+    "area": 0.3049278259277344,
+    "sha256": {
+      "source_img": "5139ba267305dd878b871f15737edfa32cfd60c968e4414ef43ed4d2ba16e5b9",
+      "target_img": "02d4cb7c0d98014a40d8d28733a30388d25409ff4744dc6aa6c0fbfff3f7697e",
+      "mask_img": "705dee83dce9aeae6336588d8b78a4053bf0da6e238593698f096c65cd56b3de"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 727,
+    "scene": "304627",
+    "instruction": "turn the surfboard into a fan",
+    "area": 0.1760396957397461,
+    "sha256": {
+      "source_img": "494c6380d197ab84a15d73d4ca98f261d54642d7b699d8791859c3e7ee03e339",
+      "target_img": "593f83cc7544406edd9a11a0db586dccdc6afec3892f7f504149e9f0cf379677",
+      "mask_img": "a24a26d3d4649d14571ca74b7879211f9573198738ec0010a8f2bec1d9c2a0ea"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 733,
+    "scene": "92187",
+    "instruction": "Replace the wooden figure with a barbie doll.",
+    "area": 0.11682605743408203,
+    "sha256": {
+      "source_img": "4bb35d70a4f445ffc755db2600a1fbb8d296165b42db2f799ace85fc4e44c608",
+      "target_img": "e671e57a8c9b75ceaa92141087da9586d21bc15b0fa7179cb0b276da1d587be2",
+      "mask_img": "c21baea00b12e66c6dc912ba21d33675051e3f38f08e87bc1a33cb68324b6d4f"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 741,
+    "scene": "78085",
+    "instruction": "change the laptop to a microwave",
+    "area": 0.11644172668457031,
+    "sha256": {
+      "source_img": "c3aa9005254fb58d8c93df9201928d75394e979f19847300d743fd784475ed88",
+      "target_img": "745819e49cc5f1b9bd22f5107725411a658041540c3bc480df8aac4611ec5e11",
+      "mask_img": "71086b9d00639fb32f4e539a2dc299752a1a1c6acba3b140a925843c883ba605"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 747,
+    "scene": "236243",
+    "instruction": "Change the painting on the wall to a clock",
+    "area": 0.03292369842529297,
+    "sha256": {
+      "source_img": "43ec7ea4c0609a9c21cc120080f92f6fa752c93015d838b19ca47bfebe99bd6c",
+      "target_img": "7539ff3fcf980b875c5056044cd70846c8c4db06800083c74c727c7be2c8bb37",
+      "mask_img": "3ac4db121980181a99998bb7d972727e276aac2dcfc7c2536a5a3f466bb456db"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 753,
+    "scene": "360540",
+    "instruction": "change the scooter for a penguin",
+    "area": 0.05926227569580078,
+    "sha256": {
+      "source_img": "e0da3c7aa05294952098c414d25312b05ae0769985005ae00d246ebe484c63d5",
+      "target_img": "bfdabc8ee38cd15763caa735fad884209212a93473adc9d8fd08de8bac5667fd",
+      "mask_img": "e50d943d1dae907206fac5074fb04289d7cd688218720d420a0dde2581e0f352"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 769,
+    "scene": "84031",
+    "instruction": "Change the baseball bat into a tennis racquet.",
+    "area": 0.00804901123046875,
+    "sha256": {
+      "source_img": "312d0ddee12ee287706cc85475cff879501368f7065d3c17327af62561c49c2c",
+      "target_img": "ef41c9961696b90d23e39528d2b27dee7fb43fe5fdb1982c889cd35953f94a93",
+      "mask_img": "73f2ad4f4349e025e36d0d967c6cf1d98e9a9308b8b6c335637ea3b466df57de"
+    },
+    "stratum": "lt1",
+    "split": "test"
+  },
+  {
+    "id": 779,
+    "scene": "518182",
+    "instruction": "replace the frisbee with a ball",
+    "area": 0.04456615447998047,
+    "sha256": {
+      "source_img": "66d0482d96d0e270517fbaaaa37b3d6a703a7085ab9001301239a08213574c06",
+      "target_img": "27c6a26502ef57be51e1587601ebbc262df8539f7049dc844fbb24bd976a8f80",
+      "mask_img": "cf12e4cb5c2c734b78667b961b3cd8be79ca4b2f9bea664737ebf49a8f2fac90"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 788,
+    "scene": "81964",
+    "instruction": "Turn the meat into cereal.",
+    "area": 0.04848194122314453,
+    "sha256": {
+      "source_img": "9356fed70c6d4c78816454bd68e007250cce6fe2e04c3983aaf497e2a2b8a7f7",
+      "target_img": "03eee90c5a7e20a97dd73228305d30b5b3efacefb8b2123ad2d205c09006b747",
+      "mask_img": "2d26289cbcaccc21ee1828f198f25b35efbb2c3c600cfa474e6d6f36943f1150"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 790,
+    "scene": "171199",
+    "instruction": "Change the fork to a spoon",
+    "area": 0.0686025619506836,
+    "sha256": {
+      "source_img": "ad498214e1c2b4c15f72f2bb585b0951fa1c5f7f53829d2ed807ed0228d67722",
+      "target_img": "c03edff2828c2c38f36005ea4509c47734bd0671d858eb8ba2ed3846fe6ec9d7",
+      "mask_img": "18fa3c859fea6ef5f1b9276e19594e8183be047eb78e52e7b339465c6070e233"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 796,
+    "scene": "379977",
+    "instruction": "turn the brown horse into a pink unicorn",
+    "area": 0.08689498901367188,
+    "sha256": {
+      "source_img": "3ae181c4903374343885391f758acf648f48505282222bc478849cd143b7e04c",
+      "target_img": "477886d7cd1483baee9ba26d9055eaa7e02c148d87b6bd3d87323472daaffba9",
+      "mask_img": "802c225cec1c72a5e1379d6b650686dc7ee451642c71327d2c4ae8d7d776f0a4"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 799,
+    "scene": "2886",
+    "instruction": "replace the fork with a knife",
+    "area": 0.09538841247558594,
+    "sha256": {
+      "source_img": "5db0d279451fb04e45ed07b8175f3e31efc00865814e8cb6d22bd41242f00e4e",
+      "target_img": "e91b46e7e23a11be33000971d91e53cf85e90e9fb75e871c746acee5fa4761fa",
+      "mask_img": "b9a614a07cc6063d4223661b6fca46cc71fb0ff212d85621a84d733f137ba27c"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 818,
+    "scene": "132847",
+    "instruction": "change the British flag into a Canadian flag",
+    "area": 0.047493934631347656,
+    "sha256": {
+      "source_img": "f8344086cb575d32b10052bd86832fd882024da71ce6e7d8daca2c55457b2e77",
+      "target_img": "8c13a0454ee29bd2e0374cca5b613fbb03e3f78b55714772999ec4e444c3c4bc",
+      "mask_img": "72fcfd65067f787fa6cb944f7016a022f5c458469d1d5e9e08867c91bfa40996"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 822,
+    "scene": "536103",
+    "instruction": "replace potatoes with baked beans",
+    "area": 0.41736316680908203,
+    "sha256": {
+      "source_img": "1c386f75f0ffd737b22d9ee036492177882519054a3dd91a4b2cee9c52b17c15",
+      "target_img": "f05cb6bb5b8b11a570d84b77218cd1c345688c5a45f5ba24846219ced4240791",
+      "mask_img": "a5ed0abb8338875ccdde19a6385fd99236d03b6a4f3ca5d000046d87e14d3311"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 828,
+    "scene": "254004",
+    "instruction": "turn the luggage into a crate",
+    "area": 0.517115592956543,
+    "sha256": {
+      "source_img": "0788a7ce96745ea9013a7921775ed57e57d1c0d7c346cffc463626890719a505",
+      "target_img": "a8721fa93b36a3229791b1a2511d514b0d306ce6624f0e4343281116ef8f6624",
+      "mask_img": "382a645f434814d64239249a317c4b41c4ac5c1d78399ffbfda773a264940a07"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 843,
+    "scene": "489358",
+    "instruction": "swap the truck for a school bus",
+    "area": 0.2033243179321289,
+    "sha256": {
+      "source_img": "2fb3ec24c4131d64c485306da9af706efd98745ba1bfa8aeb72f76108dce6f00",
+      "target_img": "46f3ec764fd990f11f0cca789228b7f9d7c3fba1b3be1c1719ea586330cdda64",
+      "mask_img": "3c0eb55e48de52b51240f8eae644d32b0d0c3e1ada8c40a08aa3ac797b47e514"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 849,
+    "scene": "130586",
+    "instruction": "Replace the kite with a bird.",
+    "area": 0.18085575103759766,
+    "sha256": {
+      "source_img": "a78382c229aebce71b4006f450a30d7ec3bb8c63726c0b974610266794d5e02b",
+      "target_img": "a4165af3ff5f10b972afb4ee692e2db36383ee900643d770774b5c47f1e3703a",
+      "mask_img": "c8e59a5c90918faaa0c7ad70e75504b04c0d790398a879a120542ba9b672d465"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 857,
+    "scene": "415958",
+    "instruction": "Change the woman to a man.",
+    "area": 0.10391712188720703,
+    "sha256": {
+      "source_img": "fddd7a192ba1a23353561ab3aa75b76d07d98c0017f83f56edf855372d99b700",
+      "target_img": "a81dd98a6b2b65596dad58cc4faf6efad6decef0e0a9031d0af9778b809499e3",
+      "mask_img": "0dd4d8cf8845333400691a147b8ff127f0542e59ca1ae102d6a9701608880494"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 858,
+    "scene": "3661",
+    "instruction": "Replace the bananas with oranges.",
+    "area": 0.6170320510864258,
+    "sha256": {
+      "source_img": "4683d651b43d6f3f34123b4b6e4341ead069e76f0d7e29012f51905caded52c5",
+      "target_img": "542fc4ede754ccbe3992ed7f6317632abdb2662084877da90b1efeba059c7c19",
+      "mask_img": "b5a7c9626bee8b35be64f6232c1ec54ac853a0272765db9e4bd627a7880049d6"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 892,
+    "scene": "446917",
+    "instruction": "let the bike be replaced by a motorcycle",
+    "area": 0.1476755142211914,
+    "sha256": {
+      "source_img": "75235369a4dffd71cf4eec9fb4d6222166a3590a4991b86267103489b36d3905",
+      "target_img": "4d2425daf158ea4338fcd953c42eeb10bc2fc45f4006171824807209d29789f7",
+      "mask_img": "fceb89e1c1752f1eec51170056967a2eba5c0b497f7c47ee08da1505428d1304"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 907,
+    "scene": "163852",
+    "instruction": "Let the fried food be replaced by a tomato slice.",
+    "area": 0.032149314880371094,
+    "sha256": {
+      "source_img": "308906446866a84fed2bb324fcdc3b67d7aeb23476e729137b5b2e317e7be56e",
+      "target_img": "b90ce856f158bab64c25f9936cdb1e4676e2ce33377b2fd765f8815fe586b03e",
+      "mask_img": "dbee701206faf7e3ec1aa99eb0c73708a110927563675ac2467538a49f38723a"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 919,
+    "scene": "77444",
+    "instruction": "replace donuts with canapes",
+    "area": 0.21662139892578125,
+    "sha256": {
+      "source_img": "ed76ead55ef78ec393a0728aca59f4ab0dd26efe17be67936584b9acfd312d43",
+      "target_img": "b9f0238bb2979f306962a2b1f47d4e6cf378dcb180d390f7a0e9e0fa1415c7cd",
+      "mask_img": "4a6481fcccbe16327bc01c3f717acac424528510f627e54fdf4926e10dac3819"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 931,
+    "scene": "425609",
+    "instruction": "Change the forks to spoons",
+    "area": 0.06570911407470703,
+    "sha256": {
+      "source_img": "fc785759fd7cadc90792fd7ae5d2b63a1296e935359f57e1b4f26d885f9ed521",
+      "target_img": "6db77082b423bc6fc559162640f41af5e861edf468aaf4ead3789b68c87b2332",
+      "mask_img": "b79fea533858b847d61cf58c11528415e6da416414a29de6b29c7650850f6da0"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 938,
+    "scene": "360762",
+    "instruction": "put a rabbit in the basket instead of the bear",
+    "area": 0.22016239166259766,
+    "sha256": {
+      "source_img": "aee1c444d7310bbd6be89d864697fbb2cd471819b1d89a0f3b32a5ced6a1f72c",
+      "target_img": "67df2a2cde34e2e5a87d3bf5eba1f9419100438b2c4ce07b1566376b4c4bfcc1",
+      "mask_img": "eb724974bf69fe5d88dfdde78733ba1748940b24e2f5f8ae62a4c17531fc51ab"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 954,
+    "scene": "327702",
+    "instruction": "replace the child with a bag",
+    "area": 0.2192220687866211,
+    "sha256": {
+      "source_img": "ce2c33f188514800e498c3cfb3349bc810c61aa9f31b4ba978a4fad8276bfcef",
+      "target_img": "a61ded5093c35ed72d8ca55dee274a692a8805c9ad7376cab42cebe4e937dcb1",
+      "mask_img": "84da9f1b2c8f0202abcd3ccf9ec5549535f0bc8813aed39c14db343833230931"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 956,
+    "scene": "153669",
+    "instruction": "Replace his helmet with a top hat.",
+    "area": 0.011300086975097656,
+    "sha256": {
+      "source_img": "bea7638d8b2125a8c0b40e3c918b1fc3dbc8dd1d3c06213781a1c55104ef6713",
+      "target_img": "1423d96083b486fa9dc89a0a87ca6bcffe59f4760ef4177dd0d343ed628f48d2",
+      "mask_img": "3f6b4fd569eb7f77e96e144825986ed965a81f7810a79d612953dbbc56c7b322"
+    },
+    "stratum": "1to10",
+    "split": "test"
+  },
+  {
+    "id": 960,
+    "scene": "52603",
+    "instruction": "Change the frisbee to a football",
+    "area": 0.09272003173828125,
+    "sha256": {
+      "source_img": "05701d5d1a5118dca14348bf5f965cc0d7b4851fa36034efe17bf9a2b0ff17c7",
+      "target_img": "06bff3323d9fbbe329c51724cb5a61af8e4076828cec69c69524079bb49362cb",
+      "mask_img": "7566c5907110b3d83ae1e2bcc433c9a176d129ae8fef43c9743fa24744d20b14"
+    },
+    "stratum": "1to10",
+    "split": "pilot"
+  },
+  {
+    "id": 971,
+    "scene": "349302",
+    "instruction": "Change one of the giraffes to a monkey",
+    "area": 0.1570596694946289,
+    "sha256": {
+      "source_img": "76a06e20f42156268378372428ce173605b34af5db9f80e995c08ead17c4099a",
+      "target_img": "855675a1b80fbab925621dba6d8d2bacff75d4870b3f387b1498950473693916",
+      "mask_img": "48c15e9177b7fce023f7884888ad5eff30a4d929bc8dc1cc6f560dd48f9a0464"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 979,
+    "scene": "476335",
+    "instruction": "swap one of the man for a woman",
+    "area": 0.16551494598388672,
+    "sha256": {
+      "source_img": "ef348e300302202e814a8211beeaf155752fc647015c0fd74ebfd7c6fe4a5ee7",
+      "target_img": "bddf64c8e4ace81114a52f5ef0949cae07177fcb0fc919fc9ddbaef692f9204d",
+      "mask_img": "0907e7dee4b2f2e536c1de6443314302c6b65c5a16b2a4e28c0b32891ba6c3f3"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 993,
+    "scene": "399547",
+    "instruction": "Change the toothbrushes to forks",
+    "area": 0.28926658630371094,
+    "sha256": {
+      "source_img": "d6ffba28d5952cff1355b9522fe4488d18fbcc197876ae4e779472ad0a420dd2",
+      "target_img": "51efb7bd7ba75ccb369ada6f4a07ec8b63dc8334a26e315a14ef14458aa673e1",
+      "mask_img": "9f19d1eca90d44535250558fdf87b69e405bb85ce8a10faf3a7bbf5b9823a903"
+    },
+    "stratum": "gt10",
+    "split": "pilot"
+  },
+  {
+    "id": 1009,
+    "scene": "454209",
+    "instruction": "put a microwave instead of the stove",
+    "area": 0.2591381072998047,
+    "sha256": {
+      "source_img": "b66a52f9a998103260bf395c51739888f7886e9b0fbec6af50a25bd957493bf1",
+      "target_img": "806931a2860f3f16c23ce784090aac5a254cb5592357a86619671b662036f3fe",
+      "mask_img": "2da624115a64a83ebda161e74faf3bbe29e5c21b3b3f2014a8d81d7fb7212aac"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  },
+  {
+    "id": 1025,
+    "scene": "573483",
+    "instruction": "Replace the cherub with a monkey.",
+    "area": 0.19272518157958984,
+    "sha256": {
+      "source_img": "0554d7050ea7def6a08acecff26328679ee1bc11a5704f2b43fc7a3605da104a",
+      "target_img": "71d72a2e01105ebfa8aa0c1bcd21293cd91a94c7ab6c8049c069480d3c750457",
+      "mask_img": "6c138d687d7011b1bf7713f38efa1a362f2adcb75da6f2d5bd86169324c3b01a"
+    },
+    "stratum": "gt10",
+    "split": "test"
+  }
+]

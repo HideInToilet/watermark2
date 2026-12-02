@@ -1,0 +1,19 @@
+{
+  "target_90pct_n": 144,
+  "common_calibration_n": 82,
+  "calibration_total": 160,
+  "valid_by_method": {
+    "global64": 160,
+    "layout64": 82,
+    "rgb64": 82,
+    "object64": 82,
+    "graph64": 82
+  },
+  "thresholds": {
+    "global64": 0.2644096158350613,
+    "layout64": 1.0515754176689904,
+    "rgb64": 0.5280667233381786,
+    "object64": 0.9469902178446852,
+    "graph64": 0.6951203797686352
+  }
+}
