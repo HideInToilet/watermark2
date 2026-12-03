@@ -27,9 +27,10 @@ import argparse
 from pathlib import Path
 from typing import Dict, Any, List, Tuple
 
-# Bind physical GPU 5 or 7 on Server 249 by UUID BEFORE importing torch!
+# Bind authorized physical GPU (196 GPU 0 or 249 GPUs 5/7) by UUID BEFORE importing torch!
 from gateC_core import (
-    bind_249_gpu,
+    bind_authorized_gpu,
+    get_host_paths,
     BlindGSPP,
     MagnitudeChannel,
     latent_to_dct,
@@ -43,16 +44,16 @@ from gateC_core import (
     calibrate_unconditional_threshold,
 )
 
-# Resolve paths strictly for Server 249 (/data0/liyanlei/watermark_research)
-ROOT_249 = Path("/data0/liyanlei/watermark_research")
-PROTO_PATH = ROOT_249 / "runs/unified_n200_v1/protocol.json"
-DEV50_DIR = ROOT_249 / "exp_tripwire_beat/gateAB_dev50"
-COVERS_DIR = ROOT_249 / "datasets/coco_test2017_official/test2017"
-SD21_PATH = ROOT_249 / "cache/huggingface/hub/models--Manojb--stable-diffusion-2-1-base/snapshots/0094d483a120f3f33dafbd187ea4aa60d10de75c"
-SSCD_PATH = ROOT_249 / "models/sscd/sscd_disc_mixup.torchscript.pt"
-SEMBIND_DIR = ROOT_249 / "models/sembind"
-SEMBIND_CODE_DIR = ROOT_249 / "third_party/SemBind"
-OUT_C0 = ROOT_249 / "exp_tripwire_beat/gateC_20261203/stageC0_dev50"
+# Resolve host-specific paths cleanly (works identically on Server 196 and Server 249)
+_HP = get_host_paths()
+PROTO_PATH = _HP["proto"]
+DEV50_DIR = _HP["dev50"]
+COVERS_DIR = _HP["covers"]
+SD21_PATH = _HP["sd21"]
+SSCD_PATH = _HP["sscd"]
+SEMBIND_DIR = _HP["sembind_dir"]
+SEMBIND_CODE_DIR = _HP["sembind_code"]
+OUT_C0 = _HP["gatec_root"] / "stageC0_dev50"
 
 HISTORICAL_SCRUBMAG_SURVIVORS = {
     "adjswap_tail_1024_64": [4, 18, 25, 30, 31, 34, 35],
@@ -1094,51 +1095,99 @@ def run_imprint_pilot(n_per_stratum: int = 2, bs: int = 4, arms_filter: List[str
         arm_json.write_text(json.dumps(arm_out, indent=2), encoding="utf-8")
         print(f"Saved {arm_json}", flush=True)
 
-    # --- 3A Optional: BF16 vs Pure FP32 UNet Precision Parity Check (2 imgs: 1 COCO + 1 SDP) ---
+    # --- 3A Optional: BF16 vs TRUE FP32 UNet Precision Parity Check (2 imgs: 1 COCO + 1 SDP) ---
+    # Per Codex Round-4: load true FP32 weights directly with TF32 disabled, and compare not only
+    # inverted latent cosine & reopened-PNG fidelity, but also exact blind index, ECC, scores, and verdicts!
     if do_fp32_parity:
-        print("\n=== [Stage C0 Imprint 3A] BF16 vs FP32 Precision Parity (2 imgs: 1 COCO + 1 SDP) ===", flush=True)
+        print("\n=== [Stage C0 Imprint 3A] BF16 vs TRUE FP32 (TF32 off) Precision Parity (2 imgs: 1 COCO + 1 SDP) ===", flush=True)
+        from diffusers import StableDiffusionPipeline
         par_pos = [0, 25]
         adj_p2 = [Image.open(DEV50_DIR / f"arms/adjswap_tail_1024_64/images/{i:03d}.png").convert("RGB") for i in par_pos]
         sib_p2 = [sib_pils_50[i] for i in par_pos]
         zt_2 = torch.from_numpy(invert_batch_plain_ddim(pipe, inv_sched, adj_p2, bs=2)).to(device="cuda", dtype=torch.float32)
-        bf_150, bf_151, bf_meta = run_imprint_trajectory(zt_2, sib_p2, use_bf16=True, chunk_bs=2, tag="parity_bf16")
-        unet_bf16.cpu(); torch.cuda.empty_cache()
-        pipe_fp32_unet = copy.deepcopy(pipe.unet).float().eval()
-        for p in pipe_fp32_unet.parameters():
-            p.requires_grad_(False)
-        fp_150, fp_151, fp_meta = run_imprint_trajectory(zt_2, sib_p2, use_bf16=False, custom_unet=pipe_fp32_unet, chunk_bs=2, tag="parity_fp32")
-        del pipe_fp32_unet
-        torch.cuda.empty_cache()
 
-        zinv_bf = invert_batch_plain_ddim(pipe, inv_sched, bf_150, bs=2)
-        zinv_fp = invert_batch_plain_ddim(pipe, inv_sched, fp_150, bs=2)
-        cos_bf_fp = [float(np.dot(zinv_bf[k].ravel(), zinv_fp[k].ravel()) / (np.linalg.norm(zinv_bf[k]) * np.linalg.norm(zinv_fp[k]) + 1e-12)) for k in range(2)]
-        psnr_bf_fp = []
-        for k in range(2):
-            mse = float(np.mean((np.asarray(bf_150[k], dtype=np.float32) / 255.0 - np.asarray(fp_150[k], dtype=np.float32) / 255.0) ** 2))
+        bf_150, bf_151, bf_meta = run_imprint_trajectory(zt_2, sib_p2, use_bf16=True, chunk_bs=2, tag="parity_bf16")
+        # Free BF16 UNet & FP16 pipe UNet during true FP32 reference run
+        unet_bf16.cpu(); pipe.unet.cpu(); torch.cuda.empty_cache()
+
+        prev_tf32_mm = torch.backends.cuda.matmul.allow_tf32
+        prev_tf32_cd = torch.backends.cudnn.allow_tf32
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        try:
+            pipe_fp32 = StableDiffusionPipeline.from_pretrained(
+                str(SD21_PATH), torch_dtype=torch.float32, safety_checker=None, requires_safety_checker=False
+            )
+            true_fp32_unet = pipe_fp32.unet.to("cuda").eval()
+            for p in true_fp32_unet.parameters():
+                p.requires_grad_(False)
+            del pipe_fp32
+            fp_150, fp_151, fp_meta = run_imprint_trajectory(zt_2, sib_p2, use_bf16=False, custom_unet=true_fp32_unet, chunk_bs=2, tag="parity_true_fp32")
+            del true_fp32_unet
+            torch.cuda.empty_cache()
+        finally:
+            torch.backends.cuda.matmul.allow_tf32 = prev_tf32_mm
+            torch.backends.cudnn.allow_tf32 = prev_tf32_cd
+            pipe.unet.cuda()
+
+        pdir = out_dir / "parity_pngs"
+        pdir.mkdir(exist_ok=True)
+        bf_re, fp_re = [], []
+        for k, pid in enumerate(par_pos):
+            p_b = pdir / f"bf16_{pid:03d}_s150.png"; bf_150[k].save(p_b)
+            p_f = pdir / f"fp32_{pid:03d}_s150.png"; fp_150[k].save(p_f)
+            bf_re.append(Image.open(p_b).convert("RGB"))
+            fp_re.append(Image.open(p_f).convert("RGB"))
+
+        zinv_bf = invert_batch_plain_ddim(pipe, inv_sched, bf_re, bs=2)
+        zinv_fp = invert_batch_plain_ddim(pipe, inv_sched, fp_re, bs=2)
+        emb_bf = sscd.encode_pils(bf_re)
+        emb_fp = sscd.encode_pils(fp_re)
+        ch_adj = make_channel_c0("adjswap_tail_1024_64")
+        Q64 = arrs["Q64"]
+        h64_sp = arrs["h64_sp"]
+        embs_fit = sscd.encode_pils([Image.open(DEV50_DIR / f"arms/adjswap_tail_1024_64/images/{i:03d}.png").convert("RGB") for i in pos_fit_dev])
+        sc_a_fit = [score_sscd_sym_and_asym(h64_sp[pos_fit_dev[k]], embs_fit[k], Q64)[1] for k in range(len(pos_fit_dev))]
+        th_p_adj = {"t94": calibrate_unconditional_threshold(sc_a_fit, 0.94)["threshold"]}
+
+        cos_bf_fp, psnr_bf_fp, dec_compare = [], [], []
+        for k, pid in enumerate(par_pos):
+            cos_bf_fp.append(float(np.dot(zinv_bf[k].ravel(), zinv_fp[k].ravel()) / (np.linalg.norm(zinv_bf[k]) * np.linalg.norm(zinv_fp[k]) + 1e-12)))
+            mse = float(np.mean((np.asarray(bf_re[k], dtype=np.float32) / 255.0 - np.asarray(fp_re[k], dtype=np.float32) / 255.0) ** 2))
             psnr_bf_fp.append(100.0 if mse < 1e-12 else float(-10.0 * np.log10(mse)))
+            vb = verify_sample_blind(zinv_bf[k], gspp, ch_adj, is_dct_carrier=False, hash_mode="sscd", query_emb=emb_bf[k], Q_proj=Q64, veto_before_ecc=True, thresholds_primary=th_p_adj)
+            vf = verify_sample_blind(zinv_fp[k], gspp, ch_adj, is_dct_carrier=False, hash_mode="sscd", query_emb=emb_fp[k], Q_proj=Q64, veto_before_ecc=True, thresholds_primary=th_p_adj)
+            ab = audit_verification_row(vb, true_index=pid, true_h_bits=h64_sp[pid])
+            af = audit_verification_row(vf, true_index=pid, true_h_bits=h64_sp[pid])
+            dec_compare.append({
+                "uid_pos": pid,
+                "bf16": {"exact_idx": ab["exact_idx"], "ecc_exact": ab["ecc_exact"], "Z1": vb.get("Z1_all"), "score_asym": vb["score_primary_raw"], "v94": vb["verdicts_primary"]["t94"]},
+                "fp32": {"exact_idx": af["exact_idx"], "ecc_exact": af["ecc_exact"], "Z1": vf.get("Z1_all"), "score_asym": vf["score_primary_raw"], "v94": vf["verdicts_primary"]["t94"]},
+            })
         parity_res = {
             "par_pos": par_pos,
+            "fp32_true_weights_tf32_off": True,
             "bf16_bs2": bf_meta,
-            "fp32_bs2": fp_meta,
+            "true_fp32_bs2": fp_meta,
             "bf16_vs_fp32_inv_latent_cos": cos_bf_fp,
             "bf16_vs_fp32_rgb_psnr": psnr_bf_fp,
+            "decision_comparison": dec_compare,
         }
         (out_dir / "parity_bf16_vs_fp32.json").write_text(json.dumps(parity_res, indent=2), encoding="utf-8")
-        print(f"  Parity BF16({bf_meta['sec_per_img']:.1f}s/img, loss150={bf_meta['post_update_loss_150_mean']:.4f}) vs FP32({fp_meta['sec_per_img']:.1f}s/img, loss150={fp_meta['post_update_loss_150_mean']:.4f}) | inv_cos={cos_bf_fp} rgb_psnr={psnr_bf_fp}", flush=True)
+        print(f"  Parity BF16({bf_meta['sec_per_img']:.1f}s/img, loss150={bf_meta['post_update_loss_150_mean']:.4f}) vs TRUE-FP32({fp_meta['sec_per_img']:.1f}s/img, loss150={fp_meta['post_update_loss_150_mean']:.4f}) | inv_cos={cos_bf_fp} rgb_psnr={psnr_bf_fp} | dec={dec_compare}", flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["scrubmag_trace", "dist_asym_audit", "imprint_pilot"])
-    ap.add_argument("--gpu-slot", type=int, required=True, choices=[5, 7])
+    ap.add_argument("--gpu-slot", type=int, required=True, choices=[0, 5, 7])
     ap.add_argument("--n-per-stratum", type=int, default=2)
     ap.add_argument("--bs", type=int, default=4)
     ap.add_argument("--arms", type=str, default="")
     ap.add_argument("--do-fp32-parity", action="store_true")
     args = ap.parse_args()
-    dev_str = bind_249_gpu(args.gpu_slot)
-    print(f"[249 GPU {args.gpu_slot} BOUND] {dev_str}", flush=True)
+    dev_str = bind_authorized_gpu(args.gpu_slot)
+    print(f"[HOST {_HP['host']} GPU {args.gpu_slot} BOUND] {dev_str}", flush=True)
     if args.cmd == "scrubmag_trace":
         run_scrubmag_trace()
     elif args.cmd == "dist_asym_audit":

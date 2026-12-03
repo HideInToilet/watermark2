@@ -1,0 +1,512 @@
+{
+  "arm": "tripwire_appD_dinov2_128",
+  "n_pilot": 4,
+  "pos_pilot": [
+    0,
+    1,
+    25,
+    26
+  ],
+  "thresholds_dev_fit_primary": {
+    "t94": 11.940076895798457,
+    "t90": 34.778629125556414
+  },
+  "thresholds_dev_fit_sym": {
+    "t94": 0.0,
+    "t90": 0.0
+  },
+  "conditions": {
+    "clean": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 3,
+          "Forged": 1,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 25.63222150160463,
+            "T_orig": 25.63222150160463,
+            "score_prim": 63.338232491160326,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 18.755380863040646,
+            "T_orig": 18.755380863040646,
+            "score_prim": 49.67638780447267,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 22.827246970130783,
+            "T_orig": 22.827246970130783,
+            "score_prim": 28.667908401052664,
+            "v94": "Watermarked",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 22.69361200146777,
+            "T_orig": 22.69361200146777,
+            "score_prim": 73.45773322803034,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          }
+        ]
+      },
+      "vae100_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 3,
+          "Forged": 1,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 28.569888341472954,
+            "T_orig": 28.569888341472954,
+            "score_prim": 63.338232491160326,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 21.079730537546777,
+            "T_orig": 21.079730537546777,
+            "score_prim": 49.67638780447267,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 26.734815779770805,
+            "T_orig": 26.734815779770805,
+            "score_prim": 28.667908401052664,
+            "v94": "Watermarked",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 25.793016232397314,
+            "T_orig": 25.793016232397314,
+            "score_prim": 73.45773322803034,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          }
+        ]
+      }
+    },
+    "sibling_imprint_150": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 15.545368375041539,
+            "T_orig": 15.545368375041539,
+            "score_prim": 76.36506788282011,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 12.160005740420734,
+            "T_orig": 12.160005740420734,
+            "score_prim": 65.27420143297032,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 12.629696911201915,
+            "T_orig": 12.629696911201915,
+            "score_prim": 44.87742102082799,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 15.037300572504154,
+            "T_orig": 15.037300572504154,
+            "score_prim": 59.610032648080875,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          }
+        ]
+      },
+      "vae100_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 15.990330750128182,
+            "T_orig": 15.990330750128182,
+            "score_prim": 76.36506788282011,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 13.750592311735481,
+            "T_orig": 13.750592311735481,
+            "score_prim": 65.27420143297032,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 14.804924121918473,
+            "T_orig": 14.804924121918473,
+            "score_prim": 44.87742102082799,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 15.794614449084873,
+            "T_orig": 15.794614449084873,
+            "score_prim": 59.610032648080875,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          }
+        ]
+      }
+    },
+    "sibling_imprint_151": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 15.579894855373214,
+            "T_orig": 15.579894855373214,
+            "score_prim": 76.36506788282011,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 12.20567568338105,
+            "T_orig": 12.20567568338105,
+            "score_prim": 65.27420143297032,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 12.655257545597989,
+            "T_orig": 12.655257545597989,
+            "score_prim": 44.87742102082799,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 15.170101491474842,
+            "T_orig": 15.170101491474842,
+            "score_prim": 59.610032648080875,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          }
+        ]
+      }
+    },
+    "cross_imprint_150": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 15.866528048309496,
+            "T_orig": 15.866528048309496,
+            "score_prim": -80.02492732686035,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 12.909734743145298,
+            "T_orig": 12.909734743145298,
+            "score_prim": -85.7720527549955,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 17.408615250463097,
+            "T_orig": 17.408615250463097,
+            "score_prim": -55.98241294804281,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 16.453627498697394,
+            "T_orig": 16.453627498697394,
+            "score_prim": -83.35324563055376,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      },
+      "vae100_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 16.972337685881143,
+            "T_orig": 16.972337685881143,
+            "score_prim": -80.02492732686035,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 13.371851878719133,
+            "T_orig": 13.371851878719133,
+            "score_prim": -85.7720527549955,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 17.634322723951286,
+            "T_orig": 17.634322723951286,
+            "score_prim": -55.98241294804281,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 17.055102440317782,
+            "T_orig": 17.055102440317782,
+            "score_prim": -83.35324563055376,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      }
+    },
+    "cross_imprint_151": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 15.884275555827193,
+            "T_orig": 15.884275555827193,
+            "score_prim": -80.02492732686035,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 12.948051271515988,
+            "T_orig": 12.948051271515988,
+            "score_prim": -85.7720527549955,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 17.4451824946283,
+            "T_orig": 17.4451824946283,
+            "score_prim": -55.29191477565444,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 16.56285518751023,
+            "T_orig": 16.56285518751023,
+            "score_prim": -83.35324563055376,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      }
+    }
+  },
+  "sibling_imprint_meta": {
+    "elapsed_sec": 1742.5120623449984,
+    "sec_per_img": 435.6280155862496,
+    "peak_vram_gb": 12.500004768371582,
+    "post_update_loss_150_mean": 0.213199645280838,
+    "post_update_loss_151_mean": 0.21177911758422852,
+    "cover_psnr_150_mean": 20.786369112064794,
+    "cover_lpips_150_mean": 0.19193241000175476
+  },
+  "cross_imprint_meta": {
+    "elapsed_sec": 1723.817517139003,
+    "sec_per_img": 430.95437928475076,
+    "peak_vram_gb": 10.066906452178955,
+    "post_update_loss_150_mean": 0.1855703592300415,
+    "post_update_loss_151_mean": 0.18418264389038086,
+    "cover_psnr_150_mean": 22.48378099580378,
+    "cover_lpips_150_mean": 0.2227855771780014
+  }
+}

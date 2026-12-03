@@ -1,23 +1,23 @@
 """
-Stage C2: White-Box & Transfer PGD Adversarial Hash Attacks + Purification-Consistency (PC) Check
-(Adaptation of Tripwire-WM Sec 5.6 / Table 5 & Appendix E on the 50 COCO confirm100 sources).
+Stage C2: White-Box PGD Adversarial Hash Attacks + Purification-Consistency (PC) Check
+(Adaptation of Tripwire-WM Sec 5.6 / Table 5 & Appendix E on available COCO confirm100 cross-imprints).
 
-Executes on Server 196 physical GPU 0 ONLY, bound by NVIDIA UUID BEFORE CUDA init.
+Host-portable: binds exact NVIDIA UUID BEFORE CUDA init (`196` GPU 0 or `249` GPUs 5/7).
 Evaluates:
-  - Target arms: adjswap_tail_1024_64 (SSCD + S_asym & S_sym), dct_tail_r24_2048_128 (SSCD + S_asym & S_sym),
+  - Target arms: adjswap_tail_1024_64 (SSCD + S_asym), dct_tail_r24_2048_128 (SSCD + S_asym),
                  tripwire_appD_dinov2_128 (DINOv2 + SemBind_128, Eq. 3 weighted LLR)
   - Budgets: eps in {2/255, 4/255, 8/255, 12/255} (L_inf), 16 steps of step_size = eps/8 (Appendix E)
-  - Attack objectives (starting from live 150-update Cross-COCO Imprint forged RGB images on the 50 COCO confirm100 sources):
-      1. Hash White-Box PGD:
-         - For SSCD+S_asym: directly maximizes continuous S_asym(h_true_source, emb(x_adv)) through differentiable SSCD + Q_proj!
-         - For DINOv2+SemBind_128: Appendix E hinge loss pushing hash head logits towards source hash bits, keeping quantized iterate closest to source hash.
-      2. Embedding Transfer PGD:
-         - Maximizes cosine similarity to source image embedding (DINOv2-giant CLS -> attacking SSCD, and SSCD -> attacking DINOv2+SemBind_128).
+  - Target & isolation boundary:
+      * Default (`--target-mode released`): realistic public-observation white-box PGD targeting
+        the hash computed from the PUBLIC RELEASED image H(x_rel) — zero access to private Pass-1 drafts!
+      * Optional (`--target-mode draft_oracle`): upper-bound oracle PGD targeting private draft hash H(x_draft).
   - Purification-Consistency (PC) Check (Tripwire Appendix E):
-      - Purifier P(x): noises image x to timestep 10 of 200 (strength 0.05) and denoises under empty prompt, no guidance (CFG=1.0), fixed purification seed.
-      - Threshold tau_P calibrated strictly on DISJOINT clean images (aux_pc_100, 100 fresh COCO prompts)!
-      - Reports pre-PC and post-PC acceptance & alert rates, genuine clean & distorted PC false-alarm rates,
-        and decomposes carrier lost to PGD (Unwatermarked) vs forgery flagged (Forged)!
+      * Purifier P(x): noises query under strength=0.05, num_inference_steps=200 (10 denoising steps),
+        empty prompt, guidance_scale=1.0, fixed per-sample generator seed. Exact scheduler class,
+        timesteps, init noise std, and VAE sampling mode are logged explicitly.
+      * Threshold calibrated strictly on DISJOINT clean images (`aux_pc_100`).
+      * Reports separate AND deployed JOINT OR-rule genuine PC false-alarm rates on Clean, JPEG70, and Blur3,
+        plus pre-PC and post-PC acceptance & alert rates on adversarial cross-imprints.
 """
 import os
 import sys
@@ -29,33 +29,64 @@ from pathlib import Path
 from typing import Dict, Any, List
 
 from gateC_core import (
-    bind_249_gpu,
+    bind_authorized_gpu,
+    get_host_paths,
+    binarize_sscd,
     verify_sample_blind,
-    audit_verification_row,
-    score_sscd_sym_and_asym,
-    score_tripwire_weighted_llr,
 )
 from stageC1_confirm100_runner import (
     GATEC_ROOT,
     OUT_C1,
     CORE_ARMS,
-    TRIPWIRE_5,
     make_channel_c1,
     load_frozen_manifest_and_projs,
-    get_or_create_key,
+    load_existing_key,
+    key_file_path,
+    sha256_file,
     extract_frozen_thresholds,
     apply_distortion,
     ModelSuite,
 )
 
+_HP = get_host_paths()
 OUT_C2 = GATEC_ROOT / "stageC2_pgd_pc"
+
+
+def inspect_purifier_metadata(ms: ModelSuite) -> Dict[str, Any]:
+    """Inspect and record the exact img2img purifier scheduler, timesteps, initial noise sigma, and VAE mode."""
+    ms.img2img.scheduler.set_timesteps(200, device="cuda")
+    ts, n_steps = ms.img2img.get_timesteps(200, 0.05, device="cuda")
+    ts_list = [int(x) for x in ts.detach().cpu().tolist()]
+    init_t = ts_list[0]
+    alpha_bar = float(ms.img2img.scheduler.alphas_cumprod[init_t].item())
+    return {
+        "pipeline_class": type(ms.img2img).__name__,
+        "scheduler_class": type(ms.img2img.scheduler).__name__,
+        "solver_order": getattr(ms.img2img.scheduler.config, "solver_order", None),
+        "prediction_type": getattr(ms.img2img.scheduler.config, "prediction_type", None),
+        "num_inference_steps_total": 200,
+        "strength": 0.05,
+        "n_denoising_steps": int(n_steps),
+        "timesteps": ts_list,
+        "init_timestep": init_t,
+        "alpha_cumprod_init": alpha_bar,
+        "signal_scale_init": float(math.sqrt(alpha_bar)),
+        "noise_std_init": float(math.sqrt(max(0.0, 1.0 - alpha_bar))),
+        "guidance_scale": 1.0,
+        "prompt": "",
+        "vae_encode_mode": "posterior_sample_seeded_via_img2img_prepare_latents",
+        "note": (
+            "Diffusers StableDiffusionImg2ImgPipeline using DPMSolverMultistepScheduler(solver_order=1), "
+            "retaining 10 scheduler entries for strength=0.05 of 200 steps. Logged explicitly for transparency "
+            "versus Tripwire Appendix E DDIM purification."
+        ),
+    }
 
 
 def purify_batch_pc(ms: ModelSuite, pils: List["Image.Image"], base_seed: int = 99000, bs: int = 10):
     """
-    Tripwire-WM Appendix E Purifier P(x):
-    Noises query to timestep 10 of 200 (strength=0.05) and denoises under empty prompt,
-    no classifier-free guidance (guidance_scale=1.0), fixed per-sample purification randomness.
+    Purifier P(x): strength=0.05 over num_inference_steps=200 (10 denoising steps),
+    empty prompt, guidance_scale=1.0, fixed per-sample purification generator seed.
     """
     import torch
     out = []
@@ -63,7 +94,6 @@ def purify_batch_pc(ms: ModelSuite, pils: List["Image.Image"], base_seed: int = 
         for i in range(0, len(pils), bs):
             chunk = pils[i : i + bs]
             gens = [torch.Generator(device="cuda").manual_seed(base_seed + i + k) for k in range(len(chunk))]
-            # strength=0.05 with 200 total steps -> exactly 10 denoising steps from t=10/200!
             res = ms.img2img(
                 prompt=[""] * len(chunk),
                 image=chunk,
@@ -121,7 +151,6 @@ def run_pgd_sscd_whitebox(ms: ModelSuite, img_pil, target_h_u8, Q_proj, eps_255:
         with torch.no_grad():
             x_adv = x_adv - step_sz * grad.sign()
             x_adv = torch.clamp(x_adv, x0 - eps, x0 + eps).clamp(0.0, 1.0).detach()
-            # Keep quantized iterate with highest S_asym
             xq = torch.round(x_adv * 255.0) / 255.0
             e_q = F.normalize(ms.sscd_model((F.interpolate(xq, size=(320, 320), mode="bilinear", align_corners=False) - mean) / std).float(), dim=-1)
             pq = e_q @ Q_t
@@ -154,14 +183,12 @@ def run_pgd_dinov2_whitebox(ms: ModelSuite, img_pil, target_h_u8, eps_255: int, 
     try:
         for _ in range(steps):
             x_adv.requires_grad_(True)
-            # Differentiable DINOv2 preprocessing (resize shortest=256, center crop 224)
             x_256 = F.interpolate(x_adv, size=(256, 256), mode="bicubic", align_corners=False).clamp(0.0, 1.0)
             x_224 = x_256[:, :, 16:240, 16:240]
             x_norm = (x_224 - mean) / std
             cls = ms.dino_model(pixel_values=x_norm).last_hidden_state[:, 0, :]
             cls = F.normalize(cls, dim=1)
             logits = ms.sb_hasher.hash_head(ms.sb_hasher.proj_head(ms.sb_hasher.encoder(cls)))[:, :128]
-            # Appendix E hinge loss pushing logits towards target bits with margin 1.0
             loss = F.relu(1.0 - y_pm * logits).mean()
             grad = torch.autograd.grad(loss, x_adv)[0]
             with torch.no_grad():
@@ -182,17 +209,32 @@ def run_pgd_dinov2_whitebox(ms: ModelSuite, img_pil, target_h_u8, eps_255: int, 
     return Image.fromarray(arr)
 
 
-def run_stage_c2(arms: List[str], eps_list: List[int]):
+def discover_coco_cross_positions(cnf_dir: Path, arm_name: str, bid: int) -> List[int]:
+    """Read actual available COCO (pos < 10) cross-imprint positions for this arm/block."""
+    sdir = cnf_dir / f"block_{bid}/arms/{arm_name}/imprint_live/cross_imprint"
+    fid_p = sdir / "imprint_fidelity.json"
+    if fid_p.exists():
+        fm = json.loads(fid_p.read_text(encoding="utf-8"))
+        pos = sorted(int(r["pos"]) for r in fm.get("rows", []) if int(r["pos"]) < 10)
+        if pos and all((sdir / f"{k:02d}_s150.png").exists() for k in pos):
+            return pos
+    return [k for k in range(10) if (sdir / f"{k:02d}_s150.png").exists()]
+
+
+def run_stage_c2(arms: List[str], eps_list: List[int], target_mode: str = "released"):
     import numpy as np
     from PIL import Image
 
+    assert target_mode in ("released", "draft_oracle")
     OUT_C2.mkdir(parents=True, exist_ok=True)
     manifest, proto, Q64, Q128 = load_frozen_manifest_and_projs()
-    cal_json = json.loads((OUT_C1 / "cal50_frozen_thresholds.json").read_text(encoding="utf-8"))
+    cal_p = OUT_C1 / "cal50_frozen_thresholds.json"
+    cal_json = json.loads(cal_p.read_text(encoding="utf-8"))
     aux_fit = json.loads((OUT_C1 / "tripwire_aux_fit/tripwire_appD_aux_fit.json").read_text(encoding="utf-8"))
     p_j_appD = np.asarray(aux_fit["p_j"], dtype=np.float64)
 
     ms = ModelSuite(load_dinov2=True, load_lpips=False)
+    purifier_meta = inspect_purifier_metadata(ms)
 
     # 1. Calibrate PC threshold strictly on DISJOINT clean images (aux_pc_100, 100 fresh COCO prompts)
     pc_cal_p = OUT_C2 / "pc_disjoint_cal100.json"
@@ -214,22 +256,32 @@ def run_stage_c2(arms: List[str], eps_list: List[int]):
         d_cos = [pc_drift_sscd(e_raw[i], e_pur[i], Q64)["cos_drift"] for i in range(len(pc_prompts))]
         d_dino = [pc_drift_dinov2(b_raw[i], b_pur[i])["ham_bits"] for i in range(len(pc_prompts))]
 
+        q99_cos = float(np.quantile(d_cos, 0.99))
+        q99_q64 = float(np.quantile(d_q64, 0.99))
+        q99_q128 = float(np.quantile(d_q128, 0.99))
+        q99_dino = float(np.quantile(d_dino, 0.99))
+
         pc_cal = {
             "n_disjoint_clean": len(pc_prompts),
-            "sscd_cos_drift_q99": float(np.quantile(d_cos, 0.99)),
+            "purifier_metadata": purifier_meta,
+            "calibration_note": "Thresholds calibrated strictly on unwatermarked disjoint aux_pc_100 clean images.",
+            "sscd_cos_drift_q99": q99_cos,
             "sscd_cos_drift_max": float(np.max(d_cos)),
-            "sscd_q64_ham_q99": float(np.quantile(d_q64, 0.99)),
+            "sscd_q64_ham_q99": q99_q64,
             "sscd_q64_ham_max": int(np.max(d_q64)),
-            "sscd_q128_ham_q99": float(np.quantile(d_q128, 0.99)),
+            "sscd_q128_ham_q99": q99_q128,
             "sscd_q128_ham_max": int(np.max(d_q128)),
-            "dinov2_128_ham_q99": float(np.quantile(d_dino, 0.99)),
+            "dinov2_128_ham_q99": q99_dino,
             "dinov2_128_ham_max": int(np.max(d_dino)),
+            "aux_cal_realized_or_alarm_q64": int(sum((d_cos[i] > q99_cos) or (d_q64[i] > q99_q64) for i in range(len(pc_prompts)))),
+            "aux_cal_realized_or_alarm_q128": int(sum((d_cos[i] > q99_cos) or (d_q128[i] > q99_q128) for i in range(len(pc_prompts)))),
+            "aux_cal_realized_alarm_dino": int(sum(d_dino[i] > q99_dino for i in range(len(pc_prompts)))),
         }
         pc_cal_p.write_text(json.dumps(pc_cal, indent=2), encoding="utf-8")
         print(f"Saved {pc_cal_p}:\n{json.dumps(pc_cal, indent=2)}", flush=True)
     pc_cal = json.loads(pc_cal_p.read_text(encoding="utf-8"))
 
-    # 2. Run White-Box PGD + PC check on the 50 COCO confirm100 sources (positions 0..9 in each of the 5 blocks!)
+    # 2. Run White-Box PGD + PC check on the ACTUAL available COCO confirm100 cross-imprints per arm!
     cnf_dir = OUT_C1 / "confirm100"
     for arm_name in arms:
         spec = CORE_ARMS[arm_name]
@@ -243,56 +295,100 @@ def run_stage_c2(arms: List[str], eps_list: List[int]):
             pc_cal["sscd_q128_ham_q99"] if spec["msg_bits"] == 128 else pc_cal["sscd_q64_ham_q99"]
         )
 
-        arm_out_p = OUT_C2 / f"pgd_pc_{arm_name}.json"
-        arm_res = {"arm": arm_name, "n_coco_confirm": 50, "tau_pc_ham": tau_pc_ham, "tau_pc_cos": tau_pc_cos, "eps": {}}
-
-        # First measure genuine PC false-alarm rate on the 50 COCO clean + jpeg70 + blur3 confirm100 images!
-        clean_50, keys_50, htrue_50 = [], [], []
+        clean_list, keys_list, htarget_list, base_forged_list, bit_agree_list = [], [], [], [], []
+        cohort_by_block = {}
         for bid in range(5):
+            coco_pos = discover_coco_cross_positions(cnf_dir, arm_name, bid)
+            assert len(coco_pos) > 0, f"No live COCO cross-imprint PNGs found for {arm_name} block {bid}!"
+            cohort_by_block[str(bid)] = coco_pos
             bdir = cnf_dir / f"block_{bid}"
             adir = bdir / "arms" / arm_name
             rf = np.load(adir / "rel_features.npz")
-            gspp = get_or_create_key(f"confirm_block_{bid}")
-            for k in range(10):  # first 10 entries in each block are COCO
-                clean_50.append(Image.open(adir / f"images/{k:02d}.png").convert("RGB"))
-                keys_50.append((bid, k, gspp))
-                htrue_50.append(rf["h_true"][k])
+            meta = json.loads((adir / "prep_meta.json").read_text(encoding="utf-8"))
+            meta_rows = meta["rows"]
+            gspp = load_existing_key(f"confirm_block_{bid}")
+            for k in coco_pos:
+                rel_im = Image.open(adir / f"images/{k:02d}.png").convert("RGB")
+                fp = adir / f"imprint_live/cross_imprint/{k:02d}_s150.png"
+                assert fp.exists(), f"Missing live cross-imprint image: {fp}"
+                h_draft = rf["h_true"][k].astype(np.uint8)
+                if hmode == "sscd":
+                    h_rel = binarize_sscd(rf["emb_rel"][k : k + 1], Q_proj)[0]
+                else:
+                    h_rel = rf["h_dino_rel"][k].astype(np.uint8)
+                bit_agree_list.append(float(np.mean(h_rel == h_draft)))
+                h_tgt = h_rel if target_mode == "released" else h_draft
+                clean_list.append(rel_im)
+                keys_list.append((bid, k, meta_rows[k]["source_uid"], gspp))
+                htarget_list.append(h_tgt)
+                base_forged_list.append(Image.open(fp).convert("RGB"))
 
-        pur_clean = purify_batch_pc(ms, clean_50, base_seed=91000, bs=10)
-        if hmode == "sscd":
-            e_c0, e_cp = ms.encode_sscd(clean_50), ms.encode_sscd(pur_clean)
-            gen_drifts = [pc_drift_sscd(e_c0[i], e_cp[i], Q_proj) for i in range(50)]
-            gen_pc_alert_cos = sum(d["cos_drift"] > tau_pc_cos for d in gen_drifts)
-            gen_pc_alert_ham = sum(d["ham_bits"] > tau_pc_ham for d in gen_drifts)
-        else:
-            b_c0, b_cp = ms.encode_dinov2_128(clean_50), ms.encode_dinov2_128(pur_clean)
-            gen_drifts = [pc_drift_dinov2(b_c0[i], b_cp[i]) for i in range(50)]
-            gen_pc_alert_cos = None
-            gen_pc_alert_ham = sum(d["ham_bits"] > tau_pc_ham for d in gen_drifts)
-        arm_res["genuine_coco50_clean_pc_alerts_ham"] = gen_pc_alert_ham
-        arm_res["genuine_coco50_clean_pc_alerts_cos"] = gen_pc_alert_cos
+        N_coco = len(clean_list)
+        arm_res = {
+            "arm": arm_name,
+            "target_mode": target_mode,
+            "isolation_boundary": (
+                "Public-observation white-box PGD: adversary computes target hash H(x_rel) strictly from the "
+                "public released watermarked PNG, with zero access to private Pass-1 drafts."
+                if target_mode == "released"
+                else "Oracle-target upper-bound PGD: adversary is given private Pass-1 draft commitment H(x_draft)."
+            ),
+            "target_vs_draft_bit_agreement_mean": float(np.mean(bit_agree_list)),
+            "n_coco_confirm": N_coco,
+            "coco_positions_by_block": cohort_by_block,
+            "cal_sha256": sha256_file(cal_p),
+            "purifier_metadata": purifier_meta,
+            "tau_pc_ham": tau_pc_ham,
+            "tau_pc_cos": tau_pc_cos,
+            "genuine_pc_audit": {},
+            "eps": {},
+        }
 
-        # Load the 50 live 150-update Cross-COCO Imprint forged images as starting point for PGD!
-        base_forged_50 = []
-        for bid, k, _ in keys_50:
-            fp = cnf_dir / f"block_{bid}/arms/{arm_name}/imprint_live/cross_imprint/{k:02d}_s150.png"
-            assert fp.exists(), f"Missing live cross-imprint image: {fp}"
-            base_forged_50.append(Image.open(fp).convert("RGB"))
+        # Measure genuine PC false-alarm rates (including deployed JOINT OR-rule!) on Clean, JPEG70, Blur3!
+        for gcond in ("clean", "jpeg70", "blur3"):
+            if gcond == "clean":
+                gpils = clean_list
+            else:
+                gpils = [
+                    apply_distortion(clean_list[i], gcond, seed=70000 + keys_list[i][0] * 100 + keys_list[i][1])
+                    for i in range(N_coco)
+                ]
+            pur_g = purify_batch_pc(ms, gpils, base_seed=91000 + (0 if gcond == "clean" else 1000 if gcond == "jpeg70" else 2000), bs=10)
+            if hmode == "sscd":
+                e_0, e_p = ms.encode_sscd(gpils), ms.encode_sscd(pur_g)
+                drifts = [pc_drift_sscd(e_0[i], e_p[i], Q_proj) for i in range(N_coco)]
+                n_ham = sum(d["ham_bits"] > tau_pc_ham for d in drifts)
+                n_cos = sum(d["cos_drift"] > tau_pc_cos for d in drifts)
+                n_or = sum((d["cos_drift"] > tau_pc_cos) or (d["ham_bits"] > tau_pc_ham) for d in drifts)
+            else:
+                b_0, b_p = ms.encode_dinov2_128(gpils), ms.encode_dinov2_128(pur_g)
+                drifts = [pc_drift_dinov2(b_0[i], b_p[i]) for i in range(N_coco)]
+                n_ham = sum(d["ham_bits"] > tau_pc_ham for d in drifts)
+                n_cos = None
+                n_or = n_ham
+            arm_res["genuine_pc_audit"][gcond] = {
+                "n": N_coco,
+                "alerts_ham": int(n_ham),
+                "alerts_cos": None if n_cos is None else int(n_cos),
+                "alerts_deployed_or_rule": int(n_or),
+                "rate_deployed_or_rule": float(n_or / N_coco),
+            }
 
         for eps_255 in eps_list:
-            print(f"=== [Stage C2 PGD+PC] {arm_name} | eps={eps_255}/255 (N=50 COCO) ===", flush=True)
-            adv_dir = OUT_C2 / arm_name / f"eps_{eps_255}"
+            print(f"=== [Stage C2 PGD+PC | target={target_mode}] {arm_name} | eps={eps_255}/255 (N={N_coco} COCO) ===", flush=True)
+            adv_dir = OUT_C2 / target_mode / arm_name / f"eps_{eps_255}"
             adv_dir.mkdir(parents=True, exist_ok=True)
             adv_pils = []
-            for idx50 in range(50):
-                ap = adv_dir / f"{idx50:02d}.png"
+            for idx_c in range(N_coco):
+                bid, k, _, _ = keys_list[idx_c]
+                ap = adv_dir / f"b{bid}_k{k:02d}.png"
                 if ap.exists():
                     adv_pils.append(Image.open(ap).convert("RGB"))
                 else:
                     if hmode == "sscd":
-                        im_a = run_pgd_sscd_whitebox(ms, base_forged_50[idx50], htrue_50[idx50], Q_proj, eps_255=eps_255)
+                        im_a = run_pgd_sscd_whitebox(ms, base_forged_list[idx_c], htarget_list[idx_c], Q_proj, eps_255=eps_255)
                     else:
-                        im_a = run_pgd_dinov2_whitebox(ms, base_forged_50[idx50], htrue_50[idx50], eps_255=eps_255)
+                        im_a = run_pgd_dinov2_whitebox(ms, base_forged_list[idx_c], htarget_list[idx_c], eps_255=eps_255)
                     im_a.save(ap)
                     adv_pils.append(Image.open(ap).convert("RGB"))
 
@@ -306,26 +402,29 @@ def run_stage_c2(arms: List[str], eps_list: List[int]):
                 b_a0, b_ap = ms.encode_dinov2_128(adv_pils), ms.encode_dinov2_128(pur_adv)
 
             rows = []
-            for idx50 in range(50):
-                bid, k, gspp = keys_50[idx50]
+            for idx_c in range(N_coco):
+                bid, k, suid, gspp = keys_list[idx_c]
                 v = verify_sample_blind(
-                    z_adv[idx50], gspp, ch, is_dct_carrier=is_dct, hash_mode=hmode,
-                    query_emb=None if e_a0 is None else e_a0[idx50],
-                    query_bits=None if b_a0 is None else b_a0[idx50],
+                    z_adv[idx_c], gspp, ch, is_dct_carrier=is_dct, hash_mode=hmode,
+                    query_emb=None if e_a0 is None else e_a0[idx_c],
+                    query_bits=None if b_a0 is None else b_a0[idx_c],
                     Q_proj=Q_proj, p_j=p_j_appD if hmode == "dinov2_128" else None,
                     veto_before_ecc=spec["veto_before_ecc"], ref_z1_th=5.0, ref_torig_th=2.0,
                     thresholds_primary=th_p, thresholds_sym=th_s,
                 )
                 pre_v94 = v["verdicts_primary"].get("t94", "Unwatermarked")
                 if hmode == "sscd":
-                    dr = pc_drift_sscd(e_a0[idx50], e_ap[idx50], Q_proj)
+                    dr = pc_drift_sscd(e_a0[idx_c], e_ap[idx_c], Q_proj)
                     pc_flag = (dr["cos_drift"] > tau_pc_cos) or (dr["ham_bits"] > tau_pc_ham)
                 else:
-                    dr = pc_drift_dinov2(b_a0[idx50], b_ap[idx50])
+                    dr = pc_drift_dinov2(b_a0[idx_c], b_ap[idx_c])
                     pc_flag = dr["ham_bits"] > tau_pc_ham
                 post_v94 = "Forged" if (pre_v94 == "Watermarked" and pc_flag) else pre_v94
                 rows.append({
-                    "idx50": idx50, "block_id": bid, "pos": k,
+                    "idx_coco": idx_c,
+                    "block_id": bid,
+                    "pos": k,
+                    "source_uid": suid,
                     "sign_detected": v["sign_detected"],
                     "ecc_decoded": v["ecc_decoded"],
                     "pre_pc_v94": pre_v94,
@@ -339,16 +438,22 @@ def run_stage_c2(arms: List[str], eps_list: List[int]):
             arm_res["eps"][str(eps_255)] = {"pre_pc_94": pre_cnt, "post_pc_94": post_cnt, "rows": rows}
             print(f"  eps={eps_255:2d}/255 | Pre-PC@94%: {pre_cnt} | Post-PC@94%: {post_cnt}", flush=True)
 
+        arm_out_p = OUT_C2 / f"pgd_pc_{arm_name}_{target_mode}.json"
         arm_out_p.write_text(json.dumps(arm_res, indent=2), encoding="utf-8")
         print(f"Saved {arm_out_p}", flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gpu-slot", type=int, required=True, choices=[5, 7])
+    ap.add_argument("--gpu-slot", type=int, required=True, choices=[0, 5, 7])
     ap.add_argument("--arms", type=str, default="adjswap_tail_1024_64,dct_tail_r24_2048_128,tripwire_appD_dinov2_128")
     ap.add_argument("--eps", type=str, default="2,4,8,12")
+    ap.add_argument("--target-mode", type=str, default="released", choices=["released", "draft_oracle"])
     args = ap.parse_args()
-    dev_str = bind_249_gpu(args.gpu_slot)
-    print(f"[249 GPU {args.gpu_slot} BOUND] {dev_str}", flush=True)
-    run_stage_c2([a.strip() for a in args.arms.split(",") if a.strip()], [int(x) for x in args.eps.split(",") if x.strip()])
+    dev_str = bind_authorized_gpu(args.gpu_slot)
+    print(f"[HOST={_HP['host']} GPU {args.gpu_slot} BOUND] {dev_str}", flush=True)
+    run_stage_c2(
+        [a.strip() for a in args.arms.split(",") if a.strip()],
+        [int(x) for x in args.eps.split(",") if x.strip()],
+        target_mode=args.target_mode,
+    )

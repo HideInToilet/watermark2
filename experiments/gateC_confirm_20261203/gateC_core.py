@@ -42,24 +42,87 @@ except Exception:
 
 
 # ---------------------------------------------------------------------------
-# Strict UUID GPU Binding (Server 249 physical GPUs 5 & 7 ONLY; NEVER GPU 6!)
+# Strict UUID GPU Binding (Host-aware: Server 196 GPU 0 ONLY; Server 249 GPUs 5 & 7 ONLY)
 # ---------------------------------------------------------------------------
 SERVER196_GPU0_UUID = "GPU-71ab6141-d73f-bb46-c691-043588feffa4"
+SERVER196_AUTHORIZED_UUIDS = {
+    0: SERVER196_GPU0_UUID,
+}
 SERVER249_AUTHORIZED_UUIDS = {
     5: "GPU-e6f35928-0155-f121-e707-1eaf3c14965c",
     7: "GPU-9644fb82-cb6f-7311-8017-eaee41409bb7",
 }
 
 
-def bind_249_gpu(gpu_slot: int) -> str:
-    assert gpu_slot in SERVER249_AUTHORIZED_UUIDS, (
-        f"Only Server 249 GPUs {sorted(SERVER249_AUTHORIZED_UUIDS)} are authorized, got {gpu_slot}"
+def detect_host_profile() -> str:
+    if Path("/data0/liyanlei/watermark_research").exists():
+        return "249"
+    if Path("/data/liyanlei/watermark2_exp").exists():
+        return "196"
+    raise RuntimeError("Unrecognized host: neither /data0/liyanlei/watermark_research nor /data/liyanlei/watermark2_exp exists")
+
+
+def get_host_paths(host: Optional[str] = None) -> Dict[str, Path]:
+    h = host or detect_host_profile()
+    if h == "249":
+        root = Path("/data0/liyanlei/watermark_research")
+        gatec = root / "exp_tripwire_beat/gateC_20261203"
+        return {
+            "host": Path("249"),
+            "proto": root / "runs/unified_n200_v1/protocol.json",
+            "dev50": root / "exp_tripwire_beat/gateAB_dev50",
+            "covers": root / "datasets/coco_test2017_official/test2017",
+            "sd21": root / "cache/huggingface/hub/models--Manojb--stable-diffusion-2-1-base/snapshots/0094d483a120f3f33dafbd187ea4aa60d10de75c",
+            "sd15_hub": root / "cache/huggingface/hub/models--runwayml--stable-diffusion-v1-5/snapshots",
+            "sscd": root / "models/sscd/sscd_disc_mixup.torchscript.pt",
+            "sembind_dir": root / "models/sembind",
+            "sembind_code": root / "third_party/SemBind",
+            "gatec_root": gatec,
+            "manifest": gatec / "protocol/gateC_manifest_v1.json",
+            "projs": gatec / "protocol/public_ortho_projs_v1.npz",
+            "null2000": gatec / "protocol/null_2000_disjoint_249.json",
+        }
+    if h == "196":
+        assets = Path("/data/liyanlei/watermark2_exp/gateC_assets")
+        gatec = Path("/data/liyanlei/watermark2_exp/gateC")
+        return {
+            "host": Path("196"),
+            "proto": assets / "protocol/protocol.json",
+            "dev50": assets / "gateAB_dev50_subset",
+            "covers": assets / "cross_covers_200",
+            "sd21": Path("/data/liyanlei/genstego_sota_assets/modelscope_models/stable-diffusion-2-1-base"),
+            "sd15_hub": Path("/data/liyanlei/huggingface/hub/models--runwayml--stable-diffusion-v1-5/snapshots"),
+            "sscd": Path("/data/liyanlei/watermark2_exp/models/sscd_disc_mixup.torchscript.pt"),
+            "sembind_dir": assets / "models/sembind",
+            "sembind_code": assets / "sembind_code",
+            "gatec_root": gatec,
+            "manifest": assets / "protocol/gateC_manifest_v1.json",
+            "projs": assets / "protocol/public_ortho_projs_v1.npz",
+            "null2000": assets / "protocol/gateC_manifest_v1.json",  # reads key null_2000_disjoint
+        }
+    raise ValueError(f"Unsupported host profile: {h}")
+
+
+def bind_authorized_gpu(gpu_slot: int, host: Optional[str] = None) -> str:
+    h = host or detect_host_profile()
+    if h == "249":
+        assert gpu_slot in SERVER249_AUTHORIZED_UUIDS, (
+            f"Server 249 authorized GPUs are {sorted(SERVER249_AUTHORIZED_UUIDS)}, got {gpu_slot}"
+        )
+        os.environ["HF_HOME"] = "/data0/liyanlei/watermark_research/cache/huggingface"
+        return bind_gpu_by_uuid(SERVER249_AUTHORIZED_UUIDS[gpu_slot])
+    assert gpu_slot in SERVER196_AUTHORIZED_UUIDS, (
+        f"Server 196 authorized GPUs are {sorted(SERVER196_AUTHORIZED_UUIDS)}, got {gpu_slot}"
     )
-    os.environ["HF_HOME"] = "/data0/liyanlei/watermark_research/cache/huggingface"
-    return bind_gpu_by_uuid(SERVER249_AUTHORIZED_UUIDS[gpu_slot])
+    os.environ["HF_HOME"] = "/data/liyanlei/huggingface"
+    return bind_gpu_by_uuid(SERVER196_AUTHORIZED_UUIDS[gpu_slot])
 
 
-def bind_gpu_by_uuid(expected_uuid: str = SERVER249_AUTHORIZED_UUIDS[5]) -> str:
+def bind_249_gpu(gpu_slot: int) -> str:
+    return bind_authorized_gpu(gpu_slot, host="249")
+
+
+def bind_gpu_by_uuid(expected_uuid: str = SERVER196_GPU0_UUID) -> str:
     """
     Bind CUDA_VISIBLE_DEVICES to an exact GPU UUID BEFORE torch CUDA init,
     then verify via nvidia-smi + torch that the resolved device is exact.
