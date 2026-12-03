@@ -1,0 +1,512 @@
+{
+  "arm": "adjswap_tail_1024_64",
+  "n_pilot": 4,
+  "pos_pilot": [
+    0,
+    1,
+    25,
+    26
+  ],
+  "thresholds_dev_fit_primary": {
+    "t94": 0.3454103034723663,
+    "t90": 0.36078827943576613
+  },
+  "thresholds_dev_fit_sym": {
+    "t94": 0.21875,
+    "t90": 0.28125
+  },
+  "conditions": {
+    "clean": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 82.8853647103482,
+            "T_orig": 89.93774282806334,
+            "score_prim": 0.47526175128255854,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 45.75406056125959,
+            "T_orig": 60.25240442971098,
+            "score_prim": 0.5364857329912103,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 68.45285180649819,
+            "T_orig": 79.49888264934464,
+            "score_prim": 0.45554885589668326,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 75.88674075832957,
+            "T_orig": 86.10534407002203,
+            "score_prim": 0.6508285009342817,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          }
+        ]
+      },
+      "vae100_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 4,
+          "Forged": 0,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 89.9191444671607,
+            "T_orig": 95.48914026984673,
+            "score_prim": 0.47526175128255854,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 56.55551270423275,
+            "T_orig": 68.24820004755777,
+            "score_prim": 0.5364857329912103,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 82.41863601227928,
+            "T_orig": 90.52307140567265,
+            "score_prim": 0.45554885589668326,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 87.2824632765217,
+            "T_orig": 93.68155763249847,
+            "score_prim": 0.6508285009342817,
+            "v94": "Watermarked",
+            "v90": "Watermarked"
+          }
+        ]
+      }
+    },
+    "sibling_imprint_150": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 48.615055691811364,
+            "T_orig": 64.33143833206516,
+            "score_prim": 0.1046435360768512,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 29.683961886855748,
+            "T_orig": 46.51910255105174,
+            "score_prim": -0.1093734322015147,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 42.38335434222703,
+            "T_orig": 56.71968486038538,
+            "score_prim": 0.0451256600089475,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 49.71718038785446,
+            "T_orig": 64.85521795416872,
+            "score_prim": 0.27882805819406165,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      },
+      "vae100_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 54.05214316382126,
+            "T_orig": 67.83836974436751,
+            "score_prim": 0.1046435360768512,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 34.33976624083935,
+            "T_orig": 49.92849313897064,
+            "score_prim": -0.1093734322015147,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 48.44563207448336,
+            "T_orig": 61.82334446776184,
+            "score_prim": 0.0451256600089475,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 55.46147034610172,
+            "T_orig": 69.00735478446194,
+            "score_prim": 0.27882805819406165,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      }
+    },
+    "sibling_imprint_151": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 48.74626937668234,
+            "T_orig": 64.46700143536353,
+            "score_prim": 0.1035947510289031,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 29.841772431437732,
+            "T_orig": 46.49381702327665,
+            "score_prim": -0.10957983004932575,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 42.37538580783442,
+            "T_orig": 56.8162499825328,
+            "score_prim": 0.04705753041583177,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 49.785082675226086,
+            "T_orig": 64.9514565540445,
+            "score_prim": 0.27874227180492817,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      }
+    },
+    "cross_imprint_150": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 52.81014722237568,
+            "T_orig": 66.87220898521765,
+            "score_prim": 0.18296858976315555,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 33.13852672182894,
+            "T_orig": 49.297901680119594,
+            "score_prim": -0.03607802375931696,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 48.46721292678057,
+            "T_orig": 63.512508021131346,
+            "score_prim": 0.04201188584264653,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 49.435115703560705,
+            "T_orig": 64.589721188997,
+            "score_prim": 0.04232467071303123,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      },
+      "vae100_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 57.61571654908709,
+            "T_orig": 70.5570451469356,
+            "score_prim": 0.18296858976315555,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 35.99096428465808,
+            "T_orig": 51.066109895547456,
+            "score_prim": -0.03607802375931696,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 52.86436120940602,
+            "T_orig": 67.2183653312867,
+            "score_prim": 0.04201188584264653,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 55.993725355917704,
+            "T_orig": 69.31727635275703,
+            "score_prim": 0.04232467071303123,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      }
+    },
+    "cross_imprint_151": {
+      "plain_ddim50": {
+        "idx_exact": 4,
+        "ecc_exact": 4,
+        "verdict_94": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "verdict_90": {
+          "Watermarked": 0,
+          "Forged": 4,
+          "Unverified": 0,
+          "Unwatermarked": 0
+        },
+        "rows": [
+          {
+            "uid_pos": 0,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 52.84515397172009,
+            "T_orig": 66.9692884333348,
+            "score_prim": 0.18123760495326327,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 1,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 33.23395936998105,
+            "T_orig": 49.37045810577789,
+            "score_prim": -0.03822260372927025,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 25,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 48.577143853759615,
+            "T_orig": 63.60734840840682,
+            "score_prim": 0.04344324398896308,
+            "v94": "Forged",
+            "v90": "Forged"
+          },
+          {
+            "uid_pos": 26,
+            "exact_idx": true,
+            "ecc_exact": true,
+            "Z1": 49.62192896132973,
+            "T_orig": 64.61540212642109,
+            "score_prim": 0.042915874161292576,
+            "v94": "Forged",
+            "v90": "Forged"
+          }
+        ]
+      }
+    }
+  },
+  "sibling_imprint_meta": {
+    "elapsed_sec": 1728.6811538860202,
+    "sec_per_img": 432.17028847150505,
+    "peak_vram_gb": 12.498890399932861,
+    "post_update_loss_150_mean": 0.216103658080101,
+    "post_update_loss_151_mean": 0.21465615928173065,
+    "cover_psnr_150_mean": 20.757637265180914,
+    "cover_lpips_150_mean": 0.19108823873102665
+  },
+  "cross_imprint_meta": {
+    "elapsed_sec": 1726.5655608028173,
+    "sec_per_img": 431.64139020070434,
+    "peak_vram_gb": 10.068920135498047,
+    "post_update_loss_150_mean": 0.18632996082305908,
+    "post_update_loss_151_mean": 0.184969961643219,
+    "cover_psnr_150_mean": 22.375883042130045,
+    "cover_lpips_150_mean": 0.22096660360693932
+  }
+}
