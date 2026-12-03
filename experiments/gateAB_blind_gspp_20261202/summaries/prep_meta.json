@@ -1,0 +1,23 @@
+{
+  "n_prompts": 50,
+  "null_fp_50_spatial": 0,
+  "null_fp_50_dct": 0,
+  "null_thresholds_64": {
+    "q99": 0.28125,
+    "q999": 0.375,
+    "max": 0.46875,
+    "mean": 0.0065125
+  },
+  "null_thresholds_128": {
+    "q99": 0.203125,
+    "q999": 0.2812656250000032,
+    "max": 0.3125,
+    "mean": 0.0047125
+  },
+  "null_thresholds_cos": {
+    "q99": 0.12160706481726367,
+    "q999": 0.16113436713968216
+  },
+  "sibling_sscd_cos_mean_sp": 0.21239003359443548,
+  "sibling_sscd_cos_mean_dct": 0.22438984218474395
+}

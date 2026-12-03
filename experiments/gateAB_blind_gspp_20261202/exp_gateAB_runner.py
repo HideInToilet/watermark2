@@ -69,9 +69,10 @@ ARM_SPECS: Dict[str, Dict[str, Any]] = {
     "tail_sparse_2048_128": dict(kind="tail_sparse", M=2048, msg_bits=128, tail_frac=0.22, vae_inv_gateA=False),
     # GPU 1: AdjSwap (Codex Primary Provable Candidate #1)
     "adjswap_tail_1024_64": dict(kind="adjswap", M=1024, msg_bits=64, gap_lo_q=0.70, gap_hi_q=1.00, vae_inv_gateA=True),
-    "adjswap_band_1024_64": dict(kind="adjswap", M=1024, msg_bits=64, gap_lo_q=0.55, gap_hi_q=0.88, vae_inv_gateA=True),
+    "adjswap_band_1024_64": dict(kind="adjswap", M=1024, msg_bits=64, gap_lo_q=0.55, gap_hi_q=0.88, vae_inv_gateA=False),
     "adjswap_band_2048_64": dict(kind="adjswap", M=2048, msg_bits=64, gap_lo_q=0.35, gap_hi_q=0.90, vae_inv_gateA=False),
     "adjswap_tail_2048_128": dict(kind="adjswap", M=2048, msg_bits=128, gap_lo_q=0.45, gap_hi_q=1.00, vae_inv_gateA=False),
+    "adjswap_band_2048_128": dict(kind="adjswap", M=2048, msg_bits=128, gap_lo_q=0.35, gap_hi_q=0.92, vae_inv_gateA=False),
     # GPU 2: Causal Controls (FarSwap matched to AdjSwap) + Empirical-Stealth LF-Anchor
     "farswap_tail_1024_64": dict(kind="farswap", M=1024, msg_bits=64, gap_lo_q=0.70, gap_hi_q=1.00, vae_inv_gateA=False),
     "farswap_band_1024_64": dict(kind="farswap", M=1024, msg_bits=64, gap_lo_q=0.55, gap_hi_q=0.88, vae_inv_gateA=False),
@@ -292,7 +293,7 @@ def invert_batch_plain_ddim(pipe, inv_sched, pils: List[Image.Image], num_steps:
 
 
 def invert_batch_vae100_ddim(
-    pipe, inv_sched, vae_fp32, pils: List[Image.Image], vae_steps: int = 100, ddim_steps: int = 50, bs: int = 5
+    pipe, inv_sched, vae_fp32, pils: List[Image.Image], vae_steps: int = 100, ddim_steps: int = 50, bs: int = 2
 ) -> Tuple[np.ndarray, float]:
     """
     Exact Tripwire-WM Sec 5.1 verification inversion:
@@ -301,6 +302,7 @@ def invert_batch_vae100_ddim(
     Uses single pre-allocated fp32 VAE (no deepcopy inside loop -> 10x faster, bit-equivalent).
     """
     device = pipe.device
+    torch.cuda.empty_cache()
     t0 = time.perf_counter()
     with torch.no_grad():
         pe_empty = encode_prompt_embeds(pipe, [""], device=device, do_cfg=False)
@@ -816,6 +818,10 @@ def run_worker(gpu: int, arm_names: List[str]):
     arms_dir.mkdir(parents=True, exist_ok=True)
 
     for arm_name in arm_names:
+        out_json = arms_dir / arm_name / "summary.json"
+        if out_json.exists():
+            print(f"  [GPU {gpu}] Skipping {arm_name} (already completed: {out_json})", flush=True)
+            continue
         t_arm = time.perf_counter()
         spec = ARM_SPECS[arm_name]
         ch = make_channel(spec)
@@ -982,6 +988,34 @@ def run_worker(gpu: int, arm_names: List[str]):
                 flush=True,
             )
 
+        # Save plain-DDIM audited JSON immediately BEFORE optional Gate A VAE100 pass!
+        summary = {
+            "arm": arm_name,
+            "spec": spec,
+            "gpu": gpu,
+            "n_prompts": N,
+            "elapsed_sec": time.perf_counter() - t_arm,
+            "timing_ddim_plain_sec_per_img": ddim_sec_per_img,
+            "timing_vae100_ddim_sec_per_img": None,
+            "fallback_count": fallback_cnt,
+            "gen_metrics": {
+                "cos_z_mean": float(np.mean(cos_z_list)),
+                "lpips_p12_mean": float(np.mean(p12_lpips)),
+                "lpips_p12_std": float(np.std(p12_lpips)),
+                "sscd_p12_mean": float(np.mean(p12_sscd)),
+                "sscd_p12_min": float(np.min(p12_sscd)),
+                "sscd_p12_std": float(np.std(p12_sscd)),
+                "sscd_rel_sib_mean": float(np.mean(rel_sib_cos)),
+                "bin_ag_p12_mean": float(np.mean(p12_ag)),
+                "bin_ag_sib_mean": float(np.mean(sib_ag)),
+                "auc_p12_vs_sib_bin": auc_sib_bin,
+            },
+            "conditions_plain_ddim": cond_results,
+            "conditions_vae100_ddim": {},
+        }
+        out_json = arms_dir / arm_name / "summary.json"
+        out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
         # 5. Gate A Paired 100-Step VAE Decoder Inversion Benchmark (on key arms!)
         vae_inv_results = {}
         vae_sec_per_img = None
@@ -993,7 +1027,7 @@ def run_worker(gpu: int, arm_names: List[str]):
                 ("blur3", [apply_distortion(rel_pils[i], "blur3", seed=50000 + i) for i in range(N)]),
                 ("regen_s06", reg_pils),
             ]:
-                vzhat, vsec = invert_batch_vae100_ddim(pipe, inv_sched, vae_fp32, vpils, vae_steps=100, ddim_steps=50, bs=5)
+                vzhat, vsec = invert_batch_vae100_ddim(pipe, inv_sched, vae_fp32, vpils, vae_steps=100, ddim_steps=50, bs=2)
                 if vcond == "clean":
                     vae_sec_per_img = vsec / N
                 vembs = emb_rel if vcond == "clean" else sscd.encode_pils(vpils)
@@ -1009,32 +1043,9 @@ def run_worker(gpu: int, arm_names: List[str]):
                     flush=True,
                 )
 
-        # Save complete audited JSON for this arm
-        summary = {
-            "arm": arm_name,
-            "spec": spec,
-            "gpu": gpu,
-            "n_prompts": N,
-            "elapsed_sec": time.perf_counter() - t_arm,
-            "timing_ddim_plain_sec_per_img": ddim_sec_per_img,
-            "timing_vae100_ddim_sec_per_img": vae_sec_per_img,
-            "fallback_count": fallback_cnt,
-            "gen_metrics": {
-                "cos_z_mean": float(np.mean(cos_z_list)),
-                "lpips_p12_mean": float(np.mean(p12_lpips)),
-                "lpips_p12_std": float(np.std(p12_lpips)),
-                "sscd_p12_mean": float(np.mean(p12_sscd)),
-                "sscd_p12_min": float(np.min(p12_sscd)),
-                "sscd_p12_std": float(np.std(p12_sscd)),
-                "sscd_rel_sib_mean": float(np.mean(rel_sib_cos)),
-                "bin_ag_p12_mean": float(np.mean(p12_ag)),
-                "bin_ag_sib_mean": float(np.mean(sib_ag)),
-                "auc_p12_vs_sib_bin": auc_sib_bin,
-            },
-            "conditions_plain_ddim": cond_results,
-            "conditions_vae100_ddim": vae_inv_results,
-        }
-        out_json = arms_dir / arm_name / "summary.json"
+        summary["elapsed_sec"] = time.perf_counter() - t_arm
+        summary["timing_vae100_ddim_sec_per_img"] = vae_sec_per_img
+        summary["conditions_vae100_ddim"] = vae_inv_results
         out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(f"  [GPU {gpu}] Saved {out_json} in {summary['elapsed_sec']:.1f}s", flush=True)
 
