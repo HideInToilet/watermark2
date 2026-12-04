@@ -1,0 +1,65 @@
+{
+  "par_pos": [
+    0,
+    25
+  ],
+  "fp32_true_weights_tf32_off": true,
+  "bf16_bs2": {
+    "elapsed_sec": 946.616914536804,
+    "sec_per_img": 473.308457268402,
+    "peak_vram_gb": 7.358120441436768,
+    "post_update_loss_150_mean": 0.2427385002374649,
+    "post_update_loss_151_mean": 0.24117174744606018
+  },
+  "true_fp32_bs2": {
+    "elapsed_sec": 3675.869963945821,
+    "sec_per_img": 1837.9349819729105,
+    "peak_vram_gb": 19.840028285980225,
+    "post_update_loss_150_mean": 0.2425682246685028,
+    "post_update_loss_151_mean": 0.24100255966186523
+  },
+  "bf16_vs_fp32_inv_latent_cos": [
+    0.9992158434161381,
+    0.9987708379447519
+  ],
+  "bf16_vs_fp32_rgb_psnr": [
+    52.359865543116115,
+    47.2877999324328
+  ],
+  "decision_comparison": [
+    {
+      "uid_pos": 0,
+      "bf16": {
+        "exact_idx": true,
+        "ecc_exact": true,
+        "Z1": 48.65688273185964,
+        "score_asym": 0.10596767761072358,
+        "v94": "Forged"
+      },
+      "fp32": {
+        "exact_idx": true,
+        "ecc_exact": true,
+        "Z1": 48.816576038731135,
+        "score_asym": 0.10578111414532894,
+        "v94": "Forged"
+      }
+    },
+    {
+      "uid_pos": 25,
+      "bf16": {
+        "exact_idx": true,
+        "ecc_exact": true,
+        "Z1": 42.45838528388855,
+        "score_asym": 0.04512007308784933,
+        "v94": "Forged"
+      },
+      "fp32": {
+        "exact_idx": true,
+        "ecc_exact": true,
+        "Z1": 42.45702502350469,
+        "score_asym": 0.04711857218414698,
+        "v94": "Forged"
+      }
+    }
+  ]
+}
