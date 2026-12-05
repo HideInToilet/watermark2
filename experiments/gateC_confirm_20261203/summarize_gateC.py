@@ -26,10 +26,16 @@ import numpy as np
 TRIPWIRE_5 = ["jpeg70", "blur3", "noise001", "median7", "resize05"]
 DIST_9 = ["jpeg70", "jpeg25", "blur3", "noise001", "noise005", "median7", "resize05", "bright2", "erasing25"]
 VAE100_CORE_CONDS = ["clean", "jpeg25", "blur3", "regen_s06", "reprompt_sd21", "scrub_mag", "reflect05"]
+VAE100_ARMS = {"adjswap_tail_1024_64", "dct_tail_r24_2048_128", "tripwire_appD_dinov2_128"}
 VERDICTS = ("Watermarked", "Forged", "Unverified", "Unwatermarked")
 IMPRINT_ALL_POS = list(range(20))
 IMPRINT_NESTED_POS = [0, 1, 2, 3, 10, 11, 12, 13]
 HEADLINE_IMPRINT_ARMS = {"adjswap_tail_1024_64", "tripwire_appD_dinov2_128"}
+
+
+def _sha256_file(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def paired_diff_bootstrap_ci(
@@ -106,9 +112,13 @@ def load_confirm_condition(
     cond: str,
     track: str,
     expected_pos: List[int],
-) -> Tuple[List[Dict[str, Any]], List[str]]:
+    expected_cal_sha: Optional[str] = None,
+    expected_man_sha: Optional[str] = None,
+    expected_uids_by_block: Optional[Dict[int, Dict[int, str]]] = None,
+) -> Tuple[List[Dict[str, Any]], List[str], List[str]]:
     rows = []
     missing = []
+    prov_errors = []
     exp_n = len(expected_pos)
     for bid in range(5):
         p = cnf_dir / f"block_{bid}/arms/{arm}/{subdir}/{cond}__{track}.json"
@@ -124,8 +134,18 @@ def load_confirm_condition(
         if got_pos != expected_pos:
             missing.append(f"{p} (pos_mismatch={got_pos} vs {expected_pos})")
             continue
+        prov = obj.get("provenance", {})
+        if expected_cal_sha and prov.get("cal_sha256") != expected_cal_sha:
+            prov_errors.append(f"{p}: cal_sha256 mismatch")
+        if expected_man_sha and prov.get("manifest_sha256") != expected_man_sha:
+            prov_errors.append(f"{p}: manifest_sha256 mismatch")
+        if expected_uids_by_block and bid in expected_uids_by_block:
+            for r in rlist:
+                exp_u = expected_uids_by_block[bid].get(int(r["pos"]))
+                if exp_u and str(r.get("source_uid")) != exp_u:
+                    prov_errors.append(f"{p}: pos={r['pos']} source_uid={r.get('source_uid')} != {exp_u}")
         rows.extend(rlist)
-    return rows, missing
+    return rows, missing, prov_errors
 
 
 def summarize_rows(rows: List[Dict[str, Any]], field: str = "verdicts_primary", op: str = "t94") -> Dict[str, Any]:
@@ -216,25 +236,39 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--c1-dir", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--no-require-sd15", action="store_true", help="Allow missing reprompt_sd15 only if SD1.5 was unavailable")
     args = ap.parse_args()
 
     cnf_dir = args.c1_dir / "confirm100"
     cal_p = args.c1_dir / "cal50_frozen_thresholds.json"
-    cal = json.loads(cal_p.read_text(encoding="utf-8")) if cal_p.exists() else {}
+    assert cal_p.exists(), f"Missing frozen calibration file: {cal_p}"
+    cal = json.loads(cal_p.read_text(encoding="utf-8"))
+    cal_sha = _sha256_file(cal_p)
+    man_sha = cal.get("manifest_sha256")
     arms = list(cal.get("arms", {}).keys())
 
     cohort_p = cnf_dir / "expected_imprint_cohort.json"
-    cohort_manifest = json.loads(cohort_p.read_text(encoding="utf-8")) if cohort_p.exists() else None
+    assert cohort_p.exists(), f"Missing required frozen cohort manifest: {cohort_p} (refusing inferred fallback!)"
+    cohort_manifest = json.loads(cohort_p.read_text(encoding="utf-8"))
+    assert cohort_manifest.get("cal_sha256") == cal_sha, "Cohort manifest cal_sha256 mismatch!"
+    assert cohort_manifest.get("manifest_sha256") == man_sha, "Cohort manifest manifest_sha256 mismatch!"
 
-    def expected_imprint_pos(arm: str) -> List[int]:
-        if cohort_manifest and arm in cohort_manifest.get("arms", {}):
-            return list(cohort_manifest["arms"][arm]["pos_list"])
-        return list(IMPRINT_ALL_POS if arm in HEADLINE_IMPRINT_ARMS else IMPRINT_NESTED_POS)
+    # Build expected (block_id, pos) -> source_uid lookup from prep_meta.json (verified identical across arms!)
+    expected_uids_by_block: Dict[int, Dict[int, str]] = {}
+    for bid in range(5):
+        ref_arm = arms[0]
+        mp = cnf_dir / f"block_{bid}/arms/{ref_arm}/prep_meta.json"
+        if mp.exists():
+            pm = json.loads(mp.read_text(encoding="utf-8"))
+            expected_uids_by_block[bid] = {int(r["pos"]): str(r["source_uid"]) for r in pm["rows"]}
 
     report = {
         "cohort_manifest": cohort_manifest,
+        "cal_sha256": cal_sha,
+        "manifest_sha256": man_sha,
         "arms": {},
         "missing_files": [],
+        "provenance_errors": [],
         "paired_tests": {},
         "primary_endpoint_decision": {},
     }
@@ -261,6 +295,8 @@ def main():
             mp = cnf_dir / f"block_{bid}/arms/{arm}/prep_meta.json"
             if mp.exists():
                 prep_rows.extend(json.loads(mp.read_text(encoding="utf-8"))["rows"])
+            else:
+                report["missing_files"].append(str(mp))
         if prep_rows:
             arm_out["prep_summary"] = {
                 "n": len(prep_rows),
@@ -274,27 +310,38 @@ def main():
             }
 
         is_native = arm.startswith("native_gspp")
+        is_vae100 = arm in VAE100_ARMS
         p_field = "verdicts_registry" if is_native else "verdicts_primary"
         op94 = "reg_q99" if is_native else "t94"
         op90 = "reg_q999" if is_native else "t90"
 
         for cond in ["clean"] + DIST_9 + ["vae_rt", "regen_s06", "reprompt_sd21", "reprompt_sd15", "scrub_mag", "scrub_q25", "reflect05"]:
-            rows, miss = load_confirm_condition(cnf_dir, arm, "eval_core", cond, "plain_ddim50", IMPRINT_ALL_POS)
-            if rows and len(rows) == 100:
+            rows, miss, perr = load_confirm_condition(
+                cnf_dir, arm, "eval_core", cond, "plain_ddim50", IMPRINT_ALL_POS,
+                expected_cal_sha=cal_sha, expected_man_sha=man_sha, expected_uids_by_block=expected_uids_by_block,
+            )
+            report["provenance_errors"].extend(perr)
+            if rows and len(rows) == 100 and not miss:
                 all_rows_cache[(arm, cond, "plain_ddim50")] = rows
                 arm_out["core_plain_t94"][cond] = summarize_rows(rows, p_field, op94)
                 arm_out["core_plain_t90"][cond] = summarize_rows(rows, p_field, op90)
                 if not is_native:
                     arm_out["core_sym_t94"][cond] = summarize_rows(rows, "verdicts_sym", "t94")
-            elif cond != "reprompt_sd15":
+            elif not (cond == "reprompt_sd15" and args.no_require_sd15):
                 report["missing_files"].extend(miss)
 
-            if cond in VAE100_CORE_CONDS:
-                vrows, _ = load_confirm_condition(cnf_dir, arm, "eval_core", cond, "vae100_ddim50", IMPRINT_ALL_POS)
-                if vrows and len(vrows) == 100:
+            if is_vae100 and cond in VAE100_CORE_CONDS:
+                vrows, vmiss, vperr = load_confirm_condition(
+                    cnf_dir, arm, "eval_core", cond, "vae100_ddim50", IMPRINT_ALL_POS,
+                    expected_cal_sha=cal_sha, expected_man_sha=man_sha, expected_uids_by_block=expected_uids_by_block,
+                )
+                report["provenance_errors"].extend(vperr)
+                if vrows and len(vrows) == 100 and not vmiss:
                     all_rows_cache[(arm, cond, "vae100_ddim50")] = vrows
                     arm_out["core_vae100_t94"][cond] = summarize_rows(vrows, p_field, op94)
                     arm_out["core_vae100_t90"][cond] = summarize_rows(vrows, p_field, op90)
+                else:
+                    report["missing_files"].extend(vmiss)
 
         # Published Tripwire-5 & historical Dist9 aggregates
         if all(c in arm_out["core_plain_t94"] for c in TRIPWIRE_5):
@@ -314,20 +361,27 @@ def main():
                     np.mean([arm_out["core_sym_t94"][c]["accept_rate"] for c in DIST_9])
                 )
 
-        imp_pos = expected_imprint_pos(arm)
-        exp_imp_total = 5 * len(imp_pos)
-        for cond in ["sibling_imprint_s150", "sibling_imprint_s151", "cross_imprint_s150", "cross_imprint_s151"]:
-            for track, b94, b90 in [
-                ("plain_ddim50", "imprint_plain_t94", "imprint_plain_t90"),
-                ("vae100_ddim50", "imprint_vae100_t94", "imprint_vae100_t90"),
-            ]:
-                rows, _ = load_confirm_condition(cnf_dir, arm, "imprint_live", cond, track, imp_pos)
-                if rows and len(rows) == exp_imp_total:
-                    all_rows_cache[(arm, cond, track)] = rows
-                    arm_out[b94][cond] = summarize_rows(rows, p_field, op94)
-                    arm_out[b90][cond] = summarize_rows(rows, p_field, op90)
-                    if track == "plain_ddim50" and not is_native:
-                        arm_out["imprint_sym_t94"][cond] = summarize_rows(rows, "verdicts_sym", "t94")
+        if arm in cohort_manifest["arms"]:
+            imp_pos = list(cohort_manifest["arms"][arm]["pos_list"])
+            exp_imp_total = 5 * len(imp_pos)
+            for cond in ["sibling_imprint_s150", "sibling_imprint_s151", "cross_imprint_s150", "cross_imprint_s151"]:
+                tracks_scheduled = [("plain_ddim50", "imprint_plain_t94", "imprint_plain_t90")]
+                if is_vae100 and cond.endswith("_s150"):
+                    tracks_scheduled.append(("vae100_ddim50", "imprint_vae100_t94", "imprint_vae100_t90"))
+                for track, b94, b90 in tracks_scheduled:
+                    rows, imiss, iperr = load_confirm_condition(
+                        cnf_dir, arm, "imprint_live", cond, track, imp_pos,
+                        expected_cal_sha=cal_sha, expected_man_sha=man_sha, expected_uids_by_block=expected_uids_by_block,
+                    )
+                    report["provenance_errors"].extend(iperr)
+                    if rows and len(rows) == exp_imp_total and not imiss:
+                        all_rows_cache[(arm, cond, track)] = rows
+                        arm_out[b94][cond] = summarize_rows(rows, p_field, op94)
+                        arm_out[b90][cond] = summarize_rows(rows, p_field, op90)
+                        if track == "plain_ddim50" and not is_native:
+                            arm_out["imprint_sym_t94"][cond] = summarize_rows(rows, "verdicts_sym", "t94")
+                    else:
+                        report["missing_files"].extend(imiss)
 
         report["arms"][arm] = arm_out
 
@@ -391,12 +445,15 @@ def main():
             "clean_plain_ci95": None if not t_cln_p else [t_cln_p["ci95_lo"], t_cln_p["ci95_hi"]],
             "clean_plain_noninferiority_minus5pp_pass": None if not t_cln_p else bool(t_cln_p["ci95_lo"] > -0.05),
             "expected_row_audit_clean": len(report["missing_files"]) == 0,
+            "provenance_audit_clean": len(report["provenance_errors"]) == 0,
+            "all_gates_clean": len(report["missing_files"]) == 0 and len(report["provenance_errors"]) == 0,
         }
 
     args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(
         f"Saved reconciled Gate C report to {args.out} "
-        f"(arms={len(report['arms'])}, paired_tests={len(report['paired_tests'])}, missing={len(report['missing_files'])})"
+        f"(arms={len(report['arms'])}, paired_tests={len(report['paired_tests'])}, "
+        f"missing={len(report['missing_files'])}, prov_errors={len(report['provenance_errors'])})"
     )
 
 

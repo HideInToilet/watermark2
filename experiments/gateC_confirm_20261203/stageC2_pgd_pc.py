@@ -43,6 +43,7 @@ from stageC1_confirm100_runner import (
     load_existing_key,
     key_file_path,
     sha256_file,
+    atomic_write_json,
     extract_frozen_thresholds,
     apply_distortion,
     ModelSuite,
@@ -277,12 +278,16 @@ def run_stage_c2(arms: List[str], eps_list: List[int], target_mode: str = "relea
             "aux_cal_realized_or_alarm_q128": int(sum((d_cos[i] > q99_cos) or (d_q128[i] > q99_q128) for i in range(len(pc_prompts)))),
             "aux_cal_realized_alarm_dino": int(sum(d_dino[i] > q99_dino for i in range(len(pc_prompts)))),
         }
-        pc_cal_p.write_text(json.dumps(pc_cal, indent=2), encoding="utf-8")
+        atomic_write_json(pc_cal_p, pc_cal)
         print(f"Saved {pc_cal_p}:\n{json.dumps(pc_cal, indent=2)}", flush=True)
     pc_cal = json.loads(pc_cal_p.read_text(encoding="utf-8"))
 
-    # 2. Run White-Box PGD + PC check on the ACTUAL available COCO confirm100 cross-imprints per arm!
+    # 2. Run White-Box PGD + PC check on the EXACT frozen COCO confirm100 cross-imprint cohort per arm!
     cnf_dir = OUT_C1 / "confirm100"
+    cohort_p = cnf_dir / "expected_imprint_cohort.json"
+    assert cohort_p.exists(), f"Missing frozen {cohort_p}! Refusing to run Stage C2 without exact frozen cohort."
+    frozen_cohort = json.loads(cohort_p.read_text(encoding="utf-8"))
+
     for arm_name in arms:
         spec = CORE_ARMS[arm_name]
         ch = make_channel_c1(arm_name)
@@ -295,46 +300,54 @@ def run_stage_c2(arms: List[str], eps_list: List[int], target_mode: str = "relea
             pc_cal["sscd_q128_ham_q99"] if spec["msg_bits"] == 128 else pc_cal["sscd_q64_ham_q99"]
         )
 
-        clean_list, keys_list, htarget_list, base_forged_list, bit_agree_list = [], [], [], [], []
+        assert arm_name in frozen_cohort.get("arms", {}), f"Arm {arm_name} missing from {cohort_p}"
+        expected_coco_pos = list(frozen_cohort["arms"][arm_name]["coco_pos"])
+        expected_n_coco = 5 * len(expected_coco_pos)
+        assert expected_n_coco in (20, 50), f"Unexpected COCO cohort size {expected_n_coco} for {arm_name}"
+
+        clean_list, keys_list, htarget_list, base_forged_list = [], [], [], []
         cohort_by_block = {}
         for bid in range(5):
             coco_pos = discover_coco_cross_positions(cnf_dir, arm_name, bid)
-            assert len(coco_pos) > 0, f"No live COCO cross-imprint PNGs found for {arm_name} block {bid}!"
+            assert coco_pos == expected_coco_pos, (
+                f"Partial/mismatched COCO cross-imprint cohort for {arm_name} block {bid}: got {coco_pos}, expected {expected_coco_pos}"
+            )
             cohort_by_block[str(bid)] = coco_pos
             bdir = cnf_dir / f"block_{bid}"
             adir = bdir / "arms" / arm_name
-            rf = np.load(adir / "rel_features.npz")
             meta = json.loads((adir / "prep_meta.json").read_text(encoding="utf-8"))
             meta_rows = meta["rows"]
             gspp = load_existing_key(f"confirm_block_{bid}")
-            for k in coco_pos:
-                rel_im = Image.open(adir / f"images/{k:02d}.png").convert("RGB")
+            # Strictly isolate public-observation released mode: NEVER touch private Pass-1 draft bits (`h_true`)!
+            rf_oracle = np.load(adir / "rel_features.npz") if target_mode == "draft_oracle" else None
+            rel_pils_blk = [Image.open(adir / f"images/{k:02d}.png").convert("RGB") for k in coco_pos]
+            if target_mode == "released":
+                if hmode == "sscd":
+                    h_rel_blk = binarize_sscd(ms.encode_sscd(rel_pils_blk), Q_proj)
+                else:
+                    h_rel_blk = ms.encode_dinov2_128(rel_pils_blk)
+            for local_j, k in enumerate(coco_pos):
                 fp = adir / f"imprint_live/cross_imprint/{k:02d}_s150.png"
                 assert fp.exists(), f"Missing live cross-imprint image: {fp}"
-                h_draft = rf["h_true"][k].astype(np.uint8)
-                if hmode == "sscd":
-                    h_rel = binarize_sscd(rf["emb_rel"][k : k + 1], Q_proj)[0]
-                else:
-                    h_rel = rf["h_dino_rel"][k].astype(np.uint8)
-                bit_agree_list.append(float(np.mean(h_rel == h_draft)))
-                h_tgt = h_rel if target_mode == "released" else h_draft
-                clean_list.append(rel_im)
+                h_tgt = h_rel_blk[local_j] if target_mode == "released" else rf_oracle["h_true"][k].astype(np.uint8)
+                clean_list.append(rel_pils_blk[local_j])
                 keys_list.append((bid, k, meta_rows[k]["source_uid"], gspp))
                 htarget_list.append(h_tgt)
                 base_forged_list.append(Image.open(fp).convert("RGB"))
 
         N_coco = len(clean_list)
+        assert N_coco == expected_n_coco
         arm_res = {
             "arm": arm_name,
             "target_mode": target_mode,
             "isolation_boundary": (
-                "Public-observation white-box PGD: adversary computes target hash H(x_rel) strictly from the "
-                "public released watermarked PNG, with zero access to private Pass-1 drafts."
+                "Public-observation white-box PGD: adversary computes target hash H(x_rel) strictly by encoding "
+                "the public released watermarked PNGs directly; private Pass-1 draft files/commitments are never loaded."
                 if target_mode == "released"
                 else "Oracle-target upper-bound PGD: adversary is given private Pass-1 draft commitment H(x_draft)."
             ),
-            "target_vs_draft_bit_agreement_mean": float(np.mean(bit_agree_list)),
             "n_coco_confirm": N_coco,
+            "expected_n_coco": expected_n_coco,
             "coco_positions_by_block": cohort_by_block,
             "cal_sha256": sha256_file(cal_p),
             "purifier_metadata": purifier_meta,
@@ -439,13 +452,13 @@ def run_stage_c2(arms: List[str], eps_list: List[int], target_mode: str = "relea
             print(f"  eps={eps_255:2d}/255 | Pre-PC@94%: {pre_cnt} | Post-PC@94%: {post_cnt}", flush=True)
 
         arm_out_p = OUT_C2 / f"pgd_pc_{arm_name}_{target_mode}.json"
-        arm_out_p.write_text(json.dumps(arm_res, indent=2), encoding="utf-8")
+        atomic_write_json(arm_out_p, arm_res)
         print(f"Saved {arm_out_p}", flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gpu-slot", type=int, required=True, choices=[0, 5, 7])
+    ap.add_argument("--gpu-slot", type=int, required=True, choices=[2, 3, 5, 7])
     ap.add_argument("--arms", type=str, default="adjswap_tail_1024_64,dct_tail_r24_2048_128,tripwire_appD_dinov2_128")
     ap.add_argument("--eps", type=str, default="2,4,8,12")
     ap.add_argument("--target-mode", type=str, default="released", choices=["released", "draft_oracle"])

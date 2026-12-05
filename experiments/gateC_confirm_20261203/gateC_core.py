@@ -42,11 +42,13 @@ except Exception:
 
 
 # ---------------------------------------------------------------------------
-# Strict UUID GPU Binding (Host-aware: Server 196 GPU 0 ONLY; Server 249 GPUs 5 & 7 ONLY)
+# Strict UUID GPU Binding (Host-aware: Server 196 GPUs 2 & 3 ONLY; Server 249 GPUs 5 & 7 ONLY)
 # ---------------------------------------------------------------------------
-SERVER196_GPU0_UUID = "GPU-71ab6141-d73f-bb46-c691-043588feffa4"
+SERVER196_GPU2_UUID = "GPU-a2e11b2f-60b2-0ac3-4053-97aafc75e2de"
+SERVER196_GPU3_UUID = "GPU-3caee5f7-b7d6-3e8e-88ed-e4947765f745"
 SERVER196_AUTHORIZED_UUIDS = {
-    0: SERVER196_GPU0_UUID,
+    2: SERVER196_GPU2_UUID,
+    3: SERVER196_GPU3_UUID,
 }
 SERVER249_AUTHORIZED_UUIDS = {
     5: "GPU-e6f35928-0155-f121-e707-1eaf3c14965c",
@@ -122,7 +124,7 @@ def bind_249_gpu(gpu_slot: int) -> str:
     return bind_authorized_gpu(gpu_slot, host="249")
 
 
-def bind_gpu_by_uuid(expected_uuid: str = SERVER196_GPU0_UUID) -> str:
+def bind_gpu_by_uuid(expected_uuid: str = SERVER196_GPU2_UUID) -> str:
     """
     Bind CUDA_VISIBLE_DEVICES to an exact GPU UUID BEFORE torch CUDA init,
     then verify via nvidia-smi + torch that the resolved device is exact.

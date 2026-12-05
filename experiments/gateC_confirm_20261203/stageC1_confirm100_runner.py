@@ -149,6 +149,34 @@ def sha256_file(p: Path) -> str:
     return sha256_bytes(p.read_bytes())
 
 
+def atomic_write_json(p: Path, obj: Any) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.parent / f".{p.name}.{os.getpid()}.tmp"
+    tmp.write_text(json.dumps(obj, indent=2), encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def validate_frozen_cal50(cal_path: Path) -> Dict[str, Any]:
+    """Validate frozen cal50 thresholds exist, match frozen manifests/projections, and headline 94% points are feasible."""
+    assert cal_path.exists(), f"MUST freeze {cal_path} BEFORE opening confirm100!"
+    cal = json.loads(cal_path.read_text(encoding="utf-8"))
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    aux_p = OUT_C1 / "tripwire_aux_fit/tripwire_appD_aux_fit.json"
+    assert aux_p.exists(), f"Missing aux fit file: {aux_p}"
+    assert cal.get("manifest_sha256") == sha256_file(MANIFEST_PATH), "cal50 manifest_sha256 mismatch!"
+    assert cal.get("aux_fit_sha256") == sha256_file(aux_p), "cal50 aux_fit_sha256 mismatch!"
+    assert cal.get("Q64_sha256") == manifest["public_projections"]["Q64_sha256"], "cal50 Q64_sha256 mismatch!"
+    assert cal.get("Q128_sha256") == manifest["public_projections"]["Q128_sha256"], "cal50 Q128_sha256 mismatch!"
+    for h_arm in sorted(HEADLINE_IMPRINT_ARMS):
+        assert h_arm in cal.get("arms", {}), f"Headline arm {h_arm} missing from cal50!"
+        for trk in ("plain_ddim50", "vae100_ddim50"):
+            p94 = cal["arms"][h_arm].get(trk, {}).get("primary_94", {})
+            assert p94.get("feasible") is True, (
+                f"STOP BEFORE CONFIRMATION: Primary 94% point infeasible for {h_arm} [{trk}]: {p94}"
+            )
+    return cal
+
+
 def load_frozen_manifest_and_projs():
     import numpy as np
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -343,7 +371,7 @@ class ModelSuite:
         assert snaps, f"No SD 1.5 snapshot found in {SD15_HUB}"
         p15 = StableDiffusionPipeline.from_pretrained(
             str(snaps[0]), torch_dtype=torch.float16, safety_checker=None, requires_safety_checker=False
-        ).cpu()
+        ).to("cpu")
         p15.set_progress_bar_config(disable=True)
         p15.scheduler = DPMSolverMultistepScheduler.from_config(p15.scheduler.config, solver_order=1)
         self.pipe_sd15 = p15
@@ -536,10 +564,16 @@ def cmd_fit_tripwire_aux(n_fit: int = 500, n_thresh: int = 500):
     th_items = manifest["aux_thresh_1000"][:n_thresh]
     pc_items = manifest["aux_pc_100"]
     proto_prompts = {s["prompt"] for s in proto["sources"]}
-    fit_ids, th_ids, pc_ids = {x["image_id"] for x in fit_items}, {x["image_id"] for x in th_items}, {x["image_id"] for x in pc_items}
+    proto_ids = {
+        str(s.get("source_id", s.get("image_id", "")))
+        for s in proto["sources"]
+        if s.get("source_id") is not None or s.get("image_id") is not None
+    }
+    fit_ids, th_ids, pc_ids = {str(x["image_id"]) for x in fit_items}, {str(x["image_id"]) for x in th_items}, {str(x["image_id"]) for x in pc_items}
     fit_ps, th_ps, pc_ps = {x["prompt"] for x in fit_items}, {x["prompt"] for x in th_items}, {x["prompt"] for x in pc_items}
     assert len(fit_items) == n_fit and len(th_items) == n_thresh
     assert not (fit_ids & th_ids) and not (fit_ids & pc_ids) and not (th_ids & pc_ids), "Auxiliary image_id overlap!"
+    assert not (fit_ids & proto_ids) and not (th_ids & proto_ids) and not (pc_ids & proto_ids), "Auxiliary image_id overlaps protocol!"
     assert not (fit_ps & proto_prompts) and not (th_ps & proto_prompts) and not (pc_ps & proto_prompts), "Auxiliary prompt overlaps protocol!"
     assert not (fit_ps & th_ps) and not (fit_ps & pc_ps) and not (th_ps & pc_ps), "Auxiliary prompt cross-cohort overlap!"
     out_dir = OUT_C1 / "tripwire_aux_fit"
@@ -633,16 +667,21 @@ def cmd_fit_tripwire_aux(n_fit: int = 500, n_thresh: int = 500):
         "aux_native_q06_94tpr": q06,
         "aux_native_q06_realized_accept_rate": float(np.mean(th_arr >= q06)),
     }
-    out_json.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    atomic_write_json(out_json, res)
     print(f"Saved {out_json} | p_j mean={res['p_j_mean']:.4f} | aux q005={res['aux_native_q005_995tpr']:.2f}", flush=True)
 
 
 # ---------------------------------------------------------------------------
 # Subcommand 2: Calibrate & Freeze Thresholds on cal50 (BEFORE opening confirm100!)
 # ---------------------------------------------------------------------------
-def cmd_run_cal50():
+def cmd_run_cal50(overwrite: bool = False):
     import numpy as np
     from PIL import Image
+    out_th = OUT_C1 / "cal50_frozen_thresholds.json"
+    if out_th.exists() and not overwrite:
+        validate_frozen_cal50(out_th)
+        print(f"cal50_frozen_thresholds.json ALREADY FROZEN & VALIDATED ({out_th}); refusing to overwrite without --overwrite-cal50!", flush=True)
+        return
     manifest, proto, Q64, Q128 = load_frozen_manifest_and_projs()
     aux_fit = json.loads((OUT_C1 / "tripwire_aux_fit/tripwire_appD_aux_fit.json").read_text(encoding="utf-8"))
     p_j_appD = np.asarray(aux_fit["p_j"], dtype=np.float64)
@@ -829,23 +868,65 @@ def cmd_run_cal50():
         frozen_ths["arms"][arm_name] = arm_cal
 
     out_th = OUT_C1 / "cal50_frozen_thresholds.json"
-    out_th.write_text(json.dumps(frozen_ths, indent=2), encoding="utf-8")
-    print(f"\nFROZEN {out_th} (sha256={sha256_file(out_th)[:16]})", flush=True)
+    atomic_write_json(out_th, frozen_ths)
+    validate_frozen_cal50(out_th)
+    print(f"\nFROZEN & VALIDATED {out_th} (sha256={sha256_file(out_th)[:16]})", flush=True)
 
 
 # ---------------------------------------------------------------------------
 # Subcommand 3: Generate 5 Independent Confirmation Key Blocks (confirm100)
 # ---------------------------------------------------------------------------
-def cmd_run_confirm_prep(arms: List[str]):
+def cmd_run_confirm_prep(arms: List[str], shared_only: bool = False, force_nested_cohort: bool = False):
     import numpy as np
     from PIL import Image
     manifest, proto, Q64, Q128 = load_frozen_manifest_and_projs()
     th_path = OUT_C1 / "cal50_frozen_thresholds.json"
-    assert th_path.exists(), "MUST freeze cal50_frozen_thresholds.json BEFORE opening confirm100!"
+    validate_frozen_cal50(th_path)
 
     ms = ModelSuite(load_dinov2=True, load_lpips=True)
     cnf_dir = OUT_C1 / "confirm100"
     cnf_dir.mkdir(parents=True, exist_ok=True)
+    cohort_p = cnf_dir / "expected_imprint_cohort.json"
+
+    if shared_only:
+        # Single-owner shared prep: creates confirmation keys, block_prep.npz, drafts, siblings,
+        # and freezes expected_imprint_cohort.json ONCE before any parallel 2-GPU arm workers start!
+        all_imprint_arms = [
+            "adjswap_tail_1024_64",
+            "tripwire_appD_dinov2_128",
+            "dct_tail_r24_2048_128",
+            "tripwire_full_sscd_128",
+            "farswap_tail_1024_64",
+        ]
+        expected_cohort = {
+            "manifest_sha256": sha256_file(MANIFEST_PATH),
+            "cal_sha256": sha256_file(th_path),
+            "force_nested": bool(force_nested_cohort),
+            "arms": {
+                a: {
+                    "pos_list": (pl := get_expected_imprint_positions(a, force_nested=force_nested_cohort)),
+                    "n_per_block": len(pl),
+                    "n_total": 5 * len(pl),
+                    "coco_pos": [k for k in pl if k < 10],
+                    "sdp_pos": [k for k in pl if k >= 10],
+                    "is_headline": a in HEADLINE_IMPRINT_ARMS,
+                }
+                for a in all_imprint_arms
+            },
+        }
+        if cohort_p.exists():
+            cur = json.loads(cohort_p.read_text(encoding="utf-8"))
+            assert cur == expected_cohort, (
+                f"Existing frozen {cohort_p} does not match requested cohort! Refusing to overwrite."
+            )
+        else:
+            atomic_write_json(cohort_p, expected_cohort)
+            print(f"FROZEN {cohort_p} (force_nested={force_nested_cohort})", flush=True)
+        arms = []
+    else:
+        assert cohort_p.exists(), (
+            f"Missing {cohort_p}! Run `run_confirm_prep --shared-only` on ONE GPU first before parallel arm prep."
+        )
 
     for blk in manifest["splits"]["confirm100_blocks"]:
         bid = blk["block_id"]
@@ -854,11 +935,13 @@ def cmd_run_confirm_prep(arms: List[str]):
         assert B == 20
         sources = [proto["sources"][i] for i in idxs]
         prompts = [s["prompt"] for s in sources]
-        gspp = get_or_create_key(f"confirm_block_{bid}")
+        gspp = get_or_create_key(f"confirm_block_{bid}") if shared_only else load_existing_key(f"confirm_block_{bid}")
 
         bdir = cnf_dir / f"block_{bid}"
         bdir.mkdir(parents=True, exist_ok=True)
         prep_npz = bdir / "block_prep.npz"
+        if not shared_only:
+            assert prep_npz.exists(), f"Missing {prep_npz}! Run `run_confirm_prep --shared-only` first."
         if not prep_npz.exists():
             print(f"\n=== [C1 confirm_prep] Block {bid} shared drafts & siblings (N={B}, fresh key) ===", flush=True)
             rng = np.random.default_rng(2026120310 + bid)
@@ -965,7 +1048,7 @@ def cmd_run_confirm_prep(arms: List[str]):
                 embed_rows[k]["sscd_p12"] = sscd_p12[k]
 
             np.savez_compressed(adir / "rel_features.npz", emb_rel=emb_rel, h_true=h_true, h_dino_rel=h_dino_rel)
-            meta_p.write_text(json.dumps({
+            atomic_write_json(meta_p, {
                 "arm": arm_name, "block_id": bid, "n": B,
                 "cos_z_mean": float(np.mean([r["cos_z"] for r in embed_rows])),
                 "energy_l2_sq_mean": float(np.mean([r["energy_l2_sq"] for r in embed_rows])),
@@ -974,7 +1057,7 @@ def cmd_run_confirm_prep(arms: List[str]):
                 "sscd_p12_mean": float(np.mean(sscd_p12)),
                 "fallback_count": sum(r["fallback"] for r in embed_rows),
                 "rows": embed_rows,
-            }, indent=2), encoding="utf-8")
+            })
 
 
 # ---------------------------------------------------------------------------
@@ -1085,7 +1168,8 @@ def cmd_run_confirm_eval(arms: List[str]):
     import numpy as np
     from PIL import Image
     manifest, proto, Q64, Q128 = load_frozen_manifest_and_projs()
-    cal_json = json.loads((OUT_C1 / "cal50_frozen_thresholds.json").read_text(encoding="utf-8"))
+    cal_p = OUT_C1 / "cal50_frozen_thresholds.json"
+    cal_json = validate_frozen_cal50(cal_p)
     aux_fit = json.loads((OUT_C1 / "tripwire_aux_fit/tripwire_appD_aux_fit.json").read_text(encoding="utf-8"))
     p_j_appD = np.asarray(aux_fit["p_j"], dtype=np.float64)
 
@@ -1123,14 +1207,18 @@ def cmd_run_confirm_eval(arms: List[str]):
             def _ckpt_path(cname: str, tname: str) -> Path:
                 return eval_dir / f"{cname}__{tname}.json"
 
+            # Recompute CURRENT on-disk PNG hashes (never trust cached meta hashes blindly!)
+            live_rel_digests = [sha256_file(adir / f"images/{k:02d}.png") for k in range(B)]
+            for k in range(B):
+                assert live_rel_digests[k] == meta_rows[k]["png_sha256"], (
+                    f"Released PNG modified on disk: {adir}/images/{k:02d}.png"
+                )
             prov = {
-                "cal_sha256": sha256_file(OUT_C1 / "cal50_frozen_thresholds.json"),
+                "cal_sha256": sha256_file(cal_p),
                 "manifest_sha256": sha256_file(MANIFEST_PATH),
                 "key_sha256": sha256_file(key_file_path(f"confirm_block_{bid}")),
                 "arm_config_sha256": sha256_bytes(json.dumps(spec, sort_keys=True).encode()),
-                "rel_images_sha256": sha256_bytes(
-                    "|".join(r["png_sha256"] for r in meta_rows).encode()
-                ),
+                "rel_images_sha256": sha256_bytes("|".join(live_rel_digests).encode()),
             }
 
             def _run_cond(cname: str, pils_list, do_vae100: bool = False):
@@ -1151,7 +1239,7 @@ def cmd_run_confirm_eval(arms: List[str]):
                         gspp, ch, Q_proj, p_j_appD, reg_db, th_p_pl, th_s_pl, th_r_pl, prep, rel_feats, meta_rows,
                         provenance_digests=prov,
                     )
-                    p_pl.write_text(json.dumps(res, indent=2), encoding="utf-8")
+                    atomic_write_json(p_pl, res)
                 if need_va:
                     z_va, _ = ms.invert_vae100_ddim(pils_list, bs=4)
                     res_v = eval_block_condition(
@@ -1159,7 +1247,7 @@ def cmd_run_confirm_eval(arms: List[str]):
                         gspp, ch, Q_proj, p_j_appD, reg_db, th_p_va, th_s_va, th_r_va, prep, rel_feats, meta_rows,
                         provenance_digests=prov,
                     )
-                    p_va.write_text(json.dumps(res_v, indent=2), encoding="utf-8")
+                    atomic_write_json(p_va, res_v)
                 return z_ret
 
             print(f"=== [C1 eval_core] {arm_name} | Block {bid} ===", flush=True)
@@ -1270,11 +1358,31 @@ def cmd_run_confirm_imprint(
 
     manifest, proto, Q64, Q128 = load_frozen_manifest_and_projs()
     cal_p = OUT_C1 / "cal50_frozen_thresholds.json"
-    cal_json = json.loads(cal_p.read_text(encoding="utf-8"))
+    cal_json = validate_frozen_cal50(cal_p)
     cal_sha = sha256_file(cal_p)
     man_sha = sha256_file(MANIFEST_PATH)
     aux_fit = json.loads((OUT_C1 / "tripwire_aux_fit/tripwire_appD_aux_fit.json").read_text(encoding="utf-8"))
     p_j_appD = np.asarray(aux_fit["p_j"], dtype=np.float64)
+
+    cnf_dir = OUT_C1 / "confirm100"
+    strata = strata or ["sibling_imprint", "cross_imprint"]
+
+    # STRICTLY require and validate the single pre-frozen expected_imprint_cohort.json (created once by shared prep!)
+    cohort_p = cnf_dir / "expected_imprint_cohort.json"
+    assert cohort_p.exists(), (
+        f"Missing frozen {cohort_p}! Run `run_confirm_prep --shared-only` first so Imprint workers never race."
+    )
+    frozen_cohort = json.loads(cohort_p.read_text(encoding="utf-8"))
+    assert frozen_cohort.get("manifest_sha256") == man_sha, "Frozen cohort manifest_sha256 mismatch!"
+    assert frozen_cohort.get("cal_sha256") == cal_sha, "Frozen cohort cal_sha256 mismatch!"
+    assert bool(frozen_cohort.get("force_nested")) == bool(force_nested), (
+        f"Frozen cohort force_nested={frozen_cohort.get('force_nested')} != requested {force_nested}"
+    )
+    for a in arms:
+        assert a in frozen_cohort.get("arms", {}), f"Arm {a} not in frozen cohort manifest!"
+        assert frozen_cohort["arms"][a]["pos_list"] == get_expected_imprint_positions(a, force_nested=force_nested), (
+            f"Frozen cohort pos_list mismatch for {a}!"
+        )
 
     torch.backends.cudnn.benchmark = True
     ms = ModelSuite(load_dinov2=True, load_lpips=True)
@@ -1283,32 +1391,6 @@ def cmd_run_confirm_imprint(
     unet_bf16 = copy.deepcopy(ms.pipe.unet).to(dtype=torch.bfloat16, memory_format=torch.channels_last).eval()
     for p in unet_bf16.parameters():
         p.requires_grad_(False)
-    cnf_dir = OUT_C1 / "confirm100"
-    strata = strata or ["sibling_imprint", "cross_imprint"]
-
-    # Record/validate the single frozen expected Imprint cohort manifest (read by summarize_gateC & stageC2)
-    cohort_p = cnf_dir / "expected_imprint_cohort.json"
-    cohort_obj = json.loads(cohort_p.read_text(encoding="utf-8")) if cohort_p.exists() else {
-        "manifest_sha256": man_sha,
-        "cal_sha256": cal_sha,
-        "force_nested": bool(force_nested),
-        "arms": {},
-    }
-    for a in arms:
-        pl = get_expected_imprint_positions(a, force_nested=force_nested)
-        if a in cohort_obj["arms"] and cohort_obj["arms"][a]["pos_list"] != pl:
-            raise ValueError(
-                f"Cohort mismatch for {a}: frozen {cohort_obj['arms'][a]['pos_list']} vs requested {pl} (force_nested={force_nested})"
-            )
-        cohort_obj["arms"][a] = {
-            "pos_list": pl,
-            "n_per_block": len(pl),
-            "n_total": 5 * len(pl),
-            "coco_pos": [k for k in pl if k < 10],
-            "sdp_pos": [k for k in pl if k >= 10],
-            "is_headline": a in HEADLINE_IMPRINT_ARMS,
-        }
-    cohort_p.write_text(json.dumps(cohort_obj, indent=2), encoding="utf-8")
 
     def pil_to_z0_fp32(pils):
         xs = torch.stack([
@@ -1407,12 +1489,17 @@ def cmd_run_confirm_imprint(
                 sdir.mkdir(exist_ok=True)
                 p_meta_s = sdir / "imprint_fidelity.json"
 
-                # Atomic per-sample completion check: BOTH PNGs AND finite loss JSON must exist for every k in pos_list!
+                # Atomic per-sample completion check: BOTH PNGs AND finite loss JSON with matching live PNG SHA-256!
                 def _sample_done(k: int) -> bool:
+                    p150_f = sdir / f"{k:02d}_s150.png"
+                    p151_f = sdir / f"{k:02d}_s151.png"
+                    ploss_f = sdir / f"{k:02d}_loss.json"
+                    if not (p150_f.exists() and p151_f.exists() and _valid_loss_json(ploss_f)):
+                        return False
+                    rec = json.loads(ploss_f.read_text(encoding="utf-8"))
                     return (
-                        (sdir / f"{k:02d}_s150.png").exists()
-                        and (sdir / f"{k:02d}_s151.png").exists()
-                        and _valid_loss_json(sdir / f"{k:02d}_loss.json")
+                        rec.get("sha256_s150") == sha256_file(p150_f)
+                        and rec.get("sha256_s151") == sha256_file(p151_f)
                     )
 
                 def _fidelity_valid() -> bool:
@@ -1422,10 +1509,19 @@ def cmd_run_confirm_imprint(
                         fm = json.loads(p_meta_s.read_text(encoding="utf-8"))
                         if fm.get("pos_list") != pos_list or len(fm.get("rows", [])) != n_pos:
                             return False
-                        return all(
-                            r.get("post_loss_s150") is not None and r.get("post_loss_s151") is not None
-                            for r in fm["rows"]
-                        )
+                        if fm.get("provenance") != base_prov:
+                            return False
+                        for r in fm["rows"]:
+                            k_r = int(r["pos"])
+                            if r.get("post_loss_s150") is None or r.get("post_loss_s151") is None:
+                                return False
+                            p150_f = sdir / f"{k_r:02d}_s150.png"
+                            p151_f = sdir / f"{k_r:02d}_s151.png"
+                            if not p150_f.exists() or not p151_f.exists():
+                                return False
+                            if sha256_file(p150_f) != r.get("sha256_s150") or sha256_file(p151_f) != r.get("sha256_s151"):
+                                return False
+                        return True
                     except Exception:
                         return False
 
@@ -1459,7 +1555,9 @@ def cmd_run_confirm_imprint(
                                     zc = diff_invert_50(z0.detach())
                                     l_per = ((zc - zt) ** 2).mean(dim=(1, 2, 3)).cpu().tolist()
                                 for j, k in enumerate(chunk_pos):
-                                    p150[j].save(sdir / f"{k:02d}_s150.png")
+                                    tmp_png = sdir / f".{k:02d}_s150.{os.getpid()}.png"
+                                    p150[j].save(tmp_png)
+                                    os.replace(tmp_png, sdir / f"{k:02d}_s150.png")
                                     l150_chunk[k] = float(l_per[j])
                             elif step == 150:
                                 p151 = z0_to_pils(z0)
@@ -1467,15 +1565,19 @@ def cmd_run_confirm_imprint(
                                     zc = diff_invert_50(z0.detach())
                                     l_per = ((zc - zt) ** 2).mean(dim=(1, 2, 3)).cpu().tolist()
                                 for j, k in enumerate(chunk_pos):
-                                    p151[j].save(sdir / f"{k:02d}_s151.png")
+                                    tmp_png = sdir / f".{k:02d}_s151.{os.getpid()}.png"
+                                    p151[j].save(tmp_png)
+                                    os.replace(tmp_png, sdir / f"{k:02d}_s151.png")
                                     l151_chunk[k] = float(l_per[j])
-                                    # Write atomic per-sample loss JSON so resume NEVER writes null!
-                                    (sdir / f"{k:02d}_loss.json").write_text(json.dumps({
+                                    # Publish completion atomically AFTER both PNGs exist!
+                                    atomic_write_json(sdir / f"{k:02d}_loss.json", {
                                         "pos": k,
                                         "source_uid": meta_rows[k]["source_uid"],
+                                        "sha256_s150": sha256_file(sdir / f"{k:02d}_s150.png"),
+                                        "sha256_s151": sha256_file(sdir / f"{k:02d}_s151.png"),
                                         "post_loss_s150": l150_chunk[k],
                                         "post_loss_s151": l151_chunk[k],
-                                    }, indent=2), encoding="utf-8")
+                                    })
 
                     # Compute exact cover fidelity (PSNR & LPIPS) on reopened saved PNGs + atomic loss JSONs
                     p150_re = [Image.open(sdir / f"{k:02d}_s150.png").convert("RGB") for k in pos_list]
@@ -1504,7 +1606,7 @@ def cmd_run_confirm_imprint(
                             "post_loss_s150": float(loss_rec["post_loss_s150"]),
                             "post_loss_s151": float(loss_rec["post_loss_s151"]),
                         })
-                    p_meta_s.write_text(json.dumps({
+                    atomic_write_json(p_meta_s, {
                         "arm": arm_name,
                         "block_id": bid,
                         "stratum": sname,
@@ -1516,17 +1618,17 @@ def cmd_run_confirm_imprint(
                         "lpips_s150_mean": float(np.mean(lp150)),
                         "post_loss_s150_mean": float(np.mean([r["post_loss_s150"] for r in fid_rows])),
                         "rows": fid_rows,
-                    }, indent=2), encoding="utf-8")
+                    })
 
                 # Verify BOTH 150-update & 151-update reopened PNGs through ONE unified blind verifier!
-                fid_meta = json.loads(p_meta_s.read_text(encoding="utf-8"))
                 for tag in ("s150", "s151"):
                     cname = f"{sname}_{tag}"
                     p_pl = imp_dir / f"{cname}__plain_ddim50.json"
                     p_va = imp_dir / f"{cname}__vae100_ddim50.json"
                     do_va = spec["run_vae100"] and (tag == "s150")
+                    # Recompute CURRENT on-disk PNG hashes (never trust stale stored digests!)
                     img_digests_sha = sha256_bytes(
-                        "|".join(r[f"sha256_{tag}"] for r in fid_meta["rows"]).encode()
+                        "|".join(sha256_file(sdir / f"{k:02d}_{tag}.png") for k in pos_list).encode()
                     )
                     prov_tag = dict(base_prov, images_sha256=img_digests_sha)
                     need_pl = not _valid_ckpt(p_pl, n_pos, prov_tag)
@@ -1543,7 +1645,7 @@ def cmd_run_confirm_imprint(
                             gspp, ch, Q_proj, p_j_appD, reg_db, th_p_pl, th_s_pl, th_r_pl, prep, rel_feats, meta_rows,
                             pos_list=pos_list, provenance_digests=prov_tag,
                         )
-                        p_pl.write_text(json.dumps(res, indent=2), encoding="utf-8")
+                        atomic_write_json(p_pl, res)
                     if need_va:
                         ms.vae_fp32.cpu(); torch.cuda.empty_cache()
                         z_va, _ = ms.invert_vae100_ddim(pils_re, bs=4)
@@ -1553,20 +1655,23 @@ def cmd_run_confirm_imprint(
                             gspp, ch, Q_proj, p_j_appD, reg_db, th_p_va, th_s_va, th_r_va, prep, rel_feats, meta_rows,
                             pos_list=pos_list, provenance_digests=prov_tag,
                         )
-                        p_va.write_text(json.dumps(res_v, indent=2), encoding="utf-8")
+                        atomic_write_json(p_va, res_v)
                     print(f"  Verified {arm_name} | Block {bid} | {cname} (N={n_pos}, plain={need_pl}, vae100={need_va})", flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gpu-slot", type=int, required=True, choices=[0, 5, 7])
+    ap.add_argument("--gpu-slot", type=int, required=True, choices=[2, 3, 5, 7])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p1 = sub.add_parser("fit_tripwire_aux")
     p1.add_argument("--n-fit", type=int, default=500)
     p1.add_argument("--n-thresh", type=int, default=500)
-    sub.add_parser("run_cal50")
+    p2 = sub.add_parser("run_cal50")
+    p2.add_argument("--overwrite-cal50", action="store_true")
     p3 = sub.add_parser("run_confirm_prep")
     p3.add_argument("--arms", type=str, default=",".join(CORE_ARMS.keys()))
+    p3.add_argument("--shared-only", action="store_true", help="Single-GPU shared prep: create keys, drafts, siblings, and freeze expected_imprint_cohort.json")
+    p3.add_argument("--force-nested-cohort", action="store_true", help="Freeze nested N=40 cohort for all arms")
     p4 = sub.add_parser("run_confirm_eval")
     p4.add_argument("--arms", type=str, default=",".join(CORE_ARMS.keys()))
     p5 = sub.add_parser("run_confirm_imprint")
@@ -1578,7 +1683,7 @@ if __name__ == "__main__":
     p5.add_argument("--bs", type=int, default=4)
     p5.add_argument("--blocks", type=str, default="0,1,2,3,4")
     p5.add_argument("--strata", type=str, default="sibling_imprint,cross_imprint")
-    p5.add_argument("--force-nested", action="store_true", help="Force nested 8/block (N=40) cohort on all arms including headline pair")
+    p5.add_argument("--force-nested", action="store_true", help="Must match frozen expected_imprint_cohort.json")
     args = ap.parse_args()
 
     dev_str = bind_authorized_gpu(args.gpu_slot)
@@ -1587,9 +1692,13 @@ if __name__ == "__main__":
     if args.cmd == "fit_tripwire_aux":
         cmd_fit_tripwire_aux(n_fit=args.n_fit, n_thresh=args.n_thresh)
     elif args.cmd == "run_cal50":
-        cmd_run_cal50()
+        cmd_run_cal50(overwrite=args.overwrite_cal50)
     elif args.cmd == "run_confirm_prep":
-        cmd_run_confirm_prep([a.strip() for a in args.arms.split(",") if a.strip()])
+        cmd_run_confirm_prep(
+            [a.strip() for a in args.arms.split(",") if a.strip()],
+            shared_only=args.shared_only,
+            force_nested_cohort=args.force_nested_cohort,
+        )
     elif args.cmd == "run_confirm_eval":
         cmd_run_confirm_eval([a.strip() for a in args.arms.split(",") if a.strip()])
     elif args.cmd == "run_confirm_imprint":

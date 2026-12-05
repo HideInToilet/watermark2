@@ -89,9 +89,9 @@ def load_verified_null2000_rows(manifest: Dict[str, Any], n_nulls: int, verify_s
     assert not missing, f"Missing {len(missing)} null_2000 images (first: {missing[0]})"
     if verify_sha256:
         for r in rows:
-            if r.get("file_sha256"):
-                got = sha256_file(Path(r["path"]))
-                assert got == r["file_sha256"], f"SHA-256 mismatch on {r['path']}: {got} != {r['file_sha256']}"
+            assert r.get("file_sha256"), f"Missing required file_sha256 digest for {r['path']} (refusing silent skip)!"
+            got = sha256_file(Path(r["path"]))
+            assert got == r["file_sha256"], f"SHA-256 mismatch on {r['path']}: {got} != {r['file_sha256']}"
     return rows
 
 
@@ -303,8 +303,9 @@ def run_null2000_audit(n_nulls: int = 2000, bs: int = 16):
                 "union_5keys_both_carriers_95ub": clopper_pearson_upper_95(union_both, N),
             },
         },
-        "native_gs_majority_vote_point": {
-            "gs_maj_rule": "BA > 181/256 (gs_maj_match >= 182)",
+        "gspp_decoded_stream_majority_vote_ba181": {
+            "gs_maj_rule": "BA > 181/256 (gs_maj_match >= 182) applied to the GS++-decoded 256-bit owner stream",
+            "scope_note": "Diagnostic on the GS++-decoded stream (not a standalone native-GS baseline run).",
             "spatial": {
                 "per_key_hits": per_key_sp_ba181,
                 "union_5keys_hits": union_sp_ba181,
@@ -332,7 +333,7 @@ def run_null2000_audit(n_nulls: int = 2000, bs: int = 16):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gpu-slot", type=int, required=True, choices=[0, 5, 7])
+    ap.add_argument("--gpu-slot", type=int, required=True, choices=[2, 3, 5, 7])
     ap.add_argument("--n-nulls", type=int, default=2000)
     ap.add_argument("--bs", type=int, default=16)
     args = ap.parse_args()

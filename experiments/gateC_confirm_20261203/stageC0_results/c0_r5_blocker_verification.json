@@ -1,0 +1,7 @@
+{
+  "gpu_bound": "NVIDIA GeForce RTX 3090 (GPU-a2e11b2f-60b2-0ac3-4053-97aafc75e2de)",
+  "proto_aux_zero_overlap": true,
+  "null2000_strict_sha256_n": 2000,
+  "sd15_swap_and_sd21_determinism_pass": true,
+  "forced_interruption_resume_and_tamper_rejection_pass": true
+}
