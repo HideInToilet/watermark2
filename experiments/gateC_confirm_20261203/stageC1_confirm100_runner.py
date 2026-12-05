@@ -441,17 +441,19 @@ class ModelSuite:
                 out.append(lat.float().cpu().numpy())
         return np.concatenate(out, axis=0)
 
-    def invert_vae100_ddim(self, pils, bs: int = 4):
+    def invert_vae100_ddim(self, pils, bs: int = 2):
         import numpy as np
         import torch
         from PIL import Image
         t0 = time.perf_counter()
+        bs_safe = min(int(bs), 2)
+        torch.cuda.empty_cache()
         self.vae_fp32.cuda()
         out = []
         try:
             pe_empty = self.encode_prompt_embeds(self.pipe, [""], do_cfg=False)
-            for i in range(0, len(pils), bs):
-                chunk = pils[i : i + bs]
+            for i in range(0, len(pils), bs_safe):
+                chunk = pils[i : i + bs_safe]
                 xs = torch.stack([
                     torch.from_numpy(np.asarray(im.convert("RGB").resize((512, 512), Image.BICUBIC), dtype=np.float32) / 127.5 - 1.0).permute(2, 0, 1)
                     for im in chunk
@@ -463,7 +465,8 @@ class ModelSuite:
                 for _ in range(100):
                     opt.zero_grad()
                     recon = self.vae_fp32.decode(z0 / self.pipe.vae.config.scaling_factor, return_dict=False)[0]
-                    ((recon - xs) ** 2).mean().backward()
+                    # Per-image MSE summed over batch -> identical per-image gradient regardless of bs!
+                    ((recon - xs) ** 2).mean(dim=(1, 2, 3)).sum().backward()
                     opt.step()
                 with torch.no_grad():
                     lat = z0.detach().to(dtype=torch.float16)
@@ -474,6 +477,8 @@ class ModelSuite:
                         np_out = self.pipe.unet(lat_in, t, encoder_hidden_states=pe, return_dict=False)[0]
                         lat = self.inv_sched.step(np_out, t, lat, return_dict=False)[0]
                     out.append(lat.float().cpu().numpy())
+                del xs, z0_init, z0, opt
+                torch.cuda.empty_cache()
         finally:
             self.vae_fp32.cpu(); torch.cuda.empty_cache()
         return np.concatenate(out, axis=0), time.perf_counter() - t0
@@ -1647,9 +1652,9 @@ def cmd_run_confirm_imprint(
                         )
                         atomic_write_json(p_pl, res)
                     if need_va:
-                        ms.vae_fp32.cpu(); torch.cuda.empty_cache()
-                        z_va, _ = ms.invert_vae100_ddim(pils_re, bs=4)
-                        ms.vae_fp32.cuda()
+                        unet_bf16.cpu(); ms.vae_fp32.cpu(); torch.cuda.empty_cache()
+                        z_va, _ = ms.invert_vae100_ddim(pils_re, bs=2)
+                        unet_bf16.cuda(); ms.vae_fp32.cuda()
                         res_v = eval_block_condition(
                             arm_name, bid, cname, "vae100_ddim50", z_va, q_embs, q_bits,
                             gspp, ch, Q_proj, p_j_appD, reg_db, th_p_va, th_s_va, th_r_va, prep, rel_feats, meta_rows,
