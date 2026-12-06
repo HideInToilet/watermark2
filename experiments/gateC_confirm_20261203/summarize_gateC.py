@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Tuple, Optional
 import numpy as np
 
 from stageC2_pgd_pc import (
-    C2_ARMS, C2_BUDGETS, PC_CONDITIONS, VERDICTS, cohort_accounting, file_sha256, post_pc_verdict,
+    C2_ARMS, C2_BUDGETS, COMMON_COCO_POS, PC_CONDITIONS, VERDICTS, cohort_accounting, file_sha256, post_pc_verdict,
 )
 
 
@@ -661,7 +661,21 @@ def validate_pc_panel(audit, path, panel, scheduled, expected, tau_ham, tau_cos,
     for field, result in expected_counts.items():
         if field != "rows":
             match(panel[field], result, f"panel.{field}", "accounting")
-    return {k: value for k, value in panel.items() if k != "rows"}
+    summary = {k: value for k, value in panel.items() if k != "rows"}
+    if audit_inputs is not None and all(r["error"] is None for r in rows):
+        def hamming_means(group):
+            before = sum(r["target_hamming_before"] for r in group)
+            after = sum(r["target_hamming_after"] for r in group)
+            return {
+                "n": len(group), "bits": bit_count, "mean_before": before / len(group),
+                "mean_after": after / len(group), "mean_reduction": (before - after) / len(group),
+            }
+
+        summary["target_hamming"] = hamming_means(rows)
+        summary["matched_coco20"] = {
+            **summary["matched_coco20"], "target_hamming": hamming_means([r for r in rows if r["pos"] in COMMON_COCO_POS]),
+        }
+    return summary
 
 
 def audit_c2(audit, c2_dir, c1_dir, expected, frozen, keys):
