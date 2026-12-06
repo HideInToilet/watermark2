@@ -1,0 +1,149 @@
+{
+  "n_nulls": 2000,
+  "host": "196",
+  "manifest_sha256": "68e9334ab5c435d99f1d2030392fa5113bb0352366bf5e500c84c5c1296d745c",
+  "cal_sha256": "379e86828b99c3d858b19699793530d5a8df530653b4d3b169853d2e3ffabc85",
+  "saved_confirmation_key_sha256": {
+    "confirm_block_0": "375b56102d9fd4541e5698905f88fc9ae716c54b9e29a029e24b81130f58bb9f",
+    "confirm_block_1": "00683b792e7e9d08eb94c672ba675a7b2116babb6118c7569217209a391c9b25",
+    "confirm_block_2": "d823229a601f673a5a7aa46e7714d275eb15eac0cfe145592bdb3787fc1c6fd2",
+    "confirm_block_3": "bb6cd9293bbd4a5db8178d4c304199198480b75be3bf936f743d6759ce42a96c",
+    "confirm_block_4": "9869cfa54ed11a841e51df5f8bb306d6126ee8d29a09d08e8004ffceb01474a4"
+  },
+  "elapsed_sec": 2354.619421614334,
+  "gateC_raw_match_point": {
+    "gs_raw_thresh": 4312,
+    "ideal_iid_binomial_bit_tail": 9.5381e-07,
+    "statistical_note": "Ideal i.i.d. binomial tail (9.54e-7) applies to independent uniform bits; empirical real-photo RGB DDIM inversion is bounded by the one-sided 95% Clopper-Pearson upper bound (0/2000 -> 0.1497% for the audited photo-level event).",
+    "spatial": {
+      "per_key_sign_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_key_accepts_t94": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_key_alerts_t94": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_key_95ub": [
+        0.0014967448951882837,
+        0.0014967448951882837,
+        0.0014967448951882837,
+        0.0014967448951882837,
+        0.0014967448951882837
+      ],
+      "union_5keys_hits": 0,
+      "union_5keys_95ub": 0.0014967448951882837,
+      "per_key_max_gs_raw": [
+        4270,
+        4243,
+        4234,
+        4264,
+        4233
+      ]
+    },
+    "dct": {
+      "per_key_sign_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_key_accepts_t94": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_key_alerts_t94": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_key_95ub": [
+        0.0014967448951882837,
+        0.0014967448951882837,
+        0.0014967448951882837,
+        0.0014967448951882837,
+        0.0014967448951882837
+      ],
+      "union_5keys_hits": 0,
+      "union_5keys_95ub": 0.0014967448951882837,
+      "per_key_max_gs_raw": [
+        4272,
+        4241,
+        4239,
+        4229,
+        4249
+      ]
+    },
+    "both_carriers_photo_union": {
+      "union_5keys_both_carriers_sign_hits": 0,
+      "union_5keys_both_carriers_accepts_t94": 0,
+      "union_5keys_both_carriers_alerts_t94": 0,
+      "union_5keys_both_carriers_95ub": 0.0014967448951882837
+    }
+  },
+  "gspp_decoded_stream_majority_vote_ba181": {
+    "gs_maj_rule": "BA > 181/256 (gs_maj_match >= 182) applied to the GS++-decoded 256-bit owner stream",
+    "scope_note": "Diagnostic on the GS++-decoded stream (not a standalone native-GS baseline run).",
+    "spatial": {
+      "per_key_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "union_5keys_hits": 0,
+      "union_5keys_95ub": 0.0014967448951882837,
+      "per_key_max_gs_maj": [
+        155,
+        154,
+        153,
+        153,
+        152
+      ]
+    },
+    "dct": {
+      "per_key_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "union_5keys_hits": 0,
+      "union_5keys_95ub": 0.0014967448951882837,
+      "per_key_max_gs_maj": [
+        162,
+        157,
+        156,
+        149,
+        155
+      ]
+    },
+    "both_carriers_photo_union": {
+      "union_5keys_both_carriers_hits": 0,
+      "union_5keys_both_carriers_95ub": 0.0014967448951882837
+    }
+  },
+  "hit_records_raw4312": [],
+  "hit_records_ba181": []
+}
