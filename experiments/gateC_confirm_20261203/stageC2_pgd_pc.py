@@ -730,7 +730,7 @@ if __name__ == "__main__":
     from gateC_core import bind_authorized_gpu, get_host_paths
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gpu-slot", type=int, required=True, choices=[2, 3, 5, 7])
+    ap.add_argument("--gpu-slot", type=int, required=True, choices=[0, 1, 2, 3, 5, 7])
     ap.add_argument("--arms", type=str, default=",".join((C2_ARMS[1], C2_ARMS[2], C2_ARMS[0])))
     ap.add_argument("--eps", type=str, default=",".join(map(str, C2_BUDGETS)))
     ap.add_argument("--target-mode", type=str, default="released", choices=["released", "draft_oracle"])

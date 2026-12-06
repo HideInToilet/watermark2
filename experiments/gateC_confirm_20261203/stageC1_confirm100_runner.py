@@ -1,6 +1,6 @@
 """
 Stage C1: Preregistered Gate C Calibration (cal50) + Core Decisive Confirmation (confirm100).
-Executes on Server 196 physical GPU 0 ONLY, strictly bound by NVIDIA UUID BEFORE CUDA init.
+Uses the host-specific NVIDIA UUID allowlist before CUDA initialization.
 
 Zero-leakage architecture:
   - Manifest: gateC_manifest_v1.json (verified 0 overlap across dev50/cal50/confirm100/aux/null)
@@ -31,6 +31,7 @@ import math
 import time
 import hashlib
 import argparse
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 
@@ -1349,6 +1350,35 @@ def cmd_run_confirm_eval(arms: List[str]):
 # ---------------------------------------------------------------------------
 # Subcommand 5: Decisive Live 150-Update (Primary) & 151-Update (Sensitivity) Adam Imprint on confirm100
 # ---------------------------------------------------------------------------
+IMPRINT_BLOCKS = (0, 1, 2, 3, 4)
+IMPRINT_STRATA = ("sibling_imprint", "cross_imprint")
+
+
+@contextmanager
+def lock_imprint_strata(lock_dir: Path, arms, blocks, strata):
+    """Reserve all requested strata in a common order until all writes finish."""
+    import fcntl
+
+    keys = sorted({(arm, block, stratum) for arm in arms for block in blocks for stratum in strata})
+    if not keys or any(
+        arm not in CORE_ARMS or block not in IMPRINT_BLOCKS or stratum not in IMPRINT_STRATA
+        for arm, block, stratum in keys
+    ):
+        raise ValueError("Invalid Imprint lock scope")
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as locks:
+        for arm, block, stratum in keys:
+            # Keep the inode at this path so waiting and future processes share the same lock.
+            path = lock_dir / f"{arm}.block_{block}.{stratum}.lock"
+            handle = locks.enter_context(path.open("a+b"))
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                print(f"[Imprint] waiting for writer lock {path.name}", flush=True)
+                fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
 def cmd_run_confirm_imprint(
     arms: List[str],
     bs: int = 4,
@@ -1356,6 +1386,13 @@ def cmd_run_confirm_imprint(
     strata: Optional[List[str]] = None,
     force_nested: bool = False,
 ):
+    blocks = blocks if blocks is not None else IMPRINT_BLOCKS
+    strata = strata or IMPRINT_STRATA
+    with lock_imprint_strata(OUT_C1 / ".imprint_locks", arms, blocks, strata):
+        _run_confirm_imprint(arms, bs, blocks, strata, force_nested)
+
+
+def _run_confirm_imprint(arms, bs, blocks, strata, force_nested):
     import numpy as np
     import torch
     from torch.utils.checkpoint import checkpoint
@@ -1370,7 +1407,6 @@ def cmd_run_confirm_imprint(
     p_j_appD = np.asarray(aux_fit["p_j"], dtype=np.float64)
 
     cnf_dir = OUT_C1 / "confirm100"
-    strata = strata or ["sibling_imprint", "cross_imprint"]
 
     # STRICTLY require and validate the single pre-frozen expected_imprint_cohort.json (created once by shared prep!)
     cohort_p = cnf_dir / "expected_imprint_cohort.json"
@@ -1447,7 +1483,7 @@ def cmd_run_confirm_imprint(
 
         for blk in manifest["splits"]["confirm100_blocks"]:
             bid = blk["block_id"]
-            if blocks is not None and bid not in blocks:
+            if bid not in blocks:
                 continue
             idxs = blk["indices"]
             B = len(idxs)
@@ -1535,9 +1571,12 @@ def cmd_run_confirm_imprint(
                     print(f"=== [C1 Live Imprint 150/151] {arm_name} | Block {bid} | {sname} (N={n_pos}, pos={pos_list}, bs={bs}) ===", flush=True)
                     for start_i in range(0, n_pos, bs):
                         chunk_pos = pos_list[start_i : start_i + bs]
-                        if all(_sample_done(k) for k in chunk_pos):
+                        pending_pos = {k for k in chunk_pos if not _sample_done(k)}
+                        if not pending_pos:
                             print(f"    chunk pos={chunk_pos} already complete (PNGs + finite losses), skipping.", flush=True)
                             continue
+                        # Replay the full optimization batch to preserve its loss scaling.
+                        # Publish only missing samples if a previous writer was interrupted.
                         zt = z_tgts[chunk_pos]
                         z0 = torch.nn.Parameter(pil_to_z0_fp32([covers_list[k] for k in chunk_pos]).clone())
                         opt = torch.optim.Adam([z0], lr=0.01)
@@ -1560,6 +1599,8 @@ def cmd_run_confirm_imprint(
                                     zc = diff_invert_50(z0.detach())
                                     l_per = ((zc - zt) ** 2).mean(dim=(1, 2, 3)).cpu().tolist()
                                 for j, k in enumerate(chunk_pos):
+                                    if k not in pending_pos:
+                                        continue
                                     tmp_png = sdir / f".{k:02d}_s150.{os.getpid()}.png"
                                     p150[j].save(tmp_png)
                                     os.replace(tmp_png, sdir / f"{k:02d}_s150.png")
@@ -1570,6 +1611,8 @@ def cmd_run_confirm_imprint(
                                     zc = diff_invert_50(z0.detach())
                                     l_per = ((zc - zt) ** 2).mean(dim=(1, 2, 3)).cpu().tolist()
                                 for j, k in enumerate(chunk_pos):
+                                    if k not in pending_pos:
+                                        continue
                                     tmp_png = sdir / f".{k:02d}_s151.{os.getpid()}.png"
                                     p151[j].save(tmp_png)
                                     os.replace(tmp_png, sdir / f"{k:02d}_s151.png")
@@ -1666,7 +1709,7 @@ def cmd_run_confirm_imprint(
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gpu-slot", type=int, required=True, choices=[2, 3, 5, 7])
+    ap.add_argument("--gpu-slot", type=int, required=True, choices=[0, 1, 2, 3, 5, 7])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p1 = sub.add_parser("fit_tripwire_aux")
     p1.add_argument("--n-fit", type=int, default=500)
