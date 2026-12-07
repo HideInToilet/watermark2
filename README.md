@@ -1,36 +1,9 @@
-# 扩散图像水印的来源验证
+# watermark2
 
-研究问题是，图像经过正常编辑后，验证器还能否认出原发行方，同时拒绝从其他图像迁移来的水印。
+Diffusion watermark defense research.
 
-最新主线进展见 **[Commit-then-Steer Stage 7 完整实验报告（零泄露双门控分量否决与 20,000 次多用户 HMAC-QR 安全扩展）](reports/commit_steer_stage7_20261130/report.md)**、**[Stage 6 完整实验报告（标准 MS-COCO-1K FID/CLIP 与 N=10 实时 151 步 Imprint 显著性扩展）](reports/commit_steer_stage6_20261126/report.md)**、**[Stage 5 完整实验报告（同提示词实例级伪造、SEAL 完整同协议对比、WAVES-8/重绘擦除与 SDXL Live Imprint）](reports/commit_steer_stage5_20261126/report.md)**、**[Stage 4 跨骨干与同协议基线正面对比完整报告](reports/commit_steer_stage4_20261125/report.md)**（均通过独立审计 `total_mismatches = 0`）与 **[Stage 0–3 完整实验报告](reports/commit_steer_20261123/report.md)**：
-- **Stage 7（零泄露双门控升级与多用户安全扩展，`mismatches = 0`）**：
-  - **零额外比特双门控分量否决（Stage 7A）**：针对 Stage 6B 揭示的 `hyb` 混合载荷同提示词稀释效应，严格在冻结 `cal_40` 上标定验证端矩形双门控与合取实例否决（零重新生成、零新增比特）：**`hyb_dualgate_gs95`（`d_s32 ≤ 0.5501 ∧ d_c32 ≤ 0.4923`）**实现跨词 Imprint **`0/10`**、跨词 Reprompt+ **`0/108`**、**同词 Imprint `0/10`（全 30/30 检查点拦截，Fisher `p = 1.08×10⁻⁵` vs SemBind `10/10`）**、**同词 Reprompt+ `0/24`**，并将 `confirm_60` 兄弟误收压低 **8.3×**（`31.04% → 3.75%`）、9,900 跨词误匹配压低 **11×**（`1.33% → 0.12%`），且在同校准等权加和对照下良性全线领先（`9-GS +5.8pp`、`Regen-4 +5.0pp`、`COCO-1K Clean +1.5pp`）；平衡点 **`hyb_conj_veto_gs98`** 保留 `92.2%` confirm_60 / `88.3%` COCO-1K Clean / `51.2%` 9-GS / `57.5%` Regen-4，同时将同词 Imprint 压至 **`1/10`（`p = 1.19×10⁻⁴`）**、同词 Reprompt+ **`0/24`**，使同一套 64-bit `hyb` 图像支持验证端零成本“标准鲁棒 / 高安全实例”双模式即时切换。
-  - **20,000 次精确多用户 HMAC-QR 安全扩展（Stage 7B）**：100 张已生成图 × 200 位独立随机用户密钥的精确 HMAC-QR 跨用户验证 + 100,000 次 192b 认证试验表明，64-bit 密钥语义承诺充当独立第二认证因子——`hyb_additive_orig` 跨用户特征 FPR 仅 **`3/20,000 (0.015%)`**、`hyb_dualgate_gs95`/`hyb_conj_veto_gs95` 仅 **`1/20,000 (0.005%)`**（`sscd_64b` 为 `148/20,000 = 0.74%`），在 **$M = 1,000,000$ 独立用户平台**下的联合误报并集上界达 **`4.07×10⁻⁷ – 6.41×10⁻⁷`**，反而比原生 GS-256b（`5.63×10⁻⁶`）严格 **8.8×–13.8×**。
-- **Stage 6（标准 COCO-1K 质量评测与 `N=10` Imprint 统计显著性扩展，`total_mismatches = 0`）**：
-  - **MS-COCO-1K 无参考 FID/CLIP 与千图盲检（Stage 6A）**：1,000 条与历史 500 条零重叠的未见 MS-COCO `val2017` 提示词 vs 5,000 张真实 `test2017` 参考图——**`sscd_64b`** FID **`52.97 → 52.17 (Δ = -0.79)`**、CLIP `0.2614 → 0.2605`、千图 Clean 认证 **`1,000/1,000`**（BER `0.0000`）、盲联合 **`973/1,000 (97.3%)`**；**`hyb_sscd32_clip32`** FID **`53.02 → 52.98 (Δ = -0.04)`**、CLIP `0.2639 → 0.2634`、千图 Clean 认证 **`1,000/1,000`**、盲联合 **`972/1,000 (97.2%)`**（同 $z_T$ 轨迹扰动诊断：`hyb` LPIPS `0.089` / 配对 FID `14.83` vs `sscd_64b` `0.114` / `19.01`，独立种子基线 `48.67`）。
-  - **`N=10` Live 151 步 Imprint 全基线扩展（Stage 6B）**：跨提示词 6 方法（180 检查点）中，Commit-then-Steer **`sscd_64b` 与 `hyb` 均为 `0/10`**（全 30/30 检查点拦截，95% CP `[0.0%, 30.8%]`），step 150 精确双边 Fisher 检验显著优于 Native GS（`10/10`, **`p = 1.08×10⁻⁵`**）、SEAL `@4 (0.1% FPR)`（`6/10`, **`p = 0.0108`**；`@2` 为 `7/10`, `p = 0.0031`）与官方 PGID-F `≥167`（`5/10`, **`p = 0.0325`**；默认 `2/10`），与 SemBind GS-S（`0/10`）持平；**同提示词兄弟图实例级 Imprint（`N=10`，90 检查点）**中，SemBind GS-S **`10/10` 全线失守（全 30/30 检查点 `BA = 1.0000`）**，而 Commit-then-Steer **`sscd_64b` 压至 `3/10`（精确 Fisher `p = 0.0031`）**、**`hyb` 压至 `5/10`（`p = 0.0325`）**，确立实例级防伪的统计学显著优势。
-- **Stage 5（补齐顶会评审三大缺口，`total_mismatches = 0`）**：
-  - **同提示词实例级伪造（Stage 5B/5C）**：未改写 CVPR 2025 151 步 Imprint 攻击同提示词独立兄弟图（`000_same..003_same.png`）与同提示词 Reprompt+（`24` 候选）——**论文级 SemBind GS-S** 在 Imprint 上 **`4/4`（全 `12/12` 检查点 `BA=1.0000`）**、在 Reprompt+ 上 **`24/24 (100%)`** 全线失守；**Commit-then-Steer `hyb_sscd32_clip32`** 将 Imprint 压至 **`1/4`**（拦截 `9/12` 检查点）、Reprompt+ 压至 **`2/24 (8.3%)`**（`sscd_64b` 为 `2/4` 与 `9/24 = 37.5%`，Native GS 为 `4/4` 与 `24/24`），确立实例级安全优势。
-  - **SEAL 完整同协议对比（Stage 5A）**：40k 校准冻结工作点下，SEAL `@12` 默认点虽挡住攻击但 Matched-30 9-GS 跌至 **`45.6%`**、WAVES-8 `49.4%`、扩散重绘 `26.3%`；放宽至 `@4 (0.1% FPR)` / `@2 (1% FPR)` 后不仅鲁棒性仍落后，且 Imprint 立即失守 **`2/4 (50%)`**、Proxy Reprompt 失守 **`16/36 (44.4%)`–`26/36 (72.2%)`**、官方目标再生 `regeneration.py` 失守 **`10/18`–`15/18`**。Commit-then-Steer 全面优于 SEAL。
-  - **官方 ICML 2024 WAVES-8 (`strength=0.5`) & 扩散重绘擦除（Matched-20 五方法 1,200 次核验）**：Commit-then-Steer 192b 认证段对原生 GS 零损（WAVES-8 `112–113/160`、Regen-4 `80/80`）；盲联合 `sscd_64b` 达 WAVES-8 **`104/160 (65.0%)`**（非几何 6 项 `86.7%`）、Regen-4 **`65/80 (81.3%)`**，大幅超越 SEAL（`@12: 49.4% / 26.3%`），逼近 SemBind GS-S（`110/160`、`80/80`，`51.48s/图`）。
-  - **SDXL Base 1.0 (`1024×1024`) Live 151 步 Imprint（Stage 5D）**：原生 GS-SDXL **`4/4`（全 `12/12` 检查点 `auth_ba=1.0000`）**全破 vs Commit-then-Steer SDXL **`0/4`（全 `12/12` 检查点拦截，`mean d_blind=0.9207`）**。
-- **Stage 4A（SDXL Base 1.0 `1024×1024` 跨骨干）**：零超参调优、零阈值重调直接迁移至 24 条不重叠统一集原生 SDXL GS-256b（`4×128×128`），实现 Clean **`24/24 (100%)`**（BER `0.00%`）、`LPIPS` 均值 **`0.0705`**、`CLIP = 0.2819`（无引导 `0.2827`）、9 项标准 GS 失真 **`184/216 (85.2%)`**（7 项常规 **`93.5%`**）、200 张真实 COCO 自然图经验误报 **`0/200`**、Live 36 候选 SDXL Reprompt+ **`0/36`**（原生 GS-SDXL `36/36` 全破）。
-- **Stage 4B（100 图多维融合 `hyb_sscd32_clip32`）**：同 100 条统一集 Clean `96/100`、9 项失真 `613/900 (68.1%)`、`LPIPS` 降至 **`0.096`**（降 25%）、`CLIP = 0.2739`（无引导 `0.2724`）、离线 COCO-50 FID `227.18→230.64`（配对漂移由 `55.75` 降至 **`43.08`**）、2,000 张真实 COCO 自然图默认与特征项均 **`0/2,000`** 误报（1% auth 切点压制 `22/1,000 -> 0/1,000`）、Live 151 步 Imprint **`0/4`**（全 12 检查点 0 通过 vs 原生 `4/4`）、Live 108 候选 Reprompt+ SD2.1 **`1/54`** & SD1.5 **`1/54`**（原生 `108/108`）。
-- **Stage 4C & 4D（同协议基线正面对比：Native GS / 官方 PGID-F / 论文级 SemBind GS-S）**：
-  - 对比 **官方 PGID-F（`PGID_dc4ad96`，Matched-30）**：Commit-then-Steer `sscd_64b` 验证快 **5.1×**（`4.22s` vs `21.59s`）、9 项 GS 失真高 **+16.3 pp**（`219/270 = 81.1%` vs `175/270 = 64.8%`）、Live 151 步 Imprint **`0/4` vs `2/4`**、Live 108 候选 Reprompt+ **`2/108 (1.9%)` vs `104/108 (96.3%, 12/12 源代理全破)`**（PGID-F 200 自然图 `0/200`）。
-  - 对比 **论文级 SemBind GS-S（Matched-20）**：两者呈清晰 Pareto 权衡——Commit-then-Steer 具备 **Training-Free**、生成快 **3.0×**（`7.35s` vs `22.09s`）、验证快 **11.7×**（`4.22s` vs `49.51s`）、保实例低漂移（`LPIPS 0.093–0.127` vs `0.723`）、跨 SDXL/PRC 零调参迁移及**同提示词实例级防伪优势**（Stage 5B/5C）；SemBind GS-S 凭借训练 DINOv2-Giant 哈希与 100 步 VAE 优化在重度遮挡失真（9-GS `169/180 = 93.9%` vs `147/180 = 81.7%`）、重度扩散重绘（Regen-4 `80/80` vs `65/80`）及跨提示词 72 候选 Reprompt+（`0/72`，50 自然图 `0/50`，Imprint `0/4`）上占优。
-- **Stage 0–3 基石（SD 2.1 `512×512`）**：在证伪纯 RGB 均值/方差/通道比例（Imprint `24/30–29/30`、Reprompt+ `10/10`）后，100 条官方未见统一集原生 GS-256b 上实现 Clean 盲验 `99/100`（BER `0.00%`）、9 项 GS 失真 `694/900 (77.1%)`、COCO-50 FID `-4.54`，2,000 张真实 COCO 自然图经验误报 `0/2,000`，实时 151 步 Imprint `0/4`（原生 `4/4`）、Live Reprompt+ SD2.1 `0/54` / SD1.5 `2/54`（原生 `108/108`），并无缝兼容原生 512-bit PRC（Clean `15/16`、Live Reprompt `1/8` vs `8/8`）。
-
-此前图像身份验证的[等存储预算实验](reports/color_budget_20261119/report.md)比较了全局色度、亮度分区与明暗布局，[独立确认](reports/color_joint_20261119/report.md)中颜色与布局分别计分在强对比度下通过 118/120，误收同提示词其他种子 4/120。
-
-| 要了解的内容 | 入口 |
-|---|---|
-| 方法假设、已有先例与证伪条件 | [研究方案](docs/RESEARCH_PLAN.md) |
-| 防御基线的实现范围 | [SemBind、PGID、SEAL](docs/THREE_BASELINE_REPRODUCTION.md) · [实现差异](docs/BASELINE_IMPLEMENTATION_DIFFERENCES.md) |
-| 可采用的公开评测 | [论文、作者版本与适用条件](docs/UNIFIED_BENCHMARK_APPLICABILITY.md) |
-| 已有结果与逐样本证据 | [报告索引](reports/README.md) |
-| 当前任务、算力与运行状态 | [机器状态](project_state.json) · [项目规则](AGENTS.md) |
-
-已有证据中，Stage 4C/4D、Stage 5A–5D 与 Stage 6A/6B 已完成标准 MS-COCO-1K FID/CLIP 评测、Native GS、官方 PGID-F（Matched-30 & Imprint `N=10`）、SEAL（论文 salt，40k 校准工作点 + Matched-30 9-GS / WAVES-8 / Regen / Imprint `N=10` / Reprompt）及论文级 SemBind GS-S（Matched-20 & 同/跨提示词 Imprint `N=10`）同协议正面对比（官方组件与按论文补齐的绑定部分分别记录）。Commit-then-Steer 在同协议下全面优于 Native GS、官方 PGID-F 与 SEAL，并与 SemBind GS-S 呈速度/免训练/保实例/同提示词实例级防伪（`3/10` vs `10/10`, `p=0.0031`）vs 重度遮挡与强重绘鲁棒性的清晰 Pareto 权衡，项目不主张在所有维度单边优于 SemBind。[Stage 7 完整报告](reports/commit_steer_stage7_20261130/report.md) · [Stage 6 完整报告](reports/commit_steer_stage6_20261126/report.md) · [Stage 5 完整报告](reports/commit_steer_stage5_20261126/report.md) · [Stage 4 同协议对比](reports/commit_steer_stage4_20261125/report.md) · [SEAL 校准结果](reports/unified_seal_results_20261116/report.md) · [GS-S 历史链路验证](reports/phase1_trajectory_native_gs_20261113/report.md)
-
-实验代码在 `scripts/`，冻结协议在 `protocols/`。模型、密钥、原始图像及完整运行目录保存在 249 的 `/data0/liyanlei/watermark_research`。
+- `experiments/gateC_confirm_20261203/`: active Gate C pipeline and tests
+- `tools/repo_policy/`: executable policy, schema, and lints
+- `scripts/`, `protocols/`: scripts and frozen protocols
+- `project_state.json`: current status
+- `reports/README.md`: archived evidence index

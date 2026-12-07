@@ -1,83 +1,41 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "project_name": "watermark2",
-  "updated_at": "2026-11-30",
-  "status": "commit_steer_stage7_complete_all_audited_0_mismatch",
-  "active_experiments": 0,
-  "queued_experiments": 0,
+  "updated_at": "2026-12-07",
+  "status": "gateC_c0_c3_archived_c1_confirm100_locked",
+  "active_experiment": "experiments/gateC_confirm_20261203",
+  "execution_authorized": true,
   "active_runs": [],
   "queued_runs": [],
-  "completed_stage4_runs": [
-    "runs/commit_steer_stage4_20261125/sdxl_cross_backbone (Stage 4A: SDXL 1024x1024, 24 prompts, Clean 24/24, 9-GS 184/216, Live 36 Reprompt+ 0/36, Null200 0/200; 0 mismatch)",
-    "runs/commit_steer_stage4_20261125/multidim100_hyb (Stage 4B: 100-prompt hyb_sscd32_clip32, Clean 96/100, 9-GS 613/900, LPIPS 0.096, COCO-50 FID 227.18->230.64 / paired 43.08, Null2000 0/2000, Live Imprint 0/4, Live 108 Reprompt+ SD2.1 1/54 & SD1.5 1/54; 0 mismatch)",
-    "runs/commit_steer_stage4_20261125/head2head_pgid_native_gs (Stage 4C: Native GS 100-prompt + Official PGID-F matched-30, verify 21.59s vs 4.22s, 9-GS 175/270 vs 219/270, Null200 0/200, Live Imprint 2/4, Live 108 Reprompt+ 104/108; 0 mismatch)",
-    "runs/commit_steer_stage4_20261125/head2head_sembind (Stage 4D: Paper-faithful SemBind GS-S matched-20, gen 22.09s, verify 49.51s, Clean 20/20, 9-GS 169/180, Null50 0/50, Live Imprint 0/4, Live 72 Reprompt+ 0/72 at >181/256; 0 mismatch)",
-    "runs/commit_steer_stage4_20261125/audit_stage4.json (independent full audit total_mismatches=0)"
-  ],
-  "completed_stage5_runs": [
-    "runs/commit_steer_stage5_20261126/seal_head2head (Stage 5A: SEAL paper-salt 40k-calibrated @12/@4/@2, Matched-30 9-GS 123/185/220 of 270, Matched-20 WAVES-8 79/93/102 of 160 & Regen-4 21/29/37 of 80, Live Imprint 0/2/2 of 4, Live Proxy Reprompt 0/16/26 of 36, Official SEAL regeneration.py 0/10/15 of 18; 0 mismatch)",
-    "runs/commit_steer_stage5_20261126/removal_and_instance_cs (Stage 5B: Matched-20 WAVES-8 & Regen-4 Native GS 113/160 & 80/80, Commit-Steer sscd64 104/160 [auth 112] & 65/80 [auth 80], hyb 94/160 [auth 113] & 64/80 [auth 80]; Same-Prompt Instance Forgery Imprint sscd64 2/4 & hyb 1/4, Reprompt+ sscd64 9/24 & hyb 2/24 vs Native GS 4/4 & 24/24; 0 mismatch)",
-    "runs/commit_steer_stage5_20261126/sembind_instance_and_removal (Stage 5C: Paper-faithful SemBind GS-S Same-Prompt Instance Forgery Imprint 4/4 [12/12 ckpts BA=1.0000] & Reprompt+ 24/24 [100%, BA=0.9925-1.0000]; Matched-20 WAVES-8 110/160 & Regen-4 80/80 at 51.48s/img; 0 mismatch)",
-    "runs/commit_steer_stage5_20261126/sdxl_imprint (Stage 5D: SDXL Base 1.0 1024x1024 Live 151-step Imprint, Native GS-SDXL 4/4 [12/12 ckpts auth_ba=1.0000] vs Commit-Steer SDXL 0/4 [12/12 ckpts blocked, mean d_blind=0.9207]; 0 mismatch)",
-    "runs/commit_steer_stage5_20261126/audit_stage5.json (independent full audit total_mismatches=0)"
-  ],
-  "completed_stage6_runs": [
-    "runs/commit_steer_stage6_20261126/coco1k_fid (Stage 6A: 1,000 disjoint unseen MS-COCO val2017 prompts vs 5,000 real test2017 FID; sscd_64b FID 52.97->52.17 [delta -0.79], CLIP 0.2614->0.2605, Clean auth 1000/1000 BER 0.0000, blind joint 973/1000 [97.3%], same-zT LPIPS 0.114 / paired FID 19.01; hyb FID 53.02->52.98 [delta -0.04], CLIP 0.2639->0.2634, Clean auth 1000/1000 BER 0.0000, blind joint 972/1000 [97.2%], same-zT LPIPS 0.089 / paired FID 14.83 vs unguided seed sanity 48.67; 0 mismatch)",
-    "runs/commit_steer_stage6_20261126/imprint10 (Stage 6B: SD2.1 Live 151-step Imprint scaled N=4->10; Cross-Prompt 6 methods x 10 cases: Native GS 10/10, SEAL @4 6/10 [@2 7/10, @12 0/10], PGID-F 2/10 default [5/10 @167], SemBind GS-S 0/10, Commit-Steer sscd_64b 0/10 [Fisher vs Native p=1.08e-5, vs SEAL@4 p=0.0108, vs PGID@167 p=0.0325], Commit-Steer hyb 0/10; Same-Prompt Sibling 3 methods x 10 cases: SemBind GS-S 10/10 [all 30/30 ckpts BA=1.0000] vs Commit-Steer sscd_64b 3/10 [Fisher p=0.0031] & hyb 5/10 [Fisher p=0.0325]; 0 mismatch)",
-    "runs/commit_steer_stage6_20261126/audit_stage6.json (independent full audit total_mismatches=0)"
-  ],
-  "completed_stage7_runs": [
-    "runs/commit_steer_stage7_20261130/stage7_summary.json (Stage 7A: Zero-leakage cal_40 Dual-Gate & Conjunctive Instance-Veto on same 64b hyb payload; hyb_dualgate_gs95 [d_s32<=0.5501 & d_c32<=0.4923] achieves 0/10 cross-Imprint, 0/108 cross-Reprompt+, 0/10 [0/30 ckpts] same-Imprint [Fisher p=1.08e-5 vs SemBind 10/10], 0/24 same-Reprompt+, 3.75% confirm_60 SibFAR [8.3x drop], 0.12% 9900 cross-prompt FAR [11x drop], strictly beating equal-cal additive control by +5.8pp 9-GS / +5.0pp Regen-4 / +1.5pp COCO-1K Clean; balanced hyb_conj_veto_gs98 [d_add<=0.5531 & d_s32<=0.5687] keeps 92.2% confirm_60 / 88.3% COCO-1K Clean / 51.2% 9-GS / 57.5% Regen-4 with 1/10 same-Imprint [p=1.19e-4] & 0/24 same-Reprompt+; Stage 7B: 20,000 exact HMAC-QR multi-user trials + 100,000 auth trials show cross-user feature FPR 3/20,000 [0.015%] for hyb_additive_orig and 1/20,000 [0.005%] for hyb_dualgate_gs95/conj_veto_gs95, yielding M=1,000,000-user joint FPR union bounds 4.07e-7 to 6.41e-7 -- 8.8x to 13.8x tighter than Native GS-256b 5.63e-6; sscd_64b 148/20,000 -> 1.27e-5)",
-    "runs/commit_steer_stage7_20261130/audit_stage7.json (independent full audit mismatches=0 across 7 baseline reproductions + 6 rule recomputations + S7B)"
-  ],
-  "research_plan": "docs/RESEARCH_PLAN.md",
   "evidence_index": "reports/README.md",
-  "latest_progress_report": "reports/commit_steer_stage7_20261130/report.md",
-  "native_sembind_reproduction_complete": false,
-  "superiority_established": false,
-  "head2head_summary_note": "Commit-then-Steer strictly dominates Native GS, Official PGID-F, and SEAL across matched cohorts and operating points, now backed by standard MS-COCO-1K FID/CLIP (vs Real-5K: sscd_64b 52.97->52.17, hyb 53.02->52.98; 1,000-image Clean blind joint 97.3%/97.2%) and statistically significant N=10 Live 151-step Imprint tests (Cross-Prompt: Commit-Steer 0/10 vs Native GS 10/10 [p=1.08e-5], SEAL @4 6/10 [p=0.0108], PGID-F >=167 5/10 [p=0.0325] / default 2/10; vs PGID-F also 5.1x faster verify, +16.3pp 9-GS on matched-30, Reprompt+ 2/108 vs 104/108; vs SEAL dominates across all 3 40k-calibrated points @12/@4/@2 where SEAL suffers robustness collapse at @12 [9-GS 45.6%, Regen-4 26.3%] and forgery collapse at @4/@2 [Imprint 6-7/10, Proxy Reprompt 16-26/36, target regen 10-15/18]). Against Paper-faithful SemBind GS-S (matched-20 & N=10 Imprint; 4-carrier full matrix incl. GS++ and authors' private training/binding code remain outside released scope), Stage 4D+5B/5C+6B establish a statistically significant architectural Pareto boundary: Commit-then-Steer wins training-free, 3.0x faster gen, 11.7x faster verify, instance-preserving low-drift trajectory, zero-shot SDXL/PRC transfer (incl. SDXL Live Imprint 0/4 vs 4/4), AND same-prompt instance-level security (N=10 Same-Prompt Imprint sscd_64b 3/10 [p=0.0031], hyb 5/10 [p=0.0325] vs SemBind 10/10 [all 30/30 ckpts BA=1.0000]; Same-Prompt Reprompt+ hyb 2/24, sscd64 9/24 vs SemBind 24/24), whereas SemBind GS-S retains higher harsh-occlusion 9-GS survival (93.9% vs 81.7%), higher strong diffusion-regeneration joint survival (80/80 vs 65/80; Commit-Steer 192b auth is 80/80), and 0/72 cross-prompt Reprompt+ at >181/256.",
-  "server_workspace": {
-    "host": "172.18.185.249",
-    "root": "/data0/liyanlei/watermark_research",
-    "primary_python": "/data0/liyanlei/watermark_research/envs/semantic_forgery_py310/bin/python"
+  "latest_progress_report": "experiments/gateAB_blind_gspp_20261202/report.md",
+  "gate_c_artifacts": {
+    "aux_fit": "experiments/gateC_confirm_20261203/stageC1_frozen/tripwire_appD_aux_fit.json",
+    "cal50_thresholds": "experiments/gateC_confirm_20261203/stageC1_frozen/cal50_frozen_thresholds.json",
+    "imprint_cohort": "experiments/gateC_confirm_20261203/stageC1_frozen/expected_imprint_cohort.json",
+    "null2000_audit": "experiments/gateC_confirm_20261203/stageC3_results/null2000_rgb_audit.json",
+    "c0_parity": "experiments/gateC_confirm_20261203/stageC0_results/parity_bf16_vs_fp32.json"
   },
-  "compute_policy": {
-    "experiment_host": "249",
-    "server_only": true,
-    "local_cpu_experiments_allowed": false,
-    "local_gpu_experiments_allowed": false,
-    "local_model_downloads_allowed": false,
-    "local_code_and_document_work_allowed": true,
-    "allowed_gpu_indices": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      7
-    ],
-    "max_concurrent_gpus": 3,
-    "python_package_index": "https://pypi.tuna.tsinghua.edu.cn/simple/",
-    "automatic_aliyun_fallback": false,
-    "excluded_gpu_indices": [
-      6
-    ]
+  "baseline_status": {
+    "native_sembind_full_matrix_complete": false,
+    "superiority_over_default_tripwire_established": false
   },
-  "allowed_gpu_indices": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    7
-  ],
-  "excluded_gpu_indices": [
-    6
-  ],
-  "max_concurrent_gpus": 3,
-  "evaluation_policy": "Unchanged published top-venue author attacks only; full budgets; no adaptive or improved attacks; independent null calibration and evaluation; report achieved FPR and absolute TPR.",
-  "execution_authorized": true,
-  "previous_state": "https://github.com/lylei5/watermark2/blob/bb7a3ff7a70268d65807b1c5d6bf8356b13c216c/project_state.json"
+  "compute_hosts": {
+    "196": {
+      "workspace_root": "/data/liyanlei/watermark2_exp",
+      "allowed_gpu_indices": [2, 3],
+      "excluded_gpu_indices": [0, 1],
+      "max_concurrent_gpus": 2
+    },
+    "249": {
+      "workspace_root": "/data0/liyanlei/watermark_research",
+      "primary_python": "/data0/liyanlei/watermark_research/envs/semantic_forgery_py310/bin/python",
+      "allowed_gpu_indices": [5, 7],
+      "excluded_gpu_indices": [6],
+      "max_concurrent_gpus": 2
+    }
+  },
+  "pypi_index": "https://pypi.tuna.tsinghua.edu.cn/simple/",
+  "automatic_aliyun_fallback": false,
+  "local_compute_allowed": false
 }

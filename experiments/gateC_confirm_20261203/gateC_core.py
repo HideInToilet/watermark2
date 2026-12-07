@@ -1,6 +1,6 @@
 """
 Gate C Unified Core Library:
-  - Strict physical GPU binding by NVIDIA UUID (Server 196 GPU 0 ONLY)
+  - Strict physical GPU binding by NVIDIA UUID (Server 196 GPUs 2 & 3; Server 249 GPUs 5 & 7)
   - Bit-exact fast uint64 GF(2) solver inside BlindGSPP (with frozen mergesort tie-breaking
     and full-word PRC recovery tracking)
   - Geometry-Aware Measure-Preserving Magnitude Channels (AdjSwap, FarSwap, DCT-Shell,
