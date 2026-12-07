@@ -1709,7 +1709,7 @@ def _run_confirm_imprint(arms, bs, blocks, strata, force_nested):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gpu-slot", type=int, required=True, choices=[0, 1, 2, 3, 5, 7])
+    ap.add_argument("--gpu-slot", type=int, required=True, choices=[2, 3, 5, 7])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p1 = sub.add_parser("fit_tripwire_aux")
     p1.add_argument("--n-fit", type=int, default=500)

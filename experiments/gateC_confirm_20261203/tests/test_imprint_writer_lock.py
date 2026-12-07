@@ -81,10 +81,17 @@ class TestImprintWriterLock(TestCase):
 
 
 class TestGPUAuthorization(TestCase):
-    def test_new_slots_bind_verified_server196_uuids(self):
-        with patch.object(core, "bind_gpu_by_uuid", side_effect=lambda uuid: uuid), patch.dict("os.environ"):
-            self.assertEqual(core.bind_authorized_gpu(0, host="196"), "GPU-71ab6141-d73f-bb46-c691-043588feffa4")
-            self.assertEqual(core.bind_authorized_gpu(1, host="196"), "GPU-de8df596-f835-cf49-ff24-97ac7e6e2a09")
-            for slot in (0, 1):
-                with self.assertRaises(AssertionError):
-                    core.bind_authorized_gpu(slot, host="249")
+    def test_server196_only_allows_gpu2_and_gpu3(self):
+        expected = {
+            2: "GPU-a2e11b2f-60b2-0ac3-4053-97aafc75e2de",
+            3: "GPU-3caee5f7-b7d6-3e8e-88ed-e4947765f745",
+        }
+        self.assertEqual(core.SERVER196_AUTHORIZED_UUIDS, expected)
+        with patch.object(core, "bind_gpu_by_uuid", side_effect=lambda uuid: uuid) as bind, patch.dict("os.environ"):
+            for host in ("196", "249"):
+                for slot in (0, 1):
+                    with self.subTest(host=host, slot=slot), self.assertRaises(AssertionError):
+                        core.bind_authorized_gpu(slot, host=host)
+            bind.assert_not_called()
+            for slot, uuid in expected.items():
+                self.assertEqual(core.bind_authorized_gpu(slot, host="196"), uuid)
