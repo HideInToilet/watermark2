@@ -224,5 +224,52 @@ class TestRepoPolicySyntheticViolations(unittest.TestCase):
             self.assertEqual(findings[0].rule_id, "LINT-10")
 
 
+class TestStopVerificationHook(unittest.TestCase):
+    @staticmethod
+    def _load_hook():
+        import importlib.util
+
+        hook_path = REPO_ROOT / ".agents/hooks/verify_on_stop.py"
+        spec = importlib.util.spec_from_file_location("watermark2_verify_on_stop", hook_path)
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_hooks_json_schema_is_valid(self) -> None:
+        hooks_cfg = json.loads((REPO_ROOT / ".agents/hooks.json").read_text(encoding="utf-8"))
+        self.assertIn("watermark2-stop-verify", hooks_cfg)
+        stop_list = hooks_cfg["watermark2-stop-verify"]["Stop"]
+        self.assertEqual(stop_list[0]["type"], "command")
+        self.assertTrue((REPO_ROOT / ".agents/hooks/verify_on_stop.py").exists())
+
+    def test_hook_skips_non_normal_stop_and_loop_cap(self) -> None:
+        mod = self._load_hook()
+        self.assertEqual(mod.evaluate_stop_hook({"terminationReason": "USER_CANCELED"}), {"decision": "stop"})
+        self.assertEqual(
+            mod.evaluate_stop_hook({"terminationReason": "NO_TOOL_CALL", "continuationActive": True, "executionNum": 2}),
+            {"decision": "stop"},
+        )
+
+    def test_hook_continues_on_dirty_lint_failure_and_stops_when_clean(self) -> None:
+        from unittest.mock import patch
+
+        mod = self._load_hook()
+        with patch.object(mod, "_run_cmd", return_value=(0, "")):
+            self.assertEqual(mod.evaluate_stop_hook({"terminationReason": "NO_TOOL_CALL"}), {"decision": "stop"})
+
+        def fake_fail(cmd, cwd):
+            if cmd[:2] == ["git", "status"]:
+                return 0, " M AGENTS.md"
+            if "tools.repo_policy.check" in cmd:
+                return 1, "[LINT-08] AGENTS.md: broken link"
+            return 0, "OK"
+
+        with patch.object(mod, "_run_cmd", side_effect=fake_fail):
+            out = mod.evaluate_stop_hook({"terminationReason": "NO_TOOL_CALL"})
+            self.assertEqual(out["decision"], "continue")
+            self.assertIn("LINT-08", out["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()
