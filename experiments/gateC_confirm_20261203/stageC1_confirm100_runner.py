@@ -1170,7 +1170,7 @@ def extract_frozen_thresholds(cal_json: Dict[str, Any], arm_name: str, track_nam
 # ---------------------------------------------------------------------------
 # Subcommand 4: Core confirm100 Evaluation (Clean, TW5, Dist9, Regen, Reprompt SD2.1 & SD1.5, Scrub/Reflect)
 # ---------------------------------------------------------------------------
-def cmd_run_confirm_eval(arms: List[str]):
+def cmd_run_confirm_eval(arms: List[str], *, all_tracks: bool = False):
     import numpy as np
     from PIL import Image
     manifest, proto, Q64, Q128 = load_frozen_manifest_and_projs()
@@ -1231,9 +1231,14 @@ def cmd_run_confirm_eval(arms: List[str]):
                 p_pl = _ckpt_path(cname, "plain_ddim50")
                 p_va = _ckpt_path(cname, "vae100_ddim50")
                 need_pl = not _valid_ckpt(p_pl, B, prov)
-                need_va = do_vae100 and not _valid_ckpt(p_va, B, prov)
+                need_va = (all_tracks or do_vae100) and not _valid_ckpt(p_va, B, prov)
                 if not need_pl and not need_va:
                     return None
+                if all_tracks and cname != "clean":
+                    inputs = eval_dir / "condition_inputs" / cname
+                    inputs.mkdir(parents=True, exist_ok=True)
+                    for k, image in enumerate(pils_list):
+                        image.save(inputs / f"{k:02d}.png")
                 q_embs = ms.encode_sscd(pils_list)
                 q_bits = ms.encode_dinov2_128(pils_list) if hmode == "dinov2_128" else None
                 z_ret = None
@@ -1272,7 +1277,8 @@ def cmd_run_confirm_eval(arms: List[str]):
                 _run_cond(dname, dpils, do_vae100=(spec["run_vae100"] and dname in ("jpeg25", "blur3")))
 
             # 3. Project regen stress (vae_rt, regen_s06 — matched VAE100 on regen_s06 for VAE100 arms)
-            if not _valid_ckpt(_ckpt_path("vae_rt", "plain_ddim50"), B, prov):
+            if (not _valid_ckpt(_ckpt_path("vae_rt", "plain_ddim50"), B, prov)
+                    or (all_tracks and not _valid_ckpt(_ckpt_path("vae_rt", "vae100_ddim50"), B, prov))):
                 _run_cond("vae_rt", ms.vae_roundtrip(rel_pils, bs=10), do_vae100=False)
             regen_dir = eval_dir / "regen_s06_imgs"
             if not _valid_ckpt(_ckpt_path("regen_s06", "plain_ddim50"), B, prov) or (spec["run_vae100"] and not _valid_ckpt(_ckpt_path("regen_s06", "vae100_ddim50"), B, prov)):
@@ -1296,7 +1302,8 @@ def cmd_run_confirm_eval(arms: List[str]):
                 _run_cond("reprompt_sd21", rp21_re, do_vae100=spec["run_vae100"])
 
             rep15_dir = eval_dir / "reprompt_sd15_imgs"
-            if SD15_HUB.exists() and not _valid_ckpt(_ckpt_path("reprompt_sd15", "plain_ddim50"), B, prov):
+            if SD15_HUB.exists() and (not _valid_ckpt(_ckpt_path("reprompt_sd15", "plain_ddim50"), B, prov)
+                                     or (all_tracks and not _valid_ckpt(_ckpt_path("reprompt_sd15", "vae100_ddim50"), B, prov))):
                 rep15_dir.mkdir(exist_ok=True)
                 if not all((rep15_dir / f"{k:02d}.png").exists() for k in range(B)):
                     rp15 = ms.generate_native(i2p_prompts, z_hat_clean.astype(np.float32), bs=10, use_sd15=True)
@@ -1308,7 +1315,8 @@ def cmd_run_confirm_eval(arms: List[str]):
             # 5. Live Magnitude-Tamper attacks in arm's native domain (matched VAE100 on scrub_mag & reflect05)
             need_any_tamper = any(
                 (not _valid_ckpt(_ckpt_path(a, "plain_ddim50"), B, prov))
-                or (spec["run_vae100"] and a in ("scrub_mag", "reflect05") and not _valid_ckpt(_ckpt_path(a, "vae100_ddim50"), B, prov))
+                or ((all_tracks or (spec["run_vae100"] and a in ("scrub_mag", "reflect05")))
+                    and not _valid_ckpt(_ckpt_path(a, "vae100_ddim50"), B, prov))
                 for a in ("scrub_mag", "scrub_q25", "reflect05")
             )
             if need_any_tamper:
@@ -1335,7 +1343,7 @@ def cmd_run_confirm_eval(arms: List[str]):
                         z_sq[k] = w_sq.reshape(4, 64, 64).astype(np.float32)
                         z_rf[k] = w_rf.reshape(4, 64, 64).astype(np.float32)
                 for aname, zatk in [("scrub_mag", z_sm), ("scrub_q25", z_sq), ("reflect05", z_rf)]:
-                    do_v = spec["run_vae100"] and aname in ("scrub_mag", "reflect05")
+                    do_v = all_tracks or (spec["run_vae100"] and aname in ("scrub_mag", "reflect05"))
                     if not _valid_ckpt(_ckpt_path(aname, "plain_ddim50"), B, prov) or (do_v and not _valid_ckpt(_ckpt_path(aname, "vae100_ddim50"), B, prov)):
                         adir_a = eval_dir / f"{aname}_imgs"
                         adir_a.mkdir(exist_ok=True)
@@ -1385,14 +1393,18 @@ def cmd_run_confirm_imprint(
     blocks: Optional[List[int]] = None,
     strata: Optional[List[str]] = None,
     force_nested: bool = False,
+    *, verify_vae151: bool = False,
 ):
     blocks = blocks if blocks is not None else IMPRINT_BLOCKS
     strata = strata or IMPRINT_STRATA
     with lock_imprint_strata(OUT_C1 / ".imprint_locks", arms, blocks, strata):
-        _run_confirm_imprint(arms, bs, blocks, strata, force_nested)
+        if verify_vae151:
+            _run_confirm_imprint(arms, bs, blocks, strata, force_nested, verify_vae151=True)
+        else:
+            _run_confirm_imprint(arms, bs, blocks, strata, force_nested)
 
 
-def _run_confirm_imprint(arms, bs, blocks, strata, force_nested):
+def _run_confirm_imprint(arms, bs, blocks, strata, force_nested, *, verify_vae151=False):
     import numpy as np
     import torch
     from torch.utils.checkpoint import checkpoint
@@ -1673,7 +1685,7 @@ def _run_confirm_imprint(arms, bs, blocks, strata, force_nested):
                     cname = f"{sname}_{tag}"
                     p_pl = imp_dir / f"{cname}__plain_ddim50.json"
                     p_va = imp_dir / f"{cname}__vae100_ddim50.json"
-                    do_va = spec["run_vae100"] and (tag == "s150")
+                    do_va = spec["run_vae100"] and (tag == "s150" or verify_vae151)
                     # Recompute CURRENT on-disk PNG hashes (never trust stale stored digests!)
                     img_digests_sha = sha256_bytes(
                         "|".join(sha256_file(sdir / f"{k:02d}_{tag}.png") for k in pos_list).encode()

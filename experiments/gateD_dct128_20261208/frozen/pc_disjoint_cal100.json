@@ -1,0 +1,37 @@
+{
+  "n_disjoint_clean": 100,
+  "manifest_sha256": "10778ba656f22eac4921be21348fbe561c59e60818dd8bee83df0b957981ec98",
+  "purifier_metadata": {
+    "pipeline_class": "StableDiffusionImg2ImgPipeline",
+    "scheduler_class": "DPMSolverMultistepScheduler",
+    "solver_order": 1,
+    "prediction_type": "epsilon",
+    "num_inference_steps_total": 200,
+    "strength": 0.05,
+    "n_denoising_steps": 10,
+    "timesteps": [
+      50,
+      45,
+      40,
+      35,
+      30,
+      25,
+      20,
+      15,
+      10,
+      5
+    ],
+    "init_timestep": 50,
+    "alpha_cumprod_init": 0.9515766501426697,
+    "signal_scale_init": 0.9754879036372874,
+    "noise_std_init": 0.22005306145866346,
+    "guidance_scale": 1.0,
+    "prompt": "",
+    "vae_encode_mode": "posterior_sample_seeded_via_img2img_prepare_latents",
+    "note": "Diffusers StableDiffusionImg2ImgPipeline using DPMSolverMultistepScheduler(solver_order=1), retaining 10 scheduler entries for strength=0.05 of 200 steps. Logged explicitly for transparency versus Tripwire Appendix E DDIM purification."
+  },
+  "sscd_cos_drift_q99": 0.07719508603998085,
+  "sscd_q64_ham_q99": 11.02000000000001,
+  "sscd_q128_ham_q99": 21.02000000000001,
+  "dinov2_128_ham_q99": 9.120000000000061
+}

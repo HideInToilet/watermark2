@@ -1,0 +1,25 @@
+{
+  "calibration_execution_sha256": {
+    "calibration.py": "c13affc4e46e3e89cf761de0873c5ffaa41891392ebff9ad808f54eefa531928",
+    "smoke.py": "900a21f8da005b3e70e57a2ce336032acec3ef2c239825d27ba9bb8c64d4f698"
+  },
+  "files": {
+    "calibration.py": "c13affc4e46e3e89cf761de0873c5ffaa41891392ebff9ad808f54eefa531928",
+    "confirm.py": "6cd34c0d0f29c68609c344f810b4aa26d39fcdaf0ec49a012658cd6c4dbdfd53",
+    "confirm_key_digests.json": "f8853809f1b8a63e607b7adfa68e9f9c6ec72ac84ccc043497bdd760f5706f35",
+    "frozen/cal64_frozen_thresholds.json": "58aa4fdce6416d7352633d1e93c968a6d8d2d914313c2971e51ebcece71e6eba",
+    "frozen/pc_disjoint_cal100.json": "0d8ce70903a43859d45ade0dfe71e51047fe915ce49a5a63c8898a5772477919",
+    "frozen/tripwire_appD_aux_fit.json": "07dbfb46cded09a798acda7707952897426dd828698edb174714d56a952df727",
+    "frozen_manifest.json": "10778ba656f22eac4921be21348fbe561c59e60818dd8bee83df0b957981ec98",
+    "gatec_compat/gateC_core.py": "f11341a1c758f9acb07a7933518a7ba13a16c08224d529484dd4e08aa56fd7af",
+    "gatec_compat/stageC1_confirm100_runner.py": "b820da255d4ebccd0e25f1276948f4b8b88a8d0b75015fce1d5239485d87d5f2",
+    "gatec_compat/stageC2_pgd_pc.py": "039961f7a0224fcdcafda1dd871bc33291fbd91c67ea79174a83d303031cf32a",
+    "gatec_compat/summarize_gateC.py": "d0cef76821c536b0de325bcf2db4ecbd0973bf8f025a40123512fb67d0abe548",
+    "launch.py": "6ec2b6a48b1aad91980d10dfbb614702a5372a2936a6c8104f1dbf78f58cab79",
+    "manifest.py": "1b8a691f1ca0f557820ba94f4902c74fdaa0283c22e50ae7acbef5bd7357b406",
+    "preregistration.json": "48d66f7010bcbbfba369aa50969a3c652ebc6b4c3a53dc13bb72e70d69b92368",
+    "protocol.py": "dc5a213e3dd8fc0d40be33c8551259d72c698d881d8ccadf766705501e3e454e",
+    "reconcile.py": "7a700098fe6867ebe7d1c33759234a1b90718e40e924376d9af2e875f8f497b9",
+    "smoke.py": "07b800a55d279a1f8b77d8be772ec29f903684a9a8755cf7c2f4174beeb814d5"
+  }
+}

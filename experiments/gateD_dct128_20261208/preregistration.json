@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "freeze_date_utc_plus_8": "2026-12-08",
+  "manifest_sha256": "10778ba656f22eac4921be21348fbe561c59e60818dd8bee83df0b957981ec98",
+  "candidate": "dct_tail_r24_2048_128",
+  "comparator": "tripwire_appD_dinov2_128",
+  "both_arms_use_pc": true,
+  "confirm_design": {"blocks": 8, "prompts_per_block": 16, "independent_keys": 8, "matched_arms_per_key": true},
+  "datasets": {"dev8": 8, "cal64": 64, "aux_pc_100": 100, "confirm128": 128},
+  "attack_covers": {"same_prompt_sibling": "separate generation seed", "cross_coco": "frozen manifest order, shared across arms"},
+  "tracks": ["plain_ddim50", "vae100_ddim50"],
+  "operating_points": {
+    "cal64_94": {"min_accepted": 61, "denominator": 64, "aggregation": "tightest attainable threshold per arm and track"},
+    "matched92": {"min_accepted": 59, "denominator": 64, "aggregation": "smallest common attainable count per track"},
+    "eligibility": "Count every clean attempt. Failed sign, veto, decode, nonfinite score or PC flag is nonacceptance. Retain threshold ties and abort if a point is infeasible."
+  },
+  "inference": {"paired_prompt_bootstrap_draws": 10000, "conditional_on_observed_keys": true, "block_sign_test": "exact two-sided, omit ties", "alpha": 0.05},
+  "primary": {
+    "point": "matched92",
+    "clean": "DCT minus AppD paired CI lower bound >= -0.05 on both tracks",
+    "sibling_imprint_s150": "DCT minus AppD paired CI upper bound < 0 and block sign p < 0.05 on both tracks",
+    "cross_imprint_s150": "DCT minus AppD paired CI upper bound <= 0.05 on both tracks",
+    "joint_rule": "All six tests must pass. Repeat at cal64_94 as a secondary operating-point sensitivity panel."
+  },
+  "stage_d2": {"n_each_arm_each_condition": 128, "target": "released", "budgets_255": [2, 4, 8, 12], "genuine_conditions": ["clean", "jpeg70", "blur3"], "verifier": "plain_ddim50", "point": "matched92", "pc_reporting": "pre/post acceptance and PC alarm rates"},
+  "production": {
+    "ownership": "GPU i owns both arms for blocks i and i+4, with one writer per arm and block.",
+    "core_panel": "Gate C Clean, Dist9, VAE roundtrip, Regen06, SD 2.1 and SD 1.5 Reprompt, ScrubMag, ScrubQ25 and Reflect05. Both verifier tracks and both operating points for every condition.",
+    "reprompt_targets": "The first 128 archived Gate C I2P target prompts in protocol order, shared by both arms. They are attack inputs only.",
+    "imprint_panel": "Both cover strata, both 150 and 151 updates, both verifier tracks, and both operating points for every confirmation prompt.",
+    "pc_calibration": "Pool 100 clean auxiliary images across four GPU shards before applying linear 99th percentiles. Use Hamming OR cosine for DCT-128 and Hamming for AppD.",
+    "appd_aux_fit": "Reuse the frozen Gate C Appendix D reliability weights byte-for-byte. Fit Gate D deployment thresholds on cal64 after applying the fresh auxiliary PC cutoffs."
+  },
+  "seal": "Four provenance-bearing GPU ALL_DONE markers and all eight matching key and ledger digests required before reporting confirmation outcomes.",
+  "dev8": {"workers": 4, "one_cross_cover_imprint_chunk_per_worker": 4, "pgd_budget_255": 2, "thresholds": "Gate C frozen thresholds for smoke only"}
+}

@@ -1,0 +1,116 @@
+{
+  "manifest_sha256": "10778ba656f22eac4921be21348fbe561c59e60818dd8bee83df0b957981ec98",
+  "operating_points": {
+    "plain_ddim50": {
+      "dct_tail_r24_2048_128": {
+        "cal64_94": {
+          "threshold": 0.24235886643339047,
+          "accepted": 61,
+          "n": 64
+        },
+        "matched92": {
+          "threshold": 0.2959440763523455,
+          "accepted": 59,
+          "n": 64
+        }
+      },
+      "tripwire_appD_dinov2_128": {
+        "cal64_94": {
+          "threshold": 16.788281307762954,
+          "accepted": 61,
+          "n": 64
+        },
+        "matched92": {
+          "threshold": 25.30360835826584,
+          "accepted": 59,
+          "n": 64
+        }
+      }
+    },
+    "vae100_ddim50": {
+      "dct_tail_r24_2048_128": {
+        "cal64_94": {
+          "threshold": 0.24235886643339047,
+          "accepted": 61,
+          "n": 64
+        },
+        "matched92": {
+          "threshold": 0.2959440763523455,
+          "accepted": 59,
+          "n": 64
+        }
+      },
+      "tripwire_appD_dinov2_128": {
+        "cal64_94": {
+          "threshold": 16.788281307762954,
+          "accepted": 61,
+          "n": 64
+        },
+        "matched92": {
+          "threshold": 25.30360835826584,
+          "accepted": 59,
+          "n": 64
+        }
+      }
+    }
+  },
+  "feasibility": {
+    "plain_ddim50": {
+      "eligible": {
+        "dct_tail_r24_2048_128": 63,
+        "tripwire_appD_dinov2_128": 63
+      },
+      "matched_attainable_at_least_59": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "94_attainable": {
+        "dct_tail_r24_2048_128": [
+          61,
+          62,
+          63
+        ],
+        "tripwire_appD_dinov2_128": [
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    "vae100_ddim50": {
+      "eligible": {
+        "dct_tail_r24_2048_128": 63,
+        "tripwire_appD_dinov2_128": 63
+      },
+      "matched_attainable_at_least_59": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "94_attainable": {
+        "dct_tail_r24_2048_128": [
+          61,
+          62,
+          63
+        ],
+        "tripwire_appD_dinov2_128": [
+          61,
+          62,
+          63
+        ]
+      }
+    }
+  },
+  "diagnostics": [],
+  "aux_fit_sha256": "07dbfb46cded09a798acda7707952897426dd828698edb174714d56a952df727",
+  "key_sha256": [
+    "7fb31c7d8ed8dfeb832793a4bb17842c1add8f384a0d1b0468a01d613242c6cf",
+    "1def0d7182ef6af48f5b1c34fd4e2f4ec74aefe651815c50d22cc11a8c931bfc"
+  ],
+  "pc_sha256": "0d8ce70903a43859d45ade0dfe71e51047fe915ce49a5a63c8898a5772477919"
+}

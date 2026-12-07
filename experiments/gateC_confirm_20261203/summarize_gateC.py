@@ -376,7 +376,7 @@ def paired_diff_bootstrap_ci(
     idx = rng.integers(0, len(a), size=(n_boot, len(a)))
     boots = diff[idx].mean(axis=1)
     by_block = {}
-    for bid in range(5):
+    for bid in np.unique(blks):
         m = blks == bid
         if np.any(m):
             by_block[str(bid)] = {

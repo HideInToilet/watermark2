@@ -44,11 +44,13 @@ COMPUTE_POLICY = ComputePolicy(
             workspace_root="/data/liyanlei/watermark2_exp",
             hf_home="/data/liyanlei/huggingface",
             authorized_gpu_uuids={
+                0: "GPU-71ab6141-d73f-bb46-c691-043588feffa4",
+                1: "GPU-de8df596-f835-cf49-ff24-97ac7e6e2a09",
                 2: "GPU-a2e11b2f-60b2-0ac3-4053-97aafc75e2de",
                 3: "GPU-3caee5f7-b7d6-3e8e-88ed-e4947765f745",
             },
-            excluded_gpu_indices=(0, 1),
-            max_concurrent_gpus=2,
+            excluded_gpu_indices=(),
+            max_concurrent_gpus=4,
         ),
         "249": HostComputePolicy(
             host="249",
@@ -366,6 +368,8 @@ def validate_project_state(data: dict[str, Any], repo_root: Path) -> list[str]:
                 errors.append(
                     f"compute_hosts.{host_name}.excluded_gpu_indices={excluded!r} != {list(expected.excluded_gpu_indices)!r}"
                 )
+            if entry.get("max_concurrent_gpus") != expected.max_concurrent_gpus:
+                errors.append(f"compute_hosts.{host_name}.max_concurrent_gpus must be {expected.max_concurrent_gpus}")
             if set(allowed or []) & set(excluded or []):
                 errors.append(f"compute_hosts.{host_name} allowed & excluded GPUs intersect")
             if host_name == "249" and 6 not in (excluded or []):

@@ -1,0 +1,4123 @@
+{
+  "cohorts": {
+    "aux_pc_100": [
+      {
+        "caption_id": 88270,
+        "dataset": "COCO",
+        "dhash64": "566dadb5d6cbb036",
+        "file_name": "000000055002.jpg",
+        "prompt": "A metallic toilet sitting in a small bathroom.",
+        "sha256": "df75b3c0b09e519fa531f8bb57d27bb6eb86f0e2a951c47c8defe593746fef77",
+        "uid": 55002
+      },
+      {
+        "caption_id": 373016,
+        "dataset": "COCO",
+        "dhash64": "4e6d2d44ccd8b0b1",
+        "file_name": "000000446651.jpg",
+        "prompt": "Young girl with helmet on hold on tight to her father driving the motorcycle.",
+        "sha256": "68c8ba3c72603ed69835bf0f7be7f943daeadb12778a5fb0ab3606a3b0b79124",
+        "uid": 446651
+      },
+      {
+        "caption_id": 668413,
+        "dataset": "COCO",
+        "dhash64": "0eefedaf0f5d39f2",
+        "file_name": "000000322724.jpg",
+        "prompt": "a man that is skiing down a snowy field",
+        "sha256": "f6ab07518e0ea90fab0a6d2ecc19bea04bdbd3e35eb2217a88af30c3d1a8a5f9",
+        "uid": 322724
+      },
+      {
+        "caption_id": 413731,
+        "dataset": "COCO",
+        "dhash64": "61b5b094c4acc8e4",
+        "file_name": "000000267903.jpg",
+        "prompt": "A very old toilet and sink in an old room.",
+        "sha256": "2f4459f968105af1a662b78f8d2efc09afe023204556da38be748ac49acf0526",
+        "uid": 267903
+      },
+      {
+        "caption_id": 24739,
+        "dataset": "COCO",
+        "dhash64": "3b8fcc4f4e0e9660",
+        "file_name": "000000376112.jpg",
+        "prompt": "A mob of skier skiing down a snow covered mountain side.",
+        "sha256": "af848aaa3894e9a80dc6add9b135b9aed3d3f6ce3e0707494d4cc3c969572211",
+        "uid": 376112
+      },
+      {
+        "caption_id": 520215,
+        "dataset": "COCO",
+        "dhash64": "4b858bc35b5feefc",
+        "file_name": "000000518213.jpg",
+        "prompt": "a large bull with horns standing in a grassy field",
+        "sha256": "d81a1c3fe417a733809f1e966dce989a1906c04a8bbd9188757d60a909402974",
+        "uid": 518213
+      },
+      {
+        "caption_id": 68122,
+        "dataset": "COCO",
+        "dhash64": "8ce06464e094e080",
+        "file_name": "000000057149.jpg",
+        "prompt": "A school bus and a silver car waiting at a railroad crossing for a train to go past.",
+        "sha256": "4e57fdaa7e50f2f384087931a026ad14252f976289b636213d24b2f61f64f544",
+        "uid": 57149
+      },
+      {
+        "caption_id": 646086,
+        "dataset": "COCO",
+        "dhash64": "9cde22aec269404e",
+        "file_name": "000000560474.jpg",
+        "prompt": "a wax head is looking out of a car window",
+        "sha256": "6c04067b47b2bb2cd73f043f845d08d923e42ad8c08c6917ed5602f880b6d1d2",
+        "uid": 560474
+      },
+      {
+        "caption_id": 856,
+        "dataset": "COCO",
+        "dhash64": "73c5868eecccc64a",
+        "file_name": "000000182417.jpg",
+        "prompt": "A beautiful dessert waiting to be shared by two people",
+        "sha256": "688c4a3bf75a7dd19a9401d7f105f9675d50b2b1bc01a1355320878500e4d1fd",
+        "uid": 182417
+      },
+      {
+        "caption_id": 398055,
+        "dataset": "COCO",
+        "dhash64": "d8dc9c32c81c98c0",
+        "file_name": "000000504635.jpg",
+        "prompt": "Three zebras are standing in the grass by the trees.",
+        "sha256": "69b2a7836504256ae05af5338ecb49b5149308369817f988a2b21bfb66e650a6",
+        "uid": 504635
+      },
+      {
+        "caption_id": 784800,
+        "dataset": "COCO",
+        "dhash64": "686c2cc395ad9872",
+        "file_name": "000000578500.jpg",
+        "prompt": "a living room that has some couches and tables in it",
+        "sha256": "7b0c55d345757ae8431fde2b2900ba6d49f27bbf50e19033564555ce5588fd75",
+        "uid": 578500
+      },
+      {
+        "caption_id": 182645,
+        "dataset": "COCO",
+        "dhash64": "dc9e9ccc9c7c68c8",
+        "file_name": "000000443498.jpg",
+        "prompt": "A large city bus driving down a street.",
+        "sha256": "11b784ab178c8d7daa33e74c9713f1c7fc9ce8896ae9e224ee8716bb2063e47a",
+        "uid": 443498
+      },
+      {
+        "caption_id": 65871,
+        "dataset": "COCO",
+        "dhash64": "dc981c1b2b4b43e0",
+        "file_name": "000000450488.jpg",
+        "prompt": "Small bedroom with a bed and dresser with a small monitor on top of it.",
+        "sha256": "614c9d0e6ef853584b20402da353bc46a949d16c224bd2e3b7758fa4a3a068b2",
+        "uid": 450488
+      },
+      {
+        "caption_id": 27141,
+        "dataset": "COCO",
+        "dhash64": "98b8b8e1d9cd0bb1",
+        "file_name": "000000434459.jpg",
+        "prompt": "A man and a woman cutting up a big sheet cake.",
+        "sha256": "61e1baab4b3eb13f133a5702bd9c2711cc127e2e81406a68738ad6f18d457b00",
+        "uid": 434459
+      },
+      {
+        "caption_id": 373771,
+        "dataset": "COCO",
+        "dhash64": "c56561090d2d250c",
+        "file_name": "000000009483.jpg",
+        "prompt": "A man in a suit standing next to a control board and computer.",
+        "sha256": "c7e6e15f4db067c3e09ab8605759be9d850e2d5c45ea4dfb9cda8f5d85308ea4",
+        "uid": 9483
+      },
+      {
+        "caption_id": 648399,
+        "dataset": "COCO",
+        "dhash64": "392139595b5be183",
+        "file_name": "000000260657.jpg",
+        "prompt": "A worn and a new sign for the same Mexican food restaurant.",
+        "sha256": "f8563a3ced86739aaa630e5308bcee0520cb96a99ace13a66dfad0f86b35cd7d",
+        "uid": 260657
+      },
+      {
+        "caption_id": 716430,
+        "dataset": "COCO",
+        "dhash64": "c9edcd6921c59532",
+        "file_name": "000000346703.jpg",
+        "prompt": "A man and woman standing over a dinner table with a cake.",
+        "sha256": "78d8c6e3f3b6d2a31aa3a834e226876dd39f61606c813bf61933265c9f85a63f",
+        "uid": 346703
+      },
+      {
+        "caption_id": 89465,
+        "dataset": "COCO",
+        "dhash64": "7c1f1bc89bab6129",
+        "file_name": "000000377946.jpg",
+        "prompt": "A yellow food truck parked close to a car",
+        "sha256": "85dd1fc393009264d88be57018aa813c3412fbbe5258af6fd2732552e92433a7",
+        "uid": 377946
+      },
+      {
+        "caption_id": 348983,
+        "dataset": "COCO",
+        "dhash64": "cac90cc3f1dcb0a8",
+        "file_name": "000000351609.jpg",
+        "prompt": "a bunch of already peeled oranges grouped together",
+        "sha256": "93aab01b240687e18da883e5ec325e4bbcd166519a557369f0eb59c07e346610",
+        "uid": 351609
+      },
+      {
+        "caption_id": 497129,
+        "dataset": "COCO",
+        "dhash64": "0e040e594189a986",
+        "file_name": "000000375763.jpg",
+        "prompt": "A very cute flock of sheep in a grassy field.",
+        "sha256": "911372d5ede0d0ffff25ab466f94e3f69fb9dbc4ea8b8ad0840cd77946799cc3",
+        "uid": 375763
+      },
+      {
+        "caption_id": 282748,
+        "dataset": "COCO",
+        "dhash64": "f071743dce505eee",
+        "file_name": "000000524456.jpg",
+        "prompt": "Two people are at a computer desk with a mouse.",
+        "sha256": "84d161aa4f1a335ec3971c5d050338e7c13b9e3c90231c0de7e677094a172eae",
+        "uid": 524456
+      },
+      {
+        "caption_id": 94066,
+        "dataset": "COCO",
+        "dhash64": "9c970b431d95cb8f",
+        "file_name": "000000008277.jpg",
+        "prompt": "The meal consists of chopped chicken with cheese and brocolli.",
+        "sha256": "692fc5469af5fffdc0dac05e709a0ac1380dca32d4c57436903b122f3c3558dc",
+        "uid": 8277
+      },
+      {
+        "caption_id": 804991,
+        "dataset": "COCO",
+        "dhash64": "8eceeaf6f7ff7bfb",
+        "file_name": "000000541291.jpg",
+        "prompt": "The old, dilapidated  bathroom has fallen into disrepair.",
+        "sha256": "3a994cffa3c30e9066f3083a507fb80bf863ea55075c8707bb8ddbe2dc69d834",
+        "uid": 541291
+      },
+      {
+        "caption_id": 311105,
+        "dataset": "COCO",
+        "dhash64": "948c4ec883bb3f3b",
+        "file_name": "000000324158.jpg",
+        "prompt": "A man on a skateboard with a dog outside.",
+        "sha256": "1b5ea30fb94ec3a6a80fe5cdacce9cc0a2efe9988ad23820fbda4116eb96098b",
+        "uid": 324158
+      },
+      {
+        "caption_id": 626321,
+        "dataset": "COCO",
+        "dhash64": "fbf595959d2db99d",
+        "file_name": "000000400161.jpg",
+        "prompt": "A bunch of remotes that are in cloth holders.",
+        "sha256": "105a473f8cbcca2ce058cba66f8319442e83707f07b291bb472992e5b58d6d1b",
+        "uid": 400161
+      },
+      {
+        "caption_id": 14694,
+        "dataset": "COCO",
+        "dhash64": "b608989c1cd4a41b",
+        "file_name": "000000393469.jpg",
+        "prompt": "A man knees down on the side of a snow filled mountainside.",
+        "sha256": "a6565c9a61ad9d8793e7264bcc583954b152ab63715822d8494e35eae39aab7c",
+        "uid": 393469
+      },
+      {
+        "caption_id": 555285,
+        "dataset": "COCO",
+        "dhash64": "08c6e2d8a0c0e0f1",
+        "file_name": "000000404479.jpg",
+        "prompt": "Japanese airliner just taking off with snow capped mountains in the background.",
+        "sha256": "0b68327f15f52d645165d0c027566d92ac193d00b6e7b662a87b60415683a20b",
+        "uid": 404479
+      },
+      {
+        "caption_id": 748671,
+        "dataset": "COCO",
+        "dhash64": "e078f0f0c1e2e2e2",
+        "file_name": "000000237928.jpg",
+        "prompt": "This kitchen has a black stove, stainless steel refrigerator and white cupboards.",
+        "sha256": "f0c71f74a1830e0065931d5f26fd62a42853c5a67160a0e6ea2842812cb3d21e",
+        "uid": 237928
+      },
+      {
+        "caption_id": 106019,
+        "dataset": "COCO",
+        "dhash64": "fcfcf0c6ccdcfcfe",
+        "file_name": "000000090631.jpg",
+        "prompt": "A colorful fighter jet flying through a blue sky.",
+        "sha256": "3cb4115e2332deb2a726f5f788adf9a7bcd426092c256a420af4a510e31c934e",
+        "uid": 90631
+      },
+      {
+        "caption_id": 149495,
+        "dataset": "COCO",
+        "dhash64": "453d1d74f3f1f5fc",
+        "file_name": "000000542089.jpg",
+        "prompt": "A bathroom with a tub on the side and a large bowl sink under a large bathroom mirror.",
+        "sha256": "31bd81ef3f4e995d12b7fdaeef111e99b1fae43b54a4686f9f94a9379ed8cdcf",
+        "uid": 542089
+      },
+      {
+        "caption_id": 748271,
+        "dataset": "COCO",
+        "dhash64": "2020468697c5b1cf",
+        "file_name": "000000179214.jpg",
+        "prompt": "A white plate topped with a pizza and cheese.",
+        "sha256": "6806f9e5f33ff9c5c39cec301dc015cef1f5b1b8b8be2acd3aba2620bcc79ad0",
+        "uid": 179214
+      },
+      {
+        "caption_id": 123994,
+        "dataset": "COCO",
+        "dhash64": "9e8e892ececace8c",
+        "file_name": "000000031735.jpg",
+        "prompt": "A red living room filled with furniture and two windows.",
+        "sha256": "49568f890bcbfddb7afd18ba8afc6c1b20ffe6611a888a3cb93150d24b253ffa",
+        "uid": 31735
+      },
+      {
+        "caption_id": 413618,
+        "dataset": "COCO",
+        "dhash64": "b4ebf0b5fee0a433",
+        "file_name": "000000463849.jpg",
+        "prompt": "Many boats are parked in the middle of a city.",
+        "sha256": "9cf4ee538d3956f783826a88cf32a6d629143baf576d35aeb637c48dca880108",
+        "uid": 463849
+      },
+      {
+        "caption_id": 308696,
+        "dataset": "COCO",
+        "dhash64": "ceed4f4fc7ef3033",
+        "file_name": "000000532058.jpg",
+        "prompt": "A boy sipping a milk bottle while lying on a bed.",
+        "sha256": "3b6990cfb16374c2e2a7bf4387c2a99bdd93d85c26abaaed29ddd92dfc6487d9",
+        "uid": 532058
+      },
+      {
+        "caption_id": 22939,
+        "dataset": "COCO",
+        "dhash64": "1200212120c03a3a",
+        "file_name": "000000474452.jpg",
+        "prompt": "A red sign notifying drivers that there is no parking allowed at any time.",
+        "sha256": "eda162d06297bcc467a8da4cc0d3d52cb3f2e1896073ddad72f57f89e6b156cb",
+        "uid": 474452
+      },
+      {
+        "caption_id": 50674,
+        "dataset": "COCO",
+        "dhash64": "ceca16f6ee7d7568",
+        "file_name": "000000168883.jpg",
+        "prompt": "A woman wearing a creepy  mask standing next to a child.",
+        "sha256": "f3247a56b457942d6a1237338f64949f410361471634b5610f348dfbc6641be6",
+        "uid": 168883
+      },
+      {
+        "caption_id": 427051,
+        "dataset": "COCO",
+        "dhash64": "c7d3e1edcf4e4fcd",
+        "file_name": "000000391722.jpg",
+        "prompt": "A man serving another man a cake with candles on it.",
+        "sha256": "7497952624c45939e99c4da70299eaac2ee03adf25608b77a06b89f82209fc4f",
+        "uid": 391722
+      },
+      {
+        "caption_id": 58798,
+        "dataset": "COCO",
+        "dhash64": "c00dcc8492d6161a",
+        "file_name": "000000094751.jpg",
+        "prompt": "A parking lot is on the side of the ocean.",
+        "sha256": "4231038444f2ce50dcf7aac0255478c0a19ca857a6b10e137f7bce0c8da7f039",
+        "uid": 94751
+      },
+      {
+        "caption_id": 391768,
+        "dataset": "COCO",
+        "dhash64": "21e5d9d1e756f153",
+        "file_name": "000000553511.jpg",
+        "prompt": "View of high rises on a city street.",
+        "sha256": "0f71120e00e049ac2e39e5dd3b6f27bf695e9a62309baad12b90b27b964c00c2",
+        "uid": 553511
+      },
+      {
+        "caption_id": 224178,
+        "dataset": "COCO",
+        "dhash64": "9c9d2c0fe787f112",
+        "file_name": "000000115245.jpg",
+        "prompt": "A table topped with bags of luggage and purses.",
+        "sha256": "31967b55cb57fdf83991b7aeb4076d91e4e5be51cda0a9400313014b97ab7eb8",
+        "uid": 115245
+      },
+      {
+        "caption_id": 234735,
+        "dataset": "COCO",
+        "dhash64": "21b3b434b1b03028",
+        "file_name": "000000226984.jpg",
+        "prompt": "The counters in this kitchen are covered with stuff.",
+        "sha256": "9c7bc655154413b47f946511027095c16a5d67ac2737a2bdb3dbbda60ae710db",
+        "uid": 226984
+      },
+      {
+        "caption_id": 59845,
+        "dataset": "COCO",
+        "dhash64": "f8841425e37a6c4c",
+        "file_name": "000000086220.jpg",
+        "prompt": "A car and a public transit vehicle on a road.",
+        "sha256": "262a4726993a8b2b344b2080a462cf3c495274e51c11c68b8df1ef6de9d50d46",
+        "uid": 86220
+      },
+      {
+        "caption_id": 199867,
+        "dataset": "COCO",
+        "dhash64": "93d39373733377cc",
+        "file_name": "000000477118.jpg",
+        "prompt": "A metal pole covered in different street signs.",
+        "sha256": "8f946bbcf80e565c6eb6ba877b08bb13fbc40cc5650d48b0839bc62817ac0841",
+        "uid": 477118
+      },
+      {
+        "caption_id": 18945,
+        "dataset": "COCO",
+        "dhash64": "306c6c094b1a1200",
+        "file_name": "000000426203.jpg",
+        "prompt": "A skateboarder is riding along the top of a rail.",
+        "sha256": "94a9984efc0eb80d48c571f183e6b50f22f44025f715bcef0eec1aac8e4fc856",
+        "uid": 426203
+      },
+      {
+        "caption_id": 307578,
+        "dataset": "COCO",
+        "dhash64": "1b93cb054d5352d2",
+        "file_name": "000000356424.jpg",
+        "prompt": "A man sitting in front of a plate of food.",
+        "sha256": "c669af906be21b4c9113b05a7a9dc489d4f893b25641ffafad19ef6327275740",
+        "uid": 356424
+      },
+      {
+        "caption_id": 482520,
+        "dataset": "COCO",
+        "dhash64": "3b33131331333333",
+        "file_name": "000000453860.jpg",
+        "prompt": "A couple of pieces of very nice looking luggage.",
+        "sha256": "2ed5747763f62a62b58e4e562088cac15a5ea8740465b9562908aad0b89913ca",
+        "uid": 453860
+      },
+      {
+        "caption_id": 37644,
+        "dataset": "COCO",
+        "dhash64": "6aebe3c3a210d8f0",
+        "file_name": "000000151662.jpg",
+        "prompt": "a giraffe behind a fence eating grass from a feeder",
+        "sha256": "887820d7d0fadcfc3248c69c9028554bbfe04ee2dce416bc3970bd4a2ba18bf3",
+        "uid": 151662
+      },
+      {
+        "caption_id": 340771,
+        "dataset": "COCO",
+        "dhash64": "97b078d874343730",
+        "file_name": "000000104198.jpg",
+        "prompt": "A sign is next to an ornate white gazebo.",
+        "sha256": "a1886d3f68fef35f0f32da3f93e44fa774a790e37c98b75daf7ee88303c90df2",
+        "uid": 104198
+      },
+      {
+        "caption_id": 216894,
+        "dataset": "COCO",
+        "dhash64": "cfab270d0f4fce65",
+        "file_name": "000000327592.jpg",
+        "prompt": "A woman with glasses eating a piece of cake.",
+        "sha256": "3a7960307bdd369cd44ae0c372cd38c640624209c32289a94c8bc693dfc1f4ee",
+        "uid": 327592
+      },
+      {
+        "caption_id": 62443,
+        "dataset": "COCO",
+        "dhash64": "e0c890bcccc58644",
+        "file_name": "000000116825.jpg",
+        "prompt": "A cat leans over a desk and paws at an army knife.",
+        "sha256": "5504ef709e0631da620603c50ba3f58a7d3d8290652f3cc8e64b34b21db554bb",
+        "uid": 116825
+      },
+      {
+        "caption_id": 511459,
+        "dataset": "COCO",
+        "dhash64": "d2d7b5656c849191",
+        "file_name": "000000282298.jpg",
+        "prompt": "A group of people milling about inside a large space in the winter.",
+        "sha256": "4a5ea7d1f08a112ff876cc121812e1f156f7a5e9d0f283749128fa0279433213",
+        "uid": 282298
+      },
+      {
+        "caption_id": 348502,
+        "dataset": "COCO",
+        "dhash64": "a9bd7cfdf9d1e129",
+        "file_name": "000000056545.jpg",
+        "prompt": "A gray bird is standing on small brown branch.",
+        "sha256": "852f95c0f7d5d72ec994fcead05a2a5501e7459966a360d92c26a5827584c744",
+        "uid": 56545
+      },
+      {
+        "caption_id": 405749,
+        "dataset": "COCO",
+        "dhash64": "3c397a39d3e5e522",
+        "file_name": "000000405249.jpg",
+        "prompt": "a child blows out the candles on a birthday cake.",
+        "sha256": "d1b492f8eed8461c76419a3eadeeafdec4c8a48b2b42abda1b3a38a079f37b45",
+        "uid": 405249
+      },
+      {
+        "caption_id": 376907,
+        "dataset": "COCO",
+        "dhash64": "6c646161a7a66626",
+        "file_name": "000000484415.jpg",
+        "prompt": "A hand is reaching out to the top if a toilet.",
+        "sha256": "c09150263ab0bae804e489b1e36a62aeaceb3a46671543db3e2af3e2de056f9f",
+        "uid": 484415
+      },
+      {
+        "caption_id": 750581,
+        "dataset": "COCO",
+        "dhash64": "81c0f0e3c2c1c1db",
+        "file_name": "000000177357.jpg",
+        "prompt": "A surfer in the ocean trying not to wipeout.",
+        "sha256": "58b8ec7e05d5cc206edf8154e4ec1bbf17aa86e57cd268428008603023a5bdf0",
+        "uid": 177357
+      },
+      {
+        "caption_id": 34259,
+        "dataset": "COCO",
+        "dhash64": "c98b93878e968ecc",
+        "file_name": "000000569976.jpg",
+        "prompt": "A group of people stare up at something out of the frame.",
+        "sha256": "626ded25c5b709b10202ff57fe9c188f76a2b25ee3fdb354a6871d0645bd90f0",
+        "uid": 569976
+      },
+      {
+        "caption_id": 450527,
+        "dataset": "COCO",
+        "dhash64": "0b2125206af2680e",
+        "file_name": "000000431848.jpg",
+        "prompt": "A man is doing a trick on a sidewalk curb.",
+        "sha256": "b6d4e6d0d4b57e9643bc7104cd7fbf1935d1dae27a35e3134d3ad205a5abb564",
+        "uid": 431848
+      },
+      {
+        "caption_id": 297375,
+        "dataset": "COCO",
+        "dhash64": "869c9c8c6266e4e0",
+        "file_name": "000000181421.jpg",
+        "prompt": "Three people in a boat with an umbrella in the rain",
+        "sha256": "19c0cc79ee0972f564eaa7fc7f31dc1b612df9a845702d15290cb21b286ef5cd",
+        "uid": 181421
+      },
+      {
+        "caption_id": 144343,
+        "dataset": "COCO",
+        "dhash64": "1b614c8ececdd9b9",
+        "file_name": "000000163682.jpg",
+        "prompt": "A businessman is sitting in a chair and smiling for a photo.",
+        "sha256": "ae6c017e2766e46fc7f2177f023c6696c3fc6cc1978c0f4c6544e8e25ad956e0",
+        "uid": 163682
+      },
+      {
+        "caption_id": 579934,
+        "dataset": "COCO",
+        "dhash64": "8ce0e0f5e5bc5099",
+        "file_name": "000000489046.jpg",
+        "prompt": "A bird sitting inside of a green bush outside",
+        "sha256": "5f1a463763552b2d550723e95c97df3975378ae08edfbadaadd628caec70e955",
+        "uid": 489046
+      },
+      {
+        "caption_id": 208085,
+        "dataset": "COCO",
+        "dhash64": "e0f0d8d8f898d8f9",
+        "file_name": "000000149375.jpg",
+        "prompt": "A young person riding a skateboard at a skate park.",
+        "sha256": "e74de7a5f028a360cbac51ed8ffd64e3dbb1516a7c0f4cb3e0160d89ae4c8530",
+        "uid": 149375
+      },
+      {
+        "caption_id": 701896,
+        "dataset": "COCO",
+        "dhash64": "eccc0e4e4ad85869",
+        "file_name": "000000561009.jpg",
+        "prompt": "A brown bird has a small yellow head.",
+        "sha256": "3022d69235206da97e4b36ed46475845ee65065c2029e277ced764d16330bf4c",
+        "uid": 561009
+      },
+      {
+        "caption_id": 756247,
+        "dataset": "COCO",
+        "dhash64": "39c8b26a4ab69401",
+        "file_name": "000000177714.jpg",
+        "prompt": "A plate of cooked food in seen in this image.",
+        "sha256": "a657517c647e12a9f1fa3d6ca70ef672e6692f8c83d054cb60341a7b65f1daff",
+        "uid": 177714
+      },
+      {
+        "caption_id": 442902,
+        "dataset": "COCO",
+        "dhash64": "ff6f77fcff9fcff8",
+        "file_name": "000000292908.jpg",
+        "prompt": "A lone surfer trying to ride a small wave.",
+        "sha256": "52f7f41a335b5b9a2ba00858cf8536748739228502d6ca931498e175db74658c",
+        "uid": 292908
+      },
+      {
+        "caption_id": 273098,
+        "dataset": "COCO",
+        "dhash64": "50712c38b898d8d8",
+        "file_name": "000000398905.jpg",
+        "prompt": "A person is sitting at a keyboard near a microphone.",
+        "sha256": "5ea3fcf5e1315fe04b9091cb53042a569acd05b1e41ad5a8d70f38e8c250ded6",
+        "uid": 398905
+      },
+      {
+        "caption_id": 271180,
+        "dataset": "COCO",
+        "dhash64": "b494940b4b0e7820",
+        "file_name": "000000448810.jpg",
+        "prompt": "A street sign with six different locations on it.",
+        "sha256": "62ea35c138edcd9c8b58eab585b00b668bdb9bd87b7a87a0336c2f13f09d5031",
+        "uid": 448810
+      },
+      {
+        "caption_id": 629117,
+        "dataset": "COCO",
+        "dhash64": "eccc933b2bb65a53",
+        "file_name": "000000537827.jpg",
+        "prompt": "Two baseball players are having fun practicing in the outfield.",
+        "sha256": "8f383ed22ba9e43492ad36ea3778a57e7eed1558a2eb32f4fc4dab3ff9b696f1",
+        "uid": 537827
+      },
+      {
+        "caption_id": 147575,
+        "dataset": "COCO",
+        "dhash64": "331787c7889898d9",
+        "file_name": "000000164883.jpg",
+        "prompt": "A man holding his face up to a TV with a video game on display.",
+        "sha256": "c90e3b3090578833550a5807ffde861c1fdf5b668696d663936406ffc73e672d",
+        "uid": 164883
+      },
+      {
+        "caption_id": 240377,
+        "dataset": "COCO",
+        "dhash64": "63d8cccdad9d1349",
+        "file_name": "000000044590.jpg",
+        "prompt": "A large group of motorcyclists have parked on the side of a road.",
+        "sha256": "5ef55da25c21159d1aeaf61eee0c81b2127dc626eac012c68d2e9a81d2bd7789",
+        "uid": 44590
+      },
+      {
+        "caption_id": 171090,
+        "dataset": "COCO",
+        "dhash64": "f4e4e4f29330f0f0",
+        "file_name": "000000046048.jpg",
+        "prompt": "A little girl sitting on top of a bed next to a lamp.",
+        "sha256": "5d8055ed7fabde0ed90bf84d6d89256c53e7fecefb369624f8bf3b0e3a464eb0",
+        "uid": 46048
+      },
+      {
+        "caption_id": 391728,
+        "dataset": "COCO",
+        "dhash64": "e8f0e868e4e4f6e2",
+        "file_name": "000000065736.jpg",
+        "prompt": "A tennis player is hitting a ball on the court.",
+        "sha256": "2964c5da08d186b8a875c9ec2de8aa7a829da5b6bb028a70933baf7eecf8dde8",
+        "uid": 65736
+      },
+      {
+        "caption_id": 288215,
+        "dataset": "COCO",
+        "dhash64": "587b737470707162",
+        "file_name": "000000044260.jpg",
+        "prompt": "A collection of apples growing on a tree.",
+        "sha256": "6dbe2bfaba661155f667db007740c249774a7d0ca0f5e9d384f6bc095492d39f",
+        "uid": 44260
+      },
+      {
+        "caption_id": 493268,
+        "dataset": "COCO",
+        "dhash64": "fbe72dbd296779d9",
+        "file_name": "000000520707.jpg",
+        "prompt": "Several people are seen walking through the airport while waiting for their bags.",
+        "sha256": "2757d460f5dc41dfaf6a8f7d61000663d697af89bb8dd7aa9b7771b2bc1c8776",
+        "uid": 520707
+      },
+      {
+        "caption_id": 760551,
+        "dataset": "COCO",
+        "dhash64": "be276163a1a597c7",
+        "file_name": "000000019786.jpg",
+        "prompt": "One person standing and another bending over in the foreground.",
+        "sha256": "109307de9a894df50386a58dec9347e6c280ee024f426933e2e34bfd57478960",
+        "uid": 19786
+      },
+      {
+        "caption_id": 595096,
+        "dataset": "COCO",
+        "dhash64": "f1539b898393383c",
+        "file_name": "000000269314.jpg",
+        "prompt": "A cat sitting on top of a banana tree.",
+        "sha256": "b2914080945166979a01da027e3bc6a6f4968ab7e64f2092d8f61896ba40ea41",
+        "uid": 269314
+      },
+      {
+        "caption_id": 777405,
+        "dataset": "COCO",
+        "dhash64": "666e4fc0e00102a0",
+        "file_name": "000000157601.jpg",
+        "prompt": "Woman sitting at table with beverages consuming sandwich.",
+        "sha256": "c6bebe830e7a12afdb30c9fe497cf8d37c705a730d1bc02cd6efef9743cd067c",
+        "uid": 157601
+      },
+      {
+        "caption_id": 738705,
+        "dataset": "COCO",
+        "dhash64": "8c9627f20d0d0000",
+        "file_name": "000000450758.jpg",
+        "prompt": "A herd of giraffe running across a field.",
+        "sha256": "2bd41c7c8af67b477941538a4da8c8edadfe6b26bc3e19cfe991a89b35a2fe1b",
+        "uid": 450758
+      },
+      {
+        "caption_id": 776887,
+        "dataset": "COCO",
+        "dhash64": "642409e865a72d0f",
+        "file_name": "000000112634.jpg",
+        "prompt": "A giraffe walking around in a fenced area in a zoo.",
+        "sha256": "72745f191067274f5d022836a2e0f1e5b1b71a0d0fd4c750ce62584fd2ccc173",
+        "uid": 112634
+      },
+      {
+        "caption_id": 471307,
+        "dataset": "COCO",
+        "dhash64": "28accf96c78fffc3",
+        "file_name": "000000213033.jpg",
+        "prompt": "A man standing near the water with an umbrella.",
+        "sha256": "73a97cb8eceb57e2b1872b7470a11c6e5abb2c03173bd4ce94a45c0d096ae5ea",
+        "uid": 213033
+      },
+      {
+        "caption_id": 93445,
+        "dataset": "COCO",
+        "dhash64": "7273f17971b1bce0",
+        "file_name": "000000054628.jpg",
+        "prompt": "Ornate wedding cake ready at the hotel reception",
+        "sha256": "59a36063d39f73283c1825712303d6ebc5e208dd4708eaf98f974f7acf48b00a",
+        "uid": 54628
+      },
+      {
+        "caption_id": 644859,
+        "dataset": "COCO",
+        "dhash64": "3c216dd465c1cbe0",
+        "file_name": "000000482585.jpg",
+        "prompt": "a couple of trains are on the tracks",
+        "sha256": "36f56bd366552bab4f5d65d93f594de7c2dd3098e637dcf71262880d91b36ede",
+        "uid": 482585
+      },
+      {
+        "caption_id": 398580,
+        "dataset": "COCO",
+        "dhash64": "d94940c90ccc49c4",
+        "file_name": "000000000724.jpg",
+        "prompt": "A stop sign is mounted upside-down on it's post.",
+        "sha256": "5c0e559c75d3969c8e3e297b61f61063f78045c9d4802b526ba616361f3823fd",
+        "uid": 724
+      },
+      {
+        "caption_id": 437574,
+        "dataset": "COCO",
+        "dhash64": "7c78646c2f9d91fa",
+        "file_name": "000000551439.jpg",
+        "prompt": "A woman smiles from behind the book she has been reading.",
+        "sha256": "45a04c7706b2532b8ef9132240263ee15ee71e3b2fefa8b8c031f96a361d9fa5",
+        "uid": 551439
+      },
+      {
+        "caption_id": 44950,
+        "dataset": "COCO",
+        "dhash64": "e3a3aba1a958266e",
+        "file_name": "000000231747.jpg",
+        "prompt": "Baseball memorabilia is displayed in glass stacked casings.",
+        "sha256": "389e3ecbfaae1b09e918365bb46be7120c767cfdf0d59c61657b285aec6712f8",
+        "uid": 231747
+      },
+      {
+        "caption_id": 121704,
+        "dataset": "COCO",
+        "dhash64": "f0a5d2587c2cd033",
+        "file_name": "000000355905.jpg",
+        "prompt": "A white dog is on a sandy beach while the sea foam washes ashore behind it.",
+        "sha256": "71b59de2bdaec62f5750502ea2c63a10c34df819fd48dcb8006135cf28bc90d9",
+        "uid": 355905
+      },
+      {
+        "caption_id": 222432,
+        "dataset": "COCO",
+        "dhash64": "7032381e0270b003",
+        "file_name": "000000046463.jpg",
+        "prompt": "A hand holding a sandwich above a plate.",
+        "sha256": "ab7f51b790223a301a4c2509cf2ff78554149b76c2ccfb54f303076d6fa412b1",
+        "uid": 46463
+      },
+      {
+        "caption_id": 437725,
+        "dataset": "COCO",
+        "dhash64": "67c3cee2a0923179",
+        "file_name": "000000145597.jpg",
+        "prompt": "A group of woman sitting around at a picnic.",
+        "sha256": "759414026675f0190a7eef3c64953a5c43427a6ce8873ae9287c58f28dce0422",
+        "uid": 145597
+      },
+      {
+        "caption_id": 274813,
+        "dataset": "COCO",
+        "dhash64": "29aca4b48c2dc6e4",
+        "file_name": "000000262487.jpg",
+        "prompt": "The man is trying to hit the baseball during the game.",
+        "sha256": "7525f3c0ab2654ac3e766966e84a4501cb5f3c0134aec18daaab62f77abc1441",
+        "uid": 262487
+      },
+      {
+        "caption_id": 182586,
+        "dataset": "COCO",
+        "dhash64": "59626969e3e5c0e2",
+        "file_name": "000000040036.jpg",
+        "prompt": "A person jumping a horse over a box.",
+        "sha256": "4668e4529c5e8a2e60df6fe4fb3882c089ce93e59ea8c8a5cd86856b6d6b66dc",
+        "uid": 40036
+      },
+      {
+        "caption_id": 645526,
+        "dataset": "COCO",
+        "dhash64": "e0cc1d3e38948493",
+        "file_name": "000000334006.jpg",
+        "prompt": "a large blue truck is driving down the street",
+        "sha256": "de98604a9ca39b461312d8073cb94eabc516bcbab21231404c96d4dea1419f68",
+        "uid": 334006
+      },
+      {
+        "caption_id": 278544,
+        "dataset": "COCO",
+        "dhash64": "61647cdcfcd8d9ac",
+        "file_name": "000000018193.jpg",
+        "prompt": "A woman in green sweater eating a hotdog by campfire.",
+        "sha256": "ee9037876bab7f2b504cd4be49144bbde27f32ddc05361cd6f3c843c947dd911",
+        "uid": 18193
+      },
+      {
+        "caption_id": 156161,
+        "dataset": "COCO",
+        "dhash64": "002e2668b435b000",
+        "file_name": "000000508639.jpg",
+        "prompt": "A horse drawn buggy sits in front of pyramid shaped mosques.",
+        "sha256": "819434c439824673d4fc441cf5548b7ad851f6ef4c14ad0fff23656abedbee62",
+        "uid": 508639
+      },
+      {
+        "caption_id": 621721,
+        "dataset": "COCO",
+        "dhash64": "b4d2d9c9ede6f2b0",
+        "file_name": "000000067534.jpg",
+        "prompt": "Not really a good choice for this shirt and tie combination.",
+        "sha256": "f6aab4c789a4a04db8a31071efbee504f1764497a8a48aae43e82d89d0cc3db9",
+        "uid": 67534
+      },
+      {
+        "caption_id": 806106,
+        "dataset": "COCO",
+        "dhash64": "f088a0f098d850a4",
+        "file_name": "000000427997.jpg",
+        "prompt": "The woman is playing tennis while a crowd watches.",
+        "sha256": "610fae475122adfd14bc33b367758ff65212b1f681fb4c2118621b4bc40c386b",
+        "uid": 427997
+      },
+      {
+        "caption_id": 75305,
+        "dataset": "COCO",
+        "dhash64": "e3e6c6ce61cc849c",
+        "file_name": "000000412887.jpg",
+        "prompt": "Though not the smartest animals in the world, the cow still has a friendly face.",
+        "sha256": "932fcc2cd5cfba5a45af33e3530590accfff799088d6555642efc2404a98baaa",
+        "uid": 412887
+      },
+      {
+        "caption_id": 805658,
+        "dataset": "COCO",
+        "dhash64": "d423333474e474a9",
+        "file_name": "000000310980.jpg",
+        "prompt": "A person looks at a very big computer monitor.",
+        "sha256": "d049616f3b49d973d8f1f002fcf87a44b976d2bc4ca4a053211598b1d2232a42",
+        "uid": 310980
+      },
+      {
+        "caption_id": 413141,
+        "dataset": "COCO",
+        "dhash64": "99776dc7c68646b5",
+        "file_name": "000000242411.jpg",
+        "prompt": "A clock tower on top of a store building in a busy city.",
+        "sha256": "758c1fb8f4dd4add47472a751b81fd01de2f0b0ff3f9c4e7bb6b749e45eacf62",
+        "uid": 242411
+      },
+      {
+        "caption_id": 190024,
+        "dataset": "COCO",
+        "dhash64": "a6e450bca5832560",
+        "file_name": "000000573626.jpg",
+        "prompt": "Wild animals standing in a  forest next to a river.",
+        "sha256": "71ec645db592393c36812f60f8d1744f2f473679bd3d2d86eeb2c3f732bf7f28",
+        "uid": 573626
+      },
+      {
+        "caption_id": 648726,
+        "dataset": "COCO",
+        "dhash64": "7b3e3061c572f3d8",
+        "file_name": "000000253835.jpg",
+        "prompt": "A woman and a small child watch a train as it passes.",
+        "sha256": "e9e8947e76d5fc5d49b1b94a7f96bb88f873d3bd75362b3e5cde0f885962d9dd",
+        "uid": 253835
+      },
+      {
+        "caption_id": 589985,
+        "dataset": "COCO",
+        "dhash64": "3f0f37333a31e2e7",
+        "file_name": "000000307658.jpg",
+        "prompt": "A brown fuzzy bear standing in front of a leaf filled tree.",
+        "sha256": "0db1ecf55f6c507c17a500f7948b185ad6f32e8fa7f36c08c495bd590a6f6a32",
+        "uid": 307658
+      }
+    ],
+    "cal64": [
+      {
+        "caption_id": 626549,
+        "dataset": "COCO",
+        "dhash64": "199fd44b0890010a",
+        "file_name": "000000489014.jpg",
+        "prompt": "A dog that is standing on the side of a boat.",
+        "sha256": "656c08d30345361b0031960f15fc687f36a2084b3ee4d96f04116eb6d7cd2d93",
+        "uid": 489014
+      },
+      {
+        "caption_id": 261298,
+        "dataset": "COCO",
+        "dhash64": "5b4b29b1f1b999c5",
+        "file_name": "000000270677.jpg",
+        "prompt": "A young man standing in front of a fence holding a skateboard.",
+        "sha256": "79b1eb7e458d3ce406cabfb1dc62cf7a36fce90d4f58b2873cde763363f76b06",
+        "uid": 270677
+      },
+      {
+        "caption_id": 690171,
+        "dataset": "COCO",
+        "dhash64": "3036c26ad0d25252",
+        "file_name": "000000564336.jpg",
+        "prompt": "a man at a restaurant using his laptop",
+        "sha256": "259fb73d152522fb39114a5f861e97a8bebae0c0c4811f37efa233dd276b4d4f",
+        "uid": 564336
+      },
+      {
+        "caption_id": 270614,
+        "dataset": "COCO",
+        "dhash64": "e36ab779688fc9ef",
+        "file_name": "000000447789.jpg",
+        "prompt": "A red do not enter sign under a green street sign.",
+        "sha256": "9067f7a76e3358a7b8b062039d851107562529f0cf947a9e4c1fab3536077f7c",
+        "uid": 447789
+      },
+      {
+        "caption_id": 735834,
+        "dataset": "COCO",
+        "dhash64": "b8e39a98dedae0e1",
+        "file_name": "000000145620.jpg",
+        "prompt": "Dirt bike rider driving on dirt road fully geared.",
+        "sha256": "125f6bf372071f9151412d0e0260b69fac03e0711c50161aa80e9f8786270454",
+        "uid": 145620
+      },
+      {
+        "caption_id": 100329,
+        "dataset": "COCO",
+        "dhash64": "8edec82cf2623ab2",
+        "file_name": "000000214192.jpg",
+        "prompt": "two motocross racers in the middle of a race",
+        "sha256": "986551f31abf1ccb0d42021934ad6c030e79051781b021fb1bcc4a71fff705f6",
+        "uid": 214192
+      },
+      {
+        "caption_id": 117006,
+        "dataset": "COCO",
+        "dhash64": "2989c8c8c8c96a68",
+        "file_name": "000000048396.jpg",
+        "prompt": "A woman standing next to a young boy holding a knife.",
+        "sha256": "7bcd2860143837c1dd81c63236d02526e832ba83f181162f101f232dff0b35f4",
+        "uid": 48396
+      },
+      {
+        "caption_id": 768391,
+        "dataset": "COCO",
+        "dhash64": "7e0694dcf171ecec",
+        "file_name": "000000303566.jpg",
+        "prompt": "A bunch of boxes that have fruit inside of them.",
+        "sha256": "ca7de33d4784740725c0c5831d1ebe5d602d49442f8a0eb38c83d76360c34172",
+        "uid": 303566
+      },
+      {
+        "caption_id": 87600,
+        "dataset": "COCO",
+        "dhash64": "e0d0fbfffecca6dc",
+        "file_name": "000000262587.jpg",
+        "prompt": "A man riding a wave on top of a yellow surfboard.",
+        "sha256": "e14247bbc942361d9b291478f9d6c32ceb5df85a937e46c83d0152b3e25202e5",
+        "uid": 262587
+      },
+      {
+        "caption_id": 618679,
+        "dataset": "COCO",
+        "dhash64": "b8b1fcc42f30f0f8",
+        "file_name": "000000361730.jpg",
+        "prompt": "A large group of people flying kites beside a body of water",
+        "sha256": "17f6978732c3000e06b5eed0ca243e6dfe1367d8598863d22616d80d13039fbb",
+        "uid": 361730
+      },
+      {
+        "caption_id": 501952,
+        "dataset": "COCO",
+        "dhash64": "0000000c10508c0c",
+        "file_name": "000000532855.jpg",
+        "prompt": "A man grinding his skateboard on a rail.",
+        "sha256": "64005f6d362a190ecedcc8c4adfabe8ed052eb72be85aa027c66b0b88bdadf9d",
+        "uid": 532855
+      },
+      {
+        "caption_id": 636373,
+        "dataset": "COCO",
+        "dhash64": "d2c0e05451713312",
+        "file_name": "000000058111.jpg",
+        "prompt": "An orange and white cat laying on top of a sink.",
+        "sha256": "2c476318934bf7b8e6ddbb0bcb119b8ce5ed9409e3444a6b8f8b4622e59fa1fe",
+        "uid": 58111
+      },
+      {
+        "caption_id": 497036,
+        "dataset": "COCO",
+        "dhash64": "fa3e8ee6c46c7cfa",
+        "file_name": "000000016228.jpg",
+        "prompt": "There is a white horse pulling a trolley behind it.",
+        "sha256": "b34d80f1f13989eb0c7031f95373a9e26c698397cb9511b422dcf5daba60110e",
+        "uid": 16228
+      },
+      {
+        "caption_id": 167723,
+        "dataset": "COCO",
+        "dhash64": "c05070e8d0e3f0b0",
+        "file_name": "000000078565.jpg",
+        "prompt": "Sail boats sail over a body of water while people stand near the shoreline.",
+        "sha256": "af56785c7c458a53bf642cd48f7d209073302115e5d6806db3c6fb039df7558e",
+        "uid": 78565
+      },
+      {
+        "caption_id": 496993,
+        "dataset": "COCO",
+        "dhash64": "78b8b838284ca0b2",
+        "file_name": "000000240767.jpg",
+        "prompt": "A red brick building with a street sign sitting outside of it.",
+        "sha256": "769459430d68c585c052057dc9ffa685a82e62a07b2f97dd87ec396ad0db6be6",
+        "uid": 240767
+      },
+      {
+        "caption_id": 778902,
+        "dataset": "COCO",
+        "dhash64": "f2ecec6fe719b39b",
+        "file_name": "000000017029.jpg",
+        "prompt": "a dog jumping to catch a frisbee in a yard",
+        "sha256": "d619327903c6b05520f0d6768807c067cce2d6d908d2d83da018a1da3b1792cf",
+        "uid": 17029
+      },
+      {
+        "caption_id": 650685,
+        "dataset": "COCO",
+        "dhash64": "903232b2f0b9b2f0",
+        "file_name": "000000250127.jpg",
+        "prompt": "The young woman is standing in the rain under her umbrella",
+        "sha256": "8a186d508baef34fe30bcf8ed1e800adcaad7959a95f83dcf5db5a5e132fbbff",
+        "uid": 250127
+      },
+      {
+        "caption_id": 782262,
+        "dataset": "COCO",
+        "dhash64": "c048f851daeaf2fc",
+        "file_name": "000000415990.jpg",
+        "prompt": "a number of cows behind a fence near one another",
+        "sha256": "a1c4e789e6cf96f831335c55429e8bc870222b697617985cd5bec48e722b90dd",
+        "uid": 415990
+      },
+      {
+        "caption_id": 220341,
+        "dataset": "COCO",
+        "dhash64": "f4f8c8c1e2e0c8e4",
+        "file_name": "000000049761.jpg",
+        "prompt": "A herd of cattle and zebra standing next to each other on a  field.",
+        "sha256": "cdda00ff492efe03cc180f7a2bf67cf6d5b2879250368b2a413a0f938f028cdf",
+        "uid": 49761
+      },
+      {
+        "caption_id": 564498,
+        "dataset": "COCO",
+        "dhash64": "73cd873d31b50e1e",
+        "file_name": "000000198641.jpg",
+        "prompt": "A black cat laying on a white lap top.",
+        "sha256": "b8bdd114e61026dc29f487c9ff4ef4286fb3e961b1661651c472c680eb04c372",
+        "uid": 198641
+      },
+      {
+        "caption_id": 713169,
+        "dataset": "COCO",
+        "dhash64": "d5dd4e2c9eca5bd9",
+        "file_name": "000000081594.jpg",
+        "prompt": "A woman holding an umbrella while standing on top of a wooden deck.",
+        "sha256": "da1be542992e54d39a236f475fe1593529df2b07cc2135a73bf16221f224eaa7",
+        "uid": 81594
+      },
+      {
+        "caption_id": 289093,
+        "dataset": "COCO",
+        "dhash64": "d9e9f9b9b9c389ed",
+        "file_name": "000000475572.jpg",
+        "prompt": "There are is a picture of a couple, a beany baby bear, and pot of grass on a mantle.",
+        "sha256": "7106fb63c032cbd014e6d608e55466b263860a5fd022051cf64f097354dbec05",
+        "uid": 475572
+      },
+      {
+        "caption_id": 443857,
+        "dataset": "COCO",
+        "dhash64": "bdade3e3f7b7d676",
+        "file_name": "000000458054.jpg",
+        "prompt": "A row of white toilets sitting on top of a dirt ground.",
+        "sha256": "b05c1e0c2219ac20707c4a47014f03d7fe149d8d3d25ff504837da48896c6bf7",
+        "uid": 458054
+      },
+      {
+        "caption_id": 813254,
+        "dataset": "COCO",
+        "dhash64": "071b1e8c9c9cbad2",
+        "file_name": "000000547336.jpg",
+        "prompt": "The woman sits on the curb writing on a notepad near a fire hydrant.",
+        "sha256": "d89167b4015b2ffb42d4bccabc87fed2de0ca2721f96140fb451b31a52ff9982",
+        "uid": 547336
+      },
+      {
+        "caption_id": 121497,
+        "dataset": "COCO",
+        "dhash64": "7df3b2f09293cb68",
+        "file_name": "000000539962.jpg",
+        "prompt": "A large blue swimming pool sitting next to a hotel surrounded by palm trees.",
+        "sha256": "9c03f8050c99b23fd029103327791fc554d645abbec3604c1bcfdb626bfd8727",
+        "uid": 539962
+      },
+      {
+        "caption_id": 5652,
+        "dataset": "COCO",
+        "dhash64": "400bdfdaeff5bede",
+        "file_name": "000000450559.jpg",
+        "prompt": "A skate boarding teenagers goes airborne on his skate board.",
+        "sha256": "6b499bed18af66b182859133ab3208762c3c40c3048c5c21c91b7f6b144a7f36",
+        "uid": 450559
+      },
+      {
+        "caption_id": 207335,
+        "dataset": "COCO",
+        "dhash64": "070f0fa1f9dc7cec",
+        "file_name": "000000380706.jpg",
+        "prompt": "Person wearing grey clothing on a motorcycle on a city street.",
+        "sha256": "e3437ddefb08ddb3c39c90c3cde5311cf9ddbc02c541d27c97eaa69a753445bc",
+        "uid": 380706
+      },
+      {
+        "caption_id": 320739,
+        "dataset": "COCO",
+        "dhash64": "0f1f399c92864179",
+        "file_name": "000000476704.jpg",
+        "prompt": "A bus on the street next to the lamp post.",
+        "sha256": "18e55efaab31079be1c9caaafda3d9c28eae90beba4a8d4f96fb182f04703982",
+        "uid": 476704
+      },
+      {
+        "caption_id": 469357,
+        "dataset": "COCO",
+        "dhash64": "33232b1bb8e2cac0",
+        "file_name": "000000323751.jpg",
+        "prompt": "A train is making its way down the tracks.",
+        "sha256": "4e6a71a1c12501bd64d086a9c22f07540e0e7cc7f2721071b331371f4b24fbd4",
+        "uid": 323751
+      },
+      {
+        "caption_id": 747006,
+        "dataset": "COCO",
+        "dhash64": "c3c0404080809080",
+        "file_name": "000000576654.jpg",
+        "prompt": "A person in a dry area with a sail high in the sky",
+        "sha256": "85fda049223114774960db5cffed9e3c779c1e4e03e286bf14a8eaeac90f299b",
+        "uid": 576654
+      },
+      {
+        "caption_id": 521374,
+        "dataset": "COCO",
+        "dhash64": "c1c2c091231f0e2e",
+        "file_name": "000000179174.jpg",
+        "prompt": "very many travelling bags placed on the floor",
+        "sha256": "db596b78008223a6d9d85f972d4ebd2afd74537eff9de803e93c4cf63de8de07",
+        "uid": 179174
+      },
+      {
+        "caption_id": 508847,
+        "dataset": "COCO",
+        "dhash64": "aca82b70396d6d6c",
+        "file_name": "000000368456.jpg",
+        "prompt": "A train covered in graffiti on top of train tracks.",
+        "sha256": "9981043c3967347d39d5c42934d5b498d41f1285110e2ea6efb8614e1eaa8d52",
+        "uid": 368456
+      },
+      {
+        "caption_id": 487301,
+        "dataset": "COCO",
+        "dhash64": "9ab0213138686376",
+        "file_name": "000000141328.jpg",
+        "prompt": "a large bowl full of pasta with many other foods",
+        "sha256": "51c1b46c85fc415d986c4d7e2559ca08267ede426ff5d31d9c9476699ca19cd8",
+        "uid": 141328
+      },
+      {
+        "caption_id": 326139,
+        "dataset": "COCO",
+        "dhash64": "928a8f2531ac381f",
+        "file_name": "000000499109.jpg",
+        "prompt": "A plate of food that includes pickles and a sandwich.",
+        "sha256": "eba2e0e59393597e3810fd0fb857008702d9a08fd654011ae6fb50dbf2729fa1",
+        "uid": 499109
+      },
+      {
+        "caption_id": 614527,
+        "dataset": "COCO",
+        "dhash64": "6415b6bbffd0f8ec",
+        "file_name": "000000345261.jpg",
+        "prompt": "Two giraffe standing on to of a dry grass covered field.",
+        "sha256": "50185fa3ae65f9e55050f329e255758ebff81e3a365e737edac6c8a1908c47cf",
+        "uid": 345261
+      },
+      {
+        "caption_id": 576887,
+        "dataset": "COCO",
+        "dhash64": "892763fbdfc6f03b",
+        "file_name": "000000112997.jpg",
+        "prompt": "a person is holding up an old cellphone",
+        "sha256": "10db7db622e57864b8c1fbc9aeb974ad0d93310fff611791a7c4fd73e03ae55b",
+        "uid": 112997
+      },
+      {
+        "caption_id": 464318,
+        "dataset": "COCO",
+        "dhash64": "9439309c5f2b72cc",
+        "file_name": "000000559160.jpg",
+        "prompt": "several boys hanging out at a skate park",
+        "sha256": "f314b661c6448ebdf1290bd33b76506d250d93f81da3b9663435ba4e5248c822",
+        "uid": 559160
+      },
+      {
+        "caption_id": 221446,
+        "dataset": "COCO",
+        "dhash64": "deeefab7e8cc9e96",
+        "file_name": "000000306893.jpg",
+        "prompt": "A long train traveling down a city street with tall buildings.",
+        "sha256": "3314e549507b84baf5d46ee1d042f32865b45e4b382f600445408bb00b7bda7d",
+        "uid": 306893
+      },
+      {
+        "caption_id": 331045,
+        "dataset": "COCO",
+        "dhash64": "bfeda0dc706d5a52",
+        "file_name": "000000307172.jpg",
+        "prompt": "A baked dish on a plate being touched by a woman.",
+        "sha256": "d0fc594a75f8407f6595501b86bd98bd8c3a245a124c3dcfb17fc77e6b2e5aef",
+        "uid": 307172
+      },
+      {
+        "caption_id": 694192,
+        "dataset": "COCO",
+        "dhash64": "e8f272f272b66069",
+        "file_name": "000000438876.jpg",
+        "prompt": "A senior tennis player prepares to backhand the ball.",
+        "sha256": "dcd5e787d47f33719bd46bbb115a8a3fab666a2198996b554bc106a0d9165cfd",
+        "uid": 438876
+      },
+      {
+        "caption_id": 681377,
+        "dataset": "COCO",
+        "dhash64": "facbcfaad2d2f2f2",
+        "file_name": "000000099039.jpg",
+        "prompt": "Plates  of food and glasses of wine sitting on a table",
+        "sha256": "03b7ba8aac61bb08650f9fb4bb0aad823e81e49156c2b5d15fdfb2d78fd4c3cc",
+        "uid": 99039
+      },
+      {
+        "caption_id": 687489,
+        "dataset": "COCO",
+        "dhash64": "6cecd65543b11b0d",
+        "file_name": "000000486112.jpg",
+        "prompt": "A man is spraying an elephant with a water hose.",
+        "sha256": "8a2918d24583f33aedc6cdc212c129176e6535102c5e87f418a4f230e9002bfb",
+        "uid": 486112
+      },
+      {
+        "caption_id": 589374,
+        "dataset": "COCO",
+        "dhash64": "3036326e7e72f8ff",
+        "file_name": "000000383384.jpg",
+        "prompt": "A batter, catcher and umpire in a baseball game with man recording.",
+        "sha256": "94a9ed090252062e3ed0959fc90f05ddb34dfc55b48da186b48d8e2d540f9c54",
+        "uid": 383384
+      },
+      {
+        "caption_id": 6229,
+        "dataset": "COCO",
+        "dhash64": "c860964c7060e4c4",
+        "file_name": "000000151516.jpg",
+        "prompt": "A beautiful bird with brown wings, glides over the water",
+        "sha256": "f05d9729f784627a339dd5ed9689f31680001526f3d731baa37d5a7361c5da6a",
+        "uid": 151516
+      },
+      {
+        "caption_id": 69055,
+        "dataset": "COCO",
+        "dhash64": "d91b6749cc91c9c9",
+        "file_name": "000000455157.jpg",
+        "prompt": "Man sitting at a picnic table using a laptop shaded by an umbrella.",
+        "sha256": "bf4ca4bfd993f2c296c03f0ec05b42504d38d3252db9b4fbfd75cb3eef3ecb0d",
+        "uid": 455157
+      },
+      {
+        "caption_id": 379191,
+        "dataset": "COCO",
+        "dhash64": "43393933191d4d71",
+        "file_name": "000000427077.jpg",
+        "prompt": "A man stands poised with a baseball bat.",
+        "sha256": "87ceae40482a8f050900f5a4181eecfe5de2c8e20531c831938d2b9fe1aadb50",
+        "uid": 427077
+      },
+      {
+        "caption_id": 612801,
+        "dataset": "COCO",
+        "dhash64": "e8cc9e76f2edfcfc",
+        "file_name": "000000336658.jpg",
+        "prompt": "A transit center all lit up at night.",
+        "sha256": "df6714f025c3c3020d592110ef0742d4b75b1d9383817cb2e4713678338de4ba",
+        "uid": 336658
+      },
+      {
+        "caption_id": 480237,
+        "dataset": "COCO",
+        "dhash64": "f0f0c0f876b6bcf8",
+        "file_name": "000000568690.jpg",
+        "prompt": "A small cat sits perched on the back of a toilet.",
+        "sha256": "a880d09c5756f5151d26295299ed32a91f8adee7a71034cef27025c312704878",
+        "uid": 568690
+      },
+      {
+        "caption_id": 220084,
+        "dataset": "COCO",
+        "dhash64": "c0e4d4978dcde6f8",
+        "file_name": "000000052017.jpg",
+        "prompt": "A yellow and blue plant flying in a gray sky.",
+        "sha256": "7190d285796bad80a5949d171b6c05b8ad354c1b418981c55ed85376c624d48b",
+        "uid": 52017
+      },
+      {
+        "caption_id": 772050,
+        "dataset": "COCO",
+        "dhash64": "654d5816d1663000",
+        "file_name": "000000404839.jpg",
+        "prompt": "A couple standing together holding Wii controllers next to a building.",
+        "sha256": "ae68fb337ff5b3e93643edb5f266156c87fa0032fcfa95134910d8f052bec646",
+        "uid": 404839
+      },
+      {
+        "caption_id": 102511,
+        "dataset": "COCO",
+        "dhash64": "c1a0868de9a6a0a6",
+        "file_name": "000000527427.jpg",
+        "prompt": "A picture of a woman sitting outside with a laptop and ciggorets while talking on phone.",
+        "sha256": "c5e3f3f5bbd1990de2cae0d0a81e50a09db5963eb79c609b925959eb84a183ab",
+        "uid": 527427
+      },
+      {
+        "caption_id": 189860,
+        "dataset": "COCO",
+        "dhash64": "a46423614d2d2472",
+        "file_name": "000000406129.jpg",
+        "prompt": "A male tennis player reaching up to hit the ball.",
+        "sha256": "7826fabbdbce96a145349d1f463f7c736cecfee441a3004c92e0ae745c1e8961",
+        "uid": 406129
+      },
+      {
+        "caption_id": 316449,
+        "dataset": "COCO",
+        "dhash64": "62f2ab2f2d2d892d",
+        "file_name": "000000565045.jpg",
+        "prompt": "Blue bathroom with two white towels hanging by the shower.",
+        "sha256": "9547784399204c0db5185975b1caad2e9ecb10e8e3506e37bdd0bf9631ad82cd",
+        "uid": 565045
+      },
+      {
+        "caption_id": 97608,
+        "dataset": "COCO",
+        "dhash64": "243373dc56d28d4d",
+        "file_name": "000000578489.jpg",
+        "prompt": "A girl is playing a game system while other kids look on.",
+        "sha256": "6b202e24633cff5e2ca73be84378f8d7f442b040ed618499da83603faffab2fd",
+        "uid": 578489
+      },
+      {
+        "caption_id": 199240,
+        "dataset": "COCO",
+        "dhash64": "6b0f150d959c8ca4",
+        "file_name": "000000152120.jpg",
+        "prompt": "A man in a jean jacket riding a motorcycle on a road.",
+        "sha256": "a31ad00100b2ab38a22f22fafca6d7db789493e459b6c2cd89004a0a4d00ea53",
+        "uid": 152120
+      },
+      {
+        "caption_id": 245910,
+        "dataset": "COCO",
+        "dhash64": "f01c668fb5f72ff6",
+        "file_name": "000000033638.jpg",
+        "prompt": "A woman observing something on a kitchen stove.",
+        "sha256": "997707b5024a71c18d33a03a6f8627556f0b309c92f03962bf0da3f83f5f8f0e",
+        "uid": 33638
+      },
+      {
+        "caption_id": 732016,
+        "dataset": "COCO",
+        "dhash64": "1313139e8d89e949",
+        "file_name": "000000068093.jpg",
+        "prompt": "A  pair of people sitting on a motorcycle, in the grass.",
+        "sha256": "c5f288d7a94cace0aa18389b07caaf48af32fc3a49a99a17794456a116016244",
+        "uid": 68093
+      },
+      {
+        "caption_id": 520579,
+        "dataset": "COCO",
+        "dhash64": "f3578cf9d19b1b93",
+        "file_name": "000000405691.jpg",
+        "prompt": "Glasses of wine, salad and french bread on a wooden table.",
+        "sha256": "c133de510040fa23bd22cb0960c982e4ee387c654788da07547d5ebe8b8a23e3",
+        "uid": 405691
+      },
+      {
+        "caption_id": 738365,
+        "dataset": "COCO",
+        "dhash64": "c1e1e6e5e164e4fa",
+        "file_name": "000000006471.jpg",
+        "prompt": "A hitter is waiting for the pitch to be thrown",
+        "sha256": "67fe4f0a7b71ecee846273d654bb8387c180229dc6c4a3060152aed0a776762f",
+        "uid": 6471
+      },
+      {
+        "caption_id": 289786,
+        "dataset": "COCO",
+        "dhash64": "314a5f7f18a86cb8",
+        "file_name": "000000133000.jpg",
+        "prompt": "A city view of an E-train on a track",
+        "sha256": "1c2d685223f268f113adee78f6b1bcc25f4e4fc5f6f3bf0aded75189edbe0c53",
+        "uid": 133000
+      },
+      {
+        "caption_id": 45651,
+        "dataset": "COCO",
+        "dhash64": "de991e3667662687",
+        "file_name": "000000291664.jpg",
+        "prompt": "a brown dog with a collar sniffing a red fire hydrant",
+        "sha256": "f8570147f5857eb91dcafb0f6e14caa06ad9db8541d99768e18cdae1b9a7c6cd",
+        "uid": 291664
+      },
+      {
+        "caption_id": 544651,
+        "dataset": "COCO",
+        "dhash64": "eae87475b7340800",
+        "file_name": "000000109900.jpg",
+        "prompt": "A group of people who are standing outside by a plane and a car.",
+        "sha256": "72ea2b53ec449ad79e309dadae27b80e58fa25d64579799e90a3d2a790b3421b",
+        "uid": 109900
+      },
+      {
+        "caption_id": 155845,
+        "dataset": "COCO",
+        "dhash64": "036698984c674608",
+        "file_name": "000000503841.jpg",
+        "prompt": "two traffic lights in front of a huge building",
+        "sha256": "60806be017b08f1f691ecb116db30fe320da97e3be0dbf6f69d9fdd4fae65573",
+        "uid": 503841
+      },
+      {
+        "caption_id": 187008,
+        "dataset": "COCO",
+        "dhash64": "9cb3e9cea7575fc9",
+        "file_name": "000000570782.jpg",
+        "prompt": "Three computers without screens sit on a desk.",
+        "sha256": "534ff00fcd447bda33da7c3ae3074e44df00d2e5fdf5401fbde33f8367bde5ec",
+        "uid": 570782
+      }
+    ],
+    "confirm128": [
+      {
+        "caption_id": 87364,
+        "dataset": "COCO",
+        "dhash64": "c9e0e7c28831c000",
+        "file_name": "000000360137.jpg",
+        "prompt": "A person leaning up against a metal rail while holding a rainbow colored umbrella.",
+        "sha256": "e98f0ffc52d58b2bc9ac952d1aa4db2f7a40f13a2681e6e935c675870d201d16",
+        "uid": 360137
+      },
+      {
+        "caption_id": 506568,
+        "dataset": "COCO",
+        "dhash64": "05a5852d786021b0",
+        "file_name": "000000507037.jpg",
+        "prompt": "a gathering outside on the lawn of city hall",
+        "sha256": "55d136b2a2337e5449736f32d346969be98bf1dec99a56a31602466cc7fd2b42",
+        "uid": 507037
+      },
+      {
+        "caption_id": 86015,
+        "dataset": "COCO",
+        "dhash64": "f1ffe6e66736f273",
+        "file_name": "000000096825.jpg",
+        "prompt": "A man with skis and ski poles is standing next to a hill covered in snow",
+        "sha256": "ebbe4e292f44ddc7a3723528726c01cc4511d686de6f69eb3d3ee05c44b0bd3d",
+        "uid": 96825
+      },
+      {
+        "caption_id": 755,
+        "dataset": "COCO",
+        "dhash64": "f8e8f8f89cfcf0f8",
+        "file_name": "000000238013.jpg",
+        "prompt": "A man is playing tennis, the ball is coming toward him.",
+        "sha256": "b2a4b57c6fc00d190303b29b893d175e47fd9b30cc0c1ae623877ed3660f7be8",
+        "uid": 238013
+      },
+      {
+        "caption_id": 656200,
+        "dataset": "COCO",
+        "dhash64": "c180ea74b0b931a0",
+        "file_name": "000000508602.jpg",
+        "prompt": "Bird standing on car roof near covered pavilion.",
+        "sha256": "7152ca666f3c765eb2e99dfaef8e9e62ecdd7159630fc1603f7f649266ee1f9b",
+        "uid": 508602
+      },
+      {
+        "caption_id": 10434,
+        "dataset": "COCO",
+        "dhash64": "c101160e96647394",
+        "file_name": "000000026465.jpg",
+        "prompt": "A laptop computer sitting on a desk next to a smart phone.",
+        "sha256": "f941bf1156d9fc2831c487a93caf78ae3367ddaa5ba4f6cda4384af13ea91ff0",
+        "uid": 26465
+      },
+      {
+        "caption_id": 361508,
+        "dataset": "COCO",
+        "dhash64": "e0d0e4e4e4e8f0e0",
+        "file_name": "000000357060.jpg",
+        "prompt": "A bird is trying to find food in the water.",
+        "sha256": "dff67d57d218192ea2d8103db63038159406952f1b577d5d0e105e915f0652cd",
+        "uid": 357060
+      },
+      {
+        "caption_id": 752693,
+        "dataset": "COCO",
+        "dhash64": "ce9c9673848c5adb",
+        "file_name": "000000450399.jpg",
+        "prompt": "a man is standing behind a glass counter",
+        "sha256": "c3dc77ed6ac051b000617fb2c6bed5fe042b45056bb89c59bb07526584ead17d",
+        "uid": 450399
+      },
+      {
+        "caption_id": 670282,
+        "dataset": "COCO",
+        "dhash64": "30343898b86acccc",
+        "file_name": "000000047585.jpg",
+        "prompt": "A man holds an umbrella for a new bride",
+        "sha256": "42d85b5e2fc3f5d1e9d3ee8993fc6063aacccb5817c97dc6a443ff6450373e42",
+        "uid": 47585
+      },
+      {
+        "caption_id": 424081,
+        "dataset": "COCO",
+        "dhash64": "303819a5d875e2fa",
+        "file_name": "000000538364.jpg",
+        "prompt": "A policeman on a motorcycle at night watching pedestrians cross a street",
+        "sha256": "1b05f4958120b8ab11c5a3b00449320455e16c1a9795871e8e42913c1a04be69",
+        "uid": 538364
+      },
+      {
+        "caption_id": 490298,
+        "dataset": "COCO",
+        "dhash64": "e163339b4be9cb4e",
+        "file_name": "000000417608.jpg",
+        "prompt": "A sandwich is cut sitting on a plate.",
+        "sha256": "83fa4e054ac9237c0fc32ff83521b558f025b1b5ba78dc6cfd8f6051c4da626a",
+        "uid": 417608
+      },
+      {
+        "caption_id": 387805,
+        "dataset": "COCO",
+        "dhash64": "c6077ce5daa09c0c",
+        "file_name": "000000396903.jpg",
+        "prompt": "A bright red, very small plane waits on the runway with a red BAE SYSTEMS flag hanging behind it on a building.",
+        "sha256": "bba5cfd5761b87880d5e939b101e86285ee58bc22a52e8eb01a5badda5e7962d",
+        "uid": 396903
+      },
+      {
+        "caption_id": 397452,
+        "dataset": "COCO",
+        "dhash64": "e09ad818466060b0",
+        "file_name": "000000161781.jpg",
+        "prompt": "A woman in gear skiing down a snowy slope",
+        "sha256": "86fc446483d5e1e6a3d966047a6e3c703ed1d86b32a2ad1db62a4beef5b0d7db",
+        "uid": 161781
+      },
+      {
+        "caption_id": 131862,
+        "dataset": "COCO",
+        "dhash64": "9f9696b3f3dbcec6",
+        "file_name": "000000343706.jpg",
+        "prompt": "A woman holding her cell phone tucked in a wool cover.",
+        "sha256": "4207680ffcb21507f686d815a1119b4f7d1d70b1a766addbd0d0f15cc31cc493",
+        "uid": 343706
+      },
+      {
+        "caption_id": 222376,
+        "dataset": "COCO",
+        "dhash64": "e0f8813f6c8ce0d0",
+        "file_name": "000000164885.jpg",
+        "prompt": "A man riding skis down a snow covered path.",
+        "sha256": "ed7d5c90e44189de91ba723744485059c9b54c26b3ca4ab3842d53ca489d50a1",
+        "uid": 164885
+      },
+      {
+        "caption_id": 131886,
+        "dataset": "COCO",
+        "dhash64": "05096b2ceca333e0",
+        "file_name": "000000367818.jpg",
+        "prompt": "A woman in tight blue jeans standing next to a brown horse.",
+        "sha256": "47d1e607d2b623aa2e55dce0fa64f4ac66dc03f2611d4375caffe84358728a2d",
+        "uid": 367818
+      },
+      {
+        "caption_id": 540065,
+        "dataset": "COCO",
+        "dhash64": "50193c1ad3d35343",
+        "file_name": "000000226171.jpg",
+        "prompt": "A sunny office desk with computer, laptop and phone",
+        "sha256": "47d394dec639e40d53739ee70995e13c701d2bc6fdfc7912280e55b211b1cd71",
+        "uid": 226171
+      },
+      {
+        "caption_id": 707559,
+        "dataset": "COCO",
+        "dhash64": "e3f4bce9b2dafcfe",
+        "file_name": "000000417043.jpg",
+        "prompt": "A bench sitting on the side of a road.",
+        "sha256": "c1309536d7b14ba001c9a37127ea1c70d6a74b9d1ba0c453207e897dad43e4c4",
+        "uid": 417043
+      },
+      {
+        "caption_id": 763027,
+        "dataset": "COCO",
+        "dhash64": "92a6a6ac8bdb979e",
+        "file_name": "000000366611.jpg",
+        "prompt": "A dog is chewing on a soccer ball.",
+        "sha256": "3e1171bf28aa4f22505762b05491ac79e81a3f479df7de56f9321594489b8902",
+        "uid": 366611
+      },
+      {
+        "caption_id": 371568,
+        "dataset": "COCO",
+        "dhash64": "f8f2f084daf8f4f8",
+        "file_name": "000000503823.jpg",
+        "prompt": "several  wooden boats sitting in the sand",
+        "sha256": "3e88fec88513fd909f489ea1d0be3233025585825672efd85d98e64d9f5be506",
+        "uid": 503823
+      },
+      {
+        "caption_id": 202472,
+        "dataset": "COCO",
+        "dhash64": "68b1b30207e54e4b",
+        "file_name": "000000152740.jpg",
+        "prompt": "A herd of animals grazing on a dry grass field.",
+        "sha256": "755b4c600a7d7fb4ecd83f2ec099f0aa2a36ee91e747849ee0b08ae7ecae5083",
+        "uid": 152740
+      },
+      {
+        "caption_id": 292422,
+        "dataset": "COCO",
+        "dhash64": "e8f6d47867f37d6d",
+        "file_name": "000000570756.jpg",
+        "prompt": "People on a beach prepare to use their glides",
+        "sha256": "33b57b983a5342f3349d27ee697a6517d8cda23fb260c138c4ddf3dd94b996f3",
+        "uid": 570756
+      },
+      {
+        "caption_id": 690170,
+        "dataset": "COCO",
+        "dhash64": "d44d0b191bbbb31b",
+        "file_name": "000000180751.jpg",
+        "prompt": "a man pouring a drink into a wine glass",
+        "sha256": "1bdbecb3182b7f4fa5cbbdc15cf945e89f9f7f3e65f2af27aa819782e7cd9e04",
+        "uid": 180751
+      },
+      {
+        "caption_id": 18596,
+        "dataset": "COCO",
+        "dhash64": "63636556c66d4302",
+        "file_name": "000000410612.jpg",
+        "prompt": "A red boat is along the waters edge with houses on the land.",
+        "sha256": "02c8a1148f95011bb0baea846669dbfc0cfa3eb12fa22d4436c235a331fb1cc2",
+        "uid": 410612
+      },
+      {
+        "caption_id": 692098,
+        "dataset": "COCO",
+        "dhash64": "405aecece8e184e0",
+        "file_name": "000000451155.jpg",
+        "prompt": "a woman sitting on the bed of a dark room with the laptop screen lighting on her face",
+        "sha256": "783b4f30e6556f21e41aa9aee177dfb102efd1cfce8cb08cf357ffdd44f361e1",
+        "uid": 451155
+      },
+      {
+        "caption_id": 177002,
+        "dataset": "COCO",
+        "dhash64": "2396cc71686d29ea",
+        "file_name": "000000062808.jpg",
+        "prompt": "A young man is taking a picture of a large pizza.",
+        "sha256": "547ee9c5c2f5a1b0da558c30f01a92818961999392d205e88422bd4d5bb2e54e",
+        "uid": 62808
+      },
+      {
+        "caption_id": 585039,
+        "dataset": "COCO",
+        "dhash64": "1d9ec6c3c4cccbcb",
+        "file_name": "000000206218.jpg",
+        "prompt": "A laptop computer sitting on a truck table.",
+        "sha256": "74426999cd1b58aac06353d2afac10c9e6a8c3bbfeb05abfd3386801c47c035d",
+        "uid": 206218
+      },
+      {
+        "caption_id": 400645,
+        "dataset": "COCO",
+        "dhash64": "c1737342d3d7f67d",
+        "file_name": "000000102805.jpg",
+        "prompt": "A man in holds a Frisbee in the parking lot by the river.",
+        "sha256": "66e6c4530c4a84e97b77bf32227f5f7dfebb1c22accb0e7fa5dbd009308a8c0a",
+        "uid": 102805
+      },
+      {
+        "caption_id": 86720,
+        "dataset": "COCO",
+        "dhash64": "c3cbe1f3eb6979bd",
+        "file_name": "000000109827.jpg",
+        "prompt": "A teddy bear leaning against a tree next to the road.",
+        "sha256": "ffe1099692faa79018ca34fc32ab344d4117f3609692d8758a2feeb7c5543c2e",
+        "uid": 109827
+      },
+      {
+        "caption_id": 516947,
+        "dataset": "COCO",
+        "dhash64": "46c49198cc180e51",
+        "file_name": "000000432898.jpg",
+        "prompt": "The man is flying his kite in the sky.",
+        "sha256": "7201a8818b8b93992ee9f5662bab571e32bb9eb175943b6d10f7a98eda5b8028",
+        "uid": 432898
+      },
+      {
+        "caption_id": 355325,
+        "dataset": "COCO",
+        "dhash64": "5bd9d171f9c9cf8b",
+        "file_name": "000000111036.jpg",
+        "prompt": "A stove top oven sitting on a pile of junk outdoors.",
+        "sha256": "24635e2814536e1c2727643e34ef1793791c99bbfb598a1b6d36cec47fd0235f",
+        "uid": 111036
+      },
+      {
+        "caption_id": 19066,
+        "dataset": "COCO",
+        "dhash64": "2c2425b6b4b92d33",
+        "file_name": "000000085772.jpg",
+        "prompt": "A young man taking a swing at a tennis ball.",
+        "sha256": "c21e2a798c8463fa01aace0312ddfb55bd6898565c8c3f6c22e87ea0d803128d",
+        "uid": 85772
+      },
+      {
+        "caption_id": 156218,
+        "dataset": "COCO",
+        "dhash64": "f59dda9a5b9b8971",
+        "file_name": "000000447917.jpg",
+        "prompt": "Two girls and a boy have fun at soccer practice",
+        "sha256": "dbaa52b9ecc59b899500db9200ce65b17aa8b87172c8c70de585fa27c80e7ad1",
+        "uid": 447917
+      },
+      {
+        "caption_id": 336835,
+        "dataset": "COCO",
+        "dhash64": "90183000120710d8",
+        "file_name": "000000049759.jpg",
+        "prompt": "a boy is preparing to serve a volley ball",
+        "sha256": "b2e2e3a373ca6925746ce645689b6d38a730ce3f6f29b6d2fd67d18b2ba0600a",
+        "uid": 49759
+      },
+      {
+        "caption_id": 672194,
+        "dataset": "COCO",
+        "dhash64": "9a9b93315c81993f",
+        "file_name": "000000337055.jpg",
+        "prompt": "a woman with a tattoo is sitting on the train tracks",
+        "sha256": "a6182f269c232a632a3ddba5ac6e0f730bd4f61c8ab31fc236b988c422768237",
+        "uid": 337055
+      },
+      {
+        "caption_id": 597081,
+        "dataset": "COCO",
+        "dhash64": "9a8c69c79292103a",
+        "file_name": "000000398652.jpg",
+        "prompt": "A lot of potted plants sitting on a glass table.",
+        "sha256": "b21401825547b765234f45a3a0fabbac15866ae403f48a2ccf67457dad92b0d0",
+        "uid": 398652
+      },
+      {
+        "caption_id": 420405,
+        "dataset": "COCO",
+        "dhash64": "6076d0e3c91b33e6",
+        "file_name": "000000548339.jpg",
+        "prompt": "The boy is trying to hit the baseball during the game.",
+        "sha256": "b4dd9bf477d92c009da5e381b224d74d3cf0192559b609b1a6f17cfad0d68758",
+        "uid": 548339
+      },
+      {
+        "caption_id": 791790,
+        "dataset": "COCO",
+        "dhash64": "fc1dcfe2c8f0f0e2",
+        "file_name": "000000082085.jpg",
+        "prompt": "a large blue train is coming down some tracks",
+        "sha256": "95093d0378d9f82e4b825f77853e0ee881661c42b5cac9a319e2ba71117170c5",
+        "uid": 82085
+      },
+      {
+        "caption_id": 27015,
+        "dataset": "COCO",
+        "dhash64": "203fae955b2b37b6",
+        "file_name": "000000119233.jpg",
+        "prompt": "A cat sprawled out over the top of a laptop computer keyboard.",
+        "sha256": "24bfe0c95b1dbd6163fb6d36c61a40958d03f8ff6e1a45a2fc4ae8cbb9c4daf2",
+        "uid": 119233
+      },
+      {
+        "caption_id": 633859,
+        "dataset": "COCO",
+        "dhash64": "2772f0b41bb094d5",
+        "file_name": "000000072795.jpg",
+        "prompt": "a group of ball players playing on a field in front of an audience",
+        "sha256": "0f1abe6f59dcb6bee678552407b6ef376bb752c10faad911c30e4979be349842",
+        "uid": 72795
+      },
+      {
+        "caption_id": 549331,
+        "dataset": "COCO",
+        "dhash64": "7ce0bff0f0f070ba",
+        "file_name": "000000322574.jpg",
+        "prompt": "A sandwich sitting on top of a pile of fries.",
+        "sha256": "ce4fc4045c9dbe6d5c321248c3d8af821036e2403c6d159d3745c75f6f6bc9e1",
+        "uid": 322574
+      },
+      {
+        "caption_id": 483166,
+        "dataset": "COCO",
+        "dhash64": "af8dcd9dca99917c",
+        "file_name": "000000093154.jpg",
+        "prompt": "Signs along a street on a rainy day.",
+        "sha256": "2b3a21fc80e5544c4d2206b84e9dfcbd5dbd3605e7937ebfbbade72c3f116351",
+        "uid": 93154
+      },
+      {
+        "caption_id": 187778,
+        "dataset": "COCO",
+        "dhash64": "820d3d9cab31384b",
+        "file_name": "000000196843.jpg",
+        "prompt": "A school bus covered in art and a sign.",
+        "sha256": "7bafbbaa286e2fcb78d30b5192d09a82a05d231778a5d1b84929c1de64b566ae",
+        "uid": 196843
+      },
+      {
+        "caption_id": 21407,
+        "dataset": "COCO",
+        "dhash64": "f848c3fababae0f0",
+        "file_name": "000000096549.jpg",
+        "prompt": "An airplane on the runway either just landed or ready to take off.",
+        "sha256": "1cb2d1fa59bd7f84952f4e24ab7562e3f2939c71fce88a9ae6d55a630ba5a53a",
+        "uid": 96549
+      },
+      {
+        "caption_id": 164406,
+        "dataset": "COCO",
+        "dhash64": "19091b199992b8b4",
+        "file_name": "000000157928.jpg",
+        "prompt": "A cooler attached to a sled near some skiers",
+        "sha256": "9f3b22d40647c37afbd9f45e010a139b77d0cbe6ccb000d3d718227bac5e42ef",
+        "uid": 157928
+      },
+      {
+        "caption_id": 441044,
+        "dataset": "COCO",
+        "dhash64": "c888c8eccce1f3fc",
+        "file_name": "000000239274.jpg",
+        "prompt": "A yacht with people is near a pier on clear water.",
+        "sha256": "b509de8e812983a3fc0d0d271281321c2a248a1d57d9722f4dcfd542d500e747",
+        "uid": 239274
+      },
+      {
+        "caption_id": 285753,
+        "dataset": "COCO",
+        "dhash64": "353d672725e5e1e9",
+        "file_name": "000000500565.jpg",
+        "prompt": "A woman holding a child wrapped in a towel brushing her teeth.",
+        "sha256": "d26dc56100e32f67eabcde09acc9945e5c0d4ff948bc8bda167e52665cd958de",
+        "uid": 500565
+      },
+      {
+        "caption_id": 292203,
+        "dataset": "COCO",
+        "dhash64": "8c8c2d094c5c6e66",
+        "file_name": "000000502336.jpg",
+        "prompt": "A group of people walking down a street next to a tall building.",
+        "sha256": "8b0cbc3210da8c5a493eade8e10b31f9ca525e0595f499ec04c52f8be56deef1",
+        "uid": 502336
+      },
+      {
+        "caption_id": 396104,
+        "dataset": "COCO",
+        "dhash64": "e676bcb436309683",
+        "file_name": "000000489842.jpg",
+        "prompt": "All of the children are gathered around Santa Claus.",
+        "sha256": "f7f10f095d48750b8a7115ce18c4a140c14f5f22f439963a30674d0ecf26ba86",
+        "uid": 489842
+      },
+      {
+        "caption_id": 202453,
+        "dataset": "COCO",
+        "dhash64": "c2d88cb27396d6f0",
+        "file_name": "000000442306.jpg",
+        "prompt": "A girl in a jacket and boots with a black umbrella.",
+        "sha256": "8cae3a123b9cd5076110ba7c2f5311a207ccd095e57f1ad080c5d7d1602d5851",
+        "uid": 442306
+      },
+      {
+        "caption_id": 363001,
+        "dataset": "COCO",
+        "dhash64": "9393b23737838692",
+        "file_name": "000000275749.jpg",
+        "prompt": "A lot of people that are in a room together.",
+        "sha256": "44dbace72db40e09fa0ecb0f39b6da26ff4dd8648cf7ed85d70b0ff65f4afb45",
+        "uid": 275749
+      },
+      {
+        "caption_id": 697081,
+        "dataset": "COCO",
+        "dhash64": "916f692f4ecce527",
+        "file_name": "000000323799.jpg",
+        "prompt": "A group of people standing next to each other on a field.",
+        "sha256": "aa94ebdb52d07a3b750380b0e507b40fcaf318ac6bbd4240429af54f36c76ab5",
+        "uid": 323799
+      },
+      {
+        "caption_id": 101561,
+        "dataset": "COCO",
+        "dhash64": "cacbccc8c08a0900",
+        "file_name": "000000064499.jpg",
+        "prompt": "Thin-striped zebras huddle near the wall of their zoo enclosure",
+        "sha256": "59e1d75bb19d61b4e6935e1701ca3a4e3abfa4cca546f81a2ca965992f4c9535",
+        "uid": 64499
+      },
+      {
+        "caption_id": 27019,
+        "dataset": "COCO",
+        "dhash64": "36ac1d59d3b4660d",
+        "file_name": "000000282912.jpg",
+        "prompt": "A giraffe next to a stone fence staring off into the distance.",
+        "sha256": "08335739eab0eb8f8b4e426a33ddea516a5ed98f3ec30ab3073ecfa4bc457c34",
+        "uid": 282912
+      },
+      {
+        "caption_id": 804691,
+        "dataset": "COCO",
+        "dhash64": "f0fc0616c2ccc4c0",
+        "file_name": "000000200839.jpg",
+        "prompt": "A library bus outside of an apartment building",
+        "sha256": "154ccc80280800738f0c67dd2c1aeb1622079408d311327d18314b96cbadd67c",
+        "uid": 200839
+      },
+      {
+        "caption_id": 760463,
+        "dataset": "COCO",
+        "dhash64": "9a25eec6d26b9595",
+        "file_name": "000000546011.jpg",
+        "prompt": "A trio of zebras stand together in the grass.",
+        "sha256": "bceeed535d5331e9f7cbd13414fe05565559ea899cd812b217f2b54963328ca3",
+        "uid": 546011
+      },
+      {
+        "caption_id": 148870,
+        "dataset": "COCO",
+        "dhash64": "3266450509181b6c",
+        "file_name": "000000150638.jpg",
+        "prompt": "A table holding a variety of beverages at an outdoor party.",
+        "sha256": "c7847b6a940733f7ae4ee04c5d6a524c76fd9659826dd6269c4564b07f5bc8cb",
+        "uid": 150638
+      },
+      {
+        "caption_id": 287451,
+        "dataset": "COCO",
+        "dhash64": "3f3f339b0b0706c6",
+        "file_name": "000000182805.jpg",
+        "prompt": "A woman and a dog sitting on the ground.",
+        "sha256": "e502d762b1a264156f1e6349702d742d6cdddd40a2b54a3390acbd8e5059d1dd",
+        "uid": 182805
+      },
+      {
+        "caption_id": 345081,
+        "dataset": "COCO",
+        "dhash64": "caf23d6664f66cd9",
+        "file_name": "000000368038.jpg",
+        "prompt": "A colorful train sits on the tracks in the sunshine.",
+        "sha256": "85c263242862fad8952482f70cc64326d067c62e06f5a2aca1300126ba8bd234",
+        "uid": 368038
+      },
+      {
+        "caption_id": 675587,
+        "dataset": "COCO",
+        "dhash64": "0c6df1d052525232",
+        "file_name": "000000296649.jpg",
+        "prompt": "People are walking and riding motorcycles on the street",
+        "sha256": "3cc7ef25567cdb68f5e51574c058e2764ef8ab36d4a31e9e31c423f8d78612fc",
+        "uid": 296649
+      },
+      {
+        "caption_id": 70600,
+        "dataset": "COCO",
+        "dhash64": "9bb339f9b9f1b1b9",
+        "file_name": "000000078404.jpg",
+        "prompt": "Three women sitting on a park bench next to each other.",
+        "sha256": "325c239236841298fc6d1d96f0be32b13b0a93478e97735b1911e8502f04e01e",
+        "uid": 78404
+      },
+      {
+        "caption_id": 689070,
+        "dataset": "COCO",
+        "dhash64": "dbfb3fc133350f27",
+        "file_name": "000000217872.jpg",
+        "prompt": "Woman snow boarding off of a cliff in the air.",
+        "sha256": "1e47abbb3ed24b4558b4eb0b390c3f5944ced14afc7142db1d7492fb2cd365d4",
+        "uid": 217872
+      },
+      {
+        "caption_id": 128843,
+        "dataset": "COCO",
+        "dhash64": "979109935bd2c6c6",
+        "file_name": "000000044877.jpg",
+        "prompt": "a person in a wheel chair swinging a tennis racket",
+        "sha256": "0035195299802ffbdd572dbe8195497d09a622124184be208f69d610f4fe7a15",
+        "uid": 44877
+      },
+      {
+        "caption_id": 709523,
+        "dataset": "COCO",
+        "dhash64": "0396e5e6f4c40420",
+        "file_name": "000000223130.jpg",
+        "prompt": "A tall giraffe stretches to reach high leaves on a tree.",
+        "sha256": "bc113e1f771631b951b5dd6102099a78f0f9f69b8219a88f3065c7f62b28b13e",
+        "uid": 223130
+      },
+      {
+        "caption_id": 765635,
+        "dataset": "COCO",
+        "dhash64": "c06107373331dcf8",
+        "file_name": "000000491071.jpg",
+        "prompt": "A bathroom vanity with a his and hers sink.",
+        "sha256": "51c6f499bc36f87e5ce0710d162cfe3c160cabd9bb3a7b2a162f635460660096",
+        "uid": 491071
+      },
+      {
+        "caption_id": 516224,
+        "dataset": "COCO",
+        "dhash64": "780e8cd8e4f278f8",
+        "file_name": "000000080949.jpg",
+        "prompt": "A KITTEN NAPPING ON THE KEYBOARD OF A LAPTOP.",
+        "sha256": "b61281d7ad2ca043eb4a6066becd42586ab66394757171ee2f31277241b4bc51",
+        "uid": 80949
+      },
+      {
+        "caption_id": 123472,
+        "dataset": "COCO",
+        "dhash64": "46cc9dcecdedfc7a",
+        "file_name": "000000055528.jpg",
+        "prompt": "A man holding a paper bag while showing the camera a toothbrush.",
+        "sha256": "284e74d6f4d0af3eb7441b3576ea4aa730861796ede9ec5ba60206a09ab25f20",
+        "uid": 55528
+      },
+      {
+        "caption_id": 602517,
+        "dataset": "COCO",
+        "dhash64": "f0ecb068d8b6376f",
+        "file_name": "000000129945.jpg",
+        "prompt": "A baseball player swings the bat while the catcher & umpire look on",
+        "sha256": "eb02c094dd0d5ddc874f6e006a4e4c8527251d6a951278c448b694253e32bc72",
+        "uid": 129945
+      },
+      {
+        "caption_id": 373937,
+        "dataset": "COCO",
+        "dhash64": "bdd9ddf5f7bbaa92",
+        "file_name": "000000034205.jpg",
+        "prompt": "Closeup of a plate of food that includes chicken, mushrooms and broccoli.",
+        "sha256": "48fbf607e09ff475a83d2f67ae74e59da68e7992ecb43245c4ba65a8ae3c2509",
+        "uid": 34205
+      },
+      {
+        "caption_id": 582288,
+        "dataset": "COCO",
+        "dhash64": "e0109c9ce47838b8",
+        "file_name": "000000246883.jpg",
+        "prompt": "Two men holding their surfboards near an ocean.",
+        "sha256": "079e92b5a07937c8fe29e6b4688d4e5b426c7df80b0f15ca638eb2d367d4d01f",
+        "uid": 246883
+      },
+      {
+        "caption_id": 85015,
+        "dataset": "COCO",
+        "dhash64": "e5e46452565e4e1f",
+        "file_name": "000000301061.jpg",
+        "prompt": "A person is moving green hay towards an elephant that is inside the back of a white truck.",
+        "sha256": "18a31a6894a29b529e50b472d359bb59417767b43b138d12a01454ebda3f1eb5",
+        "uid": 301061
+      },
+      {
+        "caption_id": 621611,
+        "dataset": "COCO",
+        "dhash64": "89b6864df8c81be3",
+        "file_name": "000000127270.jpg",
+        "prompt": "A woman holding a tennis racket in her hand",
+        "sha256": "37348eec08d518e1e6837e90ea3e0879bba5cc73647b1179c4ce9659f19fe0df",
+        "uid": 127270
+      },
+      {
+        "caption_id": 628578,
+        "dataset": "COCO",
+        "dhash64": "d8d8d8d8d8d84948",
+        "file_name": "000000104782.jpg",
+        "prompt": "a stop sign and a white and green street sign and a tree",
+        "sha256": "667a8bd3ea18c796687c73738455fdf1ab374a32576d3b0bf37ba71760902e4f",
+        "uid": 104782
+      },
+      {
+        "caption_id": 125138,
+        "dataset": "COCO",
+        "dhash64": "9a5a8f7b198f949d",
+        "file_name": "000000564091.jpg",
+        "prompt": "A woman is sitting at her jewelry display and talking on the phone.",
+        "sha256": "4c4e7f97fbf0f9695f38cd52dc58c7a6f8abb227a0b59695894e254c4852a373",
+        "uid": 564091
+      },
+      {
+        "caption_id": 477934,
+        "dataset": "COCO",
+        "dhash64": "9efcd992f0811959",
+        "file_name": "000000410510.jpg",
+        "prompt": "A boy playing tennis on a blue and green tennis court.",
+        "sha256": "de20da780296358ea7c8483a9ad12af1420015e8e586ba54aff79873168abed2",
+        "uid": 410510
+      },
+      {
+        "caption_id": 145862,
+        "dataset": "COCO",
+        "dhash64": "592e2e3e250d9c68",
+        "file_name": "000000535156.jpg",
+        "prompt": "A large elephant scratching it's back on the side of a pole.",
+        "sha256": "24ff901415cee970585ccd0da5c13bbe2646d3a675dcbfe9e22daa281f439ee0",
+        "uid": 535156
+      },
+      {
+        "caption_id": 224407,
+        "dataset": "COCO",
+        "dhash64": "b1337300abfbd8e6",
+        "file_name": "000000036678.jpg",
+        "prompt": "Old English castle sitting on side of river.",
+        "sha256": "b1a453d5b19059f02e49f9056c31e1b4c09e58b8bd3093b0bd3266149d8dd1a4",
+        "uid": 36678
+      },
+      {
+        "caption_id": 126316,
+        "dataset": "COCO",
+        "dhash64": "7fb3d969673d03c3",
+        "file_name": "000000538236.jpg",
+        "prompt": "A tray filled with croissants with hotdogs in the middle",
+        "sha256": "340ce608b891b1ea386e162eb622b4f46d5d8d4531ae356f91877a2d2f73930c",
+        "uid": 538236
+      },
+      {
+        "caption_id": 122609,
+        "dataset": "COCO",
+        "dhash64": "f6382030b438781e",
+        "file_name": "000000414340.jpg",
+        "prompt": "A large clock tower next to a small white church.",
+        "sha256": "4434c715aa868745ed8d4506dfd812da5e0e6fdf0fba8250c7bded4cd15337b8",
+        "uid": 414340
+      },
+      {
+        "caption_id": 623670,
+        "dataset": "COCO",
+        "dhash64": "9889a9d0e4909064",
+        "file_name": "000000523807.jpg",
+        "prompt": "A foot long hot dog sitting on top of a bun.",
+        "sha256": "a6dbfae1cf8653a35f5942c134dc98df06d9fcff2333454ef0b1ec786368aaf9",
+        "uid": 523807
+      },
+      {
+        "caption_id": 273283,
+        "dataset": "COCO",
+        "dhash64": "021e1e993b9f9861",
+        "file_name": "000000229553.jpg",
+        "prompt": "A man sitting on top of a skateboard on a street.",
+        "sha256": "bff35262976dc1c3c08b79c5347299671f25f2d000177447b3acb08585bdd975",
+        "uid": 229553
+      },
+      {
+        "caption_id": 147995,
+        "dataset": "COCO",
+        "dhash64": "5c808899bcacac80",
+        "file_name": "000000366884.jpg",
+        "prompt": "A man sitting at a computer desk in front of a monitor.",
+        "sha256": "7d41c97dc524e33c5005651a44c75e6629d9f7b05b48b9b430b76db77765e0a8",
+        "uid": 366884
+      },
+      {
+        "caption_id": 365403,
+        "dataset": "COCO",
+        "dhash64": "84b4bb1c2c3c3c94",
+        "file_name": "000000512648.jpg",
+        "prompt": "A brown cow under a tree in a grassy area.",
+        "sha256": "790029cc00a0a6bdf5cb6605dbab505d683542e5bb9b8674bfee5d8caafe6c1f",
+        "uid": 512648
+      },
+      {
+        "caption_id": 346281,
+        "dataset": "COCO",
+        "dhash64": "c0c56d614f9f31e9",
+        "file_name": "000000134689.jpg",
+        "prompt": "there is a very tall giraffe standing in the wild",
+        "sha256": "f951a4e9e970a0e2d19efc702cac3c01f08cae3dbe6080cd91c218509b008c01",
+        "uid": 134689
+      },
+      {
+        "caption_id": 176071,
+        "dataset": "COCO",
+        "dhash64": "c39a8ba6a3f1f5cd",
+        "file_name": "000000221693.jpg",
+        "prompt": "A husky dog has an orange frisbee in it's mouth.",
+        "sha256": "3f29a5476862ca3d3aa75ae64b84f987ef799bb6b65306fcddf2188725296f41",
+        "uid": 221693
+      },
+      {
+        "caption_id": 508898,
+        "dataset": "COCO",
+        "dhash64": "1d9e26262e9c1e0e",
+        "file_name": "000000119828.jpg",
+        "prompt": "A cat sitting on top of a wooden desk.",
+        "sha256": "5a6b48050afa98edd97a4d38d4c6573fb3b165f0ecddd7eb55236bee9244bc9d",
+        "uid": 119828
+      },
+      {
+        "caption_id": 389786,
+        "dataset": "COCO",
+        "dhash64": "d1d3d5d91c1443f1",
+        "file_name": "000000162732.jpg",
+        "prompt": "THERE ARE PEOPLE PLAYING A SOCCER GAME ON THE FIELD",
+        "sha256": "6ed651e816e580ae366a78aa3768df30ba60b3a56b31e8669c05ebca8edc9846",
+        "uid": 162732
+      },
+      {
+        "caption_id": 411869,
+        "dataset": "COCO",
+        "dhash64": "f332f1e1331a262b",
+        "file_name": "000000089761.jpg",
+        "prompt": "A toilet seat behind a tree in the open outdoor.",
+        "sha256": "77578f52ee4644ec8ff4d8ffd712116b2ce0a498ae7ed5bd5430dec7b784cdc5",
+        "uid": 89761
+      },
+      {
+        "caption_id": 110800,
+        "dataset": "COCO",
+        "dhash64": "d078734746c6b327",
+        "file_name": "000000549738.jpg",
+        "prompt": "A kite is flying in a clear sky.",
+        "sha256": "85083d6ecfa1a80e5cde5c0eae4a7efe7c319fc112f0dda986cc9e20a04e6262",
+        "uid": 549738
+      },
+      {
+        "caption_id": 377440,
+        "dataset": "COCO",
+        "dhash64": "f4f4fc3eec68d9c9",
+        "file_name": "000000345397.jpg",
+        "prompt": "Man in tshirt and tie with cellphone in bathroom taking picture",
+        "sha256": "273fee88751be2d7ecef6bbc300864a115778ee372bb77585145354d75cc06fd",
+        "uid": 345397
+      },
+      {
+        "caption_id": 51895,
+        "dataset": "COCO",
+        "dhash64": "e934b45846726367",
+        "file_name": "000000509258.jpg",
+        "prompt": "A street sign shows directions to highways and towns.",
+        "sha256": "8ac0bda54a9d944586da32615c5de67d8dfeb629e83d27a6a07a718aabe8fd45",
+        "uid": 509258
+      },
+      {
+        "caption_id": 601160,
+        "dataset": "COCO",
+        "dhash64": "e6bc030b65163627",
+        "file_name": "000000566758.jpg",
+        "prompt": "A school bus is parked on the side of the street.",
+        "sha256": "c2548168a658da18c7f19980f8ca53d2564b6378e33d010f3697b808b09e96e3",
+        "uid": 566758
+      },
+      {
+        "caption_id": 389299,
+        "dataset": "COCO",
+        "dhash64": "c9cd498ccef2c2c2",
+        "file_name": "000000473974.jpg",
+        "prompt": "A herd of zebra are grazing on tall dry grass.",
+        "sha256": "3eef77e177af7d06968fa2d7177e23dd3e1c6e2652d08446a07427783a534ede",
+        "uid": 473974
+      },
+      {
+        "caption_id": 749314,
+        "dataset": "COCO",
+        "dhash64": "6093938fc38387a6",
+        "file_name": "000000022479.jpg",
+        "prompt": "The skateboarder wears headphones while jumping to grab his board.",
+        "sha256": "9f09af60f0a4f214a8b34ff6badbd25111cd8438c39097197a629255408cdb75",
+        "uid": 22479
+      },
+      {
+        "caption_id": 332299,
+        "dataset": "COCO",
+        "dhash64": "68acb69e9682824a",
+        "file_name": "000000462904.jpg",
+        "prompt": "A black horse is standing in the sand, with people in the background.",
+        "sha256": "66bf2d89c61ed4b4d550a86e18856b54e2358b4df3a42dbd3062370842754d4a",
+        "uid": 462904
+      },
+      {
+        "caption_id": 681999,
+        "dataset": "COCO",
+        "dhash64": "27274dcdcd9d1925",
+        "file_name": "000000299887.jpg",
+        "prompt": "A man and a woman are posing next to a red motorcycle.",
+        "sha256": "7e6ec14aa7087b90379cb009ea2d203d523b5ca70ab567b6196e6d26a76c1945",
+        "uid": 299887
+      },
+      {
+        "caption_id": 226511,
+        "dataset": "COCO",
+        "dhash64": "99927a1c1e464e4b",
+        "file_name": "000000011149.jpg",
+        "prompt": "A man standing next to a bikes and a motorcycle.",
+        "sha256": "5973b8f1d5a30de98b1dcb715f1c94928a676fff8e45283515d0474e51ac0abc",
+        "uid": 11149
+      },
+      {
+        "caption_id": 542986,
+        "dataset": "COCO",
+        "dhash64": "2b53c666637b39b9",
+        "file_name": "000000345252.jpg",
+        "prompt": "A boy waring headphones is playing a game on his computer.",
+        "sha256": "66172a2b05cff851176357c92f276effce2fc57c68bf19a5d3bd7e4e47d55186",
+        "uid": 345252
+      },
+      {
+        "caption_id": 25373,
+        "dataset": "COCO",
+        "dhash64": "83c3839292929278",
+        "file_name": "000000552883.jpg",
+        "prompt": "A view of a kitchen with cabinets, a sink and a clothes washer.",
+        "sha256": "1d494b0de43a2b45254e8407278abbea78fcde4130adee937d57d78d4ae79d49",
+        "uid": 552883
+      },
+      {
+        "caption_id": 213046,
+        "dataset": "COCO",
+        "dhash64": "b098d0dc9a92544c",
+        "file_name": "000000457884.jpg",
+        "prompt": "Three children are playing baseball outside in a field.",
+        "sha256": "b88b479e718e62d179773be99c3d0708e62d1c86d2f0adc118b733d0659dff48",
+        "uid": 457884
+      },
+      {
+        "caption_id": 681752,
+        "dataset": "COCO",
+        "dhash64": "f62e1e3cb293a1e0",
+        "file_name": "000000187990.jpg",
+        "prompt": "A boy is riding a skateboard on a ramp.",
+        "sha256": "bcf3d0941a14fd9130b38504e70313ea3a492a45355ed1bc8ee9633fbaa90f54",
+        "uid": 187990
+      },
+      {
+        "caption_id": 736388,
+        "dataset": "COCO",
+        "dhash64": "b3755cbac3e56772",
+        "file_name": "000000121586.jpg",
+        "prompt": "Office space with cat on the television and work.",
+        "sha256": "594fe5627bb6841d17f01439c7bcc95374e501c6e1b69a63ddd477298f3d13b8",
+        "uid": 121586
+      },
+      {
+        "caption_id": 690151,
+        "dataset": "COCO",
+        "dhash64": "41383d11d0e0e2d8",
+        "file_name": "000000574520.jpg",
+        "prompt": "a surfer riding the waves,on a surf board.",
+        "sha256": "4b4a90e16ea438f390bf42ab4982ec902304d9b2bc54eb6d058940f6c853e391",
+        "uid": 574520
+      },
+      {
+        "caption_id": 262585,
+        "dataset": "COCO",
+        "dhash64": "59e4d492cb434704",
+        "file_name": "000000459272.jpg",
+        "prompt": "A woman holding a smart phone next to a group of people.",
+        "sha256": "86fcc50b7b87ac6fb66e75e2158d0017730a1f05c5e6351c0d3e87bb760223f9",
+        "uid": 459272
+      },
+      {
+        "caption_id": 594436,
+        "dataset": "COCO",
+        "dhash64": "0824640c1c0aaad8",
+        "file_name": "000000572956.jpg",
+        "prompt": "A row of motorcycles parked next to a building.",
+        "sha256": "f8ef81d3f24b7cecb7cdcc4d69ae76ea6cc7de0b8f831940d0cc28d0f77ce216",
+        "uid": 572956
+      },
+      {
+        "caption_id": 803862,
+        "dataset": "COCO",
+        "dhash64": "fce6cc8ab035a4a8",
+        "file_name": "000000444142.jpg",
+        "prompt": "A man throws a tennis ball into the air to serve it",
+        "sha256": "dd977085722bfca3190fd8a9a118c63b40432a5316608b8962adc0a5d6938b2e",
+        "uid": 444142
+      },
+      {
+        "caption_id": 500833,
+        "dataset": "COCO",
+        "dhash64": "9d999983f0f0a0a3",
+        "file_name": "000000475064.jpg",
+        "prompt": "The front of a restaurant with someone holding up food",
+        "sha256": "6496087d60110e816781236b62ddb602cd8ccda9cc63bd9c359c4b520cb68a5b",
+        "uid": 475064
+      },
+      {
+        "caption_id": 587800,
+        "dataset": "COCO",
+        "dhash64": "574c4a32175b7b63",
+        "file_name": "000000554266.jpg",
+        "prompt": "A series of photos showing a person laying on a bed.",
+        "sha256": "dbf8686ed7c2deb65ffa4f5f4839ffea16b29051ce23b50a846e7aaafeb53612",
+        "uid": 554266
+      },
+      {
+        "caption_id": 762030,
+        "dataset": "COCO",
+        "dhash64": "35694a767663ed8d",
+        "file_name": "000000283785.jpg",
+        "prompt": "In a library children look on as costumed characters give a presentation",
+        "sha256": "b6ea09e403b1d4aeec9c405f8a7ffbbfcc14c94b3df0ba957901e3fd5d896524",
+        "uid": 283785
+      },
+      {
+        "caption_id": 782299,
+        "dataset": "COCO",
+        "dhash64": "d3f3fbb9bc8ee1f9",
+        "file_name": "000000568981.jpg",
+        "prompt": "a man that is taking a picture of a little boy",
+        "sha256": "930c1f0f914bb78c7c687085cd3cc7449e8b47141ad48d724330468a63b7f621",
+        "uid": 568981
+      },
+      {
+        "caption_id": 666242,
+        "dataset": "COCO",
+        "dhash64": "5533b3c6b6642d59",
+        "file_name": "000000461751.jpg",
+        "prompt": "The man is riding his motorcycle while smoking a cigarette.",
+        "sha256": "7dcf0c5f5135b3e8eedbda7794d0eb4a03e129a742468620a6e3918a14f79fca",
+        "uid": 461751
+      },
+      {
+        "caption_id": 714881,
+        "dataset": "COCO",
+        "dhash64": "ba664e5ac6c48c8e",
+        "file_name": "000000189820.jpg",
+        "prompt": "A blue office chair sitting next to a wooden desk.",
+        "sha256": "194f0aca3fbaed6f998e1f87d90ee64f8590bf29d39fdc4c250b79015731faab",
+        "uid": 189820
+      },
+      {
+        "caption_id": 291763,
+        "dataset": "COCO",
+        "dhash64": "3fc68787b696cd2a",
+        "file_name": "000000378605.jpg",
+        "prompt": "A table with a napkin, doughnut on a plate, and a cup of coffee.",
+        "sha256": "8ad449c587e890e4a9251169f12d80de8cd7af92263b6dc4ff51fb9a8f224431",
+        "uid": 378605
+      },
+      {
+        "caption_id": 812581,
+        "dataset": "COCO",
+        "dhash64": "2b31331303073303",
+        "file_name": "000000123480.jpg",
+        "prompt": "A man taking a selfie while brushing his teeth and looking in the mirror",
+        "sha256": "a62ca2db2dfbd1cc0b177c6a7ae040fe37774c0b992c0a877fe7642667d809dc",
+        "uid": 123480
+      },
+      {
+        "caption_id": 109607,
+        "dataset": "COCO",
+        "dhash64": "b99c36acec6c8646",
+        "file_name": "000000460683.jpg",
+        "prompt": "A man wearing a blue tie with the ten commandments on it.",
+        "sha256": "44126e3bc1ec94274f7814c07e80d64368bfc7ebbabe8105e152a04e23de74be",
+        "uid": 460683
+      },
+      {
+        "caption_id": 410631,
+        "dataset": "COCO",
+        "dhash64": "50d0d0c8ccece168",
+        "file_name": "000000382111.jpg",
+        "prompt": "Two people ride matching cream-colored horses at a gas station.",
+        "sha256": "8f6fe40126d22774f86651a7d98b707290fb6e3fb894f2324ee40ffd6085ecba",
+        "uid": 382111
+      },
+      {
+        "caption_id": 478704,
+        "dataset": "COCO",
+        "dhash64": "c3e478c080c891a0",
+        "file_name": "000000244379.jpg",
+        "prompt": "This highway is empty this early on the morning,",
+        "sha256": "029f82371473d89dffb58f32866ee7dbf8b9cf528f55864873e15d890e05d05d",
+        "uid": 244379
+      },
+      {
+        "caption_id": 56989,
+        "dataset": "COCO",
+        "dhash64": "acadeed3c9c9b33c",
+        "file_name": "000000148508.jpg",
+        "prompt": "A black and white picture of a busy street, only red is in color, a red double decker bus drives down the road.",
+        "sha256": "5438709a3ad6ec81789e0acfe7e2974ffaf5cf81020def88ced63d7ce92ba0d9",
+        "uid": 148508
+      },
+      {
+        "caption_id": 702289,
+        "dataset": "COCO",
+        "dhash64": "c8c94252451d7272",
+        "file_name": "000000061418.jpg",
+        "prompt": "Several children attentively play a game of curling together.",
+        "sha256": "58b759dc5b44fa579da3e69b6d344041d8ff850f6168a3a4834708bfc9237b1e",
+        "uid": 61418
+      },
+      {
+        "caption_id": 599219,
+        "dataset": "COCO",
+        "dhash64": "0606080103028c8c",
+        "file_name": "000000310072.jpg",
+        "prompt": "a metal bench resting on a sidewalk with cars on a street in the background",
+        "sha256": "0404d2aa95236840dcc75a43f8cad1f4b03d382c72e86aaff751cb142f18a8e7",
+        "uid": 310072
+      },
+      {
+        "caption_id": 624019,
+        "dataset": "COCO",
+        "dhash64": "d23819464a43b154",
+        "file_name": "000000474881.jpg",
+        "prompt": "Horned mountain goats enjoying green grass next to the snow",
+        "sha256": "72f5f072a838da852ae1e5017f06865dc00323dd1b84216230a55b4b6580645a",
+        "uid": 474881
+      },
+      {
+        "caption_id": 718982,
+        "dataset": "COCO",
+        "dhash64": "30092554f3b99dd4",
+        "file_name": "000000182923.jpg",
+        "prompt": "A woman jumping in the air on the tennis court",
+        "sha256": "9dc8a83f1dfe1db421de8dc5602a534a93715a0b6638ded12866236e901a28a9",
+        "uid": 182923
+      },
+      {
+        "caption_id": 555282,
+        "dataset": "COCO",
+        "dhash64": "b130945c6c3c5a9a",
+        "file_name": "000000006771.jpg",
+        "prompt": "A woman dressed up in a costume talking on a cell phone.",
+        "sha256": "b2cc81a8ab0c23da44dda4b6526515c68dbcb1abf939a371f750ffe22db15f95",
+        "uid": 6771
+      },
+      {
+        "caption_id": 375355,
+        "dataset": "COCO",
+        "dhash64": "f5f3e4fad6c4e8f1",
+        "file_name": "000000577539.jpg",
+        "prompt": "A bowl of banana's, sprinkels, chocolate chips, and marshmellows.",
+        "sha256": "e47b41db1c064f91364db5b38fad5c49988854a7197225fb4fde903640ee5e72",
+        "uid": 577539
+      },
+      {
+        "caption_id": 222421,
+        "dataset": "COCO",
+        "dhash64": "c96f66471d5f3f27",
+        "file_name": "000000346707.jpg",
+        "prompt": "A couple of containers filled with unripe bananas.",
+        "sha256": "f987fe4d5c80de13717d525addfd8c060c2ec8c7501eb152b4125509975a0668",
+        "uid": 346707
+      },
+      {
+        "caption_id": 551545,
+        "dataset": "COCO",
+        "dhash64": "20d795193965e3f2",
+        "file_name": "000000307074.jpg",
+        "prompt": "A traffic light hanging over a road at a cross walk.",
+        "sha256": "59fca33672badaf0c9f0006ba0d1bcff367ea3cc25d2ba97af8eaaed3261c282",
+        "uid": 307074
+      },
+      {
+        "caption_id": 724319,
+        "dataset": "COCO",
+        "dhash64": "cc971369792397cc",
+        "file_name": "000000075456.jpg",
+        "prompt": "A pizza with Canadian bacon and pineapple in a fluted pan.",
+        "sha256": "98c3cc4b3c9a301558a8aca42f1e0231be44cd727cd611d62eeb74ba3ed1c59e",
+        "uid": 75456
+      },
+      {
+        "caption_id": 229768,
+        "dataset": "COCO",
+        "dhash64": "bfa4c4c366e164d2",
+        "file_name": "000000042296.jpg",
+        "prompt": "a polar bear partially submerged in a body of water",
+        "sha256": "179182e03cb432fbb2004dc7366e16dc83c1e7cb834a8110caeef9a29f521378",
+        "uid": 42296
+      }
+    ],
+    "confirm128_covers": [
+      {
+        "caption_id": 234219,
+        "dataset": "COCO",
+        "dhash64": "423a5742737dffff",
+        "file_name": "000000528578.jpg",
+        "prompt": "a bridge next to a tall building and the big ben tower",
+        "sha256": "f4e6671d9be6d7bb897365eaad70051c1eaa4e292947f7e547e53fa4ddb3b55d",
+        "uid": 528578
+      },
+      {
+        "caption_id": 465509,
+        "dataset": "COCO",
+        "dhash64": "e63637b7571e7367",
+        "file_name": "000000117197.jpg",
+        "prompt": "a lady on her phone sitting on a curb",
+        "sha256": "fc504bd2e9215a5602428db2a642e3baa5e30920a57474dd3b27a21dd0b0f239",
+        "uid": 117197
+      },
+      {
+        "caption_id": 719369,
+        "dataset": "COCO",
+        "dhash64": "53766c69b6709198",
+        "file_name": "000000253452.jpg",
+        "prompt": "A white plate topped with food next to a plate of onion rings.",
+        "sha256": "90b9cd707259e153539ccf4d223534622dcb6ff38bf7d4c515dfda6997b8e0dd",
+        "uid": 253452
+      },
+      {
+        "caption_id": 361834,
+        "dataset": "COCO",
+        "dhash64": "f0989838388be093",
+        "file_name": "000000545129.jpg",
+        "prompt": "Three zebras huddling together in a very dry area",
+        "sha256": "ed699c5a670e0d91a0d3775490e7cd60fc4a7ef324c4a121a7c69f1bf4e06df1",
+        "uid": 545129
+      },
+      {
+        "caption_id": 324177,
+        "dataset": "COCO",
+        "dhash64": "e2a4a193d684a4f0",
+        "file_name": "000000237864.jpg",
+        "prompt": "A elephant running after a dog on a mud flat.",
+        "sha256": "5d375f4edd3876c858f2738b887b7026834cae709b9983880a4ed7f2d0375d4f",
+        "uid": 237864
+      },
+      {
+        "caption_id": 633655,
+        "dataset": "COCO",
+        "dhash64": "3666e69e876721c1",
+        "file_name": "000000180383.jpg",
+        "prompt": "The television, in a plastic cow, is on.",
+        "sha256": "a7de7c564d02c8fcb83da53387c06352aa56934386ab4321635f35daa3005658",
+        "uid": 180383
+      },
+      {
+        "caption_id": 169349,
+        "dataset": "COCO",
+        "dhash64": "f3e9c6c33f37262a",
+        "file_name": "000000302165.jpg",
+        "prompt": "A herd of cows laying on dry grass.",
+        "sha256": "b511159d3c07ca65cd19d4e0e409b13744ac86ab023273cc6a110f0004d91622",
+        "uid": 302165
+      },
+      {
+        "caption_id": 353558,
+        "dataset": "COCO",
+        "dhash64": "57e775b98969ef6b",
+        "file_name": "000000415882.jpg",
+        "prompt": "a woman lying on a bed underneath a blanket",
+        "sha256": "7d0e069b095e8611362263baac6905e447882dd04e128fd83e85307b733fb753",
+        "uid": 415882
+      },
+      {
+        "caption_id": 429344,
+        "dataset": "COCO",
+        "dhash64": "2c8c3c3c358c8112",
+        "file_name": "000000399560.jpg",
+        "prompt": "a small kitten inside of a laptop on the floor",
+        "sha256": "c7eb738e1e7bd76a8fcfc5811e5a440a72812e2eec06949a5936216703c924fd",
+        "uid": 399560
+      },
+      {
+        "caption_id": 109445,
+        "dataset": "COCO",
+        "dhash64": "6c3c8df2d91868c4",
+        "file_name": "000000303818.jpg",
+        "prompt": "A bus traveling down a curvy road behind a black car.",
+        "sha256": "7e8916d1f7c98799b8ea70c9b5f20486167dde4c70f6d35d36d2cc384a4c2624",
+        "uid": 303818
+      },
+      {
+        "caption_id": 420287,
+        "dataset": "COCO",
+        "dhash64": "99b56439f160f152",
+        "file_name": "000000104803.jpg",
+        "prompt": "a toilet with glitter paint on it",
+        "sha256": "2e37eb02cd2b38e2bd14b4589676f2f0b9c71547335e0cbef43108cf36af10dd",
+        "uid": 104803
+      },
+      {
+        "caption_id": 569661,
+        "dataset": "COCO",
+        "dhash64": "643b2b33be032b70",
+        "file_name": "000000239318.jpg",
+        "prompt": "a laptop on a desk with an extra keyboard",
+        "sha256": "7e7f3b9de9cc514e6e21891f3eb9c1b70f2d54a5dea2d480d6443f660bc4a28a",
+        "uid": 239318
+      },
+      {
+        "caption_id": 229246,
+        "dataset": "COCO",
+        "dhash64": "c2c3251638336764",
+        "file_name": "000000486438.jpg",
+        "prompt": "A plate of donuts with a person in the background.",
+        "sha256": "959ec6138e1e693067f477cd8f1a7e1eb1b0a30b6187b872ce6d5d068de2359e",
+        "uid": 486438
+      },
+      {
+        "caption_id": 480331,
+        "dataset": "COCO",
+        "dhash64": "6061f8b4f6f2d0fc",
+        "file_name": "000000184324.jpg",
+        "prompt": "A group of people walking across a busy city street.",
+        "sha256": "5bfec85c40197744fc7fa8262a0a0e14ad1a6fc0e11cee4b7b0c5df97a146107",
+        "uid": 184324
+      },
+      {
+        "caption_id": 428623,
+        "dataset": "COCO",
+        "dhash64": "f0538131e5c8a267",
+        "file_name": "000000336232.jpg",
+        "prompt": "A city street filled with lots of traffic and people.",
+        "sha256": "ab820101e6af084358a91039da3afeda9743bb157fb5d2f1b1606194847f8666",
+        "uid": 336232
+      },
+      {
+        "caption_id": 487847,
+        "dataset": "COCO",
+        "dhash64": "31b487c3e3e6d5cb",
+        "file_name": "000000499768.jpg",
+        "prompt": "a fire hydrant on a city side walk with bushes",
+        "sha256": "8570324bcf64969f77f938941778a8fc69ec5a8943f0945511ce4ab09bce5a3a",
+        "uid": 499768
+      },
+      {
+        "caption_id": 249580,
+        "dataset": "COCO",
+        "dhash64": "e878d0727cec7603",
+        "file_name": "000000062355.jpg",
+        "prompt": "The ump and baseball players on the field.",
+        "sha256": "cd1ea20544b940dba4546e514168e43b88ad919591823885139507b00030b0aa",
+        "uid": 62355
+      },
+      {
+        "caption_id": 152460,
+        "dataset": "COCO",
+        "dhash64": "43331b432e3cb9b2",
+        "file_name": "000000166642.jpg",
+        "prompt": "An elephant standing on top of a rocky hillside.",
+        "sha256": "7505cf2fe933b1652e652b8c7fb5600a9fef255b7ef06f0ad7e41e3465287738",
+        "uid": 166642
+      },
+      {
+        "caption_id": 482995,
+        "dataset": "COCO",
+        "dhash64": "66cbcb5167999919",
+        "file_name": "000000254016.jpg",
+        "prompt": "A row of doughnuts being passed through a fryer.",
+        "sha256": "0f329d15d0571083d8482e572c3e08d55238aec4cd175e0fe9d9cb955bdbb6eb",
+        "uid": 254016
+      },
+      {
+        "caption_id": 807804,
+        "dataset": "COCO",
+        "dhash64": "9b7979797b1f2f3f",
+        "file_name": "000000365385.jpg",
+        "prompt": "A toothbrush in a cup sitting next to a sink.",
+        "sha256": "1d7b7413da56ab2982ea90bd6fb0875bb90c06042e4c678a0bee7a8160c344af",
+        "uid": 365385
+      },
+      {
+        "caption_id": 714759,
+        "dataset": "COCO",
+        "dhash64": "3cfc8e0c6ec4d953",
+        "file_name": "000000297427.jpg",
+        "prompt": "A man holding a cheeseburger made out of donuts.",
+        "sha256": "eaf7b61fe63d008cf2660f87ba4b96cdbb7ea93094617efb26628501a42c31f8",
+        "uid": 297427
+      },
+      {
+        "caption_id": 61967,
+        "dataset": "COCO",
+        "dhash64": "09aedc6872f2faeb",
+        "file_name": "000000026564.jpg",
+        "prompt": "An office desk with a row of books and a desktop computer and laptop computer on the desk.",
+        "sha256": "ecefff4893149e6ac22348a59c8e4d3c1b3a751266a15bd38e3e6d041bf39c52",
+        "uid": 26564
+      },
+      {
+        "caption_id": 160480,
+        "dataset": "COCO",
+        "dhash64": "b4308cc7d2a8ded7",
+        "file_name": "000000523782.jpg",
+        "prompt": "A cardinal perches on the side window mirror of a parked sedan.",
+        "sha256": "6aa743aa40225ed2d72c71215cb142fd1f19961175e81b856cd0c9d87ad24560",
+        "uid": 523782
+      },
+      {
+        "caption_id": 678546,
+        "dataset": "COCO",
+        "dhash64": "ddbfb7333755ccd4",
+        "file_name": "000000165831.jpg",
+        "prompt": "There is some food in the baking pan on the counter.",
+        "sha256": "b59d2f91ec793bf09d623cf78e0a48a412d8428277e237a612307470c9fc651e",
+        "uid": 165831
+      },
+      {
+        "caption_id": 796364,
+        "dataset": "COCO",
+        "dhash64": "c08016b4e670786a",
+        "file_name": "000000063047.jpg",
+        "prompt": "Man with food items walking on sidewalk while listening to audio.",
+        "sha256": "a22d4aa86990d164396b37a5e95eba6e82ff36cddcfca557fc8501136591133e",
+        "uid": 63047
+      },
+      {
+        "caption_id": 336871,
+        "dataset": "COCO",
+        "dhash64": "8ac8c860f4343859",
+        "file_name": "000000565469.jpg",
+        "prompt": "there is a very tall tower with a clock at the top",
+        "sha256": "5e870905018a9716605fa429f478188527d646cc62236344a7fef7ace90cada3",
+        "uid": 565469
+      },
+      {
+        "caption_id": 523437,
+        "dataset": "COCO",
+        "dhash64": "9993666b1971330b",
+        "file_name": "000000015278.jpg",
+        "prompt": "A white plate topped with broccoli and a dumpling.",
+        "sha256": "7f16701e7994ba6bfffe83abaa9d87b128c0d612e11f014001c51a6fc10ade58",
+        "uid": 15278
+      },
+      {
+        "caption_id": 674748,
+        "dataset": "COCO",
+        "dhash64": "a4e270f2f0f0724c",
+        "file_name": "000000082807.jpg",
+        "prompt": "A very cute looking small dog by some food.",
+        "sha256": "3e179674fec6fc9f3ee3fc07038ede753ab95ff4b5a39916a10c6582427fed6b",
+        "uid": 82807
+      },
+      {
+        "caption_id": 97815,
+        "dataset": "COCO",
+        "dhash64": "1c36276e33331b03",
+        "file_name": "000000316015.jpg",
+        "prompt": "A cat is sitting on a desk next to a computer.",
+        "sha256": "c7fec132440e63917a4346a16d5f48cd280f0f497d221b1a54c545a398a8aba9",
+        "uid": 316015
+      },
+      {
+        "caption_id": 804486,
+        "dataset": "COCO",
+        "dhash64": "ab26ccc0dcccc4ce",
+        "file_name": "000000239347.jpg",
+        "prompt": "A picture of a recently married couple displayed behind glass.",
+        "sha256": "6cc2205b78ab13769a09c779341f60053529fe8506ca579ef27f3e3ee9f22048",
+        "uid": 239347
+      },
+      {
+        "caption_id": 197951,
+        "dataset": "COCO",
+        "dhash64": "cdcc9cded2cc6db1",
+        "file_name": "000000305609.jpg",
+        "prompt": "a table with many plates of food on top",
+        "sha256": "380992fb43f611e1e4c7abb763f6c3178dd16ba647f20d428da8e9334ecfe4ad",
+        "uid": 305609
+      },
+      {
+        "caption_id": 440079,
+        "dataset": "COCO",
+        "dhash64": "46c948c446439b9c",
+        "file_name": "000000512248.jpg",
+        "prompt": "A clock is shown on the side of a sign.",
+        "sha256": "af07e661a8984b26a3cc834a986bc1cb4a497bf680039c6f792878ea86a4cd67",
+        "uid": 512248
+      },
+      {
+        "caption_id": 182616,
+        "dataset": "COCO",
+        "dhash64": "19a326267629dd94",
+        "file_name": "000000319184.jpg",
+        "prompt": "Two people playing a game of frisbee in a field.",
+        "sha256": "8096a74b531c0a348074e4b769bc7af766e49062b995148927d410b46d05f5ca",
+        "uid": 319184
+      },
+      {
+        "caption_id": 356040,
+        "dataset": "COCO",
+        "dhash64": "68d88cd899d96d9d",
+        "file_name": "000000296969.jpg",
+        "prompt": "Family of giraffes standing out in the open.",
+        "sha256": "1032b203f4b7faf2ea0268dddc1d9568e7ad8cbc39eb077b62ecf7b171bf90ff",
+        "uid": 296969
+      },
+      {
+        "caption_id": 312163,
+        "dataset": "COCO",
+        "dhash64": "36f0e0f0b0a08101",
+        "file_name": "000000354753.jpg",
+        "prompt": "A street with traffic lights and cars at night.",
+        "sha256": "88961147f216d1cd45c6becdbdea7514c1664deeeb660e4fec9f961d0bd33865",
+        "uid": 354753
+      },
+      {
+        "caption_id": 789673,
+        "dataset": "COCO",
+        "dhash64": "c33331d343080426",
+        "file_name": "000000363875.jpg",
+        "prompt": "A man that is sitting on a moped.",
+        "sha256": "2fa0ce12df50ef1149d6c56830276384dfa5e79a248d20087365856a079b9758",
+        "uid": 363875
+      },
+      {
+        "caption_id": 20111,
+        "dataset": "COCO",
+        "dhash64": "ce3e2e9b93393974",
+        "file_name": "000000235057.jpg",
+        "prompt": "A giraffe extends its tongue to drink water",
+        "sha256": "bb9dc22912bbd5ac120a93062bb45e2d58e3beae75c45386b67e0e16f8c671f4",
+        "uid": 235057
+      },
+      {
+        "caption_id": 779266,
+        "dataset": "COCO",
+        "dhash64": "a976d25bcb8343b3",
+        "file_name": "000000130386.jpg",
+        "prompt": "A sign on the side of a busy street outside a shopping center",
+        "sha256": "58af591bc5cf9e53188f43724cdfc91ce8ea3a13eefa984608ffd86d6d6b3936",
+        "uid": 130386
+      },
+      {
+        "caption_id": 8887,
+        "dataset": "COCO",
+        "dhash64": "c0c6c852a5415c80",
+        "file_name": "000000171611.jpg",
+        "prompt": "A man and a dog on a boat in the water.",
+        "sha256": "c053a53a602a5f09f4763e0b5950751abb27a3fb580e6d7c515758512b868068",
+        "uid": 171611
+      },
+      {
+        "caption_id": 396830,
+        "dataset": "COCO",
+        "dhash64": "debfbe1e9a1b3afc",
+        "file_name": "000000269866.jpg",
+        "prompt": "A microwave oven with a tray on the bottom",
+        "sha256": "8ed86217a895bb5484ccf37bc50af39b67ba1fa68220003c86515199a291d321",
+        "uid": 269866
+      },
+      {
+        "caption_id": 780,
+        "dataset": "COCO",
+        "dhash64": "a0d06c22b2c8f0e0",
+        "file_name": "000000396205.jpg",
+        "prompt": "Two cows standing and grazing in an open pasture.",
+        "sha256": "e221dc08396f57cc9d57c1dde2502e9ac5168fa643802d4822f62de4837fd73c",
+        "uid": 396205
+      },
+      {
+        "caption_id": 462437,
+        "dataset": "COCO",
+        "dhash64": "78664d564466c4dc",
+        "file_name": "000000508312.jpg",
+        "prompt": "A stove that has a light above it.",
+        "sha256": "c4925590bbbe293539fdbbd4f02586b2780e9e117cacc26811e61aea41b8d454",
+        "uid": 508312
+      },
+      {
+        "caption_id": 65125,
+        "dataset": "COCO",
+        "dhash64": "b29292f64e364674",
+        "file_name": "000000213255.jpg",
+        "prompt": "a man standing in front of the grill of a  hot dog stand.",
+        "sha256": "536b78fa08534eb0778e58838065ba773fe8751dd87c13bf070f726affaab6e0",
+        "uid": 213255
+      },
+      {
+        "caption_id": 123801,
+        "dataset": "COCO",
+        "dhash64": "8ccce68ca2b284c0",
+        "file_name": "000000116362.jpg",
+        "prompt": "A bowl filled with food on top of a wooden table.",
+        "sha256": "016c0d06fa81cdd90a9516c582b0627fc091ca00030db77a903f3db2b310e2ca",
+        "uid": 116362
+      },
+      {
+        "caption_id": 290065,
+        "dataset": "COCO",
+        "dhash64": "80d0c4c898c6a8a8",
+        "file_name": "000000573391.jpg",
+        "prompt": "A bear walking in the forest in the early morning",
+        "sha256": "37d17c01486562f58831ba1e0357f3ac79d37ebb34ae93882ab99662f7793ca0",
+        "uid": 573391
+      },
+      {
+        "caption_id": 67826,
+        "dataset": "COCO",
+        "dhash64": "2d3c393c35391931",
+        "file_name": "000000489764.jpg",
+        "prompt": "A woman and a man playing a video game in the living room",
+        "sha256": "4a5c2b0c4d9fda2bd78378aa054e9876dfe36ac1db551ed3ba1e408c44248ce5",
+        "uid": 489764
+      },
+      {
+        "caption_id": 736804,
+        "dataset": "COCO",
+        "dhash64": "e0ecd06353772ba3",
+        "file_name": "000000214539.jpg",
+        "prompt": "A crowd is watching the two teams play soccer.",
+        "sha256": "5145e280b584e5ae8598ea9dfecc57856d814ccd44f2b7597cae545a55c0cd9a",
+        "uid": 214539
+      },
+      {
+        "caption_id": 429740,
+        "dataset": "COCO",
+        "dhash64": "280a2e2d9de60a7e",
+        "file_name": "000000174482.jpg",
+        "prompt": "a blue bike parked on a side walk",
+        "sha256": "41fab00aad97dad3eb7d035420b8cc61ed0ca8f4f0b66a4fbc1bd0bba6f8a5b3",
+        "uid": 174482
+      },
+      {
+        "caption_id": 109881,
+        "dataset": "COCO",
+        "dhash64": "a404227376622a22",
+        "file_name": "000000439715.jpg",
+        "prompt": "A man riding a brown horse in uniform next to tall green trees.",
+        "sha256": "cb5afca9304177a472d98045a48c8cf00a07a1cfc3a960cb57777d0d6ee798a2",
+        "uid": 439715
+      },
+      {
+        "caption_id": 431029,
+        "dataset": "COCO",
+        "dhash64": "96cccc342ce8e2a4",
+        "file_name": "000000063602.jpg",
+        "prompt": "A black laptop at a desk with a printer.",
+        "sha256": "f5ec3b32e35d09164814b6a3950129e266e69ef36ac8dd3f0918b0991dccfab7",
+        "uid": 63602
+      },
+      {
+        "caption_id": 798998,
+        "dataset": "COCO",
+        "dhash64": "f800dcd6cc4ccce8",
+        "file_name": "000000055950.jpg",
+        "prompt": "a man is playing tennis and is going to return the ball",
+        "sha256": "671beab7c211e59ba35ecac10c629fab690696ab64a5f0a107b8deb638ee96e8",
+        "uid": 55950
+      },
+      {
+        "caption_id": 524689,
+        "dataset": "COCO",
+        "dhash64": "0a0928c1c9099b4e",
+        "file_name": "000000082821.jpg",
+        "prompt": "Paddle boats parked at the edge of a river or lake",
+        "sha256": "1b37954bebee5b6bf285d5bb47e47f7bf99fa7ef9e7c57d70638bc3332b9eb99",
+        "uid": 82821
+      },
+      {
+        "caption_id": 446809,
+        "dataset": "COCO",
+        "dhash64": "0cc4a7d28e961048",
+        "file_name": "000000560911.jpg",
+        "prompt": "a person sitting down with a cell phone",
+        "sha256": "4ae9b7ef1c72aeaade768fcc83c419dfafa344d5c39be721453c13d669aa8529",
+        "uid": 560911
+      },
+      {
+        "caption_id": 656315,
+        "dataset": "COCO",
+        "dhash64": "dfb7a793d3d3db9a",
+        "file_name": "000000482100.jpg",
+        "prompt": "These toilets are being used outside as decor",
+        "sha256": "50d8eca396887768554706e6a17531278c20af83773d1d15f65bb271d62829e9",
+        "uid": 482100
+      },
+      {
+        "caption_id": 226717,
+        "dataset": "COCO",
+        "dhash64": "3235cd14311f7383",
+        "file_name": "000000369310.jpg",
+        "prompt": "A toddler boy is on a white pad playing a video game.",
+        "sha256": "76e2d5b37e32e1dc0fb156d3af139b55c17cf92c67aa09503408d189d916303e",
+        "uid": 369310
+      },
+      {
+        "caption_id": 212251,
+        "dataset": "COCO",
+        "dhash64": "e2e8c04747322ae8",
+        "file_name": "000000320632.jpg",
+        "prompt": "There are several zebras standing close to each other.",
+        "sha256": "24ccd8f02cf63428b50a2a874ca118d1fde420fe0ae0ef0f5475dae2d8d572b3",
+        "uid": 320632
+      },
+      {
+        "caption_id": 95646,
+        "dataset": "COCO",
+        "dhash64": "a53519795b5b9b9b",
+        "file_name": "000000326541.jpg",
+        "prompt": "A couple of people holding up cell phones side by side.",
+        "sha256": "916aca192f5390f4743b74203a27e91c2b6568563a5c624d5089e695ae50da14",
+        "uid": 326541
+      },
+      {
+        "caption_id": 744039,
+        "dataset": "COCO",
+        "dhash64": "2d4c64647c5c7c3e",
+        "file_name": "000000105923.jpg",
+        "prompt": "Elephant displayed in window of city building near roadway.",
+        "sha256": "d118f309dc5e3a8b2d5702b927fce9222d6edd86425730c818902e496bc8a80c",
+        "uid": 105923
+      },
+      {
+        "caption_id": 254131,
+        "dataset": "COCO",
+        "dhash64": "c0b1b68c8cc0c0c0",
+        "file_name": "000000233139.jpg",
+        "prompt": "A display of clocks inside a shop window.",
+        "sha256": "b01f830541abca2fc5ff1227f8d622c7a9b2856a6232b422ca9aff09f493ec89",
+        "uid": 233139
+      },
+      {
+        "caption_id": 267417,
+        "dataset": "COCO",
+        "dhash64": "7ce820ceccf81838",
+        "file_name": "000000568195.jpg",
+        "prompt": "A man standing next to a woman near a cake.",
+        "sha256": "0e450a0aa61fb54b7534463e14708b886ae60b7fdb0133587ac30629a3c85ff0",
+        "uid": 568195
+      },
+      {
+        "caption_id": 522057,
+        "dataset": "COCO",
+        "dhash64": "0e47c3cf660d89ad",
+        "file_name": "000000047819.jpg",
+        "prompt": "A man standing behind a brown horse carrying lots of luggage.",
+        "sha256": "e2f26106de0bf2dd49cda97b43771ca7788d9405cc78c1340445ead747d7d72b",
+        "uid": 47819
+      },
+      {
+        "caption_id": 130474,
+        "dataset": "COCO",
+        "dhash64": "58485a56747ece5e",
+        "file_name": "000000554002.jpg",
+        "prompt": "A black dog standing between people in line",
+        "sha256": "a53dd6f623305a2a60828d28fbd90ccdf2998539a71e4301267641963e56213c",
+        "uid": 554002
+      },
+      {
+        "caption_id": 104325,
+        "dataset": "COCO",
+        "dhash64": "84052529e96d9bda",
+        "file_name": "000000376278.jpg",
+        "prompt": "A zebra is lying on the ground with other zebras.",
+        "sha256": "0f79f1448065149534cdddd27b6f7e03911267fd72b24abca645fc58aa5b4303",
+        "uid": 376278
+      },
+      {
+        "caption_id": 586977,
+        "dataset": "COCO",
+        "dhash64": "0f1828089ce662e4",
+        "file_name": "000000350019.jpg",
+        "prompt": "A little boy is playing with a suitcase.",
+        "sha256": "98ebe617a7c88f9afce0982f487bd4fafbed00f08c24c5c2b404256e2c9e4193",
+        "uid": 350019
+      },
+      {
+        "caption_id": 472557,
+        "dataset": "COCO",
+        "dhash64": "c609094a52528600",
+        "file_name": "000000116068.jpg",
+        "prompt": "A couple of people that are standing in the sand with a kite.",
+        "sha256": "6e52b06562d6280810c56a55074f662763f790d6c748bcabedc1c1ecdac23ee3",
+        "uid": 116068
+      },
+      {
+        "caption_id": 148197,
+        "dataset": "COCO",
+        "dhash64": "adcefefcfcfdfcff",
+        "file_name": "000000495448.jpg",
+        "prompt": "A wedding cake with fresh flower sitting on a table.",
+        "sha256": "048eaf322b75935f7441845d441567d55ebcedea1a1c9f3cbe628b35bb01120d",
+        "uid": 495448
+      },
+      {
+        "caption_id": 808200,
+        "dataset": "COCO",
+        "dhash64": "b633396c6c64e4f0",
+        "file_name": "000000018833.jpg",
+        "prompt": "A cat sleeping with its head resting on a sneaker.",
+        "sha256": "3aaed3d8164deb6f7e5e18f3b1b3fc1b481d32078b342a07b629a7bdefc14e4d",
+        "uid": 18833
+      },
+      {
+        "caption_id": 215077,
+        "dataset": "COCO",
+        "dhash64": "39989a6aa81c7460",
+        "file_name": "000000070254.jpg",
+        "prompt": "A green and yellow train traveling past a platform.",
+        "sha256": "9a594056863533874cb4b160e781ecebd562721e01e2450cbdd8486801c4979e",
+        "uid": 70254
+      },
+      {
+        "caption_id": 473928,
+        "dataset": "COCO",
+        "dhash64": "d6b7f2f2f3b3fcf9",
+        "file_name": "000000101022.jpg",
+        "prompt": "Two signs that are on a pole in the snow.",
+        "sha256": "0962336a1c3f6e1598c88577eeffc50a20b2c00ef14cf70dccc70b9d0d511528",
+        "uid": 101022
+      },
+      {
+        "caption_id": 153538,
+        "dataset": "COCO",
+        "dhash64": "6171717164e76333",
+        "file_name": "000000080666.jpg",
+        "prompt": "A cat sitting on top of a bench in a field.",
+        "sha256": "c1c33295c945f7cfe7c5ca6dbcbedbbdb1eb72fc152240c05f1f693b67f53103",
+        "uid": 80666
+      },
+      {
+        "caption_id": 326735,
+        "dataset": "COCO",
+        "dhash64": "8e37f3bbb6dc70a6",
+        "file_name": "000000099053.jpg",
+        "prompt": "A bowl of noodles, meat, broccoli and carrots in a sauce with a fork.",
+        "sha256": "a4e8405077a8f93115116f548e7d59b29a092a6ac2f749732a525e7b82c2f35a",
+        "uid": 99053
+      },
+      {
+        "caption_id": 459298,
+        "dataset": "COCO",
+        "dhash64": "588889cbca8626b8",
+        "file_name": "000000125211.jpg",
+        "prompt": "there is a very beautiful zebra that is standing in the shade",
+        "sha256": "c6705a4c67e66c2c0da9f3f290cd0cb2b3995b4cec97afc794bb062a17d7a309",
+        "uid": 125211
+      },
+      {
+        "caption_id": 165917,
+        "dataset": "COCO",
+        "dhash64": "5b4d3993a9bb1b4f",
+        "file_name": "000000435003.jpg",
+        "prompt": "a computer desk with multiple computers and screens",
+        "sha256": "e41908e96c3ab7d91eb8b676c734d8f8283106faccc8fad59c9ae78e96819fc5",
+        "uid": 435003
+      },
+      {
+        "caption_id": 588639,
+        "dataset": "COCO",
+        "dhash64": "4c314798d9caca5c",
+        "file_name": "000000189775.jpg",
+        "prompt": "Competior preparing to return volley during tennis match.",
+        "sha256": "931ab2db3edab06d9790a9a9b947550b005aa7dc42759e4188c6b5fa810d701b",
+        "uid": 189775
+      },
+      {
+        "caption_id": 511731,
+        "dataset": "COCO",
+        "dhash64": "bae45a69817161fb",
+        "file_name": "000000151480.jpg",
+        "prompt": "A group of baseball players that are walking in the outfield.",
+        "sha256": "139f4857667bb09c0f197bf65644e9640ad9e9111fa56e37c057e455f9ef8d6b",
+        "uid": 151480
+      },
+      {
+        "caption_id": 647213,
+        "dataset": "COCO",
+        "dhash64": "fdefd6a6388da1b4",
+        "file_name": "000000393014.jpg",
+        "prompt": "Several sandwiches sitting on a window display together.",
+        "sha256": "932a936d59f5a2f422cd96b70a0b4bad76e7e9eaa234b446e952874a0368e8ff",
+        "uid": 393014
+      },
+      {
+        "caption_id": 629380,
+        "dataset": "COCO",
+        "dhash64": "fd3dbcdef47d2563",
+        "file_name": "000000481390.jpg",
+        "prompt": "The action in a competitive professional basketball game.",
+        "sha256": "92b3103f5a4a3620ca6090217a7bb55bdfec87fb2092596f0cbcabe9d9b00fb2",
+        "uid": 481390
+      },
+      {
+        "caption_id": 221196,
+        "dataset": "COCO",
+        "dhash64": "f04418380ec2ecef",
+        "file_name": "000000404534.jpg",
+        "prompt": "a fence some buildings and some different signs",
+        "sha256": "10dd63528dc2ad9eeaa468423d8ba9be46193ba14cef8ebf1839b9c26e59d5dc",
+        "uid": 404534
+      },
+      {
+        "caption_id": 355487,
+        "dataset": "COCO",
+        "dhash64": "f8f8ccccd8cd54dc",
+        "file_name": "000000089296.jpg",
+        "prompt": "A man holding a baseball bat preparing to swing it",
+        "sha256": "ba94f64154bf2c2b0930d5efe0fafb7392c8994f1f41fa40fd8832e5c98d8fbe",
+        "uid": 89296
+      },
+      {
+        "caption_id": 401752,
+        "dataset": "COCO",
+        "dhash64": "cce1f666b01c0111",
+        "file_name": "000000109798.jpg",
+        "prompt": "three different donuts one is pink one is brown and one has white sprinkles",
+        "sha256": "8fafbfb6d1c320f9efc59291748c0b9a730726db311364c03280b2de39fe656f",
+        "uid": 109798
+      },
+      {
+        "caption_id": 420106,
+        "dataset": "COCO",
+        "dhash64": "96074b2f0d8f8671",
+        "file_name": "000000128658.jpg",
+        "prompt": "A plate has a waffle, some fruit and ice cream on it.",
+        "sha256": "dfe0781e6f56fbb4937f7b4c351cd17b554df02c01f006b7c1a02a47d792abef",
+        "uid": 128658
+      },
+      {
+        "caption_id": 159768,
+        "dataset": "COCO",
+        "dhash64": "92b2d8cb6b4e9ac3",
+        "file_name": "000000378139.jpg",
+        "prompt": "There is a water shuttle going down a canal.",
+        "sha256": "b96db615cd9c52b7eefc387d5e0575bde7af39b9117d3dcea0a7831a25ce74cc",
+        "uid": 378139
+      },
+      {
+        "caption_id": 777055,
+        "dataset": "COCO",
+        "dhash64": "e1a4a405d6336b8b",
+        "file_name": "000000554579.jpg",
+        "prompt": "Three women wearing long dresses standing behind a dog.",
+        "sha256": "87337deab9a4e054f820396a45da3d120c624a811032f082dc943320762d3336",
+        "uid": 554579
+      },
+      {
+        "caption_id": 386960,
+        "dataset": "COCO",
+        "dhash64": "6f4d4c6be50f6363",
+        "file_name": "000000027620.jpg",
+        "prompt": "A laptop sitting on a desk next to a chair and another computer.",
+        "sha256": "035a452ad79eb267a669fad48b220b1bf7d2e3500a5d736a195dc007df01bbfe",
+        "uid": 27620
+      },
+      {
+        "caption_id": 121862,
+        "dataset": "COCO",
+        "dhash64": "e2e0ecc8cce0c0cd",
+        "file_name": "000000570448.jpg",
+        "prompt": "A man sanding on a boat next to a beach.",
+        "sha256": "f8e3ab46a4a04bb54cbe13dba356398f44c578ee9142528fc2a723a2eade2d94",
+        "uid": 570448
+      },
+      {
+        "caption_id": 323709,
+        "dataset": "COCO",
+        "dhash64": "5838bb42e9f9fcfc",
+        "file_name": "000000416837.jpg",
+        "prompt": "A cow grazing on the side of a hill.",
+        "sha256": "3f86b8f0da89b3cbd163eaae02cdd1523c95f6c427901d58c9308ef9f97dbd7b",
+        "uid": 416837
+      },
+      {
+        "caption_id": 711629,
+        "dataset": "COCO",
+        "dhash64": "c09638c03064c43a",
+        "file_name": "000000039670.jpg",
+        "prompt": "A train traveling through rural countryside lined with trees.",
+        "sha256": "78fb0e5a938f9deb4a359dda8e0e90f8634edfdf703a93131423348331ed347b",
+        "uid": 39670
+      },
+      {
+        "caption_id": 161322,
+        "dataset": "COCO",
+        "dhash64": "20e0f83434343434",
+        "file_name": "000000007818.jpg",
+        "prompt": "An illuminated floral display forms the centerpiece of the arrangement in this close up of a dining room table setting.",
+        "sha256": "1bb3ef4577a7c11c55545532c7ec81fe1336105e5f1b9f38e47129eae9365187",
+        "uid": 7818
+      },
+      {
+        "caption_id": 640073,
+        "dataset": "COCO",
+        "dhash64": "a38393968e9e8e8c",
+        "file_name": "000000339823.jpg",
+        "prompt": "A young woman in an orange dress holds a black umbrella",
+        "sha256": "c278f5713c135f44dcd7d708f0d9abc4f63a2870a6d1c7753ad5a7b198bbabbe",
+        "uid": 339823
+      },
+      {
+        "caption_id": 638083,
+        "dataset": "COCO",
+        "dhash64": "9fef6e6eff3c74f7",
+        "file_name": "000000087244.jpg",
+        "prompt": "the fire hydrant has on the side of the road",
+        "sha256": "6e808a1ad9e83a7fdde8cc1ff4c5e7df832e6a219bf7ac8bbfec13f6d2f9f3fa",
+        "uid": 87244
+      },
+      {
+        "caption_id": 428541,
+        "dataset": "COCO",
+        "dhash64": "1e5bd68f979688f8",
+        "file_name": "000000097278.jpg",
+        "prompt": "Young man on top of a snowboard wearing maroon jacket.",
+        "sha256": "dd79077cea11398cd456ee48f7f1124265881a75eb3459c1f527681d1d859590",
+        "uid": 97278
+      },
+      {
+        "caption_id": 548110,
+        "dataset": "COCO",
+        "dhash64": "3c7ec0c4e3b090c8",
+        "file_name": "000000066523.jpg",
+        "prompt": "A bed topped with three white pillows covered in a canopy.",
+        "sha256": "49adf223db2be0c58fd0fcd78f8ba77c004b2a4d9ee399e1788f5257d21c1063",
+        "uid": 66523
+      },
+      {
+        "caption_id": 102676,
+        "dataset": "COCO",
+        "dhash64": "f8c30dcdc5594be2",
+        "file_name": "000000561366.jpg",
+        "prompt": "There is a phone on top of a calculator",
+        "sha256": "33ac2fba03d5242761676658dce8d0b0a68ea508bfdf17258e643221834f445a",
+        "uid": 561366
+      },
+      {
+        "caption_id": 75375,
+        "dataset": "COCO",
+        "dhash64": "cd1c38f8bc34bb9b",
+        "file_name": "000000341921.jpg",
+        "prompt": "A young man sitting on a park bench next to a playground.",
+        "sha256": "40ec6e7a9b261979db6c8294b0cd9c0228541ed6647d3aaf129a6e6915bfe267",
+        "uid": 341921
+      },
+      {
+        "caption_id": 548165,
+        "dataset": "COCO",
+        "dhash64": "72b2b27409402421",
+        "file_name": "000000238410.jpg",
+        "prompt": "A group of people sitting around a table next to each other.",
+        "sha256": "980b3adbde3e49f6cc92f0611ea9ef8dde633715a7d9041bafa8048fb61c24de",
+        "uid": 238410
+      },
+      {
+        "caption_id": 466818,
+        "dataset": "COCO",
+        "dhash64": "71e0c8d118ec6072",
+        "file_name": "000000015079.jpg",
+        "prompt": "Two peanut butter and jelly sandwiches sliced in half",
+        "sha256": "a44d7b20692b108c648ba73018390297bad07d23b8be13dd24bc637bd31534ba",
+        "uid": 15079
+      },
+      {
+        "caption_id": 348568,
+        "dataset": "COCO",
+        "dhash64": "d8e0e0e1dbf3f336",
+        "file_name": "000000309678.jpg",
+        "prompt": "A person is holding a tomato above a tray.",
+        "sha256": "0fe83ac7fa959dd6bfb61a784a9f795fc654448c9ae88f443d7630d00988d44f",
+        "uid": 309678
+      },
+      {
+        "caption_id": 761388,
+        "dataset": "COCO",
+        "dhash64": "9199d093938081c1",
+        "file_name": "000000522638.jpg",
+        "prompt": "A teddy bear and a stuffed monkey sit side by side.",
+        "sha256": "dd5138ca473bc6f8a9e380190c94275ad66c2e433a82e7f7557a3efef3d4b52a",
+        "uid": 522638
+      },
+      {
+        "caption_id": 608525,
+        "dataset": "COCO",
+        "dhash64": "f0f2925ac92b3aa8",
+        "file_name": "000000537053.jpg",
+        "prompt": "a giraffe in a field with trees in the background",
+        "sha256": "498fe111e082f43b04d7090e9272dc356edb6dc3cdd876f355e80de407470f6b",
+        "uid": 537053
+      },
+      {
+        "caption_id": 612930,
+        "dataset": "COCO",
+        "dhash64": "4c098ac40cc9e48a",
+        "file_name": "000000198510.jpg",
+        "prompt": "A person holds a bag while walking on train tracks.",
+        "sha256": "5a5cb0cd390d6fa510669250d52058d8c3f4dc2024ff7ad727a0b5cdfc35a674",
+        "uid": 198510
+      },
+      {
+        "caption_id": 539906,
+        "dataset": "COCO",
+        "dhash64": "c1c1832b5b9d8dcc",
+        "file_name": "000000049060.jpg",
+        "prompt": "A train sitting next to a loading platform with people standing on it.",
+        "sha256": "24fdb66de0ab05eab30ceeceba3b4725084e075b8e40d91bb9d28201cd70b484",
+        "uid": 49060
+      },
+      {
+        "caption_id": 232730,
+        "dataset": "COCO",
+        "dhash64": "9888d438aa638138",
+        "file_name": "000000179265.jpg",
+        "prompt": "A yellow bus with tinted windows driving uphill down a street.",
+        "sha256": "1fc867afe91c5a84b66bd6eaada8d8bcca2ce65b15433be23ba0e70c3af34410",
+        "uid": 179265
+      },
+      {
+        "caption_id": 807277,
+        "dataset": "COCO",
+        "dhash64": "4cbc4cb62e88b232",
+        "file_name": "000000060835.jpg",
+        "prompt": "A dog in a a cage with a bed and bowl",
+        "sha256": "e261953e1c8710e756619fd0d4332366b7abf0318d5928a17f1ef3a0b8e63d26",
+        "uid": 60835
+      },
+      {
+        "caption_id": 800931,
+        "dataset": "COCO",
+        "dhash64": "b2b6e6494948f8f8",
+        "file_name": "000000025393.jpg",
+        "prompt": "a couple of men in ties are outside",
+        "sha256": "677e993476aed8ceca9bd9b8edbeb3c8874ed19488c9050cb8b55057a5f1547a",
+        "uid": 25393
+      },
+      {
+        "caption_id": 229821,
+        "dataset": "COCO",
+        "dhash64": "0941e3e6a626032d",
+        "file_name": "000000485424.jpg",
+        "prompt": "an image of a junky garage with trash everywhere",
+        "sha256": "6cd816f52281abe37719f5ee8fcba65b420c50a019e1beece2a3b7705484a620",
+        "uid": 485424
+      },
+      {
+        "caption_id": 752831,
+        "dataset": "COCO",
+        "dhash64": "077b6f6624f9cbc6",
+        "file_name": "000000147205.jpg",
+        "prompt": "Some food that is on a glass plate.",
+        "sha256": "74fc3ba76ec96f8c5c3a8f7309bdd00ceaf37457f15b06ab6631e26e6b0e194b",
+        "uid": 147205
+      },
+      {
+        "caption_id": 804863,
+        "dataset": "COCO",
+        "dhash64": "f0e0fcecf0f8f8f8",
+        "file_name": "000000558213.jpg",
+        "prompt": "A skateboarder doing a trick in a yard surrounded by a chain fence.",
+        "sha256": "53aa2bfa90585084e8838f03fa2bf51a273c1bb5e5340612121752fdf448025c",
+        "uid": 558213
+      },
+      {
+        "caption_id": 716121,
+        "dataset": "COCO",
+        "dhash64": "b0d1921272f83030",
+        "file_name": "000000353051.jpg",
+        "prompt": "A woman with blue hair standing next to a horse.",
+        "sha256": "9cdb67a0d84cfb32c1e77b3d4747e8ae7caa318eb426cadfdca818a5fb6c5273",
+        "uid": 353051
+      },
+      {
+        "caption_id": 665849,
+        "dataset": "COCO",
+        "dhash64": "050c303a3e0e2619",
+        "file_name": "000000370818.jpg",
+        "prompt": "A room with a large cabinet filled with white towels.",
+        "sha256": "0c0130d59521b638c1e41dcea8150e33acd7a702a8921a3601f5b6a42b5ea0cf",
+        "uid": 370818
+      },
+      {
+        "caption_id": 208805,
+        "dataset": "COCO",
+        "dhash64": "317868282830b0a8",
+        "file_name": "000000050380.jpg",
+        "prompt": "A  man guiding a pony with a boy riding on it.",
+        "sha256": "df1d17f3f65d75e67dc90f14c701fa65c097c8ac0a2e0d1b7bd226018fc57722",
+        "uid": 50380
+      },
+      {
+        "caption_id": 398762,
+        "dataset": "COCO",
+        "dhash64": "4c4c645958349919",
+        "file_name": "000000358923.jpg",
+        "prompt": "A woman with an umbrella hat talks on her cell phone.",
+        "sha256": "b39cab93ed8551306cb0aafc455d289ca5360cd5346ae37bb915fe650390f6ee",
+        "uid": 358923
+      },
+      {
+        "caption_id": 573528,
+        "dataset": "COCO",
+        "dhash64": "c68b6fd9776c6626",
+        "file_name": "000000089045.jpg",
+        "prompt": "a living room with a couch and piano",
+        "sha256": "b4e27bddc2744fd333c4e1ee1e5234eb2f94c61446c1c8095ef5a5193244dfe0",
+        "uid": 89045
+      },
+      {
+        "caption_id": 402589,
+        "dataset": "COCO",
+        "dhash64": "9331111b22a3eb69",
+        "file_name": "000000559513.jpg",
+        "prompt": "a blue plate with some shrimp a fork knife and other  items of food",
+        "sha256": "00133484c9a25d2d28ccc356f65b6c521ca82e0625743a64595479da4d36c19f",
+        "uid": 559513
+      },
+      {
+        "caption_id": 470725,
+        "dataset": "COCO",
+        "dhash64": "dc74f0cc8c8cc8d1",
+        "file_name": "000000360097.jpg",
+        "prompt": "A gate is near lots and lots of luggage that is all grouped together in different clusters.",
+        "sha256": "57cf8aeaa73b52951118851955fb8f2a8a7f3eaef4725648122f76e54d22e245",
+        "uid": 360097
+      },
+      {
+        "caption_id": 557260,
+        "dataset": "COCO",
+        "dhash64": "5161616161717515",
+        "file_name": "000000268831.jpg",
+        "prompt": "A bathroom with blue walls, black and white checkered floor, toilet, urinal and bathtub.",
+        "sha256": "9ce8de9e425c7d148d0384b982813aa089e8c23c6d08a7e393be5619abdb4a8b",
+        "uid": 268831
+      },
+      {
+        "caption_id": 45495,
+        "dataset": "COCO",
+        "dhash64": "b4f0f1f0f0b4f4c8",
+        "file_name": "000000551304.jpg",
+        "prompt": "A white and gold fancy toilet and stainless trash can.",
+        "sha256": "ea9ba651ef58aa6901a9cffcf2c86768809d38ea0537ad20625d5b4508486b88",
+        "uid": 551304
+      },
+      {
+        "caption_id": 219523,
+        "dataset": "COCO",
+        "dhash64": "1bb2958d33c39c9c",
+        "file_name": "000000452515.jpg",
+        "prompt": "a tennis player getting ready to hir a serve",
+        "sha256": "040e1fb903ae8ebe9ec5d45ee10b7ab2abe2da93719cb685bcccea6e80e57723",
+        "uid": 452515
+      },
+      {
+        "caption_id": 232448,
+        "dataset": "COCO",
+        "dhash64": "3010ccd2d898dcd8",
+        "file_name": "000000528399.jpg",
+        "prompt": "A wooden table topped with plates and bows filled with food",
+        "sha256": "b28396f0dd205491b09ddbd832a8a1acf9d69b045ce7e0b68cc57600a2cbdb3f",
+        "uid": 528399
+      },
+      {
+        "caption_id": 449914,
+        "dataset": "COCO",
+        "dhash64": "ac2c372cc9fcd0c4",
+        "file_name": "000000033114.jpg",
+        "prompt": "A few meters are sitting near an Air plane.",
+        "sha256": "6ad530e1d20b1b23d52b880192d8ef314cae28a93b9300561d419ea6a2bbdbfc",
+        "uid": 33114
+      },
+      {
+        "caption_id": 328629,
+        "dataset": "COCO",
+        "dhash64": "fcf0e2e7a4a8c86b",
+        "file_name": "000000043816.jpg",
+        "prompt": "a man swings a baseball bat at a ball",
+        "sha256": "f2f806d70581cc12926f575e567b39dc0e7ab5c411a9f264d65d3c31f8c6d102",
+        "uid": 43816
+      },
+      {
+        "caption_id": 654141,
+        "dataset": "COCO",
+        "dhash64": "00051131359586c0",
+        "file_name": "000000217957.jpg",
+        "prompt": "A clock is shown with gold detailing around it.",
+        "sha256": "6a52648c51cf7465f1290920b5d9a48ba467f75c6a6bd3b4fe584f7862d8c27a",
+        "uid": 217957
+      },
+      {
+        "caption_id": 524718,
+        "dataset": "COCO",
+        "dhash64": "2c9fb296111388f8",
+        "file_name": "000000528705.jpg",
+        "prompt": "A brown bear sitting on top of a persons back.",
+        "sha256": "865ba2990e846d0664a2b23ed6306bb372c96a1f3ecd36d998accbfa22d48f29",
+        "uid": 528705
+      },
+      {
+        "caption_id": 694357,
+        "dataset": "COCO",
+        "dhash64": "f278d8f2637eacac",
+        "file_name": "000000387098.jpg",
+        "prompt": "Three different computer monitors are cluttered on one desk.",
+        "sha256": "8f238c8eb6eaa82b9bd28db4530e39ecb46793e00703e58a5ee39df837ae3937",
+        "uid": 387098
+      },
+      {
+        "caption_id": 104585,
+        "dataset": "COCO",
+        "dhash64": "ecfae6b2b180c0c0",
+        "file_name": "000000403353.jpg",
+        "prompt": "A lamp sitting next to a small bed with a book on top of it.",
+        "sha256": "6c775b14fadf4e5ca3fc236117ce0aece4dc1503c8264e54b32578ab36592b18",
+        "uid": 403353
+      },
+      {
+        "caption_id": 254750,
+        "dataset": "COCO",
+        "dhash64": "84cee6dac9613534",
+        "file_name": "000000240250.jpg",
+        "prompt": "A woman sitting down at a table with pizza.",
+        "sha256": "fb37c81f0e4a91f28ac009ce2ca5316e9070486afa76888548637e141d74b40a",
+        "uid": 240250
+      },
+      {
+        "caption_id": 433675,
+        "dataset": "COCO",
+        "dhash64": "c64646a7c3cd3424",
+        "file_name": "000000500826.jpg",
+        "prompt": "A pole with three road signs stands in front of a building.",
+        "sha256": "c6c3e91a45915d06e78339fe6413558934931dbea277b42c54e574c897212617",
+        "uid": 500826
+      },
+      {
+        "caption_id": 481768,
+        "dataset": "COCO",
+        "dhash64": "c4f4fcffe36e3637",
+        "file_name": "000000368684.jpg",
+        "prompt": "A room with a tv in the background and a laptop screen in the foreground",
+        "sha256": "2e8ea0f8f880adc4665ec9e310220bfbe26c45daffca122a8ebff434d63cb3ab",
+        "uid": 368684
+      },
+      {
+        "caption_id": 596186,
+        "dataset": "COCO",
+        "dhash64": "4a6c6c2c18183333",
+        "file_name": "000000434230.jpg",
+        "prompt": "A vendor has lots of different vases for sale.",
+        "sha256": "cb36f3c61b3eba0f1598c1c50555a1a18ed254ecbc8225d4eecb6d29e6f49493",
+        "uid": 434230
+      }
+    ],
+    "dev8": [
+      {
+        "caption_id": 362158,
+        "dataset": "COCO",
+        "dhash64": "425068ac5859a9a8",
+        "file_name": "000000453341.jpg",
+        "prompt": "The living room in a house with many figurines on the shelf",
+        "sha256": "703bb682af684144d492dcd45f65cea99fe5e65312f93b03d54ee90a3be24553",
+        "uid": 453341
+      },
+      {
+        "caption_id": 97198,
+        "dataset": "COCO",
+        "dhash64": "9b99c941797d38b8",
+        "file_name": "000000021903.jpg",
+        "prompt": "A man is leaning over a fence offering food to an elephant/",
+        "sha256": "3fa9ccedfc3ac829c07e14b0e7ef4211b5963f7700dc6e30dde3054f704efa09",
+        "uid": 21903
+      },
+      {
+        "caption_id": 607436,
+        "dataset": "COCO",
+        "dhash64": "8b67616b9b3238aa",
+        "file_name": "000000464089.jpg",
+        "prompt": "A baseball game showing a batter waiting for a pitch.",
+        "sha256": "764b4c31bc0335cf474e6d657b5a0e4b467cd571309afa354291f20172f39bb7",
+        "uid": 464089
+      },
+      {
+        "caption_id": 756310,
+        "dataset": "COCO",
+        "dhash64": "47ed3cd89a422b0f",
+        "file_name": "000000479596.jpg",
+        "prompt": "a bunch of fruit sit on sale for the public",
+        "sha256": "c019fb82ba0ba43314c4e0bb2dce81f20ea49193418b6f4bf57de77d7f0afe52",
+        "uid": 479596
+      },
+      {
+        "caption_id": 549140,
+        "dataset": "COCO",
+        "dhash64": "2b9d98c6e6e1c9eb",
+        "file_name": "000000547519.jpg",
+        "prompt": "A brown bear walking across a forest surrounded by trees..",
+        "sha256": "d15f9d58b76c374bf9db6ce00017f45995f7a270ec96bf47726458e1272d5833",
+        "uid": 547519
+      },
+      {
+        "caption_id": 499809,
+        "dataset": "COCO",
+        "dhash64": "63636353a3a3e3e6",
+        "file_name": "000000449312.jpg",
+        "prompt": "A very nice cake dish with some pastries in it.",
+        "sha256": "639031f21582a7ce8bb90f39cfd049c20c16dc4bd94127a54394de8c003a5bbc",
+        "uid": 449312
+      },
+      {
+        "caption_id": 193789,
+        "dataset": "COCO",
+        "dhash64": "4d4e4b97cf065cd3",
+        "file_name": "000000415748.jpg",
+        "prompt": "A man riding on the back of an elephant through a city street.",
+        "sha256": "6774fb650081bd03fedb03b1c26b85de477afa0086cbbf157b2fde2dc03d6628",
+        "uid": 415748
+      },
+      {
+        "caption_id": 749691,
+        "dataset": "COCO",
+        "dhash64": "a767e2e8e9f9fbf8",
+        "file_name": "000000095069.jpg",
+        "prompt": "A european city in nice a sunny bright day",
+        "sha256": "ede9efc081430c76f84a0a7faa54e785abc03f5996f9e51a6854351ce4c8c644",
+        "uid": 95069
+      }
+    ],
+    "dev8_covers": [
+      {
+        "caption_id": 598064,
+        "dataset": "COCO",
+        "dhash64": "26d6e6ec60b290c8",
+        "file_name": "000000382088.jpg",
+        "prompt": "A big and white horse in a dirt cage.",
+        "sha256": "2e496756dde5e2eb6f589ae423903bbef08e9f9a60d5b739daeabf452645cf47",
+        "uid": 382088
+      },
+      {
+        "caption_id": 772798,
+        "dataset": "COCO",
+        "dhash64": "213b383c3d393d3d",
+        "file_name": "000000547816.jpg",
+        "prompt": "A view of a bathroom with the shower curtain open.",
+        "sha256": "12a5454d970b0a2330d3ab53018b977b90d717d60ca71c36778ed5aa7310d3c2",
+        "uid": 547816
+      },
+      {
+        "caption_id": 308684,
+        "dataset": "COCO",
+        "dhash64": "884c2cd1d88c9e98",
+        "file_name": "000000459153.jpg",
+        "prompt": "A young male sitting on a park bench typing on a laptop.",
+        "sha256": "ea743cbb2b8cd0a4166f713974f6f467dc72f7b33a0d2d43a955dd1e895a875b",
+        "uid": 459153
+      },
+      {
+        "caption_id": 587858,
+        "dataset": "COCO",
+        "dhash64": "021c0c6b6a6e6d08",
+        "file_name": "000000128051.jpg",
+        "prompt": "A green bus with a smaller bus sitting on top of it.",
+        "sha256": "2497ae695583057b6adda26f862de2287d2052933c14b7f0a6027ecbb09a079c",
+        "uid": 128051
+      },
+      {
+        "caption_id": 749208,
+        "dataset": "COCO",
+        "dhash64": "0a71795979713d9d",
+        "file_name": "000000339442.jpg",
+        "prompt": "A sandwich and some grapes are sitting on top of a tablecloth.",
+        "sha256": "0bdad29d04f4a11e8772b7a8e2151281b70282754c77fa5b849423be497c6f78",
+        "uid": 339442
+      },
+      {
+        "caption_id": 162589,
+        "dataset": "COCO",
+        "dhash64": "1e433e3e1c2e76e6",
+        "file_name": "000000468233.jpg",
+        "prompt": "A watch set to 12:25 sits on the table.",
+        "sha256": "368593e0f440236c8d44cf6730e6aabedc61c5a6296d52610bd6afa8e2343794",
+        "uid": 468233
+      },
+      {
+        "caption_id": 348080,
+        "dataset": "COCO",
+        "dhash64": "a61616b686b4ece4",
+        "file_name": "000000422670.jpg",
+        "prompt": "A small child is reaching for the camera.",
+        "sha256": "544fd8e0ef8eb4278b9f1708a584790780e936f88d8efb7b81a8c43d7ba63ccb",
+        "uid": 422670
+      },
+      {
+        "caption_id": 61662,
+        "dataset": "COCO",
+        "dhash64": "fcf0c0b2b0b4b0f4",
+        "file_name": "000000082180.jpg",
+        "prompt": "A teddy bear and a stuffed raccoon sitting on a faded wooden outdoor chair.",
+        "sha256": "b32a8e7ae788960ee14000bb2e77bf35a43714ec8f0279e98e5af9d078f0fb0b",
+        "uid": 82180
+      }
+    ]
+  },
+  "confirm_blocks": [
+    {
+      "block_id": 0,
+      "uids": [
+        360137,
+        507037,
+        96825,
+        238013,
+        508602,
+        26465,
+        357060,
+        450399,
+        47585,
+        538364,
+        417608,
+        396903,
+        161781,
+        343706,
+        164885,
+        367818
+      ]
+    },
+    {
+      "block_id": 1,
+      "uids": [
+        226171,
+        417043,
+        366611,
+        503823,
+        152740,
+        570756,
+        180751,
+        410612,
+        451155,
+        62808,
+        206218,
+        102805,
+        109827,
+        432898,
+        111036,
+        85772
+      ]
+    },
+    {
+      "block_id": 2,
+      "uids": [
+        447917,
+        49759,
+        337055,
+        398652,
+        548339,
+        82085,
+        119233,
+        72795,
+        322574,
+        93154,
+        196843,
+        96549,
+        157928,
+        239274,
+        500565,
+        502336
+      ]
+    },
+    {
+      "block_id": 3,
+      "uids": [
+        489842,
+        442306,
+        275749,
+        323799,
+        64499,
+        282912,
+        200839,
+        546011,
+        150638,
+        182805,
+        368038,
+        296649,
+        78404,
+        217872,
+        44877,
+        223130
+      ]
+    },
+    {
+      "block_id": 4,
+      "uids": [
+        491071,
+        80949,
+        55528,
+        129945,
+        34205,
+        246883,
+        301061,
+        127270,
+        104782,
+        564091,
+        410510,
+        535156,
+        36678,
+        538236,
+        414340,
+        523807
+      ]
+    },
+    {
+      "block_id": 5,
+      "uids": [
+        229553,
+        366884,
+        512648,
+        134689,
+        221693,
+        119828,
+        162732,
+        89761,
+        549738,
+        345397,
+        509258,
+        566758,
+        473974,
+        22479,
+        462904,
+        299887
+      ]
+    },
+    {
+      "block_id": 6,
+      "uids": [
+        11149,
+        345252,
+        552883,
+        457884,
+        187990,
+        121586,
+        574520,
+        459272,
+        572956,
+        444142,
+        475064,
+        554266,
+        283785,
+        568981,
+        461751,
+        189820
+      ]
+    },
+    {
+      "block_id": 7,
+      "uids": [
+        378605,
+        123480,
+        460683,
+        382111,
+        244379,
+        148508,
+        61418,
+        310072,
+        474881,
+        182923,
+        6771,
+        577539,
+        346707,
+        307074,
+        75456,
+        42296
+      ]
+    }
+  ],
+  "gate_c_visual_reference_fingerprints": 3700,
+  "inputs_sha256": {
+    "gate_c": "68e9334ab5c435d99f1d2030392fa5113bb0352366bf5e500c84c5c1296d745c",
+    "protocol": "ac2a2bed4a41479adb92a3d1717d970c04e8c9864dc52e1c4202ff8ea7ce38fb",
+    "train": "4b62086319480e0739ef390d04084515defb9c213ff13605a036061e33314317",
+    "val": "afe3b30e403dd7f228e2373023abbd60042a6e10ec6874d3652df034d289ebb9"
+  },
+  "near_duplicate_rule": {
+    "caption_bigram_jaccard_gte": 0.8,
+    "image_dhash_hamming_lte": 4
+  },
+  "schema_version": 1,
+  "seed": "gateD-coco-val2017-20261208"
+}

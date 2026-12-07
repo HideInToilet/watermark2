@@ -2,8 +2,8 @@
   "schema_version": 4,
   "project_name": "watermark2",
   "updated_at": "2026-12-08",
-  "status": "gateC_full_audit_passed",
-  "active_experiment": "experiments/gateC_confirm_20261203",
+  "status": "gateD_preregistration_frozen",
+  "active_experiment": "experiments/gateD_dct128_20261208",
   "execution_authorized": true,
   "active_runs": [],
   "queued_runs": [],
@@ -19,6 +19,14 @@
     "paper_tables": "experiments/gateC_confirm_20261203/stageC_results/tables/tables.md",
     "figure_notes": "experiments/gateC_confirm_20261203/stageC_results/tables/figure_notes.md"
   },
+  "gate_d_artifacts": {
+    "manifest": "experiments/gateD_dct128_20261208/frozen_manifest.json",
+    "preregistration": "experiments/gateD_dct128_20261208/preregistration.json",
+    "confirm_key_digests": "experiments/gateD_dct128_20261208/confirm_key_digests.json",
+    "cal64_thresholds": "experiments/gateD_dct128_20261208/frozen/cal64_frozen_thresholds.json",
+    "pc_calibration": "experiments/gateD_dct128_20261208/frozen/pc_disjoint_cal100.json",
+    "release": "experiments/gateD_dct128_20261208/frozen/release.json"
+  },
   "baseline_status": {
     "native_sembind_full_matrix_complete": false,
     "superiority_over_default_tripwire_established": false,
@@ -29,9 +37,9 @@
   "compute_hosts": {
     "196": {
       "workspace_root": "/data/liyanlei/watermark2_exp",
-      "allowed_gpu_indices": [2, 3],
-      "excluded_gpu_indices": [0, 1],
-      "max_concurrent_gpus": 2
+      "allowed_gpu_indices": [0, 1, 2, 3],
+      "excluded_gpu_indices": [],
+      "max_concurrent_gpus": 4
     },
     "249": {
       "workspace_root": "/data0/liyanlei/watermark_research",
