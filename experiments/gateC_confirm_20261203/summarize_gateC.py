@@ -66,6 +66,11 @@ def match(got, expected, field, category="provenance"):
     check(got == expected, field, f"Expected {expected!r}, found {got!r}", category)
 
 
+def match_uid(got, expected, field):
+    check(type(got) is type(expected) and got == expected, field,
+          f"Expected {expected!r}, found {got!r}", "provenance")
+
+
 def is_sha(value):
     return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
 
@@ -153,7 +158,10 @@ def expected_sources(manifest, protocol):
         all_indices.extend(indices)
         source_rows = [protocol["sources"][idx] for idx in indices]
         match([r["dataset"] for r in source_rows], ["COCO"] * 10 + ["SDP"] * 10, "source datasets")
-        check(all(isinstance(r["uid"], str) and r["uid"] for r in source_rows), "uid", "Missing source UID")
+        for row in source_rows:
+            uid = row.get("uid")
+            check((type(uid) is str and bool(uid)) or (type(uid) is int and uid >= 0),
+                  "uid", "Expected a non-empty string or a non-negative integer source UID")
         out[block["block_id"]] = {pos: (r["uid"], r["dataset"]) for pos, r in enumerate(source_rows)}
     check(len(set(all_indices)) == len({uid for block in out.values() for uid, _ in block.values()}) == 100,
           "sources", "Confirmation requires 100 unique indices and source UIDs")
@@ -197,7 +205,7 @@ def validate_id(row, bid, pos, expected, *, has_block=True):
     if has_block:
         integer(row["block_id"], f"{label}.block_id", bid, bid)
     integer(row["pos"], f"{label}.pos", pos, pos)
-    match(row["source_uid"], expected[pos][0], f"{label}.source_uid")
+    match_uid(row["source_uid"], expected[pos][0], f"{label}.source_uid")
     match(row["dataset"], expected[pos][1], f"{label}.dataset")
 
 
@@ -398,13 +406,17 @@ def join_paired_rows(
     expected_n: Optional[int] = None,
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Join two condition row lists STRICTLY by (block_id, source_uid) — never by raw array order!"""
-    map_a = {(int(r["block_id"]), str(r["source_uid"])): r for r in rows_a}
-    map_b = {(int(r["block_id"]), str(r["source_uid"])): r for r in rows_b}
+    def pair_key(row):
+        uid = row["source_uid"]
+        return int(row["block_id"]), type(uid), uid
+
+    map_a = {pair_key(r): r for r in rows_a}
+    map_b = {pair_key(r): r for r in rows_b}
     assert len(map_a) == len(rows_a), "Duplicate (block_id, source_uid) in rows_a!"
     assert len(map_b) == len(rows_b), "Duplicate (block_id, source_uid) in rows_b!"
     shared = sorted(
         set(map_a.keys()) & set(map_b.keys()),
-        key=lambda k: (k[0], int(map_a[k]["pos"]), k[1]),
+        key=lambda k: (k[0], int(map_a[k]["pos"])),
     )
     if expected_n is not None:
         assert len(shared) == expected_n, f"Paired join count mismatch: got {len(shared)}, expected {expected_n}"
@@ -730,7 +742,8 @@ def audit_c2(audit, c2_dir, c1_dir, expected, frozen, keys):
             def validate_sidecar(sidecar):
                 match(sidecar["png_sha256"], row["adversarial_sha256"], "png_sha256")
                 provenance = sidecar["provenance"]
-                for field in ("block_id", "pos", "source_uid", "dataset", "release_sha256", "imprint_sha256"):
+                match_uid(provenance["source_uid"], row["source_uid"], "source_uid")
+                for field in ("block_id", "pos", "dataset", "release_sha256", "imprint_sha256"):
                     match(provenance[field], row[field], field)
                 match(provenance["pgd_config_sha256"], obj["pgd_config_sha256"], "pgd_config_sha256")
                 match(provenance["eps_255"], eps, "eps_255")

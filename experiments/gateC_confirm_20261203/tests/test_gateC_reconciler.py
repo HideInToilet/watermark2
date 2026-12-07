@@ -37,19 +37,22 @@ def png_bytes():
         return stream.getvalue()
 
 
-def sources_and_splits():
+def sources_and_splits(*, integer_uids=False):
     sources, blocks = [], []
     for bid in range(5):
         indices = list(range(bid * 20, (bid + 1) * 20))
         blocks.append({"block_id": bid, "indices": indices})
-        sources.extend({"uid": f"source-{i}", "dataset": "COCO" if p < 10 else "SDP"}
+        sources.extend({"uid": i if integer_uids else f"source-{i}", "dataset": "COCO" if p < 10 else "SDP"}
                        for p, i in enumerate(indices))
+    if integer_uids:
+        sources.extend({"uid": i, "dataset": "COCO"} for i in range(100, 200))
     return {"sources": sources}, {"confirm100_blocks": blocks}
 
 
 class SyntheticGate:
-    def __init__(self, root):
+    def __init__(self, root, *, integer_uids=False):
         self.root = root
+        self.integer_uids = integer_uids
         self.c1 = root / "stageC1_confirm100"
         self.c2 = root / "stageC2_pgd_pc"
         self.confirm = self.c1 / "confirm100"
@@ -67,7 +70,7 @@ class SyntheticGate:
         self.init_c3()
 
     def init_frozen_files(self):
-        protocol, splits = sources_and_splits()
+        protocol, splits = sources_and_splits(integer_uids=self.integer_uids)
         write_json(self.protocol, protocol)
         cal = read_json(HERE / "stageC1_frozen/cal50_frozen_thresholds.json")
         manifest = {
@@ -112,7 +115,8 @@ class SyntheticGate:
         return self.arm_path(bid, arm) / subdir / f"{condition}__{track}.json"
 
     def identity(self, bid, pos):
-        return {"block_id": bid, "pos": pos, "source_uid": f"source-{bid * 20 + pos}",
+        index = bid * 20 + pos
+        return {"block_id": bid, "pos": pos, "source_uid": index if self.integer_uids else f"source-{index}",
                 "dataset": "COCO" if pos < 10 else "SDP"}
 
     def init_c1(self):
@@ -329,6 +333,44 @@ class TestGateCReconciler(TestCase):
         self.assert_blocked(report)
         read.assert_not_called()
         self.assertEqual(report["diagnostics"][0]["stage"], "seal")
+
+    def test_integer_uids_full_reconciliation_and_strict_provenance(self):
+        with TemporaryDirectory() as temp:
+            fx = SyntheticGate(Path(temp), integer_uids=True)
+            report = fx.reconcile()
+            self.assertEqual(report["diagnostics"], [])
+            self.assertEqual(report["status"], "AUDIT_PASSED")
+            ledger = fx.ledger(0, gate.ADJ)
+            sidecar = fx.c2 / f"released/{gate.ADJ}/eps_2/b0_k00.json"
+            with (
+                altered(ledger, lambda obj: obj["rows"][0].update(source_uid=False)),
+                altered(sidecar, lambda obj: obj["provenance"].update(source_uid=False)),
+            ):
+                report = fx.reconcile()
+            self.assert_blocked(report)
+            self.assertEqual({(d["path"], d["category"], d["field"]) for d in report["diagnostics"]}, {
+                (str(ledger), "provenance", "rows[0].source_uid"),
+                (str(sidecar), "provenance", "source_uid"),
+            })
+
+    def test_invalid_uids_and_type_mismatched_rows_are_rejected(self):
+        protocol, splits = sources_and_splits(integer_uids=True)
+        manifest = {"splits": splits}
+        for value in (False, True, -1, "", None, 0.0):
+            with self.subTest(uid=value):
+                protocol["sources"][0]["uid"] = value
+                with self.assertRaises(gate.ArtifactError) as err:
+                    gate.expected_sources(manifest, protocol)
+                self.assertEqual(err.exception.field, "uid")
+        for pos, value in ((0, False), (1, True), (0, "0"), (0, 0.0)):
+            with self.subTest(pos=pos, source_uid=value):
+                row = {"block_id": 0, "pos": pos, "source_uid": value, "dataset": "COCO"}
+                with self.assertRaises(gate.ArtifactError) as err:
+                    gate.validate_id(row, 0, pos, {pos: (pos, "COCO")})
+                self.assertEqual(err.exception.field, f"rows[{pos}].source_uid")
+        rows = [{"block_id": 0, "pos": pos, "source_uid": uid, "dataset": "COCO"}
+                for pos, uid in enumerate((0, "0"))]
+        self.assertEqual(gate.join_paired_rows(rows, rows[::-1], expected_n=2), (rows, rows))
 
     def test_full_scope_requires_c2_and_c3_c1_c3_is_explicit(self):
         missing = self.fixture.c2 / f"pgd_pc_{gate.ADJ}_released.json"

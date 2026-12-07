@@ -1,24 +1,30 @@
 {
   "schema_version": 4,
   "project_name": "watermark2",
-  "updated_at": "2026-12-07",
-  "status": "gateC_c0_c3_archived_c1_confirm100_locked",
+  "updated_at": "2026-12-08",
+  "status": "gateC_full_audit_passed",
   "active_experiment": "experiments/gateC_confirm_20261203",
   "execution_authorized": true,
   "active_runs": [],
   "queued_runs": [],
   "evidence_index": "reports/README.md",
-  "latest_progress_report": "experiments/gateAB_blind_gspp_20261202/report.md",
+  "latest_progress_report": "experiments/gateC_confirm_20261203/stageC_results/tables/tables.md",
   "gate_c_artifacts": {
     "aux_fit": "experiments/gateC_confirm_20261203/stageC1_frozen/tripwire_appD_aux_fit.json",
     "cal50_thresholds": "experiments/gateC_confirm_20261203/stageC1_frozen/cal50_frozen_thresholds.json",
     "imprint_cohort": "experiments/gateC_confirm_20261203/stageC1_frozen/expected_imprint_cohort.json",
     "null2000_audit": "experiments/gateC_confirm_20261203/stageC3_results/null2000_rgb_audit.json",
-    "c0_parity": "experiments/gateC_confirm_20261203/stageC0_results/parity_bf16_vs_fp32.json"
+    "c0_parity": "experiments/gateC_confirm_20261203/stageC0_results/parity_bf16_vs_fp32.json",
+    "full_audit": "experiments/gateC_confirm_20261203/stageC_results/gateC_full_summary.json",
+    "paper_tables": "experiments/gateC_confirm_20261203/stageC_results/tables/tables.md",
+    "figure_notes": "experiments/gateC_confirm_20261203/stageC_results/tables/figure_notes.md"
   },
   "baseline_status": {
     "native_sembind_full_matrix_complete": false,
-    "superiority_over_default_tripwire_established": false
+    "superiority_over_default_tripwire_established": false,
+    "adjswap_sibling_s150_vae100_superiority_over_tripwire_appd": true,
+    "adjswap_clean_vae100_noninferiority_minus5pp_over_tripwire_appd": false,
+    "adjswap_clean_plain_noninferiority_minus5pp_over_tripwire_appd": false
   },
   "compute_hosts": {
     "196": {
