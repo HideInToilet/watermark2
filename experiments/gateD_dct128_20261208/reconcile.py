@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from calibration import pc_flag
-from protocol import (ARMS, BLOCK_SIZE, BLOCKS_BY_GPU, BUDGETS, ENDPOINTS, PC_CONDITIONS, POINTS,
+from protocol import (ARMS, BLOCKS, BLOCK_SIZE, BLOCKS_BY_GPU, BUDGETS, ENDPOINTS, PC_CONDITIONS, POINTS,
                       TRACKS, completion_markers, is_sha, read, reconcile, validate_calibration, validate_id)
 from smoke import OLD_AUX, digest, pinned
 
@@ -21,6 +21,9 @@ CODE = ("manifest.py", "smoke.py", "calibration.py", "confirm.py", "protocol.py"
         "gatec_compat/gateC_core.py", "gatec_compat/stageC1_confirm100_runner.py", "gatec_compat/stageC2_pgd_pc.py",
         "gatec_compat/summarize_gateC.py")
 FROZEN_RELEASE = "frozen/release.json"
+RECOVERY_RECEIPT = "frozen/recovery.json"
+RECOVERY_CODE = ("confirm.py", "protocol.py", "reconcile.py", "launch.py", "smoke.py", "calibration.py",
+                 "gatec_compat/gateC_core.py")
 
 
 def require(val, message):
@@ -33,7 +36,9 @@ def load_release(local, release_sha):
     files = release["files"]
     require(set(files) == set((*ANCHORS, *CODE)), "Frozen release inventory is incomplete")
     for name in files:
-        require(is_sha(files[name]) and digest(local / name) == files[name], f"Frozen release digest mismatch: {name}")
+        original = local / "preregistered" / name
+        path = original if name in RECOVERY_CODE and original.is_file() else local / name
+        require(is_sha(files[name]) and digest(path) == files[name], f"Frozen release digest mismatch: {name}")
     frozen, keys, prereg, cal, pc, aux = [read(local / name) for name in ANCHORS]
     sha = files["frozen_manifest.json"]
     require(prereg["manifest_sha256"] == sha and pc["manifest_sha256"] == sha and pc["n_disjoint_clean"] == 100
@@ -46,9 +51,22 @@ def load_release(local, release_sha):
     return frozen, cal, pc, local / ANCHORS[-1], keys, {"manifest_sha256": sha, "calibration_sha256": files[ANCHORS[3]]}
 
 
+def verify_recovery(local, original_sha, recovery_sha):
+    receipt = pinned(local / RECOVERY_RECEIPT, recovery_sha)
+    require(receipt["original_release_sha256"] == original_sha, "Recovery is not bound to the preregistered release")
+    require(receipt["blocks_by_gpu"] == {str(s): list(b) for s, b in BLOCKS_BY_GPU.items()}, "Invalid recovery ownership")
+    require(receipt["dct_workspace_by_block"] == {str(b): b % 4 for b in range(BLOCKS)},
+            "Invalid banked DCT workspaces")
+    files = receipt["files"]
+    require(set(files) == set(RECOVERY_CODE), "Incomplete recovery code inventory")
+    for name, wanted in files.items():
+        require(is_sha(wanted) and digest(local / name) == wanted, f"Recovery code digest mismatch: {name}")
+
+
 def paths_for_block(root, slot, bid):
     for arm in ARMS:
-        folder = root / f"gpu{slot}/{arm}/confirm100/block_{bid}"
+        workspace = bid % 4 if arm == ARMS[0] else slot
+        folder = root / f"gpu{workspace}/{arm}/confirm100/block_{bid}"
         yield arm, folder, folder / "arms" / arm
 
 
@@ -153,18 +171,20 @@ def verify_production_block(root, slot, bid, doc, frozen, pc):
     return Counter((r["arm"], r["track"], r["point"], r["condition"], r["post_pc_accept"]) for r in doc["d1_other"])
 
 
-def run(root, release_sha):
+def run(root, release_sha, recovery_sha=None):
     sealed = root / "confirm128"
     markers = completion_markers(sealed)
     if not all(p.is_file() for p in markers):
         return {"status": "STILL_SEALED"}
     try:
+        verify_recovery(root, release_sha, recovery_sha)
         frozen, _, pc, _, keys, pins = load_release(root, release_sha)
         custody = []
-        for slot, marker in enumerate(markers):
+        for slot, marker in zip(BLOCKS_BY_GPU, markers):
             m = read(marker)
             require(type(m["gpu_slot"]) is int and m["gpu_slot"] == slot and m["provenance"] == pins
-                    and m["release_sha256"] == release_sha and set(m["blocks"]) == set(map(str, BLOCKS_BY_GPU[slot])),
+                    and m["release_sha256"] == release_sha and m["recovery_sha256"] == recovery_sha
+                    and set(m["blocks"]) == set(map(str, BLOCKS_BY_GPU[slot])),
                     f"Invalid completion marker for GPU {slot}")
             for bid in BLOCKS_BY_GPU[slot]:
                 require(digest(root / f"private_keys/confirm128_{bid}.pkl") == keys[str(bid)], f"Key digest mismatch for block {bid}")
@@ -187,8 +207,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, required=True)
     ap.add_argument("--release-sha256", required=True)
+    ap.add_argument("--recovery-sha256", required=True)
     args = ap.parse_args()
-    result = run(args.root, args.release_sha256)
+    result = run(args.root, args.release_sha256, args.recovery_sha256)
     print(json.dumps(result, indent=2, allow_nan=False))
     return 0 if result["status"] == "AUDIT_PASSED" else 1
 

@@ -130,7 +130,7 @@ def freeze(shards, cohorts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("setup", "worker", "freeze"))
-    parser.add_argument("--gpu-slot", type=int, choices=range(4))
+    parser.add_argument("--gpu-slot", type=int, choices=(2, 3))
     args = parser.parse_args()
     if ROOT != SERVER_ROOT or any(os.environ.get(k) != "1" for k in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE")):
         parser.error("Requires offline execution in the Gate D directory on server 196")

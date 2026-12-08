@@ -2,42 +2,100 @@
 
 import argparse
 import gc
+import json
 import os
 import time
 
 import numpy as np
 
 from calibration import pc_flag
-from protocol import ARMS, BLOCKS_BY_GPU, BLOCK_SIZE, BUDGETS, ENDPOINTS, PC_CONDITIONS, POINTS, TRACKS, read
-from reconcile import CORE, IMPRINT, artifact_digests, load_release
-from smoke import ASSETS, GATE_C, IMAGES, OLD_CAL, ROOT, SERVER_ROOT, SLOTS, digest, pinned, prepare
+from protocol import ARMS, BLOCKS, BLOCKS_BY_GPU, BLOCK_SIZE, BUDGETS, ENDPOINTS, PC_CONDITIONS, POINTS, TRACKS, read, validate_id
+from reconcile import CORE, IMPRINT, artifact_digests, load_release, verify_recovery
+from smoke import ASSETS, GATE_C, IMAGES, OLD_CAL, ROOT, SERVER_ROOT, digest, pinned, prepare
 
 
-def adapt(c1, work, cohorts, bids, aux_path, points, projections, reprompts):
+def adapt(c1, work, cohorts, bids, aux_path, points, projections, reprompts, *, reuse=False):
     c1.OUT_C1 = work
     c1.MANIFEST_PATH = work / "manifest.json"
     c1.PROTO_PATH = work / "protocol.json"
     c1.COVERS_DIR = IMAGES
     c1.IMPRINT_ALL_POS = list(range(BLOCK_SIZE))
+    c1.IMPRINT_BLOCKS = tuple(range(BLOCKS))
     c1.HEADLINE_IMPRINT_ARMS = set(ARMS)
-    c1.atomic_write_json(c1.MANIFEST_PATH, {"public_projections": projections, "splits": {"confirm100_blocks": [
+
+    def publish(path, obj):
+        if reuse:
+            if path.read_bytes() != json.dumps(obj, indent=2).encode("utf-8"):
+                raise ValueError(f"Banked adapter metadata differs: {path}")
+        else:
+            c1.atomic_write_json(path, obj)
+
+    publish(c1.MANIFEST_PATH, {"public_projections": projections, "splits": {"confirm100_blocks": [
         {"block_id": bid, "indices": list(range(bid * BLOCK_SIZE, (bid + 1) * BLOCK_SIZE))} for bid in bids]}})
-    c1.atomic_write_json(c1.PROTO_PATH, {"sources": cohorts["confirm128"], "reprompt_i2p_200": reprompts,
+    publish(c1.PROTO_PATH, {"sources": cohorts["confirm128"], "reprompt_i2p_200": reprompts,
         "cross_covers_200": [{"path": r["file_name"]} for r in cohorts["confirm128_covers"]]})
     adapter_aux = work / "tripwire_aux_fit/tripwire_appD_aux_fit.json"
-    adapter_aux.parent.mkdir()
-    adapter_aux.symlink_to(aux_path)
+    if reuse:
+        if not adapter_aux.is_symlink() or adapter_aux.resolve(strict=True) != aux_path.resolve(strict=True):
+            raise ValueError(f"Banked auxiliary anchor differs: {adapter_aux}")
+    else:
+        adapter_aux.parent.mkdir()
+        adapter_aux.symlink_to(aux_path)
     adapter_cal = work / "cal50_frozen_thresholds.json"
     config = {a: {t: {"primary_94": {**points[t][a]["cal64_94"], "feasible": True},
                        "primary_90": {**points[t][a]["matched92"], "feasible": True},
                        "sym_94": {"feasible": False}, "sym_90": {"feasible": False}}
                   for t in TRACKS} for a in ARMS}
     binding = {"manifest_sha256": digest(c1.MANIFEST_PATH)}
-    c1.atomic_write_json(adapter_cal, {**binding, **projections, "aux_fit_sha256": digest(aux_path), "arms": config})
+    publish(adapter_cal, {**binding, **projections, "aux_fit_sha256": digest(aux_path), "arms": config})
     binding["cal_sha256"] = digest(adapter_cal)
-    c1.atomic_write_json(work / "confirm100/expected_imprint_cohort.json", {
+    publish(work / "confirm100/expected_imprint_cohort.json", {
         **binding, "force_nested": False, "arms": {a: {"pos_list": list(range(BLOCK_SIZE))} for a in ARMS}})
     return binding
+
+
+def resume_batches(slot):
+    bids = BLOCKS_BY_GPU[slot]
+    # Keep DCT's original two-block adapter files and ledger provenance byte-for-byte.
+    for workspace in (slot - 2, slot):
+        yield ARMS[0], workspace, tuple(bid for bid in bids if bid % 4 == workspace)
+    yield ARMS[1], slot, bids
+
+
+def validate_banked_core(c1, work, arm, bid, rows, binding, key_sha):
+    block = work / f"confirm100/block_{bid}"
+    adir = block / "arms" / arm
+    core = adir / "eval_core"
+    expected = {i: (row["uid"], row["dataset"]) for i, row in enumerate(rows)}
+    meta = read(adir / "prep_meta.json")["rows"]
+    if len(meta) != BLOCK_SIZE or len(expected) != BLOCK_SIZE:
+        raise ValueError(f"Incomplete banked prep for block {bid}")
+    releases = []
+    for i, row in enumerate(meta):
+        validate_id(row, bid, i, expected, has_block=False)
+        sha = digest(adir / f"images/{i:02d}.png")
+        if sha != row["png_sha256"]:
+            raise ValueError(f"Banked release digest differs for block {bid}, position {i}")
+        releases.append(sha)
+    required = [block / "block_prep.npz", adir / "rel_features.npz", core / "z_hat_clean_plain.npy"]
+    required.extend(block / f"siblings/{i:02d}.png" for i in range(BLOCK_SIZE))
+    required.extend(core / f"condition_inputs/{condition}/{i:02d}.png"
+                    for condition in CORE if condition != "clean" for i in range(BLOCK_SIZE))
+    for path in required:
+        if not path.is_file() or path.stat().st_size == 0:
+            raise ValueError(f"Missing banked core artifact: {path}")
+    provenance = {**binding, "key_sha256": key_sha,
+                  "arm_config_sha256": c1.sha256_bytes(json.dumps(c1.CORE_ARMS[arm], sort_keys=True).encode()),
+                  "rel_images_sha256": c1.sha256_bytes("|".join(releases).encode())}
+    for condition in CORE:
+        for track in TRACKS:
+            path = core / f"{condition}__{track}.json"
+            ledger = read(path)
+            if (ledger["provenance"] != provenance or ledger["arm"] != arm or ledger["condition"] != condition
+                    or ledger["track"] != track or len(ledger["rows"]) != BLOCK_SIZE or ledger["n_rows"] != BLOCK_SIZE):
+                raise ValueError(f"Banked core ledger does not match provenance: {path}")
+            for i, row in enumerate(ledger["rows"]):
+                validate_id(row, bid, i, expected)
 
 
 def features(ms, c2, arm, images, q, seed):
@@ -130,7 +188,7 @@ def d2(c1, c2, core, ms, arm, bid, adir, ids, clean, pc, q, weights, threshold, 
         yield from panel(cond, images, 91000 + bid * 100 + j * 1000)
 
 
-def run(slot, root, frozen, cal, pc, aux_path, key_pins, pins, release):
+def run(slot, root, frozen, cal, pc, aux_path, key_pins, pins, release, recovery):
     from gateC_core import bind_authorized_gpu
 
     print("BOUND", bind_authorized_gpu(slot, host="196"), flush=True)
@@ -143,8 +201,6 @@ def run(slot, root, frozen, cal, pc, aux_path, key_pins, pins, release):
     if not c1.SD15_HUB.is_dir():
         raise FileNotFoundError("SD 1.5 is required for both verification tracks")
     bids = BLOCKS_BY_GPU[slot]
-    work = root / f"gpu{slot}"
-    work.mkdir()
     cohorts = frozen["cohorts"]
     old_cal = pinned(GATE_C / "stageC1_confirm100/cal50_frozen_thresholds.json", OLD_CAL)
     projections = {f"{name}_sha256": old_cal[f"{name}_sha256"] for name in ("Q64", "Q128")}
@@ -153,35 +209,47 @@ def run(slot, root, frozen, cal, pc, aux_path, key_pins, pins, release):
     points = cal["operating_points"]
     blocks = {b: {"rows": [], "pc_rows": [], "d1_other": [], "artifacts": {},
                   "provenance": {**pins, "key_sha256": key_pins[str(b)]}} for b in bids}
-    for arm in ARMS:
-        workspace = work / arm
-        workspace.mkdir()
-        binding = adapt(c1, workspace, cohorts, bids, aux_path, points, projections, reprompts)
+    for arm, owner, group_bids in resume_batches(slot):
+        workspace = root / f"gpu{owner}" / arm
+        reuse = arm == ARMS[0]
+        if not reuse:
+            workspace.mkdir()
+        binding = adapt(c1, workspace, cohorts, group_bids, aux_path, points, projections, reprompts, reuse=reuse)
         _, _, _, q = c1.load_frozen_manifest_and_projs()
-        for bid in bids:
+        for bid in group_bids:
             key = ROOT / "private_keys" / f"confirm128_{bid}.pkl"
             if digest(key) != key_pins[str(bid)]:
                 raise ValueError(f"Wrong confirmation key {bid}")
             p = c1.key_file_path(f"confirm_block_{bid}")
-            p.parent.mkdir(exist_ok=True)
-            p.symlink_to(key)
+            if reuse:
+                if not p.is_symlink() or p.resolve(strict=True) != key:
+                    raise ValueError(f"Banked key link differs for block {bid}")
+            else:
+                p.parent.mkdir(exist_ok=True)
+                p.symlink_to(key)
             group = slice(bid * BLOCK_SIZE, (bid + 1) * BLOCK_SIZE)
             for cover in cohorts["confirm128_covers"][group]:
                 if digest(IMAGES / cover["file_name"]) != cover["sha256"]:
                     raise ValueError("Cross-cover image changed")
-            prepare(c1, core, workspace, arm, bid, cohorts["confirm128"][group], q, weights, None, binding, evaluate=False)
+            if reuse:
+                validate_banked_core(c1, workspace, arm, bid, cohorts["confirm128"][group], binding, key_pins[str(bid)])
+                print(f"GPU {slot} reused DCT core block {bid}: 16 releases, 17 Plain and 17 VAE100 ledgers", flush=True)
+            else:
+                prepare(c1, core, workspace, arm, bid, cohorts["confirm128"][group], q, weights, None, binding, evaluate=False)
+        if not reuse:
+            gc.collect()
+            torch.cuda.empty_cache()
+            c1.cmd_run_confirm_eval([arm], all_tracks=True)
         gc.collect()
         torch.cuda.empty_cache()
-        c1.cmd_run_confirm_eval([arm], all_tracks=True)
-        gc.collect()
-        torch.cuda.empty_cache()
-        c1.cmd_run_confirm_imprint([arm], blocks=list(bids), verify_vae151=True)
+        print(f"GPU {slot} entering Imprint {arm} blocks {group_bids}", flush=True)
+        c1.cmd_run_confirm_imprint([arm], blocks=list(group_bids), verify_vae151=True)
         gc.collect()
         torch.cuda.empty_cache()
         ms = c1.ModelSuite(load_dinov2=arm == ARMS[1])
         if c2.inspect_purifier_metadata(ms) != pc["purifier_metadata"]:
             raise ValueError("Purifier schedule differs from frozen PC calibration")
-        for bid in bids:
+        for bid in group_bids:
             group = slice(bid * BLOCK_SIZE, (bid + 1) * BLOCK_SIZE)
             ids = identities(arm, bid, cohorts["confirm128"][group], cohorts["confirm128_covers"][group])
             store = blocks[bid]
@@ -218,19 +286,23 @@ def run(slot, root, frozen, cal, pc, aux_path, key_pins, pins, release):
         c1.atomic_write_json(path, store)
         ledgers[str(bid)] = digest(path)
     c1.atomic_write_json(root / "logs" / f"GPU{slot}_ALL_DONE", {"gpu_slot": slot, "provenance": pins,
-        "release_sha256": release, "blocks": ledgers, "finished_unix": time.time()})
+        "release_sha256": release, "recovery_sha256": recovery, "blocks": ledgers, "finished_unix": time.time()})
 
 
 def main():
+    from gateC_core import SERVER196_AUTHORIZED_UUIDS
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--gpu-slot", type=int, required=True, choices=range(4))
+    parser.add_argument("--gpu-slot", type=int, required=True, choices=BLOCKS_BY_GPU)
     parser.add_argument("--release-sha256", required=True)
+    parser.add_argument("--recovery-sha256", required=True)
     args = parser.parse_args()
-    if (ROOT != SERVER_ROOT or os.environ.get("CUDA_VISIBLE_DEVICES") != SLOTS[args.gpu_slot]
+    if (ROOT != SERVER_ROOT or os.environ.get("CUDA_VISIBLE_DEVICES") != SERVER196_AUTHORIZED_UUIDS[args.gpu_slot]
             or any(os.environ.get(k) != "1" for k in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE"))):
         parser.error("Requires the exact physical GPU UUID and offline mode on server 196")
     frozen, cal, pc, aux, keys, pins = load_release(ROOT, args.release_sha256)
-    run(args.gpu_slot, ROOT / "confirm128", frozen, cal, pc, aux, keys, pins, args.release_sha256)
+    verify_recovery(ROOT, args.release_sha256, args.recovery_sha256)
+    run(args.gpu_slot, ROOT / "confirm128", frozen, cal, pc, aux, keys, pins, args.release_sha256, args.recovery_sha256)
 
 
 if __name__ == "__main__":

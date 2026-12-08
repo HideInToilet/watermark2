@@ -1,0 +1,36 @@
+{
+  "blocks_by_gpu": {
+    "2": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "3": [
+      1,
+      3,
+      5,
+      7
+    ]
+  },
+  "dct_workspace_by_block": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 2,
+    "7": 3
+  },
+  "files": {
+    "calibration.py": "4c15b9dfedd60a4324031dd4a8e8d2061fa8ca1c803741ea6d60c9e82154e4b1",
+    "confirm.py": "13575a8699bf05b6150ecf68378780f7afb13a54e422018cd602b2b11d274014",
+    "gatec_compat/gateC_core.py": "6e51cc115486e1929a717e192b6a9149bf01500a8a97f14b23aa7fc499b0097a",
+    "launch.py": "867b896039049790865968400777b0431e70d46c75910a61c238b746fcc00a35",
+    "protocol.py": "56f3e7e288b93e896136ea4f0c4476b37e383313ba671871ce70c6d1eeef77b9",
+    "reconcile.py": "2a05f31b1081a387d285b8d7a94035a629b754792107ffa3676b7aebfe5f9c7f",
+    "smoke.py": "cbd4cc63fb81037965387003a2d9979fcaf1d651d20a94030b02ae414b17912e"
+  },
+  "original_release_sha256": "e5b42920ca2d4814992116742e0427f8546a23750649983a2221fe7279fd119f"
+}

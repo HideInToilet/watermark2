@@ -42,16 +42,14 @@ class TestRepoPolicyLiveRepo(unittest.TestCase):
         with self.assertRaises(ValueError):
             GS_WORKING_POINT.is_accepted(True)  # type: ignore[arg-type]
 
-    def test_server196_authorizes_four_pinned_gpus(self) -> None:
+    def test_server196_authorizes_only_gpus_two_and_three(self) -> None:
         host = COMPUTE_POLICY.hosts["196"]
         self.assertEqual(dict(host.authorized_gpu_uuids), {
-            0: "GPU-71ab6141-d73f-bb46-c691-043588feffa4",
-            1: "GPU-de8df596-f835-cf49-ff24-97ac7e6e2a09",
             2: "GPU-a2e11b2f-60b2-0ac3-4053-97aafc75e2de",
             3: "GPU-3caee5f7-b7d6-3e8e-88ed-e4947765f745",
         })
-        self.assertEqual(host.excluded_gpu_indices, ())
-        self.assertEqual(host.max_concurrent_gpus, 4)
+        self.assertEqual(host.excluded_gpu_indices, (0, 1))
+        self.assertEqual(host.max_concurrent_gpus, 2)
 
     def test_server249_excludes_gpu6(self) -> None:
         p249 = COMPUTE_POLICY.hosts["249"]

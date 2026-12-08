@@ -244,7 +244,7 @@ def worker(slot, frozen, manifest_sha):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest-sha", required=True)
-    parser.add_argument("--gpu-slot", type=int, choices=range(4))
+    parser.add_argument("--gpu-slot", type=int, choices=(2, 3))
     parser.add_argument("--setup", action="store_true")
     args = parser.parse_args()
     if (ROOT != SERVER_ROOT or args.setup == (args.gpu_slot is not None)

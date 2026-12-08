@@ -1,6 +1,6 @@
 """
 Gate C Unified Core Library:
-  - Strict physical GPU binding by NVIDIA UUID (Server 196 GPUs 0–3; Server 249 GPUs 5 & 7)
+  - Strict physical GPU binding by NVIDIA UUID (Server 196 GPUs 2 & 3; Server 249 GPUs 5 & 7)
   - Bit-exact fast uint64 GF(2) solver inside BlindGSPP (with frozen mergesort tie-breaking
     and full-word PRC recovery tracking)
   - Geometry-Aware Measure-Preserving Magnitude Channels (AdjSwap, FarSwap, DCT-Shell,
@@ -42,15 +42,11 @@ except Exception:
 
 
 # ---------------------------------------------------------------------------
-# Strict UUID GPU Binding (Server 196 GPUs 0–3; Server 249 GPUs 5 & 7)
+# Strict UUID GPU Binding (Server 196 GPUs 2 & 3; Server 249 GPUs 5 & 7)
 # ---------------------------------------------------------------------------
-SERVER196_GPU0_UUID = "GPU-71ab6141-d73f-bb46-c691-043588feffa4"
-SERVER196_GPU1_UUID = "GPU-de8df596-f835-cf49-ff24-97ac7e6e2a09"
 SERVER196_GPU2_UUID = "GPU-a2e11b2f-60b2-0ac3-4053-97aafc75e2de"
 SERVER196_GPU3_UUID = "GPU-3caee5f7-b7d6-3e8e-88ed-e4947765f745"
 SERVER196_AUTHORIZED_UUIDS = {
-    0: SERVER196_GPU0_UUID,
-    1: SERVER196_GPU1_UUID,
     2: SERVER196_GPU2_UUID,
     3: SERVER196_GPU3_UUID,
 }
@@ -149,7 +145,7 @@ def bind_gpu_by_uuid(expected_uuid: str = SERVER196_GPU2_UUID) -> str:
         )
     else:
         out = subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True
+            ["nvidia-smi", "-i", expected_uuid, "--query-gpu=uuid", "--format=csv,noheader"], text=True
         ).strip().splitlines()
         assert expected_uuid in [x.strip() for x in out], f"UUID {expected_uuid} not found in nvidia-smi"
     return f"{props.name} ({expected_uuid})"

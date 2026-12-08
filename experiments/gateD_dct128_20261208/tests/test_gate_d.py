@@ -108,7 +108,7 @@ class GateDTest(unittest.TestCase):
                 ledger = {str(b): block(b, bad_uid) for b in p.BLOCKS_BY_GPU[gpu]}
                 (logs / f"GPU{gpu}_ALL_DONE").write_text(json.dumps({"gpu_slot": gpu, "provenance": prov, "blocks": ledger}))
 
-            for gpu in range(4):
+            for gpu in p.BLOCKS_BY_GPU:
                 mark(gpu)
             report = p.reconcile_pinned_files(root, manifest, manifest_hash, calibration, cal_hash, key_file, key_hash)
             self.assertEqual(report["status"], "AUDIT_PASSED")
@@ -117,7 +117,7 @@ class GateDTest(unittest.TestCase):
             self.assertEqual(sibling["block_sign_test"]["two_sided_p"], 0.0078125)
             report = p.reconcile_pinned_files(root, manifest, manifest_hash, calibration, "a" * 64, key_file, key_hash)
             self.assertEqual(report, {"status": "BLOCKED_BY_AUDIT", "diagnostic": "Frozen calibration SHA-256 mismatch"})
-            mark(0, bad_uid=True)
+            mark(2, bad_uid=True)
             report = p.reconcile(root, frozen, manifest_hash, cal_hash, keys)
             self.assertEqual(report["status"], "BLOCKED_BY_AUDIT")
             self.assertIn("Expected 0, found False", report["diagnostic"])

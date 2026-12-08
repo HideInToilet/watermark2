@@ -22,7 +22,7 @@ BUDGETS = (2, 4, 8, 12)
 PC_CONDITIONS = ("clean", "jpeg70", "blur3")
 BLOCKS = 8
 BLOCK_SIZE = 16
-BLOCKS_BY_GPU = {i: (i, i + 4) for i in range(4)}
+BLOCKS_BY_GPU = {2: (0, 2, 4, 6), 3: (1, 3, 5, 7)}
 
 
 def absolute_clean_points(by_arm):
@@ -111,7 +111,7 @@ def reconcile(root, frozen, manifest_sha, calibration_sha, key_digests):
             raise ValueError("Invalid confirmation provenance pins")
         pins = {"manifest_sha256": manifest_sha, "calibration_sha256": calibration_sha}
         ledgers = {}
-        for gpu, marker in enumerate(markers):
+        for gpu, marker in zip(BLOCKS_BY_GPU, markers):
             doc = read(marker)
             blocks = doc["blocks"]
             if (type(doc["gpu_slot"]) is not int or doc["gpu_slot"] != gpu or doc["provenance"] != pins
