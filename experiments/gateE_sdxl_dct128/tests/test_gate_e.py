@@ -73,23 +73,30 @@ class GeometryTests(unittest.TestCase):
 class CalibrationTests(unittest.TestCase):
     def setUp(self):
         self.clean = {arm: [result(arm, score=j / 100) for j in range(24)] for arm in protocol.ARMS}
-        self.aux = {arm: [result(arm)["drift"] for _ in range(24)] for arm in protocol.DRIFTS}
+        self.aux = {arm: [result(arm)["drift"] for _ in range(100)] for arm in protocol.DRIFTS}
         self.weights = [.3] * 128
 
-    def test_calibrate_23_and_gate_pc(self):
+    def test_calibrate_matched92_with_optional_23_and_gate_pc(self):
         cal = protocol.freeze_calibration(self.clean, self.aux, self.weights, {"fixture": True})
         protocol.validate_calibration(cal, {"fixture": True})
         for arm in protocol.DRIFTS:
-            self.assertEqual(cal["operating"][arm], {"threshold": .01, "accepted": 23})
+            self.assertEqual(cal["operating"][arm], {"threshold": .02, "accepted": 22})
+            self.assertEqual(cal["operating_secondary"][arm], {"threshold": .01, "accepted": 23})
+            self.assertFalse(protocol.decision(arm, result(arm, score=.01), cal)["accepted"])
             self.assertTrue(protocol.decision(arm, result(arm), cal)["accepted"])
             self.assertEqual(protocol.decision(arm, result(arm, flagged=True), cal),
                              {"pre_pc_accept": True, "pc_flag": True, "accepted": False})
         self.assertEqual(cal["operating"][protocol.BARE]["threshold"], 16815)
 
-    def test_bad_scores_and_infeasible_calibration_block(self):
+    def test_missing_secondary_allows_primary_and_missing_primary_blocks(self):
         arm = protocol.DCT
         self.clean[arm][:2] = [result(arm, index=None)] * 2
-        with self.assertRaisesRegex(ValueError, "infeasible"):
+        cal = protocol.freeze_calibration(self.clean, self.aux, self.weights, {})
+        protocol.validate_calibration(cal, {})
+        self.assertEqual(cal["operating"][arm]["accepted"], 22)
+        self.assertIsNone(cal["operating_secondary"][arm])
+        self.clean[arm][2] = result(arm, index=None)
+        with self.assertRaisesRegex(ValueError, "matched92.*infeasible"):
             protocol.freeze_calibration(self.clean, self.aux, self.weights, {})
         with self.assertRaises(ValueError):
             protocol.validate_score(arm, result(arm, score=float("nan")))
@@ -100,7 +107,17 @@ class CalibrationTests(unittest.TestCase):
         for arm in protocol.DRIFTS:
             self.clean[arm][:] = [result(arm, score=.3)] * 24
         cal = protocol.freeze_calibration(self.clean, self.aux, self.weights, {})
+        protocol.validate_calibration(cal, {})
         self.assertTrue(all(spec["accepted"] == 24 for spec in cal["operating"].values()))
+        self.assertEqual(cal["operating_secondary"], {arm: cal["operating"][arm] for arm in protocol.DRIFTS})
+
+    def test_pc_requires_all_100_natural_rows(self):
+        self.aux[protocol.APPD][-1] = {"ham_bits": 105}
+        cal = protocol.freeze_calibration(self.clean, self.aux, self.weights, {})
+        self.assertAlmostEqual(cal["pc"][protocol.APPD]["ham_bits"], 6)
+        self.aux[protocol.APPD].pop()
+        with self.assertRaisesRegex(ValueError, "100 independent auxiliary PC rows"):
+            protocol.freeze_calibration(self.clean, self.aux, self.weights, {})
 
 
 class CustodyTests(unittest.TestCase):
@@ -154,7 +171,7 @@ class CustodyTests(unittest.TestCase):
               patch.object(assets, "output_path") as output,
               patch.object(run, "writer_lock") as lock,
               patch.object(run.sys, "stderr")):
-            for host, gpu in (("196", 0), ("196", 5), ("196", 7), ("249", 2), ("249", 3), ("249", 6)):
+            for host, gpu in (("196", 0), ("196", 1), ("196", 5), ("196", 7), ("249", 2), ("249", 3), ("249", 6)):
                 with self.subTest(host=host, gpu=gpu):
                     self.assertEqual(run.main([*argv, "--host", host, "--gpu", str(gpu)]), 2)
             query.assert_not_called()
@@ -163,7 +180,9 @@ class CustodyTests(unittest.TestCase):
 
     def test_each_authorized_gpu_is_queried_by_its_physical_slot(self):
         for host in COMPUTE_POLICY.hosts.values():
-            for slot, uuid in host.authorized_gpu_uuids.items():
+            slots = (2, 3) if host.host == "196" else (5, 7)
+            for slot in slots:
+                uuid = host.authorized_gpu_uuids[slot]
                 with (self.subTest(host=host.host, gpu=slot),
                       patch.object(assets.platform, "system", return_value="Linux"),
                       patch.object(assets.Path, "is_dir", return_value=True),
@@ -232,7 +251,7 @@ class WorkflowTests(unittest.TestCase):
         files = {i: f"{i:012d}.jpg" for i in range(1, 20)}
         pinned = ({"val": captions, "train": train}, {"gate_d": protocol.GATE_D_SHA}, {2, 3},
                   {"captions for sample4"}, {sha256(files[5].encode()).hexdigest()}, set())
-        splits = {"cal24": 2, "aux_pc_24": 2, "confirm32": 2, "cross_covers32": 2,
+        splits = {"cal24": 2, "aux_pc_100": 2, "aux_appd_24": 2, "confirm32": 2, "cross_covers32": 2,
                   "reprompt32": 2, "null200": 2}
 
         def fake_photo(path):
@@ -247,7 +266,7 @@ class WorkflowTests(unittest.TestCase):
             second = cohorts.freeze(None, None, Path("fixture"), None, None)
         self.assertEqual(first, second)
         ids = [r["uid"] for rows in first["cohorts"].values() for r in rows]
-        self.assertEqual(len(set(ids)), 12)
+        self.assertEqual(len(set(ids)), 14)
         self.assertFalse(set(ids) & {2, 3, 4, 5, 8})
 
     def test_smoke_matrix_and_resume_without_runtime(self):

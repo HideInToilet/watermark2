@@ -21,13 +21,13 @@ IMPRINT_UPDATES = (150, 151)
 CORE_CONDITIONS = ("clean", *DISTORTIONS, "regen06", "reprompt")
 IMPRINT_CONDITIONS = tuple(f"{stratum}_{step}" for stratum in IMPRINT_STRATA for step in IMPRINT_UPDATES)
 CONDITIONS = (*CORE_CONDITIONS, *IMPRINT_CONDITIONS)
-SPLITS = {"cal24": 24, "aux_pc_24": 24, "confirm32": 32, "cross_covers32": 32,
+SPLITS = {"cal24": 24, "aux_pc_100": 100, "aux_appd_24": 24, "confirm32": 32, "cross_covers32": 32,
           "reprompt32": 32, "null200": 200, "smoke2": 2, "smoke_covers2": 2}
 BLOCKS, BLOCK_SIZE = 4, 8
 CONFIRM_CORE, CONFIRM_IMPRINT = "confirm-core", "confirm-imprint"
 INNER_CHECKPOINT_MODES = ("on", "off")
-KEY_NAMES = ("cal24", "aux_pc_24", "smoke2", *(f"block_{b}" for b in range(BLOCKS)))
-SELECTION = "gateE-sdxl-base-1.0-p2a-v1"
+KEY_NAMES = ("cal24", "aux_appd_24", "smoke2", *(f"block_{b}" for b in range(BLOCKS)))
+SELECTION = "gateE-sdxl-base-1.0-p2a-v2"
 MODEL_ID = "stabilityai/stable-diffusion-xl-base-1.0"
 MODEL_REV = "462165984030d82259a11f4367a4eed129e94a7b"
 Q128_SHA = "9e72ef6719ac3ce02e6ed03445f62e512e2d24083f280c54a8c71a5c69ec321e"
@@ -36,12 +36,12 @@ RAW_MATCH_MIN = sdxl_gspp_layout()["proposed_raw_match_min"]
 RESOLUTION, STEPS, GUIDANCE = 1024, 50, 7.5
 PC_STEPS, PC_STRENGTH, PC_QUANTILE = 200, 0.05, 0.99
 REGEN_STRENGTH = 0.06
-CAL_MIN = 23
+CAL_MIN, CAL_SECONDARY_MIN = 22, 23
 DRIFTS = {APPD: ("ham_bits",), DCT: ("ham_bits", "cos_drift")}
 SMOKE_UPDATES = 2
 SEMANTIC_FORGERY = BASELINE_PINS["semantic-forgery"].commit
 PREREGISTRATION = {
-    "schema": 1, "selection": SELECTION, "model": MODEL_ID, "revision": MODEL_REV,
+    "schema": 2, "selection": SELECTION, "model": MODEL_ID, "revision": MODEL_REV,
     "resolution": RESOLUTION, "layout": {"shape": list(SDXL_LAYOUT.shape),
         "gspp_half": SDXL_LAYOUT.gspp_half, "raw_match_min": RAW_MATCH_MIN,
         "dct_slots": SDXL_LAYOUT.dct_slots, "dct_radius_min": SDXL_LAYOUT.dct_radius_min,
@@ -55,10 +55,11 @@ PREREGISTRATION = {
     "inversion": {"scheduler": "DDIMInverseScheduler", "steps": STEPS, "prompt": "", "guidance": 1.0},
     "regen06": {"strength": REGEN_STRENGTH, "steps": STEPS, "prompt": "", "guidance": 1.0},
     "pc": {"quantile": PC_QUANTILE, "method": "linear", "steps": PC_STEPS, "strength": PC_STRENGTH,
-           "fit": "aux_pc_24 natural images", "apply": "semantic arms only", "comparison": ">"},
-    "calibration": {"min_accepted": CAL_MIN, "n": 24,
-                    "rule": "23rd eligible score per semantic arm, inclusive ties, fail if infeasible",
-                    "appd_weights_fit": "paired SDXL draft/release on aux_pc_24"},
+           "fit": "aux_pc_100 natural images", "apply": "semantic arms only", "comparison": ">"},
+    "calibration": {"primary": "matched92", "min_accepted": CAL_MIN, "n": SPLITS["cal24"],
+                    "secondary_min_accepted": CAL_SECONDARY_MIN, "secondary_required": False,
+                    "rule": "Nth eligible score per semantic arm, inclusive ties, fail if primary infeasible",
+                    "appd_weights_fit": "paired SDXL draft/release on aux_appd_24"},
     "reprompt": {"revision": SEMANTIC_FORGERY, "adapter": "DDIM50 single candidate, frozen disjoint COCO target"},
     "imprint": {"revision": SEMANTIC_FORGERY, "optimizer": "Adam", "lr": 0.01,
                 "updates": list(IMPRINT_UPDATES), "strata": list(IMPRINT_STRATA),
@@ -132,38 +133,57 @@ def freeze_calibration(clean, aux, weights, provenance):
     """Fit thresholds from complete paired clean and independent auxiliary rows."""
     validate_weights(weights)
     require(set(clean) == set(ARMS) and set(aux) == set(DRIFTS), "Incomplete calibration arms")
-    pc, operating = {}, {}
+    n = SPLITS["cal24"]
+    pc, operating, secondary = {}, {}, {}
     for arm, rows in clean.items():
-        require(len(rows) == 24, "Expected 24 clean SDXL calibration rows per arm")
+        require(len(rows) == n, f"Expected {n} clean SDXL calibration rows per arm")
         for row in rows:
             validate_score(arm, row)
     for arm, rows in aux.items():
-        require(len(rows) == 24, "Expected 24 independent auxiliary PC rows per semantic arm")
+        require(len(rows) == SPLITS["aux_pc_100"], "Expected 100 independent auxiliary PC rows per semantic arm")
         for row in rows:
             validate_drift(arm, row)
-        pc[arm] = {field: float(np.quantile([r[field] for r in rows], PC_QUANTILE))
+        pc[arm] = {field: float(np.quantile([r[field] for r in rows], PC_QUANTILE, method="linear"))
                    for field in DRIFTS[arm]}
         scores = sorted((r["score"] for r in clean[arm] if r["score"] is not None
                          and not pc_flag(arm, r["drift"], pc[arm])), reverse=True)
-        require(len(scores) >= CAL_MIN, f"{arm}: 23/24 absolute acceptance infeasible ({len(scores)} eligible)")
-        threshold = scores[CAL_MIN - 1]
-        operating[arm] = {"threshold": threshold, "accepted": sum(s >= threshold for s in scores)}
+        require(len(scores) >= CAL_MIN, f"{arm}: matched92 ({CAL_MIN}/{n}) infeasible ({len(scores)} eligible)")
+        operating[arm] = eligible_point(scores, CAL_MIN)
+        secondary[arm] = eligible_point(scores, CAL_SECONDARY_MIN)
     operating[BARE] = {"threshold": RAW_MATCH_MIN,
                        "accepted": sum(r["index_hat"] is not None for r in clean[BARE])}
-    return {"provenance": provenance, "n": 24, "weights": weights, "pc": pc, "operating": operating}
+    return {"provenance": provenance, "n": n, "weights": weights, "pc": pc, "operating": operating,
+            "operating_secondary": secondary}
+
+
+def eligible_point(scores, minimum):
+    if len(scores) < minimum:
+        return None
+    threshold = scores[minimum - 1]
+    return {"threshold": threshold, "accepted": sum(s >= threshold for s in scores)}
 
 
 def validate_calibration(cal, provenance):
-    require(cal["provenance"] == provenance and type(cal["n"]) is int and cal["n"] == 24,
+    n = SPLITS["cal24"]
+    require(cal["provenance"] == provenance and type(cal["n"]) is int and cal["n"] == n,
             "Calibration custody mismatch")
     validate_weights(cal["weights"])
-    require(set(cal["pc"]) == set(DRIFTS) and set(cal["operating"]) == set(ARMS), "Incomplete frozen calibration")
+    secondary = cal["operating_secondary"]
+    require(set(cal["pc"]) == set(DRIFTS) and set(cal["operating"]) == set(ARMS)
+            and set(secondary) == set(DRIFTS), "Incomplete frozen calibration")
     for arm, point in cal["operating"].items():
         threshold, count = point["threshold"], point["accepted"]
         minimum = 0 if arm == BARE else CAL_MIN
-        require(finite(threshold) and type(count) is int and minimum <= count <= 24, "Invalid calibration point")
+        require(finite(threshold) and type(count) is int and minimum <= count <= n, "Invalid calibration point")
         if arm in DRIFTS:
             validate_drift(arm, cal["pc"][arm], cutoff=True)
+            optional = secondary[arm]
+            if count >= CAL_SECONDARY_MIN:
+                require(optional == point, "Tied secondary calibration point must match the primary")
+            elif optional is not None:
+                require(finite(optional["threshold"]) and optional["threshold"] < threshold
+                        and type(optional["accepted"]) is int and CAL_SECONDARY_MIN <= optional["accepted"] <= n,
+                        "Invalid secondary calibration point")
     require(cal["operating"][BARE]["threshold"] == RAW_MATCH_MIN, "Bare GS++ raw match threshold changed")
 
 

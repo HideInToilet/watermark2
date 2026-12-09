@@ -17,7 +17,6 @@ from torch.utils.checkpoint import checkpoint
 
 from experiments.gateE_sdxl_dct128 import assets, carrier, cohorts, panel, protocol as p, run, runtime
 from experiments.gateE_sdxl_dct128.checkpoints import Checkpoints, png_bytes, publish_json
-from experiments.gateE_sdxl_dct128.confirmation import FROZEN_RUN_CODE, supports_parent_code
 from scripts.defense.run_published_imprint_full import official_update
 from tools.repo_policy.policy import COMPUTE_POLICY
 
@@ -62,7 +61,7 @@ class ConfirmationCLITests(unittest.TestCase):
         self.parent = {"mode": "production", "protocol_sha256": p.PROTOCOL_SHA, "queue_sha256": self.queue_sha,
                        "asset_lock_sha256": self.asset_sha, "dtype": "bf16", "gpu": self.host_gpu,
                        "key_sha256": self.digests, "versions": self.versions,
-                       "upstream_sha256": self.upstream, "code": FROZEN_RUN_CODE}
+                       "upstream_sha256": self.upstream, "code": run.code_fingerprint()}
         self.run_path = self.root / "run.json"
         self.run_sha = publish_json(self.run_path, self.parent)
         self.store = Checkpoints(self.root, self.run_sha)
@@ -232,10 +231,7 @@ class ConfirmationCLITests(unittest.TestCase):
     def test_malformed_parent_inputs_fail_before_runtime(self):
         core = ("--phase", p.CONFIRM_CORE)
         original_sha = self.run_sha
-        current = run.code_fingerprint()
-        self.assertTrue(supports_parent_code(FROZEN_RUN_CODE, current))
-        self.assertFalse(supports_parent_code(FROZEN_RUN_CODE, {**current, "tools/repo_policy/policy.py": "0" * 64}))
-        changed = {**self.parent, "code": {**FROZEN_RUN_CODE, "tools/repo_policy/policy.py": "0" * 64}}
+        changed = {**self.parent, "code": {**self.parent["code"], "tools/repo_policy/policy.py": "0" * 64}}
         self.run_path.unlink()
         self.run_sha = publish_json(self.run_path, changed)
         self.assertIn("Foreign SDXL production run", self.cli("audit", *core, ok=False)["error"])
@@ -329,13 +325,16 @@ class PanelFixture:
     def make_calibration(self):
         weights = [.02] * 128
         pc = {arm: score(arm, 0)["drift"] for arm in p.DRIFTS}
-        for row in self.cohorts["aux_pc_24"]:
-            case = panel.Case("aux_pc_24", row)
+        for row in self.cohorts["aux_pc_100"]:
+            self.store.save(f"aux_pc_100/{row['uid']}/pc", {"source": row},
+                            {"outcome": pc, "metrics": self.checkpoint_metrics})
+        for row in self.cohorts["aux_appd_24"]:
+            case = panel.Case("aux_appd_24", row)
             for arm in (p.BARE, p.APPD):
                 self.release(case, arm)
-            self.store.save(f"{case.prefix}/auxiliary", {**self.writer.identity(case),
+            self.store.save(f"{case.prefix}/weights", {**self.writer.identity(case),
                             "draft_sha256": self.image_digest, "release_sha256": self.image_digest},
-                            {"outcome": {"pc": pc, "draft_bits": [0] * 128, "release_bits": [0] * 128},
+                            {"outcome": {"draft_bits": [0] * 128, "release_bits": [0] * 128},
                              "metrics": self.checkpoint_metrics})
         clean = {arm: [] for arm in p.ARMS}
         for row in self.cohorts["cal24"]:
@@ -348,7 +347,7 @@ class PanelFixture:
                                 "release_sha256": self.image_digest, "weights": weights},
                                 {"outcome": {"image_sha256": self.image_digest, "stats": stat},
                                  "metrics": self.checkpoint_metrics})
-        self.calibration = p.freeze_calibration(clean, {arm: [pc[arm]] * 24 for arm in pc}, weights,
+        self.calibration = p.freeze_calibration(clean, {arm: [pc[arm]] * p.SPLITS["aux_pc_100"] for arm in pc}, weights,
                             {"run_sha256": self.store.run_sha, "protocol_sha256": p.PROTOCOL_SHA})
         return self.calibration
 

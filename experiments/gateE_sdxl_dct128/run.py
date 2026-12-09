@@ -14,7 +14,7 @@ from tools.repo_policy.policy import COMPUTE_POLICY
 from ..gateC_confirm_20261203.stageC2_pgd_pc import config_sha256, file_sha256
 from . import assets, carrier, cohorts
 from .checkpoints import Checkpoints, entropy_file, publish_json, writer_lock
-from .confirmation import audit_phase, phase_panel, scope_report, supports_parent_code
+from .confirmation import audit_phase, phase_panel, scope_report
 from .panel import Panel, summarize_confirmation, summarize_null
 from .protocol import (BLOCK_SIZE, BLOCKS, CONDITIONS, CONFIRM_CORE, CONFIRM_IMPRINT, CORE_CONDITIONS,
                        IMPRINT_CONDITIONS, IMPRINT_UPDATES, INNER_CHECKPOINT_MODES, KEY_NAMES,
@@ -151,8 +151,7 @@ def execute(args):
                "key_sha256": digests, "versions": versions, "upstream_sha256": upstream, "code": code_fingerprint()}
         if run_path.exists():
             parent = read(run_path)
-            require(parent == run or (confirming and supports_parent_code(parent["code"], run["code"])
-                    and parent == {**run, "code": parent["code"]}),
+            require(parent == run,
                     "Run provenance changed. Use the original queue, assets, code and key material")
         else:
             publish_json(run_path, run)
@@ -164,7 +163,7 @@ def execute(args):
             source = Panel(queue, None, Checkpoints(root, run_sha), digests)
             rebuild_calibration(source, calibration, run_sha)
             null_evidence(source, args, parent, calibration, complete=False)
-        pending_keys = {"smoke2"} if args.smoke else {"cal24", "aux_pc_24"} if args.phase == "calibrate" else {
+        pending_keys = {"smoke2"} if args.smoke else {"cal24", "aux_appd_24"} if args.phase == "calibrate" else {
             f"block_{n}" for n in (range(BLOCKS) if args.block is None else (args.block,))}
         keys = {name: carrier.make_key(name, entropy[name]) for name in sorted(pending_keys)}
         os.environ["TOKENIZERS_PARALLELISM"] = "false"
@@ -186,7 +185,8 @@ def execute(args):
             else:
                 publish_json(path, cal)
             result = {"status": "CALIBRATION_FROZEN", "calibration_sha256": file_sha256(path),
-                      "operating": cal["operating"], "pc": cal["pc"]}
+                      "operating": cal["operating"], "operating_secondary": cal["operating_secondary"],
+                      "pc": cal["pc"]}
         elif args.phase == "null":
             result = {"status": "NULL_COMPLETE", "fpr": summarize_null(panel.null(calibration, args.calibration_sha),
                                                                        panel.cohorts["null200"])}
@@ -215,7 +215,7 @@ def audit(args):
     run = cohorts.pinned_read(root / "run.json", args.run_sha, "SDXL run")
     code = code_fingerprint()
     require(run["mode"] == "production" and run["protocol_sha256"] == PROTOCOL_SHA and
-            run["queue_sha256"] == args.queue_sha and supports_parent_code(run["code"], code),
+            run["queue_sha256"] == args.queue_sha and run["code"] == code,
             "Foreign SDXL production run")
     require_sha(run["asset_lock_sha256"], "asset lock")
     digests = run["key_sha256"]

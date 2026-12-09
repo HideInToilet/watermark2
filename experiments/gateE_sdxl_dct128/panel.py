@@ -15,7 +15,7 @@ from .checkpoints import png_bytes
 from .cohorts import seed_for
 from .protocol import (APPD, ARMS, BARE, BLOCK_SIZE, BLOCKS, CONDITIONS, CONFIRM_CORE, CONFIRM_IMPRINT,
                        CORE_CONDITIONS, DCT, DISTORTIONS, DRIFTS, IMPRINT_CONDITIONS, IMPRINT_STRATA,
-                       IMPRINT_UPDATES, SMOKE_UPDATES, decision, finite, freeze_calibration, require,
+                       IMPRINT_UPDATES, SMOKE_UPDATES, SPLITS, decision, finite, freeze_calibration, require,
                        require_sha, validate_drift, validate_per_block, validate_score)
 from .runtime import SIZE, distort, rgb1024
 
@@ -128,31 +128,43 @@ class Panel:
         stats = self.score(arm, z, case.key_name, get_features, weights)
         return {"image_sha256": sha256(png_bytes(image)).hexdigest(), "stats": stats}
 
-    def auxiliary(self):
+    def pc_calibration(self):
         by_arm = {arm: [] for arm in DRIFTS}
+        for row in self.cohorts["aux_pc_100"]:
+            uid = row["uid"]
+
+            def compute():
+                features = self.purified_features(self.rgb(row), uid, "aux_pc_100")
+                return {arm: features(arm)[1] for arm in DRIFTS}
+
+            result = self.checkpoint(f"aux_pc_100/{uid}/pc", {"source": row}, compute)
+            require(set(result) == set(DRIFTS), "Incomplete auxiliary PC result")
+            for arm in DRIFTS:
+                validate_drift(arm, result[arm])
+                by_arm[arm].append(result[arm])
+        return by_arm
+
+    def appd_weights(self):
+        rows = self.cohorts["aux_appd_24"]
+        require(len(rows) == SPLITS["aux_appd_24"], "Expected 24 paired SDXL auxiliary AppD rows")
         draft_hashes, release_hashes = [], []
-        for row in self.cohorts["aux_pc_24"]:
-            case = Case("aux_pc_24", row)
+        for row in rows:
+            case = Case("aux_appd_24", row)
             bare = self.release(case, BARE)
             release = self.release(case, APPD, bare)
 
             def compute():
-                features = self.purified_features(self.rgb(row), case.uid, "aux")
-                return {"pc": {arm: features(arm)[1] for arm in DRIFTS},
-                        "draft_bits": self.runtime.feature(APPD, bare[0]).tolist(),
+                return {"draft_bits": self.runtime.feature(APPD, bare[0]).tolist(),
                         "release_bits": self.runtime.feature(APPD, release[0]).tolist()}
 
-            result = self.checkpoint(f"{case.prefix}/auxiliary", {**self.identity(case),
+            result = self.checkpoint(f"{case.prefix}/weights", {**self.identity(case),
                                      "draft_sha256": bare[1], "release_sha256": release[1]}, compute)
-            for arm in DRIFTS:
-                validate_drift(arm, result["pc"][arm])
-                by_arm[arm].append(result["pc"][arm])
             for key, hashes in (("draft_bits", draft_hashes), ("release_bits", release_hashes)):
                 bits = result[key]
                 require(len(bits) == 128 and all(type(x) is int and x in (0, 1) for x in bits), "Invalid fit bits")
                 hashes.append(bits)
         weights = core.fit_tripwire_bit_weights(np.asarray(draft_hashes), np.asarray(release_hashes))
-        return by_arm, weights.tolist()
+        return weights.tolist()
 
     def clean_calibration(self, weights):
         clean = {arm: [] for arm in ARMS}
@@ -169,7 +181,7 @@ class Panel:
         return clean
 
     def calibrate(self, provenance):
-        pc, weights = self.auxiliary()
+        pc, weights = self.pc_calibration(), self.appd_weights()
         return freeze_calibration(self.clean_calibration(weights), pc, weights, provenance)
 
     def execute_case(self, case, calibration=None, calibration_sha=None, *, smoke=False, phase=None,
