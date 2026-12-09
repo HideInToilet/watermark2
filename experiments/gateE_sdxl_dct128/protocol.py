@@ -18,12 +18,14 @@ BARE, APPD, DCT = ARMS = ("sdxl_bare_gspp", "sdxl_tripwire_appD", "sdxl_dct_tail
 DISTORTIONS = ("jpeg70", "jpeg25", "blur3", "resize05", "erasing25")
 IMPRINT_STRATA = ("sibling_imprint", "cross_imprint")
 IMPRINT_UPDATES = (150, 151)
-CONDITIONS = ("clean", *DISTORTIONS, "regen06", "reprompt", *(
-    f"{stratum}_{step}" for stratum in IMPRINT_STRATA for step in IMPRINT_UPDATES
-))
+CORE_CONDITIONS = ("clean", *DISTORTIONS, "regen06", "reprompt")
+IMPRINT_CONDITIONS = tuple(f"{stratum}_{step}" for stratum in IMPRINT_STRATA for step in IMPRINT_UPDATES)
+CONDITIONS = (*CORE_CONDITIONS, *IMPRINT_CONDITIONS)
 SPLITS = {"cal24": 24, "aux_pc_24": 24, "confirm32": 32, "cross_covers32": 32,
           "reprompt32": 32, "null200": 200, "smoke2": 2, "smoke_covers2": 2}
 BLOCKS, BLOCK_SIZE = 4, 8
+CONFIRM_CORE, CONFIRM_IMPRINT = "confirm-core", "confirm-imprint"
+INNER_CHECKPOINT_MODES = ("on", "off")
 KEY_NAMES = ("cal24", "aux_pc_24", "smoke2", *(f"block_{b}" for b in range(BLOCKS)))
 SELECTION = "gateE-sdxl-base-1.0-p2a-v1"
 MODEL_ID = "stabilityai/stable-diffusion-xl-base-1.0"
@@ -70,6 +72,10 @@ PROTOCOL_SHA = config_sha256(PREREGISTRATION)
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def validate_per_block(per_block):
+    require(type(per_block) is int and 1 <= per_block <= BLOCK_SIZE, "Imprint samples per block must be in 1–8")
 
 
 def read(path):

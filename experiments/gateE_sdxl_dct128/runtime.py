@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from ..gateC_confirm_20261203.post_gateC_prep.native_baselines import load_sembind_masker
 from ..gateC_confirm_20261203.stageC2_pgd_pc import pc_drift_dinov2, pc_drift_sscd, purify_batch_pc
-from .protocol import (APPD, DISTORTIONS, GUIDANCE, PC_STEPS, PC_STRENGTH, REGEN_STRENGTH,
-                       RESOLUTION, STEPS, require)
+from .protocol import (APPD, DISTORTIONS, GUIDANCE, INNER_CHECKPOINT_MODES, PC_STEPS, PC_STRENGTH,
+                       REGEN_STRENGTH, RESOLUTION, STEPS, require)
 from .carrier import SHAPE, latent
 
 
@@ -41,6 +41,27 @@ def distort(image, condition, seed):
     erased = image.copy()
     ImageDraw.Draw(erased).rectangle((int(x), int(y), int(x + side), int(y + side)), fill=(0, 0, 0))
     return erased
+
+
+@contextmanager
+def unet_checkpointing(unet, mode):
+    require(mode in INNER_CHECKPOINT_MODES, "Invalid UNet inner checkpoint mode")
+    attributes = ("gradient_checkpointing", "_gradient_checkpointing_func")
+    missing = object()
+    previous = [(module, name, getattr(module, name, missing)) for module in unet.modules()
+                for name in attributes]
+    try:
+        if mode == "on":
+            unet.enable_gradient_checkpointing()
+        else:
+            unet.disable_gradient_checkpointing()
+        yield
+    finally:
+        for module, name, value in previous:
+            if value is not missing:
+                setattr(module, name, value)
+            elif hasattr(module, name):
+                delattr(module, name)
 
 
 class SDXLRuntime:
@@ -87,11 +108,17 @@ class SDXLRuntime:
         cuda.synchronize()
         cuda.reset_peak_memory_stats()
         start = time.perf_counter()
-        yield
+        metrics = {"stage": name}
+        yield metrics
         cuda.synchronize()
-        self.metrics.append({"stage": name, "seconds": time.perf_counter() - start,
-                             "allocated_mib": cuda.max_memory_allocated() / 2**20,
-                             "reserved_mib": cuda.max_memory_reserved() / 2**20})
+        metrics.update(seconds=time.perf_counter() - start,
+                       allocated_mib=cuda.max_memory_allocated() / 2**20,
+                       reserved_mib=cuda.max_memory_reserved() / 2**20)
+        self.metrics.append(metrics)
+
+    def cuda_time(self):
+        self.torch.cuda.synchronize()
+        return time.perf_counter()
 
     def generator(self, seed):
         return self.torch.Generator(device="cuda").manual_seed(seed)
@@ -219,36 +246,45 @@ class SDXLRuntime:
                 self.pipe.unet.cpu()
                 self.clean_cuda()
 
-    def imprint(self, source, cover, steps):
+    def imprint(self, source, cover, steps, *, inner_ckpt="on"):
         # Execute the pinned update. Only the SDXL encoder and inverse adapter are supplied here.
-        with self.measure("imprint" + str(steps)):
+        require(type(steps) is int and steps > 0, "Invalid Imprint update count")
+        require(inner_ckpt in INNER_CHECKPOINT_MODES, "Invalid UNet inner checkpoint mode")
+        with self.measure("imprint" + str(steps)) as metrics:
+            setup_start = self.cuda_time()
             initial = self.encode_image(cover)
             reference = self.encode_image(source, reference=True)
-            self.pipe.unet.cuda()
-            self.pipe.unet.enable_gradient_checkpointing()
+            unet = self.pipe.unet
             try:
-                with self.torch.no_grad():
-                    target = self.invert_latent(reference)
-                z0 = self.torch.nn.Parameter(initial.detach().clone())
-                optim = self.torch.optim.Adam([z0], lr=.01)
+                unet.cuda()
+                with unet_checkpointing(unet, inner_ckpt):
+                    with self.torch.no_grad():
+                        target = self.invert_latent(reference)
+                    setup_seconds = self.cuda_time() - setup_start
+                    z0 = self.torch.nn.Parameter(initial.detach().clone())
+                    optim = self.torch.optim.Adam([z0], lr=.01)
 
-                def diffpipe(current, prompt, guidance_scale):
-                    require(prompt == "" and guidance_scale == 1., "Unexpected published Imprint conditioning")
-                    return self.invert_latent(current, differentiable=True)
+                    def diffpipe(current, prompt, guidance_scale):
+                        require(prompt == "" and guidance_scale == 1., "Unexpected published Imprint conditioning")
+                        return self.invert_latent(current, differentiable=True)
 
-                scope = dict(torch=self.torch, optim=optim, z0=z0, diffpipe=diffpipe, zT_retrieved=target)
-                snapshots = {}
-                for step in range(1, steps + 1):
-                    exec(self.update, scope)
-                    self.checked_tensor(scope.pop("l").detach(), "Imprint loss")
-                    self.checked_tensor(z0.detach(), "Imprint update")
-                    if step >= steps - 1:
-                        snapshots[step] = z0.detach().clone()
-                del scope, optim, z0, target
+                    scope = dict(torch=self.torch, optim=optim, z0=z0, diffpipe=diffpipe, zT_retrieved=target)
+                    snapshots = {}
+                    adam_seconds = 0.0
+                    for step in range(1, steps + 1):
+                        update_start = self.cuda_time()
+                        exec(self.update, scope)
+                        adam_seconds += self.cuda_time() - update_start
+                        self.checked_tensor(scope.pop("l").detach(), "Imprint loss")
+                        self.checked_tensor(z0.detach(), "Imprint update")
+                        if step >= steps - 1:
+                            snapshots[step] = z0.detach().clone()
+                    del scope, optim, z0, target
             finally:
-                self.pipe.unet.disable_gradient_checkpointing()
-                self.pipe.unet.cpu()
+                unet.cpu()
                 self.clean_cuda()
+            metrics.update(inner_checkpointing=inner_ckpt, setup_seconds=setup_seconds,
+                           adam_updates=steps, adam_mean_seconds=adam_seconds / steps)
             return {step: self.decode_image(z) for step, z in snapshots.items()}
 
     def feature(self, arm, image):
