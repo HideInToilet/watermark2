@@ -42,7 +42,9 @@ class TestP1(unittest.TestCase):
         train = self.freeze("train.json", {"annotations": [{"caption": "Prompt 6"}]})
         gate = self.freeze("gate.json", {
             "aux_fit_500": [{"image_id": 1, "prompt": "  PROMPT 5 "}],
-            "aux_thresh_1000": [], "aux_pc_100": [], "null_2000_disjoint": [],
+            "aux_thresh_1000": [], "aux_pc_100": [],
+            "null_2000_disjoint": [{"image_id": i, "file_sha256": manifest.file_sha256(images / f"{i:012d}.jpg")}
+                                   for i in (1, 7)],
         })
         protocol = self.freeze("protocol.json", {
             "sources": [], "reprompt_i2p_200": [], "cross_covers_200": [],
@@ -56,6 +58,7 @@ class TestP1(unittest.TestCase):
         })
         with (patch.object(manifest, "GATE_D_MANIFEST_SHA256", manifest.file_sha256(d_manifest)),
               patch.object(manifest, "COCO_VAL_IMAGES", 8),
+              patch.object(manifest, "MIN_COCO1K_ELIGIBLE", 3),
               patch.dict(gate_d.SPLITS, {"confirm128": 1}, clear=True),
               patch.dict(manifest.PANEL_SIZES, coco1k=2, coco4998=3)):
             def build(panel):
@@ -65,10 +68,27 @@ class TestP1(unittest.TestCase):
             full = build("coco4998")
             self.assertEqual(small["coco"]["rows"], full["coco"]["rows"][:2])
             self.assertEqual(small["fid_reference"], full["fid_reference"])
+            self.assertEqual(small["coco"]["eligible_images"], 3)
             self.assertEqual({r["image_id"] for r in full["coco"]["rows"]}, {5, 7, 8})
-            self.assertEqual({r["sample_id"] for r in full["fid_reference"]["rows"]},
-                             {"coco:5", "coco:6", "coco:7", "coco:8"})
+            fid = full["fid_reference"]
+            self.assertEqual(fid["n"], 8)
+            self.assertEqual([r["sample_id"] for r in fid["rows"]], [f"coco:{i}" for i in range(1, 9)])
+            self.assertEqual(fid["inventory_sha256"], manifest.config_sha256(fid["rows"]))
+            groups = full["gate_c_overlap"]["groups"]
+            self.assertEqual(groups["gate_c_null2000"]["matched_samples"], {"n": 1, "sample_ids": ["coco:7"]})
+            self.assertEqual(groups["gate_c_null2000"]["reference_sha256"]["n"], 1)
+            self.assertIn("gate_d_confirm128", groups)
+            self.assertIn("train2017", groups)
+            self.assertTrue(all(field["n"] == 0 for name, fields in groups.items() if name != "gate_c_null2000"
+                                for field in fields.values()))
             self.assertEqual(next(r["caption_id"] for r in full["coco"]["rows"] if r["image_id"] == 5), 15)
+            with patch.object(manifest, "MIN_COCO1K_ELIGIBLE", 4):
+                with self.assertRaisesRegex(ValueError, "Need at least 4 eligible COCO images, found 3"):
+                    build("coco1k")
+            Image.new("RGB", (8, 8), color=(0, 10, 0)).save(images / "000000000001.jpg")
+            changed = build("coco1k")
+            self.assertEqual(changed["coco"]["rows"], small["coco"]["rows"])
+            self.assertNotEqual(changed["fid_reference"]["inventory_sha256"], fid["inventory_sha256"])
             (images / "000000000001.jpg").unlink()
             with self.assertRaisesRegex(ValueError, "1 missing"):
                 build("coco1k")
@@ -268,21 +288,36 @@ class TestP1(unittest.TestCase):
                     "runtime": dict.fromkeys(("torch", "torchvision", "Pillow", "pytorch-fid", "open_clip_torch"),
                                              "fixture")}
         configs = {name: {**cfg, "dimensions": 4} for name, cfg in evaluate.METRIC_CONFIG.items()}
+        inventory = {"rows": references, "n": 2, "inventory_sha256": manifest.config_sha256(references)}
         with (patch.object(run_p1, "MetricModels", return_value=fake),
               patch.object(run_p1, "measure", side_effect=lambda _torch, action: (action(), {})),
+              patch.object(run_p1, "COCO_VAL_IMAGES", 2),
               patch.dict(evaluate.METRIC_CONFIG, configs)):
-            args = (self.root / "features", self.root, {"fid_reference": {"rows": references}}, rows,
+            args = (self.root / "features", self.root, {"fid_reference": inventory}, rows,
                     releases, {}, identity, torch)
+            with self.assertRaisesRegex(ValueError, "requires the verified smoke FID reference cache"):
+                run_p1.extract_quality(*args, require_reference_cache=True)
             scores, _, caches = run_p1.extract_quality(*args)
             self.assertEqual(list(scores), list(p1_generation.ARMS))
             np.testing.assert_allclose([scores[arm]["fid"] for arm in p1_generation.ARMS], [0, 1, 4, 9],
                                        atol=1e-12)
-            self.assertEqual(scores["bare_gspp"]["paired_against"]["bare_gspp"]["psnr_db"]["mean"], "Infinity")
+            for baseline in p1_generation.ARMS[:2]:
+                self.assertEqual(scores[baseline]["paired_against"][baseline]["psnr_db"], run_p1.SELF_PSNR)
+                self.assertEqual(scores[baseline]["paired_against"][baseline]["lpips"]["mean"], 0.0)
             self.assertEqual(scores["bare_gspp"]["paired_against"]["unwatermarked_sd21"]["lpips"]["mean"], 0.125)
-            self.assertEqual(run_p1.check_quality_scores(scores, len(rows)), 4)
+            self.assertTrue(np.isfinite(
+                scores["bare_gspp"]["paired_against"]["unwatermarked_sd21"]["psnr_db"]["mean"]))
+            run_p1.check_quality_scores(scores, len(rows))
             self.assertFalse(caches["fid_reference"]["cache_hit"])
-            self.assertTrue(run_p1.extract_quality(*args)[2]["fid_reference"]["cache_hit"])
+            self.assertEqual(caches["fid_reference"]["inventory_sha256"], inventory["inventory_sha256"])
+            self.assertTrue(run_p1.extract_quality(*args, require_reference_cache=True)[2]["fid_reference"]["cache_hit"])
             self.assertEqual(fake.fid.call_count, 5)
+            with patch.object(run_p1, "psnr", return_value=float("inf")):
+                with self.assertRaisesRegex(ValueError, "Invalid paired quality metric"):
+                    run_p1.extract_quality(*args, require_reference_cache=True)
+            inventory["inventory_sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "complete frozen val2017 inventory"):
+                run_p1.extract_quality(*args)
 
     def entry_argv(self):
         argv = []
@@ -326,9 +361,9 @@ class TestP1(unittest.TestCase):
 
     def test_full_shards_partition_all_rows_without_overlap(self):
         rows = [{"sample_id": f"coco:{i}", "image_id": i} for i in range(1000)]
-        even, odd = (run_p1.shard_rows(rows, slot) for slot in run_p1.P1_196_SLOTS)
-        self.assertEqual((len(even), len(odd)), (500, 500))
-        self.assertEqual([row for pair in zip(even, odd) for row in pair], rows)
+        first, second = (run_p1.shard_rows(rows, slot) for slot in run_p1.P1_196_SLOTS)
+        self.assertEqual(first, rows[:500])
+        self.assertEqual(second, rows[500:])
 
     def test_gather_requires_both_receipts_and_verifies_exact_image_inventory(self):
         rows = [{"sample_id": f"coco:{i}", "image_id": i, "seed": i + 100} for i in range(4)]
@@ -337,7 +372,7 @@ class TestP1(unittest.TestCase):
 
         def render(slot):
             shard = self.root / f"gpu{slot}"
-            selected = rows[slot::2]
+            selected = rows[slot * 2:slot * 2 + 2]
             releases = {
                 arm: [p1_generation.release_checkpoint(
                     shard / "releases", arm, row, run_sha,

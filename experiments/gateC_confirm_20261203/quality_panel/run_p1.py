@@ -24,7 +24,7 @@ import numpy as np
 from tools.repo_policy.policy import COMPUTE_POLICY, validate_env_offline_contract
 
 from ..stageC2_pgd_pc import config_sha256, file_sha256
-from .build_manifest import DEFAULT_SELECTION_SEED, PANEL_SIZES, build_manifest, read_json, write_json
+from .build_manifest import COCO_VAL_IMAGES, DEFAULT_SELECTION_SEED, PANEL_SIZES, build_manifest, read_json, write_json
 from .evaluate import METRIC_CONFIG, clip_score, fid_score, reference_fid_moments, sha
 from .p1_generation import ARMS, Generator, gate_c_module, measure, paired_rows, release_checkpoint
 from .p1_metrics import (CLIP_BACKENDS, CLIP_MODEL_FILES, DEFAULT_CLIP_BACKEND, FID_SOURCE, FID_WEIGHTS_SHA256,
@@ -38,6 +38,7 @@ BOOTSTRAP_DRAWS = 2000
 P1_196_SLOTS = (0, 1)
 P1_196_PYTHON = "/data/liyanlei/envs/stego_attack/bin/python"
 FULL_DONE = "P1_COCO1K_DONE"
+SELF_PSNR = {"status": "not_applicable", "reason": "Self-pairing has zero mean squared error."}
 
 
 def tree_sha256(path, names=None):
@@ -161,7 +162,7 @@ def panel_key(root, core):
     return core.BlindGSPP.keygen_fresh("quality_panel_p1", secret_entropy=secret), file_sha256(path)
 
 
-def extract_quality(cache, image_dir, manifest, rows, releases, paths, identity, torch):
+def extract_quality(cache, image_dir, manifest, rows, releases, paths, identity, torch, *, require_reference_cache=False):
     clip_backend = identity["clip_backend"]
     models = MetricModels(paths, torch, clip_backend)
     scores = {arm: {} for arm in ARMS}
@@ -177,10 +178,10 @@ def extract_quality(cache, image_dir, manifest, rows, releases, paths, identity,
         value, stages[label] = measure(torch, action)
         return value
 
-    def features(role, metric, inputs, compute):
+    def features(role, metric, inputs, compute, **pins):
         runtime = {k: versions[k] for k in ("torch", "torchvision", "Pillow", *dependencies[metric])}
         return cached_features(cache, role, identity["weights"][metric],
-                               {**common, "versions": runtime, "batch": BATCH[metric]}, inputs, compute,
+                               {**common, "versions": runtime, "batch": BATCH[metric], **pins}, inputs, compute,
                                clip_backend=clip_backend)
 
     def release_images(arm):
@@ -193,11 +194,23 @@ def extract_quality(cache, image_dir, manifest, rows, releases, paths, identity,
             fid = stage("fid_model_load", models.inception)
         return fid
 
-    reference = manifest["fid_reference"]["rows"]
+    inventory = manifest["fid_reference"]
+    reference = inventory["rows"]
+    inventory_sha = config_sha256(reference)
+    if (inventory["n"] != COCO_VAL_IMAGES or len(reference) != COCO_VAL_IMAGES
+            or inventory["inventory_sha256"] != inventory_sha):
+        raise ValueError("FID requires the complete frozen val2017 inventory")
+
+    def reference_features():
+        if require_reference_cache:
+            raise ValueError("Full P1 evaluation requires the verified smoke FID reference cache")
+        images = (load_rgb(image_dir / r["reference_file"], r["reference_sha256"]) for r in reference)
+        return models.fid(fid_model(), images, BATCH["fid"])
+
     fid_reference, reference_cache = stage("fid_reference", lambda: features(
-        "reference_fid", "fid", reference, lambda: models.fid(
-            fid_model(), (load_rgb(image_dir / r["reference_file"], r["reference_sha256"]) for r in reference),
-            BATCH["fid"])))
+        "reference_fid", "fid", reference, reference_features,
+        inventory_sha256=inventory_sha, fid_source_sha256=FID_SOURCE))
+    reference_cache.update(n=len(reference), inventory_sha256=inventory_sha)
     ref_moments = stage("fid_reference_moments", lambda: reference_fid_moments(fid_reference))
     inputs = {arm: [{"sample_id": row["sample_id"], "sha256": record["sha256"]}
                     for row, record in zip(rows, releases[arm])] for arm in ARMS}
@@ -241,17 +254,19 @@ def extract_quality(cache, image_dir, manifest, rows, releases, paths, identity,
         def compare():
             result = {}
             for baseline in ARMS[:2]:
+                if arm == baseline:
+                    result[baseline] = {"lpips": paired_summary(np.zeros(len(rows)), draws),
+                                        "psnr_db": dict(SELF_PSNR)}
+                    continue
                 lp, ps = [], []
                 for a, b in zip(releases[arm], releases[baseline]):
                     if a["sha256"] == b["sha256"]:
-                        lp.append(0.0)
-                        ps.append(float("inf"))
-                    else:
-                        image, control = (load_rgb(p["path"], p["sha256"]) for p in (a, b))
-                        lp.append(models.lpips_distance(lpips, image, control))
-                        ps.append(psnr(image, control))
+                        raise ValueError(f"Nonfinite PSNR for distinct arms {arm}/{baseline}: identical release")
+                    image, control = (load_rgb(p["path"], p["sha256"]) for p in (a, b))
+                    lp.append(models.lpips_distance(lpips, image, control))
+                    ps.append(psnr(image, control))
                 result[baseline] = {"lpips": paired_summary(lp, draws),
-                                    "psnr_db": paired_summary(ps, draws, allow_infinite=True)}
+                                    "psnr_db": paired_summary(ps, draws)}
             return result
         scores[arm]["paired_against"] = stage(f"{arm}/paired", compare)
     return scores, stages, {"fid_reference": reference_cache, "clip_text": text_cache}
@@ -291,7 +306,9 @@ def shard_rows(rows, slot):
     if (len(rows) != PANEL_SIZES["coco1k"] or len({r["sample_id"] for r in rows}) != len(rows)
             or len({r["image_id"] for r in rows}) != len(rows)):
         raise ValueError("Expected 1,000 distinct manifest samples")
-    return rows[P1_196_SLOTS.index(slot)::len(P1_196_SLOTS)]
+    size = len(rows) // len(P1_196_SLOTS)
+    start = P1_196_SLOTS.index(slot) * size
+    return rows[start:start + size]
 
 
 def shard_digest(releases):
@@ -327,8 +344,7 @@ def gather_shards(output, rows, run_sha, uuids):
         releases, receipt = load_shard(output / f"gpu{slot}", shard_rows(rows, slot), run_sha, slot, uuids[slot])
         shards.append(releases)
         receipts.append(receipt)
-    merged = {arm: [record for pair in zip(*(s[arm] for s in shards), strict=True) for record in pair]
-              for arm in ARMS}
+    merged = {arm: [record for shard in shards for record in shard[arm]] for arm in ARMS}
     return merged, receipts
 
 
@@ -348,18 +364,22 @@ def freeze_run(root, identity, manifest):
 
 
 def check_quality_scores(scores, n):
-    infinite_psnr = 0
     for arm in ARMS:
         score = scores[arm]
         if not np.isfinite(score["fid"]) or score["fid"] < 0 or not -1.000001 <= score["clip_score"] <= 1.000001:
             raise ValueError(f"Invalid FID or CLIP score for {arm}")
-        for baseline, metrics in score["paired_against"].items():
-            for metric, summary in metrics.items():
-                if summary["n"] != n or not 0 <= summary["n_infinite"] <= n:
-                    raise ValueError(f"Invalid {metric} sample count for {arm}/{baseline}")
-                if metric == "psnr_db":
-                    infinite_psnr += summary["n_infinite"]
-    return infinite_psnr
+        for baseline in ARMS[:2]:
+            metrics = score["paired_against"][baseline]
+            for metric in ("lpips", "psnr_db"):
+                summary = metrics[metric]
+                if metric == "psnr_db" and arm == baseline:
+                    if summary != SELF_PSNR:
+                        raise ValueError(f"Invalid self-pair PSNR status for {arm}")
+                    continue
+                values = [summary[k] for k in ("mean", "median", "p10", "p90")] + summary["mean_ci95"]
+                if (summary["n"] != n or summary["n_infinite"] != 0 or len(values) != 6
+                        or any(type(value) not in (int, float) or not np.isfinite(value) for value in values)):
+                    raise ValueError(f"Invalid {metric} summary for {arm}/{baseline}")
 
 
 def smoke_estimate(generation, model_load, stages, caches, clip_backend):
@@ -368,7 +388,8 @@ def smoke_estimate(generation, model_load, stages, caches, clip_backend):
         return {"status": "requires_fresh_smoke"}
     sd21_load = model_load["sd21_and_hashers"]["seconds"]
     clip_load = stages["clip_model_load"]["seconds"]
-    shared = sd21_load + clip_load + stages["fid_reference"]["seconds"] + stages["fid_reference_moments"]["seconds"]
+    shared = sd21_load + clip_load + sum(stages[name]["seconds"] for name in (
+        "fid_model_load", "fid_reference_moments", "lpips_model_load"))
     shared += stages["lpips_model_load"]["seconds"]
     text = (stages["clip_text"]["seconds"] - clip_load) * 125
     per_arm = {}
@@ -377,19 +398,23 @@ def smoke_estimate(generation, model_load, stages, caches, clip_backend):
         variable += sum(stage["seconds"] for name, stage in stages.items()
                         if name.startswith(arm + "/") and not name.endswith("/fid_score"))
         per_arm[arm] = 125 * variable
-    generation_seconds = 125 * (sum(row["seconds"] for row in generation.values()) - sd21_load)
+    generation_per_image = {arm: (row["seconds"] - (sd21_load if arm == ARMS[0] else 0)) / row["generated"]
+                            for arm, row in generation.items()}
+    generation_seconds = PANEL_SIZES["coco1k"] * sum(generation_per_image.values())
     clip_dims = metric_config("clip", clip_backend)["dimensions"]
     feature_bytes = 8 * 4 * (len(ARMS) * (2048 + clip_dims) + clip_dims)
-    return {"single_gpu_seconds": shared + text + sum(per_arm.values()),
-            "two_gpu_seconds_if_both_idle": shared + text + sum(per_arm.values()) - generation_seconds / 2,
+    return {"single_gpu_seconds_with_fid_cache": shared + text + sum(per_arm.values()),
+            "two_gpu_seconds_if_both_idle_with_fid_cache": shared + text + sum(per_arm.values()) - generation_seconds / 2,
+            "generation_seconds_per_image": generation_per_image,
+            "generation_seconds_per_image_all_arms": sum(generation_per_image.values()) / len(ARMS),
             "fixed_fid_reference_extract_seconds": max(
                 0.0, caches["fid_reference"]["extract_seconds"] - stages["fid_model_load"]["seconds"]),
             "estimated_png_and_feature_bytes": 125 * (sum(row["png_bytes"] for row in generation.values())
                                                        + feature_bytes)
             + caches["fid_reference"]["bytes"],
-            "assumptions": "125x cold 8-row generation, extraction, pairing and PNG sizes. Both GPUs match the smoke GPU "
-                           "throughput with half the rows per arm. GPU 0 evaluates all rows. FID scoring growth and "
-                           "production IO contention are unmeasured."}
+            "assumptions": "125x eight-row generation, generated features, pairing and PNG sizes. Both GPUs match "
+                           "smoke throughput with half the rows per arm. GPU 0 evaluates all rows. Cache read, "
+                           "FID scoring growth and production IO contention are unmeasured."}
 
 
 def run(args):
@@ -512,16 +537,18 @@ def run(args):
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
         scores, stages, caches = extract_quality(feature_cache, args.image_dir, manifest, rows, releases, paths,
-                                                identity, torch)
-        infinite_psnr = check_quality_scores(scores, len(rows))
-        smoke_failed = args.smoke and infinite_psnr > 0
+                                                identity, torch, require_reference_cache=args.merge_shards
+                                                and args.feature_cache is not None)
+        check_quality_scores(scores, len(rows))
         after = artifact_size(output)
-        report = {"schema_version": 3, "status": "failed" if smoke_failed else "complete", "smoke": args.smoke,
+        report = {"schema_version": 3, "status": "complete", "smoke": args.smoke,
                   "clip_backend": clip_backend, "host": args.host, "gpu_slot": args.gpu,
                   "n_paired": len(rows), "pairing": [{"sample_id": r["sample_id"], "seed": r["seed"]} for r in rows],
                   "run_sha256": run_sha, "manifest_file_sha256": file_sha256(output / "manifest.json"),
                   "device": device, "seconds": time.perf_counter() - start,
-                  "invalid_values": infinite_psnr if args.smoke else 0, "infinite_psnr_pairs": infinite_psnr,
+                  "invalid_values": 0, "infinite_psnr_pairs": 0,
+                  "psnr_note": "Same-seed PSNR is reported for distinct arms. A self-pair has zero MSE and "
+                               "mathematically infinite PSNR, so its entry is marked not applicable.",
                   "ooms": 0, "fid_reference_n": manifest["fid_reference"]["n"],
                   "model_load": model_load, "generation": generation, "shards": receipts, "scores": scores,
                   "evaluation_stages": stages, "caches": caches,
@@ -535,8 +562,6 @@ def run(args):
         if args.smoke:
             report["coco1k_estimate"] = smoke_estimate(generation, model_load, stages, caches, clip_backend)
         write_json(report_path, report)
-        if smoke_failed:
-            raise ValueError(f"Smoke PSNR is +Infinity for {infinite_psnr} matched pairs; report: {report_path}")
         if not args.smoke:
             write_json(done, {"run_sha256": run_sha, "report_sha256": file_sha256(report_path),
                               "manifest_file_sha256": report["manifest_file_sha256"]})
