@@ -1,8 +1,7 @@
 """Run the disjoint COCO quality panel on an authorized offline GPU.
 
-The asset lock is JSON with a "paths" mapping for fid, clip, alexnet, and
-lpips_linear, and a "sha256" mapping for those keys plus sd21, dino, masker,
-sembind_source, sscd, and projections. Directory digests hash sorted
+The asset lock pins the chosen CLIP backend, FID, AlexNet, LPIPS linear weights,
+and the generation assets. Directory digests hash sorted
 "<file SHA-256>  <POSIX relative filename>\n" records.
 """
 
@@ -28,24 +27,30 @@ from ..stageC2_pgd_pc import config_sha256, file_sha256
 from .build_manifest import DEFAULT_SELECTION_SEED, build_manifest, read_json, write_json
 from .evaluate import METRIC_CONFIG, clip_score, fid_score, reference_fid_moments, sha
 from .p1_generation import ARMS, Generator, gate_c_module, measure, paired_rows, release_checkpoint
-from .p1_metrics import MetricModels, cached_features, load_rgb, paired_summary, psnr
+from .p1_metrics import (CLIP_BACKENDS, CLIP_MODEL_FILES, DEFAULT_CLIP_BACKEND, FID_SOURCE, FID_WEIGHTS_SHA256,
+                         MetricModels, cached_features, load_rgb, metric_config, paired_summary, psnr,
+                         verified_fid_weights, verify_fid_library)
 
 
-HOST = COMPUTE_POLICY.hosts["249"]
 BATCH = {"fid": 16, "clip": 8}
 BOOTSTRAP_SEED = 2026120601
 BOOTSTRAP_DRAWS = 2000
 
 
-def tree_sha256(path):
-    files = sorted((p.relative_to(path).as_posix(), p) for p in path.rglob("*") if not p.is_dir())
+def tree_sha256(path, names=None):
+    if not path.is_dir():
+        raise ValueError(f"Missing asset directory: {path}")
+    files = sorted(names if names is not None else (
+        p.relative_to(path).as_posix() for p in path.rglob("*") if not p.is_dir()))
     if not files:
         raise ValueError(f"Empty asset tree: {path}")
-    return hashlib.sha256("".join(f"{file_sha256(p)}  {name}\n" for name, p in files).encode()).hexdigest()
+    return hashlib.sha256("".join(f"{file_sha256(path / name)}  {name}\n" for name in files).encode()).hexdigest()
 
 
-def check_assets(lock, host_paths):
-    custom = {key: Path(lock["paths"][key]) for key in ("fid", "clip", "alexnet", "lpips_linear")}
+def check_assets(lock, host_paths, *, fid_weights, fid_lib, clip_backend, clip_model_dir):
+    custom = {key: Path(lock["paths"][key]) for key in ("alexnet", "lpips_linear")}
+    custom["fid"] = fid_weights
+    custom["clip"] = clip_model_dir if clip_backend == DEFAULT_CLIP_BACKEND else Path(lock["paths"]["clip"])
     fixed = {"sd21": host_paths["sd21"], "sscd": host_paths["sscd"], "projections": host_paths["projs"],
              "dino": host_paths["sembind_dir"] / "dinov2-giant",
              "masker": host_paths["sembind_dir"] / "sembind_masker.pth",
@@ -54,10 +59,13 @@ def check_assets(lock, host_paths):
     pins = lock["sha256"]
     if pins.keys() != paths.keys():
         raise ValueError("The asset lock must pin every P1 model and projection")
-    if pins["clip"] != METRIC_CONFIG["clip"]["weight_sha256"] or paths["clip"].suffix != ".safetensors":
-        raise ValueError("OpenCLIP asset must be the frozen ViT-g-14 safetensors checkpoint")
-    if not sha(pins["fid"]).startswith("6726825d"):
-        raise ValueError("FID asset must be the released TensorFlow-compatible Inception checkpoint")
+    if lock.get("clip_backend", "openclip_vitg14") != clip_backend:
+        raise ValueError("The asset lock must match --clip-backend")
+    if clip_backend == "openclip_vitg14":
+        if pins["clip"] != METRIC_CONFIG["clip"]["weight_sha256"] or paths["clip"].suffix != ".safetensors":
+            raise ValueError("OpenCLIP asset must be the frozen ViT-g-14 safetensors checkpoint")
+    if pins["fid"] != FID_WEIGHTS_SHA256:
+        raise ValueError("The asset lock must pin the full released FID weights SHA-256")
     if not sha(pins["alexnet"]).startswith("7be5be79"):
         raise ValueError("LPIPS must use the released ImageNet AlexNet backbone")
     if pins["masker"] != "85f98477bc5c3ae37d429b527d852384fefe70a4c69b25b483759635f3e9ebfd":
@@ -65,16 +73,26 @@ def check_assets(lock, host_paths):
     for name, path in paths.items():
         if not path.is_absolute():
             raise ValueError(f"Use an absolute path for {name}")
-        digest = tree_sha256(path) if name in ("sd21", "dino") else file_sha256(path)
+    verified_fid_weights(fid_weights)
+    verify_fid_library(fid_lib)
+    for name, path in paths.items():
+        if name == "fid":
+            continue
+        if name == "clip" and clip_backend == DEFAULT_CLIP_BACKEND:
+            digest = tree_sha256(path, CLIP_MODEL_FILES)
+        elif name in ("sd21", "dino"):
+            digest = tree_sha256(path)
+        else:
+            digest = file_sha256(path)
         if digest != sha(pins[name]):
             raise ValueError(f"{name} SHA-256 mismatch: {path}")
-    return paths, pins
+    return {**paths, "pytorch_fid_lib": fid_lib}, pins
 
 
-def isolated_output(path):
+def isolated_output(path, host):
     output = path.resolve()
-    allowed = Path(HOST.workspace_root) / "gateD_quality_panel"
-    if not output.is_relative_to(allowed) or output == Path(HOST.workspace_root):
+    allowed = Path(host.workspace_root) / "gateD_quality_panel"
+    if allowed.resolve() != allowed or not output.is_relative_to(allowed) or output == allowed:
         raise ValueError(f"Place P1 output under {allowed}")
     if (allowed.exists() and allowed.stat().st_uid != os.getuid()
             or output.exists() and output.stat().st_uid != os.getuid()):
@@ -82,24 +100,21 @@ def isolated_output(path):
     return output
 
 
-def runtime_versions():
+def runtime_versions(clip_backend):
     names = ("torch", "torchvision", "diffusers", "transformers", "accelerate", "safetensors", "galois", "ldpc",
-             "numpy", "scipy", "Pillow", "pytorch-fid", "open_clip_torch", "lpips")
+             "numpy", "scipy", "Pillow", "tokenizers", "lpips")
+    expected_versions = {"lpips": "0.1.4"}
+    if clip_backend == "openclip_vitg14":
+        names += ("open_clip_torch",)
+        expected_versions["open_clip_torch"] = "2.32.0"
     actual = {name: version(name) for name in names}
-    for name, expected in {"pytorch-fid": "0.3.0", "open_clip_torch": "2.32.0", "lpips": "0.1.4"}.items():
+    for name, expected in expected_versions.items():
         if actual[name] != expected:
             raise ValueError(f"Expected {name}=={expected}, found {actual[name]}")
-    return actual
+    return {**actual, "pytorch-fid": "0.3.0"}
 
 
-def require_idle_gpu(slot):
-    expected = HOST.authorized_gpu_uuids[slot]
-    errors = validate_env_offline_contract(os.environ, HOST, {slot: expected})
-    if os.environ.get("CUDA_VISIBLE_DEVICES") != expected:
-        errors.append(f"CUDA_VISIBLE_DEVICES must explicitly be {expected}")
-    if errors:
-        raise ValueError(", ".join(errors))
-
+def require_idle_gpu(slot, expected):
     def query(fields):
         return subprocess.check_output(["nvidia-smi", "-i", str(slot), fields,
                                         "--format=csv,noheader,nounits"], text=True).strip()
@@ -142,11 +157,14 @@ def panel_key(root, core):
 
 
 def extract_quality(cache, image_dir, manifest, rows, releases, paths, identity, torch):
-    models = MetricModels(paths, torch)
+    clip_backend = identity["clip_backend"]
+    models = MetricModels(paths, torch, clip_backend)
     scores = {arm: {} for arm in ARMS}
-    runtime = {k: identity["runtime"][k] for k in ("torch", "torchvision", "Pillow", "pytorch-fid",
-                                                   "open_clip_torch")}
-    common = {"versions": runtime, "gpu_model": torch.cuda.get_device_name(), "cuda": torch.version.cuda,
+    versions = identity["runtime"]
+    clip_deps = ("transformers", "tokenizers", "safetensors") if clip_backend == DEFAULT_CLIP_BACKEND else (
+        "open_clip_torch",)
+    dependencies = {"fid": ("pytorch-fid",), "clip": clip_deps}
+    common = {"gpu_model": torch.cuda.get_device_name(), "cuda": torch.version.cuda,
               "extractor_sha256": identity["code"]["p1_metrics.py"]}
     stages = {}
 
@@ -155,8 +173,10 @@ def extract_quality(cache, image_dir, manifest, rows, releases, paths, identity,
         return value
 
     def features(role, metric, inputs, compute):
-        return cached_features(cache, role, identity["weights"][metric], {**common, "batch": BATCH[metric]},
-                               inputs, compute)
+        runtime = {k: versions[k] for k in ("torch", "torchvision", "Pillow", *dependencies[metric])}
+        return cached_features(cache, role, identity["weights"][metric],
+                               {**common, "versions": runtime, "batch": BATCH[metric]}, inputs, compute,
+                               clip_backend=clip_backend)
 
     def release_images(arm):
         return (load_rgb(record["path"], record["sha256"]) for record in releases[arm])
@@ -192,15 +212,12 @@ def extract_quality(cache, image_dir, manifest, rows, releases, paths, identity,
         return clip
 
     def text_features():
-        model, _, tokenize = clip_model()
-        return models.clip_features(model.encode_text, tokenize, [r["prompt"] for r in rows], BATCH["clip"])
+        _, encode = clip_model()
+        return models.clip_features(encode, [r["prompt"] for r in rows], BATCH["clip"])
 
     def image_features(arm):
-        model, preprocess, _ = clip_model()
-        return models.clip_features(
-            model.encode_image,
-            lambda records: torch.stack([preprocess(load_rgb(r["path"], r["sha256"])) for r in records]),
-            releases[arm], BATCH["clip"])
+        encode, _ = clip_model()
+        return models.clip_features(encode, release_images(arm), BATCH["clip"])
 
     text_inputs = [{"sample_id": r["sample_id"], "prompt_sha256": hashlib.sha256(r["prompt"].encode()).hexdigest()}
                    for r in rows]
@@ -240,7 +257,7 @@ def artifact_size(root):
     return {"files": len(files), "bytes": sum(p.stat().st_size for p in files)}
 
 
-def smoke_estimate(generation, model_load, stages, caches):
+def smoke_estimate(generation, model_load, stages, caches, clip_backend):
     if (any(arm["generated"] != 8 for arm in generation.values())
             or any(cache["cache_hit"] for cache in caches.values())):
         return {"status": "requires_fresh_smoke"}
@@ -258,31 +275,51 @@ def smoke_estimate(generation, model_load, stages, caches):
     pairs = [(a, b) for a in ARMS for b in ARMS if a < b]
     balanced = min(max(sum(per_arm[a] for a in pair), sum(per_arm[a] for a in ARMS if a not in pair))
                    for pair in pairs)
+    clip_dims = metric_config("clip", clip_backend)["dimensions"]
+    feature_bytes = 8 * 4 * (len(ARMS) * (2048 + clip_dims) + clip_dims)
     return {"single_gpu_seconds": shared + text + sum(per_arm.values()),
             "two_gpu_seconds_if_both_idle": shared + sd21_load + clip_load + text + balanced,
             "fixed_fid_reference_extract_seconds": max(
                 0.0, caches["fid_reference"]["extract_seconds"] - stages["fid_model_load"]["seconds"]),
             "estimated_png_and_feature_bytes": 125 * (sum(row["png_bytes"] for row in generation.values())
-                                                       + 8 * 4 * 4 * (2048 + 1024) + 8 * 4 * 1024)
+                                                       + feature_bytes)
             + caches["fid_reference"]["bytes"],
-            "assumptions": "125x cold 8-row generation, extraction, pairing and PNG sizes. Both GPUs match GPU 7 "
+            "assumptions": "125x cold 8-row generation, extraction, pairing and PNG sizes. Both GPUs match the smoke GPU "
                            "throughput with balanced arms and shared reference/text work. FID scoring growth and "
                            "production IO contention are unmeasured."}
 
 
 def run(args):
-    if (not sys.platform.startswith("linux") or not Path(HOST.workspace_root).is_dir()
-            or Path(sys.executable).absolute() != Path(HOST.primary_python)):
-        raise ValueError("Run P1 with the authorized server 249 Python")
-    output = isolated_output(args.output)
-    feature_cache = isolated_output(args.feature_cache or output / "features")
+    host = COMPUTE_POLICY.hosts[args.host]
+    if args.gpu not in host.authorized_gpu_uuids:
+        raise ValueError(f"Host {args.host} permits GPUs {sorted(host.authorized_gpu_uuids)}, got {args.gpu}")
+    expected_uuid = host.authorized_gpu_uuids[args.gpu]
+    errors = validate_env_offline_contract(os.environ, host, {args.gpu: expected_uuid})
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != expected_uuid:
+        errors.append(f"CUDA_VISIBLE_DEVICES must explicitly be {expected_uuid}")
+    if errors:
+        raise ValueError(", ".join(errors))
+    if (not sys.platform.startswith("linux") or not Path(host.workspace_root).is_dir()
+            or (host.primary_python and Path(sys.executable) != Path(host.primary_python))):
+        raise ValueError(f"Run P1 with the authorized host {args.host} Linux environment")
+    os.environ.setdefault("HF_HOME", host.hf_home)
     core = gate_c_module("gateC_core")
+    if core.detect_host_profile() != args.host:
+        raise ValueError(f"Active Gate C assets are for a different host than {args.host}")
     c1 = gate_c_module("stageC1_confirm100_runner")
-    runtime = runtime_versions()
     if not core.HAS_PRC_DEPS:
         raise ValueError("Gate C PRC dependencies failed to import")
-    host_paths = core.get_host_paths("249")
-    paths, weights = check_assets(read_json(args.asset_lock), host_paths)
+    clip_backend = args.clip_backend
+    if args.clip_model_dir and clip_backend != DEFAULT_CLIP_BACKEND:
+        raise ValueError("--clip-model-dir requires transformers_vitl14")
+    clip_dir = args.clip_model_dir or (Path(host.workspace_root).parent / "genstego_sota_assets/model_weights"
+                                      / "mas_grdh/clip/clip-vit-large-patch14-local")
+    host_paths = core.get_host_paths(args.host)
+    paths, weights = check_assets(read_json(args.asset_lock), host_paths, fid_weights=args.fid_weights,
+                                  fid_lib=args.pytorch_fid_lib, clip_backend=clip_backend, clip_model_dir=clip_dir)
+    runtime = runtime_versions(clip_backend)
+    output = isolated_output(args.output, host)
+    feature_cache = isolated_output(args.feature_cache or output / "features", host)
     manifest = build_manifest(args.val_captions, args.train_captions, args.image_dir,
                               host_paths["manifest"], host_paths["proto"], panel="coco1k",
                               seed=DEFAULT_SELECTION_SEED, gate_d_manifest=args.gate_d_manifest)
@@ -296,20 +333,24 @@ def run(args):
         rows = rows[:8]
     source = Path(__file__).resolve().parent
     files = [*source.glob("*.py"), Path(core.__file__), Path(c1.__file__),
-             source.parent / "stageC2_pgd_pc.py", source.parents[1] / "gateD_dct128_20261208" / "manifest.py"]
+             source.parent / "stageC2_pgd_pc.py", source.parents[1] / "gateD_dct128_20261208" / "manifest.py",
+             source.parents[2] / "tools/repo_policy/policy.py"]
     code = {p.name: file_sha256(p) for p in files}
+    require_idle_gpu(args.gpu, expected_uuid)
     with run_lock(output):
-        require_idle_gpu(args.gpu)
+        require_idle_gpu(args.gpu, expected_uuid)
         import torch
 
-        device = core.bind_249_gpu(args.gpu)
+        device = core.bind_gpu_by_uuid(expected_uuid)
         torch.cuda.synchronize()
         start = time.perf_counter()
         before = artifact_size(output)
         separate_cache = not feature_cache.is_relative_to(output)
         cache_before = artifact_size(feature_cache) if separate_cache else None
         key, key_sha = panel_key(output, core)
-        identity = {"schema_version": 1, "manifest_sha256": config_sha256(manifest), "weights": weights,
+        identity = {"schema_version": 2, "manifest_sha256": config_sha256(manifest), "weights": weights,
+                    "clip_backend": clip_backend, "fid_source_sha256": FID_SOURCE,
+                    "host": args.host, "gpu_slot": args.gpu, "gpu_uuid": expected_uuid,
                     "key_sha256": key_sha, "runtime": runtime, "code": code,
                     "sampler": {"steps": 50, "width": 512, "height": 512, "guidance_scale": 7.5,
                                 "solver_order": 1, "dtype": "float16", "batch": 1,
@@ -352,7 +393,8 @@ def run(args):
         scores, stages, caches = extract_quality(feature_cache, args.image_dir, manifest, rows, releases, paths,
                                                 identity, torch)
         after = artifact_size(output)
-        report = {"schema_version": 1, "status": "complete", "smoke": args.smoke,
+        report = {"schema_version": 2, "status": "complete", "smoke": args.smoke,
+                  "clip_backend": clip_backend, "host": args.host, "gpu_slot": args.gpu,
                   "n_paired": len(rows), "pairing": [{"sample_id": r["sample_id"], "seed": r["seed"]} for r in rows],
                   "run_sha256": run_sha, "device": device, "seconds": time.perf_counter() - start,
                   "invalid_values": 0, "ooms": 0, "fid_reference_n": manifest["fid_reference"]["n"],
@@ -366,7 +408,7 @@ def run(args):
             cache_after = artifact_size(feature_cache)
             report["shared_cache_delta"] = {k: cache_after[k] - cache_before[k] for k in cache_after}
         if args.smoke:
-            report["coco1k_estimate"] = smoke_estimate(generation, model_load, stages, caches)
+            report["coco1k_estimate"] = smoke_estimate(generation, model_load, stages, caches, clip_backend)
         name = "smoke.json" if args.smoke else "coco1k.json"
         write_json(output / name, report)
         return output / name
@@ -376,18 +418,18 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("val-captions", "train-captions", "image-dir", "gate-d-manifest", "asset-lock", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
-    parser.add_argument("--gpu", type=int, choices=tuple(HOST.authorized_gpu_uuids), default=7)
+    parser.add_argument("--host", choices=tuple(COMPUTE_POLICY.hosts), default="249")
+    parser.add_argument("--gpu", type=int, required=True, help="Authorized physical GPU index for --host")
+    parser.add_argument("--pytorch-fid-lib", type=Path, required=True, help="Directory containing pytorch_fid 0.3.0")
+    parser.add_argument("--fid-weights", type=Path, required=True, help="Released offline FID Inception weights")
+    parser.add_argument("--clip-backend", choices=CLIP_BACKENDS, default=DEFAULT_CLIP_BACKEND)
+    parser.add_argument("--clip-model-dir", type=Path, help="Local Transformers CLIP ViT-L/14 model and tokenizer")
     parser.add_argument("--feature-cache", type=Path, help="Reuse frozen feature objects across P1 output directories")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--smoke", action="store_true", help="Generate the first eight frozen COCO1K samples")
     mode.add_argument("--run-full", action="store_true", help="Generate the authorized complete 1,000-sample panel")
     args = parser.parse_args(argv)
     try:
-        if args.smoke and args.gpu != 7:
-            raise ValueError("P1 smoke is authorized only on GPU 7")
-        if any(os.environ.get(k) != v for k, v in COMPUTE_POLICY.offline_env.items()):
-            raise ValueError("Set HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1")
-        os.environ.setdefault("HF_HOME", HOST.hf_home)
         print(run(args))
     except (OSError, ValueError, TypeError, KeyError, AssertionError, RuntimeError, ImportError,
             subprocess.CalledProcessError) as error:

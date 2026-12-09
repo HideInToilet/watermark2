@@ -1,10 +1,13 @@
 """Offline coverage for the P1 entry point, strict sampling and checkpoints."""
 
+import hashlib
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, patch, sentinel
 
 import numpy as np
 from PIL import Image
@@ -12,6 +15,7 @@ from PIL import Image
 from experiments.gateC_confirm_20261203.quality_panel import build_manifest as manifest
 from experiments.gateC_confirm_20261203.quality_panel import evaluate, p1_generation, p1_metrics, run_p1
 from experiments.gateD_dct128_20261208 import manifest as gate_d
+from tools.repo_policy.policy import COMPUTE_POLICY
 
 
 class TestP1(unittest.TestCase):
@@ -117,6 +121,101 @@ class TestP1(unittest.TestCase):
         inputs[0]["sha256"] = "2" * 64
         self.assertFalse(p1_metrics.cached_features(*args)[1]["cache_hit"])
 
+    def test_clip_backend_controls_dimensions_and_cache_identity(self):
+        inputs = [{"sample_id": "coco:3", "prompt_sha256": "1" * 64}]
+        for backend, dims in (("transformers_vitl14", 768), ("openclip_vitg14", 1024)):
+            compute = Mock(return_value=np.ones((1, dims), dtype=np.float32))
+            args = self.root, "clip_text", "0" * 64, {}, inputs, compute
+            self.assertFalse(p1_metrics.cached_features(*args, clip_backend=backend)[1]["cache_hit"])
+            self.assertTrue(p1_metrics.cached_features(*args, clip_backend=backend)[1]["cache_hit"])
+            compute.assert_called_once()
+        backends = set()
+        for path in self.root.glob("*.npz"):
+            with np.load(path, allow_pickle=False) as cache:
+                backends.add(cache["clip_backend"].item())
+        self.assertEqual(backends, set(p1_metrics.CLIP_BACKENDS))
+
+    def test_fid_rejects_missing_and_modified_weights_without_importing(self):
+        path = self.root / "fid.pth"
+        models = p1_metrics.MetricModels({"fid": path, "pytorch_fid_lib": self.root}, Mock(),
+                                        p1_metrics.DEFAULT_CLIP_BACKEND)
+        with patch.object(p1_metrics, "import_fid_inception") as import_fid:
+            with self.assertRaisesRegex(ValueError, "Missing FID weights"):
+                models.inception()
+            path.write_bytes(b"modified")
+            with self.assertRaisesRegex(ValueError, "FID weights SHA-256 mismatch"):
+                models.inception()
+            import_fid.assert_not_called()
+
+    def test_fid_asset_lock_requires_the_entire_published_digest(self):
+        roles = ("fid", "clip", "alexnet", "lpips_linear", "sd21", "sscd", "projections", "dino", "masker", "sembind_source")
+        lock = {"clip_backend": "transformers_vitl14", "paths": {"alexnet": self.root, "lpips_linear": self.root},
+                "sha256": dict.fromkeys(roles, "0" * 64)}
+        lock["sha256"]["fid"] = "6726825d" + "0" * 56
+        hosts = dict.fromkeys(("sd21", "sscd", "projs", "sembind_dir", "sembind_code"), self.root)
+        with self.assertRaisesRegex(ValueError, "full released FID weights SHA-256"):
+            run_p1.check_assets(lock, hosts, fid_weights=self.root, fid_lib=self.root,
+                                clip_backend="transformers_vitl14", clip_model_dir=self.root)
+
+    def test_fid_constructor_uses_the_explicit_local_weight_path(self):
+        path = self.root / "fid.pth"
+        path.write_bytes(b"fixture weights")
+        torch = Mock()
+        original_url_loader = Mock(side_effect=AssertionError("download attempted"))
+        inception = SimpleNamespace(load_state_dict_from_url=original_url_loader)
+        factory = Mock()
+
+        def construct(*_args, **_kwargs):
+            self.assertIs(inception.load_state_dict_from_url("offline only"), torch.load.return_value)
+            return factory
+
+        inception.InceptionV3 = Mock(side_effect=construct)
+        inception.InceptionV3.BLOCK_INDEX_BY_DIM = {2048: 3}
+        models = p1_metrics.MetricModels({"fid": path, "pytorch_fid_lib": self.root}, torch,
+                                        p1_metrics.DEFAULT_CLIP_BACKEND)
+        with (patch.object(p1_metrics, "FID_WEIGHTS_SHA256", hashlib.sha256(path.read_bytes()).hexdigest()),
+              patch.object(p1_metrics, "import_fid_inception", return_value=inception) as import_fid):
+            self.assertIs(models.inception(), factory.cuda.return_value.eval.return_value)
+        import_fid.assert_called_once_with(self.root)
+        inception.InceptionV3.assert_called_once_with([3], resize_input=False, use_fid_inception=True)
+        torch.load.assert_called_once()
+        self.assertEqual(torch.load.call_args.args[0].read(), path.read_bytes())
+        self.assertEqual(torch.load.call_args.kwargs, {"map_location": "cpu", "weights_only": True})
+        original_url_loader.assert_not_called()
+
+    def test_transformers_clip_loads_and_processes_both_modalities_offline(self):
+        model_loader, processor_loader = Mock(), Mock()
+        model = model_loader.from_pretrained.return_value.cuda.return_value.eval.return_value
+        processor = processor_loader.from_pretrained.return_value
+        processor.side_effect = [SimpleNamespace(to=Mock(return_value={"pixel_values": sentinel.pixels})),
+                                 SimpleNamespace(to=Mock(return_value={"input_ids": sentinel.ids,
+                                                                     "attention_mask": sentinel.mask}))]
+        library = SimpleNamespace(CLIPModel=model_loader, CLIPProcessor=processor_loader)
+        torch = Mock()
+        models = p1_metrics.MetricModels({"clip": self.root}, torch, "transformers_vitl14")
+        with patch.dict(sys.modules, {"transformers": library, "open_clip": None}):
+            images, texts = models.clip()
+            images([sentinel.image])
+            texts(["caption"])
+        model_loader.from_pretrained.assert_called_once_with(str(self.root), local_files_only=True, use_safetensors=True)
+        processor_loader.from_pretrained.assert_called_once_with(str(self.root), local_files_only=True)
+        self.assertEqual(processor.call_args_list[0].kwargs, {"images": [sentinel.image], "return_tensors": "pt"})
+        self.assertEqual(processor.call_args_list[1].kwargs, {"text": ["caption"], "return_tensors": "pt", "padding": True,
+                                                            "truncation": True, "max_length": 77})
+        model.get_image_features.assert_called_once_with(pixel_values=sentinel.pixels)
+        model.get_text_features.assert_called_once_with(input_ids=sentinel.ids, attention_mask=sentinel.mask)
+        self.assertEqual([c.kwargs for c in torch.nn.functional.normalize.call_args_list], [{"dim": -1}] * 2)
+
+    def test_openclip_is_opt_in_and_default_versions_skip_it(self):
+        with patch.object(p1_metrics.MetricModels, "openclip", return_value=sentinel.backend) as openclip:
+            models = p1_metrics.MetricModels({}, Mock(), "openclip_vitg14")
+            self.assertIs(models.clip(), sentinel.backend)
+        openclip.assert_called_once()
+        with patch.object(run_p1, "version", return_value="0.1.4") as versions:
+            resolved = run_p1.runtime_versions(p1_metrics.DEFAULT_CLIP_BACKEND)
+        self.assertNotIn("open_clip_torch", resolved)
+        self.assertNotIn("pytorch-fid", [c.args[0] for c in versions.call_args_list])
+
     def test_psnr_and_bootstrap_preserve_infinity_as_standard_json(self):
         black = Image.new("RGB", (512, 512))
         white = Image.new("RGB", (512, 512), color="white")
@@ -158,13 +257,14 @@ class TestP1(unittest.TestCase):
 
         fake = Mock()
         fake.fid.side_effect = colors
-        fake.clip.return_value = Mock(), Mock(), Mock()
-        fake.clip_features.side_effect = lambda _encode, _prep, ims, _bs: np.ones((len(ims), 4), np.float32)
+        fake.clip.return_value = Mock(), Mock()
+        fake.clip_features.side_effect = lambda _encode, inputs, _bs: np.ones((len(list(inputs)), 4), np.float32)
         fake.lpips_distance.return_value = 0.125
         torch = Mock()
         torch.cuda.get_device_name.return_value = "fixture"
         torch.version.cuda = "fixture"
-        identity = {"weights": {"fid": "0" * 64, "clip": "1" * 64}, "code": {"p1_metrics.py": "fixture"},
+        identity = {"clip_backend": "openclip_vitg14", "weights": {"fid": "0" * 64, "clip": "1" * 64},
+                    "code": {"p1_metrics.py": "fixture"},
                     "runtime": dict.fromkeys(("torch", "torchvision", "Pillow", "pytorch-fid", "open_clip_torch"),
                                              "fixture")}
         configs = {name: {**cfg, "dimensions": 4} for name, cfg in evaluate.METRIC_CONFIG.items()}
@@ -183,11 +283,39 @@ class TestP1(unittest.TestCase):
             self.assertTrue(run_p1.extract_quality(*args)[2]["fid_reference"]["cache_hit"])
             self.assertEqual(fake.fid.call_count, 5)
 
-    def test_entry_refuses_non_offline_environment_and_smoke_gpu_5(self):
+    def entry_argv(self):
         argv = []
-        for name in ("val-captions", "train-captions", "image-dir", "gate-d-manifest", "asset-lock", "output"):
-            argv.extend([f"--{name}", "fixture"])
-        with patch.dict(run_p1.os.environ, {"HF_HUB_OFFLINE": "0"}), patch.object(run_p1, "run") as execute:
-            self.assertEqual(run_p1.main([*argv, "--smoke"]), 1)
-            self.assertEqual(run_p1.main([*argv, "--smoke", "--gpu", "5"]), 1)
-            execute.assert_not_called()
+        for name in ("val-captions", "train-captions", "image-dir", "gate-d-manifest", "asset-lock", "output",
+                     "pytorch-fid-lib", "fid-weights"):
+            argv.extend([f"--{name}", str(self.root / name)])
+        return [*argv, "--smoke"]
+
+    def test_entry_rejects_wrong_host_gpu_and_non_offline_environment_before_io(self):
+        argv = self.entry_argv()
+        with (patch.dict(run_p1.os.environ, {"HF_HUB_OFFLINE": "0"}, clear=True),
+              patch.object(run_p1.sys, "stderr") as stderr,
+              patch.object(run_p1, "gate_c_module") as gate,
+              patch.object(run_p1, "isolated_output") as output,
+              patch.object(run_p1.subprocess, "check_output") as query):
+            self.assertEqual(run_p1.main([*argv, "--gpu", "7"]), 1)
+            self.assertIn("HF_HUB_OFFLINE", stderr.write.call_args_list[0].args[0])
+            for host, gpu in (("196", 0), ("196", 5), ("196", 7), ("249", 2), ("249", 3), ("249", 6)):
+                with self.subTest(host=host, gpu=gpu):
+                    stderr.reset_mock()
+                    self.assertEqual(run_p1.main([*argv, "--host", host, "--gpu", str(gpu)]), 1)
+                    self.assertIn(f"Host {host} permits GPUs", stderr.write.call_args_list[0].args[0])
+            gate.assert_not_called()
+            output.assert_not_called()
+            query.assert_not_called()
+
+    def test_entry_accepts_smoke_on_each_policy_gpu(self):
+        argv = self.entry_argv()
+        for host in COMPUTE_POLICY.hosts.values():
+            for gpu, uuid in host.authorized_gpu_uuids.items():
+                with (self.subTest(host=host.host, gpu=gpu), patch.object(run_p1.sys, "platform", "linux"),
+                      patch.object(run_p1.sys, "executable", host.primary_python), patch.object(run_p1.sys, "stderr"),
+                      patch.object(Path, "is_dir", return_value=True),
+                      patch.dict(run_p1.os.environ, {**COMPUTE_POLICY.offline_env, "CUDA_VISIBLE_DEVICES": uuid}, clear=True),
+                      patch.object(run_p1, "gate_c_module", side_effect=ValueError("fixture reached")) as gate):
+                    self.assertEqual(run_p1.main([*argv, "--host", host.host, "--gpu", str(gpu)]), 1)
+                    gate.assert_called_once_with("gateC_core")
