@@ -113,7 +113,7 @@ def output_path(path, host):
 
 
 def require_idle_gpu(host, slot):
-    slots = sorted(i for i in host.authorized_gpu_uuids if host.host != "196" or i in (2, 3))
+    slots = sorted(host.authorized_gpu_uuids)
     require(slot in slots, f"Host {host.host} permits GPUs {slots} for Gate E, got {slot}")
     require(platform.system() == "Linux" and Path(host.workspace_root).is_dir(),
             f"GPU execution requires host {host.host}")

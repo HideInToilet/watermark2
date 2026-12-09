@@ -13,8 +13,13 @@ def phase_store(root, name, lineage, *, create):
     path = directory / "phase.json"
     require(path.resolve() == path.absolute(), f"Linked confirmation lineage {path}")
     if not path.is_file():
-        require(create and not (directory / "jobs").exists(), f"Missing confirmation lineage {name}")
-        publish_json(path, lineage)
+        require(create and (not (directory / "jobs").exists() or path.is_file()),
+                f"Missing confirmation lineage {name}")
+        try:
+            publish_json(path, lineage)
+        except FileExistsError:
+            # Each shard publishes the same immutable lineage before writing its own rows.
+            pass
     require(config_sha256(read(path)) == config_sha256(lineage), f"Confirmation lineage changed for {name}")
     return Checkpoints(directory, file_sha256(path))
 
@@ -44,7 +49,10 @@ def phase_panel(root, run, run_sha, calibration_sha, code, queue, phase, *, mode
 
 def scope_report(conditions, per_block, *, mode=None, lineage_sha=None):
     report = {"status": "COMPLETE", "n_images": BLOCKS * per_block,
-              "rows_per_block": [per_block] * BLOCKS, "conditions": conditions}
+              "rows_per_block": [per_block] * BLOCKS, "conditions": conditions,
+              "paired_inference": {"primary_interval": "key-block bootstrap",
+                                   "sample_test": "exact McNemar",
+                                   "block_sign_test": "descriptive", "block_sign_min_two_sided_p": .125}}
     if mode is not None:
         report.update(imprint_per_block=per_block, imprint_inner_ckpt=mode)
     if lineage_sha is not None:

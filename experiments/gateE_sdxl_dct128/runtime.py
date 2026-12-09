@@ -46,13 +46,19 @@ def distort(image, condition, seed):
 @contextmanager
 def unet_checkpointing(unet, mode):
     require(mode in INNER_CHECKPOINT_MODES, "Invalid UNet inner checkpoint mode")
-    attributes = ("gradient_checkpointing", "_gradient_checkpointing_func")
+    attributes = ("gradient_checkpointing", "_gradient_checkpointing_func", "training")
+    modules = tuple(unet.modules())
     missing = object()
-    previous = [(module, name, getattr(module, name, missing)) for module in unet.modules()
+    previous = [(module, name, getattr(module, name, missing)) for module in modules
                 for name in attributes]
     try:
         if mode == "on":
             unet.enable_gradient_checkpointing()
+            # Diffusers 0.29 checks the block's training flag before checkpointing.
+            # Set it on those blocks only so their dropout children stay in eval mode.
+            for module in modules:
+                if getattr(module, "gradient_checkpointing", False):
+                    module.training = True
         else:
             unet.disable_gradient_checkpointing()
         yield
@@ -139,10 +145,7 @@ class SDXLRuntime:
             self.clean_cuda()
 
     def encode_image(self, image, *, reference=False):
-        # The pinned Imprint reference is passed via PIL_to_torch in [0,1].
-        array = np.asarray(rgb1024(image), dtype=np.float32) / 255
-        if not reference:
-            array = 2 * array - 1
+        array = np.asarray(rgb1024(image), dtype=np.float32) / 127.5 - 1
         pixels = self.torch.from_numpy(array).permute(2, 0, 1)[None].cuda()
         with self.torch.no_grad(), self.float_vae() as vae:
             encoded = vae.encode(pixels).latent_dist.mean * vae.config.scaling_factor
@@ -172,6 +175,10 @@ class SDXLRuntime:
                 self.pipe.to("cpu")
                 self.clean_cuda()
             return self.decode_image(output)
+
+    def generate_native(self, prompt, seed):
+        """Generate with the scheduler's native Gaussian latent and a frozen seed."""
+        return self.generate(prompt, seed)
 
     def img2img(self, **kwargs):
         """Interface used by the existing Stage C2 PC purifier."""
@@ -257,10 +264,10 @@ class SDXLRuntime:
             unet = self.pipe.unet
             try:
                 unet.cuda()
+                with self.torch.no_grad():
+                    target = self.invert_latent(reference)
+                setup_seconds = self.cuda_time() - setup_start
                 with unet_checkpointing(unet, inner_ckpt):
-                    with self.torch.no_grad():
-                        target = self.invert_latent(reference)
-                    setup_seconds = self.cuda_time() - setup_start
                     z0 = self.torch.nn.Parameter(initial.detach().clone())
                     optim = self.torch.optim.Adam([z0], lr=.01)
 
@@ -270,12 +277,13 @@ class SDXLRuntime:
 
                     scope = dict(torch=self.torch, optim=optim, z0=z0, diffpipe=diffpipe, zT_retrieved=target)
                     snapshots = {}
+                    losses = []
                     adam_seconds = 0.0
                     for step in range(1, steps + 1):
                         update_start = self.cuda_time()
                         exec(self.update, scope)
                         adam_seconds += self.cuda_time() - update_start
-                        self.checked_tensor(scope.pop("l").detach(), "Imprint loss")
+                        losses.append(float(self.checked_tensor(scope.pop("l").detach(), "Imprint loss")))
                         self.checked_tensor(z0.detach(), "Imprint update")
                         if step >= steps - 1:
                             snapshots[step] = z0.detach().clone()
@@ -284,7 +292,7 @@ class SDXLRuntime:
                 unet.cpu()
                 self.clean_cuda()
             metrics.update(inner_checkpointing=inner_ckpt, setup_seconds=setup_seconds,
-                           adam_updates=steps, adam_mean_seconds=adam_seconds / steps)
+                           adam_updates=steps, adam_mean_seconds=adam_seconds / steps, loss_by_step=losses)
             return {step: self.decode_image(z) for step, z in snapshots.items()}
 
     def feature(self, arm, image):

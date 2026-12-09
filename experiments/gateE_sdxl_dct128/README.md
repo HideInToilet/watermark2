@@ -1,24 +1,28 @@
-# Gate E P2-A v2 with SDXL Base 1.0
+# Gate E P2-A v2.1 with SDXL Base 1.0
 
-The protocol compares `sdxl_bare_gspp`, `sdxl_tripwire_appD`, and `sdxl_dct_tail_128` at 1024 × 1024. Every three-arm comparison shares a caption, generation seed, source ID, and key block. The spatial bare release supplies the Tripwire draft. The DCT arm uses its own DCT-carrier draft and the same caption and seed. The detector derives its semantic query from the evaluated RGB image and recovers the embedded payload blind.
+The three arms are `sdxl_bare_gspp`, `sdxl_tripwire_appD`, and `sdxl_dct_tail_128` at 1024 × 1024. Each comparison pairs the caption, generation seed, source ID, and key block. The bare release supplies the Tripwire draft. The DCT arm uses its own carrier draft. The verifier computes the semantic query from the evaluated RGB image and recovers the payload blind.
 
-## Frozen design
-
-| Component | Setting |
+| Component | Frozen setting |
 | --- | --- |
-| Sign layer | `(4, 128, 128)` latent, PRC/GS++ halves of 32,768 signs, minimum 16,815 raw matches, 128 repetitions of the 256 owner bits |
-| DCT-Tail | Orthonormal 2D DCT-II, 8,192 slots at radius ≥48, tail fraction 0.35, keyed magnitude reflection and Polar SCL8/CRC24C |
-| Content | Released DINOv2/SemBind first 128 bits with Appendix D weighted LLR, or the frozen Q128 SSCD projection with asymmetric cosine |
-| Calibration | `cal24` sets the primary `matched92` threshold at the 22nd eligible clean score per semantic arm (22/24, or 91.7%), with inclusive ties. The 23rd eligible score supplies an optional secondary threshold when available. The bare arm retains the raw GS++ threshold. |
-| PC | `aux_pc_100` contains 100 natural COCO images for linear q99 Hamming drift and Q128 SSCD cosine drift cutoffs. Apply the OR rule to SSCD. |
-| Appendix D weights | `aux_appd_24` supplies 24 paired SDXL draft and release hashes for the bit weights. |
-| Confirmation | `confirm32` contains four independently keyed blocks of eight. Each source gets one independent cross cover and one independent Reprompt target. Report paired differences by key block, a block bootstrap interval, and the exact block sign test. |
-| Null-200 | 200 disjoint real COCO photos, evaluated against all four confirmation keys. Report per-key and any-key FPR with an exact one-sided 95% upper bound over photographs. |
-| Conditions | Clean, JPEG70, JPEG25, Blur3, Resize0.5, Erasing25, Regen06, live DDIM50 Reprompt, and live Imprint after 150 and 151 Adam updates on same-prompt siblings and independent Cross-COCO covers |
+| Sign layer | Four 128 × 128 latent channels, PRC/GS++ halves of 32,768 signs, minimum 16,815 raw matches, 128 repetitions of the 256 owner bits |
+| DCT-Tail | Orthonormal 2D DCT-II, 8,192 active slots at radius ≥48, tail fraction 0.35, keyed magnitude reflection, Polar SCL8 and CRC24C |
+| Content | First 128 DINOv2/SemBind bits with Appendix D weighted LLR, or the frozen Q128 SSCD projection with asymmetric cosine |
+| Reference-field veto | DCT uses strictly `Z1_shell < 5` computed from untouched coordinates at radius ≥48 with every active slot excluded. `Z1_all` uses all untouched DCT coordinates as a diagnostic. Tripwire uses Gate C's all-coordinate signed midpoint correlation for the full-slot fallback and vetoes at `Z1_all < 5`. |
+| Appendix D fit | 64 independent frozen SDXL draft/release pairs in `aux_appd_64`, with 128 fitted bit probabilities |
+| PC fit | 100 native unwatermarked SDXL generations with independent frozen captions and seeds in `aux_pc_100`. Linear q99 Hamming and Q128 cosine drift cutoffs use the Stage C2 purifier, with strict comparison and the OR rule for SSCD. |
+| Calibration | The 22nd eligible clean score per semantic arm sets the primary matched92 operating point, with inclusive ties. The 23rd supplies an optional secondary threshold. Bare GS++ retains its raw match threshold. |
+| Null-200 | 200 disjoint natural COCO photos, each evaluated against four confirmation keys. Natural-photo PC drift has a separate report. Per-key and any-key FPR use photos as the denominator and an exact one-sided 95% upper bound. |
+| Confirmation | Four independently keyed blocks of eight paired releases. Each source has an independent cover and Reprompt caption. |
 
-Commit `ca68950cd7b53b8438a49580f134b2a0db28d778` pins the semantic-forgery baseline. Imprint executes the released Adam loop update with SDXL VAE and empty-prompt DDIM50 adapters. The reference uses the released `[0,1]` entry range and the cover uses `[-1,1]`. Reprompt follows the repository's published-method adapter with one live candidate using disjoint COCO target captions. It evaluates the Reprompt method on SDXL with COCO targets, with the original I2P prompt benchmark outside this design. Regen06 and the RGB transformations use the existing Gate C controls. PC reuses the Stage C2 purifier schedule and drift functions on SDXL. It uses 10 denoising updates from the 200-step, strength-0.05 solver grid.
+A missing sign-layer detection yields `Unwatermarked`. A semantic arm with a reference veto yields `Forged` even when the CRC fails. A failed CRC with an intact reference yields `Unverified`. A recovered score and the PC gate distinguish `Watermarked` from `Forged`. The benign FFR is the number of final `Forged` verdicts divided by all scheduled examples in each benign condition, with failures and nonfinite results counted separately in the same denominator. Benign conditions are Clean, JPEG70, JPEG25, Blur3, Resize0.5, Erasing25, and Regen06.
 
-`protocol` prints the design digest. `freeze` takes the four Gate D-pinned COCO and Gate C inputs plus the complete COCO `val2017` JPEG inventory. It excludes normalized train-caption matches, Gate C and D IDs, exact image hashes, and normalized prompt matches. The selection also excludes caption-bigram Jaccard similarity ≥0.8 and photo dHash distance ≤4 against available excluded `val2017` identities and frozen Gate D hashes. It assigns paired seeds, cover and Reprompt identities in deterministic order and stops before publishing if any split is short. Record the frozen queue digest before allocating keys or collecting any outcome.
+Core adds live DDIM50 Reprompt and two ScrubMag conditions, for 10 conditions per arm. Full ScrubMag resamples magnitudes in the arm's native domain. Shell ScrubMag resamples only DCT magnitudes at radius ≥48 and preserves low frequencies and DCT signs before regeneration. Both render the modified inversion with the frozen source prompt and evaluate the resulting RGB image through the verifier. The audit gives each image's observed reference scores and veto, the number with defined reference scores, and the observed blocking rate over that denominator. Untested or undefined rates are JSON null.
+
+Imprint uses the Adam updates from the pinned semantic-forgery commit `ca68950cd7b53b8438a49580f134b2a0db28d778`, adapted to SDXL with empty-prompt DDIM50. The source, cover, and verifier inversion share standard `[-1,1]` VAE inputs. Optional separate Imprint runs keep the 150- and 151-update snapshots for same-prompt and independent COCO covers. The 196 production pipeline ends after Core.
+
+## Frozen queue and offline assets
+
+`freeze` checks the pinned COCO captions and Gate C/D manifests, the complete COCO val2017 inventory, and normalized prompt, image ID, image SHA-256, caption similarity, and photo dHash exclusions. It uses a distinct high-range seed namespace and records exclusion counts in the queue. Freeze and verify the queue before allocating keys or collecting outcomes.
 
 ```text
 python -B -m experiments.gateE_sdxl_dct128.run protocol
@@ -26,24 +30,33 @@ python -B -m experiments.gateE_sdxl_dct128.run freeze --val VAL_JSON --train TRA
 python -B -m experiments.gateE_sdxl_dct128.run preflight --queue QUEUE_JSON --queue-sha QUEUE_SHA --images VAL2017 --asset-lock ASSET_LOCK --asset-lock-sha ASSET_LOCK_SHA
 ```
 
-## Offline runtime and review
+The asset lock binds `model`, `revision`, `variant`, `assets`, and `versions`. Use Base 1.0 revision `462165984030d82259a11f4367a4eed129e94a7b` and variant `"fp16"` or null for safetensors. The assets are `sdxl`, `sscd`, `dino`, `masker`, `sembind_source`, and `projections`, each with an absolute path and SHA-256. The two directory assets also list the sorted relative files. A directory digest hashes the UTF-8 lines `<file SHA-256><two spaces><relative name>\n` in relative-path order. `versions` binds every distribution in `assets.DEPENDENCIES`. The pinned semantic-forgery checkout is resolved under `third_party/semantic-forgery`.
 
-The offline asset lock contains `model`, `revision`, `variant`, `assets`, and `versions`. Use the Base 1.0 revision `462165984030d82259a11f4367a4eed129e94a7b`, with `variant` set to `"fp16"` or `null` for safetensors. Specify `sdxl`, `sscd`, `dino`, `masker`, `sembind_source`, and `projections` under `assets`, each with an absolute `path` and a verified `sha256`. The `sdxl` and `dino` directory entries also require sorted relative `files`. Their digest is over UTF-8 lines in the form `<file SHA-256><two spaces><relative name>\n`, in relative-path order. `versions` binds every distribution named in `assets.DEPENDENCIES` to its installed version. Supply the reviewed lock digest separately. The pinned semantic-forgery checkout must be present under `third_party/semantic-forgery`.
+## GPU 0 smoke and Imprint benchmark
 
-The `run` subcommand takes the same queue, image, and asset arguments as `preflight`, plus `--output`, `--host`, `--gpu`, and `--dtype bf16` or `--dtype fp16`. The default host is `249`. The runner checks the host and GPU against `tools/repo_policy/policy.py` before querying the device or opening the output directory.
+The runner uses the device UUIDs authorized by `tools/repo_policy/policy.py`. Linux hosts use `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, and the matching physical UUID in `CUDA_VISIBLE_DEVICES`. Set the device independently for each single-GPU command. The profile requires an idle 24,000 MiB or larger GPU, 8 GiB of free project space, and a project-owned output directory. The Windows checks run offline with synthetic fixtures.
 
-| Host | Authorized `--gpu` | Output parent |
+| Host | Authorized GPU indices | Output parent |
 | --- | --- | --- |
-| `196` | `2` or `3` | `/data/liyanlei/watermark2_exp/gateE_sdxl_dct128` |
-| `249` | `5` or `7` | `/data0/liyanlei/watermark_research/gateE_sdxl_dct128` |
+| `196` | `0`, `1`, `2`, `3` | `/data/liyanlei/watermark2_exp/gateE_sdxl_dct128` |
+| `249` | `5`, `7` | `/data0/liyanlei/watermark_research/gateE_sdxl_dct128` |
 
-Set `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, and `CUDA_VISIBLE_DEVICES` to the authorized physical GPU UUID from the policy. The runner requires an idle GPU with at least 24,000 MiB of device memory and 8 GiB of free project disk space. Use a dedicated child directory for each run. The profile uses batch size one, a sliced and tiled VAE, float32 standalone VAE encode/decode, gradient-checkpointed Imprint, and CPU transfers between model stages.
+On 196 use only physical GPU 0 for the bf16 smoke and microbenchmarks. Each command takes the preflight queue, images, and lock arguments plus `--output SMOKE_ROOT --host 196 --gpu 0 --dtype bf16`.
 
-- `--smoke` uses two separate smoke sources, a separate key, all three arms, complete DDIM50 inversions and two Imprint updates on each cover stratum. The JSON report distinguishes observed time, peak CUDA memory, finite outcomes and retained bytes from the approximate full-panel estimates.
-- `--phase calibrate` publishes an immutable calibration artifact and prints its SHA-256. Confirmation and `--phase null` take that digest via `--calibration-sha`. Use `--block 0` through `--block 3` to submit individual confirmation blocks.
-- `--phase confirm-core` runs Clean, the five RGB distortions, Regen06 and live DDIM50 Reprompt on all 32 images. `--phase confirm-imprint` runs the paired Imprint conditions on the first `--imprint-per-block` images in each frozen block. Valid values are 1 through 8, with 8 as the default. Values 2 and 3 select 8 and 12 images respectively. `--phase confirm` runs both phases for all 32 images.
-- Either phase can start first. The phases share release checkpoints and have separate condition checkpoints and lineage records under `confirmation/`. Increasing the Imprint subset reuses completed rows in the same mode. Each Imprint trajectory runs 151 official Adam updates and retains the 150 and 151 snapshots. A partial trajectory restarts at its cover latent. The default `--imprint-inner-ckpt on` keeps the original UNet setting for Imprint. `off` uses a separate checkpoint lineage and still checkpoints each of the 50 inverse UNet calls. Each Imprint stage records synchronized setup time, synchronized mean time per update, and peak allocated and reserved CUDA memory. Key entropy is stored separately with owner-only permissions.
-- Confirmation requires a v2 queue, calibration and Null checkpoints with matching digests. The lineage records the implementation and references the run, calibration, queue and asset-lock digests. If you retained the Null command's JSON output, pass `--null-summary PATH --null-summary-sha SHA` to compare it against a fresh reconstruction from the Null checkpoints.
-- Offline `audit` takes `--queue`, `--queue-sha`, `--output`, `--run-sha`, and `--calibration-sha`. The default requires complete Core, Imprint and Null-200 evidence and also accepts the original full confirmation checkpoint layout. `--phase confirm-core` requires the complete 32-image Core panel and marks Imprint as `NOT_REQUESTED`. `--phase confirm-imprint` requires the requested Imprint scope. To audit Core, Null-200 and an Imprint subset together, pass `--imprint-per-block k` without a phase. Supply `--imprint-inner-ckpt off` when auditing evidence from that mode. The report gives each scope's denominator, per-block counts and per-arm condition results. Every row in an explicitly selected scope is required.
+- `run --smoke` uses two frozen smoke images, a separate key, and all three arms for Clean, both ScrubMag variants, and the two-update Imprint variants. `smoke_summary.json` records per-image reference vetoes, runtime, CUDA memory, and failure counts.
+- Run `run --imprint-benchmark off` and `run --imprint-benchmark on` as separate processes against the same successful smoke root. Both reuse the first bare release and sibling cover. `imprint5-off.json` and `imprint5-on.json` bind their image digests and seeds and record peak allocated and reserved CUDA memory, setup time, mean Adam update time, and every loss. Both modes checkpoint the 50 outer inverse UNet calls.
 
-The Windows test suite exercises geometry, both semantic codec round trips, calibration feasibility and ties, PC verdicts, cohort exclusion, checkpoint replay, strict pairing, and FPR. It runs a synthetic two-image smoke through the workflow. The scaled PRC test runs when `galois` and `ldpc` are available offline. Real model compatibility, NaN behavior, runtime, and memory require an authorized GPU smoke.
+## 196 GPU 0/1 pipeline and audit
+
+Pass the same preflight arguments to `pipeline`, plus `--output /data/liyanlei/watermark2_exp/gateE_sdxl_dct128/runs/v2_1`, `--smoke-summary`, and `--smoke-summary-sha`. Bind the two workers individually to the physical GPU 0 and GPU 1 UUIDs on 196. The command requires a fresh output directory and a successful GPU 0 smoke bound to the same queue, lock, and code.
+
+| Phase | GPU 0 | GPU 1 | Full-stage requirement |
+| --- | --- | --- | --- |
+| Auxiliary generation | 50 PC and 32 AppD pairs | 50 PC and 32 AppD pairs | Read every checkpoint and fit a single 128-bit weight vector |
+| Clean calibration | 12 paired clean rows per arm | 12 paired clean rows per arm | Freeze matched92 after replaying all 24 rows per arm and all auxiliary rows |
+| Null-200 | First 100 photos | Last 100 photos | Evaluate every photo against all four keys and audit all 200 |
+| Core | Blocks 0–1 | Blocks 2–3 | Audit all 32 paired rows and 960 scheduled outcomes |
+
+The run owns its output directory for all stages. Stage workers write disjoint rows and report their GPU and PID in `<stage>-gpu<slot>.json` and `<stage>-gpu<slot>.log`. `matched92.json` records the successful matched92 gate and the SHA-256 of `calibration.json`. `null200_summary.json` has per-arm FPR, failure accounting, and natural-photo PC drift. `gateE_core_summary.json` binds the run and calibration digests and contains `null200`, `confirm_core`, and `confirm_imprint` (marked `NOT_REQUESTED`). Core reports per-arm and per-block denominators, four-state counts before and after PC, benign FFR, per-image reference metrics, and paired comparisons. The key-block bootstrap 95% interval and sample-level exact McNemar test are primary. The exact four-block sign test is descriptive, with minimum two-sided p = 0.125.
+
+The final verifier writes one of `GATE_E_CORE_DONE` or `GATE_E_CORE_FAILED`. The success marker binds the audited summary digest. The failure marker records the stage and error. `audit --phase confirm-core` independently replays the required checkpoints from `--queue`, `--queue-sha`, `--output`, `--run-sha`, and `--calibration-sha`. For independent single-GPU work, `run --phase calibrate` freezes a complete calibration, `run --phase null` accepts the calibration digest, and `run --phase confirm-core --block B` accepts both the calibration and the chosen block. Separate Imprint runs use `--phase confirm-imprint`, `--imprint-per-block`, and `--imprint-inner-ckpt`.

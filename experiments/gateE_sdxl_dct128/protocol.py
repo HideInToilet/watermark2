@@ -11,23 +11,25 @@ from ..gateC_confirm_20261203.post_gateC_prep.sdxl_layout_check import (
     DCT_TAIL_FRAC, SDXL_LAYOUT, sdxl_gspp_layout,
 )
 from ..gateC_confirm_20261203.stageC2_pgd_pc import config_sha256
-from tools.repo_policy.policy import BASELINE_PINS
+from tools.repo_policy.policy import BASELINE_PINS, BLIND_VERIFIER_POLICY
 
 
 BARE, APPD, DCT = ARMS = ("sdxl_bare_gspp", "sdxl_tripwire_appD", "sdxl_dct_tail_128")
 DISTORTIONS = ("jpeg70", "jpeg25", "blur3", "resize05", "erasing25")
 IMPRINT_STRATA = ("sibling_imprint", "cross_imprint")
 IMPRINT_UPDATES = (150, 151)
-CORE_CONDITIONS = ("clean", *DISTORTIONS, "regen06", "reprompt")
+BENIGN_CONDITIONS = ("clean", *DISTORTIONS, "regen06")
+SCRUB_CONDITIONS = ("scrub_mag_full", "scrub_mag_shell_r48")
+CORE_CONDITIONS = (*BENIGN_CONDITIONS, "reprompt", *SCRUB_CONDITIONS)
 IMPRINT_CONDITIONS = tuple(f"{stratum}_{step}" for stratum in IMPRINT_STRATA for step in IMPRINT_UPDATES)
 CONDITIONS = (*CORE_CONDITIONS, *IMPRINT_CONDITIONS)
-SPLITS = {"cal24": 24, "aux_pc_100": 100, "aux_appd_24": 24, "confirm32": 32, "cross_covers32": 32,
+SPLITS = {"cal24": 24, "aux_pc_100": 100, "aux_appd_64": 64, "confirm32": 32, "cross_covers32": 32,
           "reprompt32": 32, "null200": 200, "smoke2": 2, "smoke_covers2": 2}
 BLOCKS, BLOCK_SIZE = 4, 8
 CONFIRM_CORE, CONFIRM_IMPRINT = "confirm-core", "confirm-imprint"
 INNER_CHECKPOINT_MODES = ("on", "off")
-KEY_NAMES = ("cal24", "aux_appd_24", "smoke2", *(f"block_{b}" for b in range(BLOCKS)))
-SELECTION = "gateE-sdxl-base-1.0-p2a-v2"
+KEY_NAMES = ("cal24", "aux_appd_64", "smoke2", *(f"block_{b}" for b in range(BLOCKS)))
+SELECTION = "gateE-sdxl-base-1.0-p2a-v2.1"
 MODEL_ID = "stabilityai/stable-diffusion-xl-base-1.0"
 MODEL_REV = "462165984030d82259a11f4367a4eed129e94a7b"
 Q128_SHA = "9e72ef6719ac3ce02e6ed03445f62e512e2d24083f280c54a8c71a5c69ec321e"
@@ -39,9 +41,13 @@ REGEN_STRENGTH = 0.06
 CAL_MIN, CAL_SECONDARY_MIN = 22, 23
 DRIFTS = {APPD: ("ham_bits",), DCT: ("ham_bits", "cos_drift")}
 SMOKE_UPDATES = 2
+VERDICTS = BLIND_VERIFIER_POLICY.valid_verdicts
+REF_THRESHOLD = BLIND_VERIFIER_POLICY.ref_z1_threshold
+REF_FIELD = {APPD: "Z1_all", DCT: "Z1_shell"}
+REF_FIELDS = ("Z1_all", "Z1_shell")
 SEMANTIC_FORGERY = BASELINE_PINS["semantic-forgery"].commit
 PREREGISTRATION = {
-    "schema": 2, "selection": SELECTION, "model": MODEL_ID, "revision": MODEL_REV,
+    "schema": 3, "selection": SELECTION, "model": MODEL_ID, "revision": MODEL_REV,
     "resolution": RESOLUTION, "layout": {"shape": list(SDXL_LAYOUT.shape),
         "gspp_half": SDXL_LAYOUT.gspp_half, "raw_match_min": RAW_MATCH_MIN,
         "dct_slots": SDXL_LAYOUT.dct_slots, "dct_radius_min": SDXL_LAYOUT.dct_radius_min,
@@ -55,17 +61,22 @@ PREREGISTRATION = {
     "inversion": {"scheduler": "DDIMInverseScheduler", "steps": STEPS, "prompt": "", "guidance": 1.0},
     "regen06": {"strength": REGEN_STRENGTH, "steps": STEPS, "prompt": "", "guidance": 1.0},
     "pc": {"quantile": PC_QUANTILE, "method": "linear", "steps": PC_STEPS, "strength": PC_STRENGTH,
-           "fit": "aux_pc_100 natural images", "apply": "semantic arms only", "comparison": ">"},
+           "fit": "aux_pc_100 unwatermarked native SDXL generations", "apply": "semantic arms only", "comparison": ">"},
+    "reference_veto": {"threshold": REF_THRESHOLD, "fields": REF_FIELD,
+                       "dct_shell": "r >= 48 excluding all 8192 active slots"},
+    "benign_ffr_conditions": list(BENIGN_CONDITIONS),
     "calibration": {"primary": "matched92", "min_accepted": CAL_MIN, "n": SPLITS["cal24"],
                     "secondary_min_accepted": CAL_SECONDARY_MIN, "secondary_required": False,
                     "rule": "Nth eligible score per semantic arm, inclusive ties, fail if primary infeasible",
-                    "appd_weights_fit": "paired SDXL draft/release on aux_appd_24"},
+                    "appd_weights_fit": "paired SDXL draft/release on aux_appd_64"},
     "reprompt": {"revision": SEMANTIC_FORGERY, "adapter": "DDIM50 single candidate, frozen disjoint COCO target"},
     "imprint": {"revision": SEMANTIC_FORGERY, "optimizer": "Adam", "lr": 0.01,
                 "updates": list(IMPRINT_UPDATES), "strata": list(IMPRINT_STRATA),
                 "smoke_updates": SMOKE_UPDATES},
-    "null": {"n": 200, "kind": "independent natural COCO RGB", "key_trials_per_image": BLOCKS},
-    "bootstrap": {"draws": 10000, "seed": 20261209, "cluster": "key block"},
+    "null": {"n": 200, "kind": "independent natural COCO RGB", "key_trials_per_image": BLOCKS,
+             "pc_drift": "report separately, never fit on natural images"},
+    "inference": {"bootstrap_draws": 10000, "bootstrap_seed": 20261209, "cluster": "key block",
+                  "sample_paired_test": "exact McNemar", "block_sign_min_two_sided_p": 0.125},
 }
 PROTOCOL_SHA = config_sha256(PREREGISTRATION)
 
@@ -115,18 +126,27 @@ def pc_flag(arm, drift, cutoffs):
 
 
 def validate_score(arm, result):
-    require(set(result) == {"raw_matches", "index_hat", "score", "drift"}, "Invalid score fields")
+    require(set(result) == {"raw_matches", "index_hat", "score", "drift", *REF_FIELDS}, "Invalid score fields")
     raw, index, score, drift = (result[name] for name in ("raw_matches", "index_hat", "score", "drift"))
     require(type(raw) is int and 0 <= raw <= SDXL_LAYOUT.gspp_half, "Invalid GS++ raw matches")
     require((index is None and raw < RAW_MATCH_MIN) or (type(index) is int and 0 <= index < 2**32
             and raw >= RAW_MATCH_MIN), "GS++ decision and decoded index disagree")
     require(score is None or (index is not None and finite(score)), "Invalid semantic score")
     if arm == BARE or index is None:
-        require(score is None and drift is None, "Unexpected content values without a semantic candidate")
+        require(all(result[k] is None for k in ("score", "drift", *REF_FIELDS)),
+                "Unexpected content values without a semantic candidate")
     else:
-        validate_drift(arm, drift)
+        require(finite(result["Z1_all"]) and (finite(result["Z1_shell"]) if arm == DCT
+                else result["Z1_shell"] is None), "Invalid reference-field statistics")
+        if drift is not None:
+            validate_drift(arm, drift)
+        require(score is None or drift is not None, "A semantic score requires observed PC drift")
     if arm == DCT and score is not None:
         require(-1 - 1e-12 <= score <= 1 + 1e-12, "Invalid SSCD cosine score")
+
+
+def reference_veto(arm, result):
+    return arm in REF_FIELD and result["index_hat"] is not None and result[REF_FIELD[arm]] < REF_THRESHOLD
 
 
 def freeze_calibration(clean, aux, weights, provenance):
@@ -138,22 +158,27 @@ def freeze_calibration(clean, aux, weights, provenance):
     for arm, rows in clean.items():
         require(len(rows) == n, f"Expected {n} clean SDXL calibration rows per arm")
         for row in rows:
-            validate_score(arm, row)
+            if row is not None:
+                validate_score(arm, row)
     for arm, rows in aux.items():
         require(len(rows) == SPLITS["aux_pc_100"], "Expected 100 independent auxiliary PC rows per semantic arm")
         for row in rows:
             validate_drift(arm, row)
         pc[arm] = {field: float(np.quantile([r[field] for r in rows], PC_QUANTILE, method="linear"))
                    for field in DRIFTS[arm]}
-        scores = sorted((r["score"] for r in clean[arm] if r["score"] is not None
-                         and not pc_flag(arm, r["drift"], pc[arm])), reverse=True)
+        scores = sorted((r["score"] for r in clean[arm] if r is not None and r["score"] is not None
+                         and not reference_veto(arm, r) and not pc_flag(arm, r["drift"], pc[arm])), reverse=True)
         require(len(scores) >= CAL_MIN, f"{arm}: matched92 ({CAL_MIN}/{n}) infeasible ({len(scores)} eligible)")
         operating[arm] = eligible_point(scores, CAL_MIN)
         secondary[arm] = eligible_point(scores, CAL_SECONDARY_MIN)
     operating[BARE] = {"threshold": RAW_MATCH_MIN,
-                       "accepted": sum(r["index_hat"] is not None for r in clean[BARE])}
+                       "accepted": sum(r is not None and r["index_hat"] is not None for r in clean[BARE])}
+    accounting = {arm: {"n": n, "failed": sum(r is None for r in rows),
+                        "reference_veto": sum(r is not None and reference_veto(arm, r) for r in rows)}
+                  for arm, rows in clean.items()}
     return {"provenance": provenance, "n": n, "weights": weights, "pc": pc, "operating": operating,
-            "operating_secondary": secondary}
+            "operating_secondary": secondary, "accounting": accounting,
+            "auxiliary_counts": {name: SPLITS[name] for name in ("aux_pc_100", "aux_appd_64")}}
 
 
 def eligible_point(scores, minimum):
@@ -188,13 +213,26 @@ def validate_calibration(cal, provenance):
 
 
 def decision(arm, result, cal):
+    if result is None:
+        return {"verdict": None, "pre_pc_verdict": None, "pre_pc_accept": False,
+                "pc_flag": False, "accepted": False, "reference_veto": False}
     validate_score(arm, result)
-    if arm == BARE:
-        pre_pc = result["index_hat"] is not None
+    veto = reference_veto(arm, result)
+    if result["index_hat"] is None:
+        verdict = "Unwatermarked"
+    elif arm == BARE:
+        verdict = "Watermarked"
+    elif veto:
+        verdict = "Forged"
+    elif result["score"] is None:
+        verdict = "Unverified"
     else:
-        pre_pc = result["score"] is not None and result["score"] >= cal["operating"][arm]["threshold"]
+        verdict = "Watermarked" if result["score"] >= cal["operating"][arm]["threshold"] else "Forged"
     flagged = arm in DRIFTS and result["drift"] is not None and pc_flag(arm, result["drift"], cal["pc"][arm])
-    return {"pre_pc_accept": pre_pc, "pc_flag": flagged, "accepted": pre_pc and not flagged}
+    pre_pc = verdict == "Watermarked"
+    return {"pre_pc_accept": pre_pc, "pc_flag": flagged, "accepted": pre_pc and not flagged,
+            "pre_pc_verdict": verdict, "verdict": "Forged" if pre_pc and flagged else verdict,
+            "reference_veto": veto}
 
 
 def require_sha(value, label):

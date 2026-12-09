@@ -11,10 +11,14 @@ from ..gateD_dct128_20261208 import manifest as gate_d
 from .protocol import (BLOCKS, BLOCK_SIZE, GATE_D_SHA, PREREGISTRATION, PROTOCOL_SHA,
                        SELECTION, SPLITS, read, require, require_sha)
 
+# The top 56-bit namespace is above every seed in the pinned Gate C/D inputs.
+SEED_NAMESPACE = 0x7F00000000000000
+SEED_SUFFIX_MASK = (1 << 56) - 1
+
 
 def seed_for(*parts):
     key = ":".join(map(str, (SELECTION, *parts)))
-    return int.from_bytes(sha256(key.encode()).digest()[:8], "big") & (2**63 - 1)
+    return SEED_NAMESPACE | (int.from_bytes(sha256(key.encode()).digest()[:8], "big") & SEED_SUFFIX_MASK)
 
 
 def gate_d_path():
@@ -98,8 +102,17 @@ def freeze(val, train, images, gate_c, gate_c_protocol):
                 break
         require(len(rows) == count, f"Insufficient independent COCO rows for {name} ({len(rows)}/{count})")
         cohorts[name] = rows
+    gate_d.verify_disjoint(cohorts, ids, texts, excluded_hashes)
+    frozen_seeds = set().union(*(published_seeds(doc) for doc in
+                                 (docs["gate_c"], docs["protocol"], read(gate_d_path()))))
+    require(all(seed < SEED_NAMESPACE for seed in frozen_seeds), "Gate C/D seed namespace overlap")
+    exclusions = {"excluded_ids": len(ids), "excluded_prompts": len(texts),
+                  "excluded_hashes": len(excluded_hashes), "excluded_fingerprints": len(excluded_fingerprints),
+                  "largest_published_seed": max(frozen_seeds, default=None), "seed_namespace_min": SEED_NAMESPACE,
+                  "shared_ids": 0, "shared_prompts": 0, "shared_hashes": 0, "shared_seeds": 0}
     result = {"preregistration": PREREGISTRATION, "preregistration_sha256": PROTOCOL_SHA,
-              "inputs_sha256": pins, "cohorts": cohorts, "confirm_blocks": confirm_blocks(cohorts)}
+              "inputs_sha256": pins, "exclusions": exclusions,
+              "cohorts": cohorts, "confirm_blocks": confirm_blocks(cohorts)}
     validate(result, images)
     return result
 
@@ -110,18 +123,37 @@ def confirm_blocks(cohorts):
             for r, c, p in chunks[block * BLOCK_SIZE:(block + 1) * BLOCK_SIZE]]} for block in range(BLOCKS)]
 
 
+def published_seeds(value):
+    seeds = set()
+    if isinstance(value, dict):
+        for name, item in value.items():
+            if "seed" in name.casefold() and type(item) is int:
+                seeds.add(item)
+            else:
+                seeds.update(published_seeds(item))
+    elif isinstance(value, list):
+        for item in value:
+            seeds.update(published_seeds(item))
+    return seeds
+
+
 def validate(queue, images=None):
     frozen_d = pinned_read(gate_d_path(), GATE_D_SHA, "Gate D manifest")
     require(queue["preregistration"] == PREREGISTRATION and queue["preregistration_sha256"] == PROTOCOL_SHA,
             "Preregistered design mismatch")
     require(queue["inputs_sha256"] == {**frozen_d["inputs_sha256"], "gate_d": GATE_D_SHA},
             "Frozen exclusion inputs mismatch")
+    exclusions = queue["exclusions"]
+    require(exclusions["seed_namespace_min"] == SEED_NAMESPACE and
+            all(exclusions[f"shared_{kind}"] == 0 for kind in ("ids", "prompts", "hashes", "seeds")),
+            "Queue exclusion audit failed")
     cohorts = queue["cohorts"]
     require({name: len(rows) for name, rows in cohorts.items()} == SPLITS, "Incomplete SDXL queue")
     drows = [r for rows in frozen_d["cohorts"].values() for r in rows]
     gate_d.verify_disjoint(cohorts, {r["uid"] for r in drows}, {gate_d.normalize(r["prompt"]) for r in drows},
                            {r["sha256"] for r in drows})
     dphotos = [int(r["dhash64"], 16) for r in drows]
+    seeds = set()
     for rows in cohorts.values():
         for row in rows:
             uid = row["uid"]
@@ -130,6 +162,8 @@ def validate(queue, images=None):
                     and type(row["caption_id"]) is int and row["caption_id"] > 0
                     and row["seed"] == seed_for("generation", uid) and row["sibling_seed"] == seed_for("sibling", uid)
                     and row["seed"] != row["sibling_seed"], f"Invalid SDXL identity {uid}")
+            require(not seeds.intersection((row["seed"], row["sibling_seed"])), f"Repeated SDXL seed {uid}")
+            seeds.update((row["seed"], row["sibling_seed"]))
             fingerprint = int(row["dhash64"], 16)
             require(row["dhash64"] == f"{fingerprint:016x}" and 0 <= fingerprint < 2**64 and not any(
                 (fingerprint ^ prior).bit_count() <= gate_d.NEAR_IMAGE_BITS for prior in dphotos),

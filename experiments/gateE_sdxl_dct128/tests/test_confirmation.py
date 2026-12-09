@@ -36,6 +36,8 @@ def frozen_queue():
     gate_d = p.read(cohorts.gate_d_path())
     return {"preregistration": p.PREREGISTRATION, "preregistration_sha256": p.PROTOCOL_SHA,
             "inputs_sha256": {**gate_d["inputs_sha256"], "gate_d": p.GATE_D_SHA},
+            "exclusions": {"seed_namespace_min": cohorts.SEED_NAMESPACE, "shared_ids": 0,
+                           "shared_prompts": 0, "shared_hashes": 0, "shared_seeds": 0},
             "cohorts": rows, "confirm_blocks": cohorts.confirm_blocks(rows)}
 
 
@@ -43,7 +45,9 @@ def score(arm, uid, *, rejected=False):
     drift = {"ham_bits": 0, "cos_drift": 0.} if arm == p.DCT else {"ham_bits": 0}
     return {"raw_matches": 0 if rejected else p.RAW_MATCH_MIN, "index_hat": None if rejected else uid,
             "score": None if rejected or arm == p.BARE else .5,
-            "drift": None if rejected or arm == p.BARE else drift}
+            "drift": None if rejected or arm == p.BARE else drift,
+            "Z1_all": None if rejected or arm == p.BARE else 9.,
+            "Z1_shell": 9. if not rejected and arm == p.DCT else None}
 
 
 class ConfirmationCLITests(unittest.TestCase):
@@ -88,6 +92,7 @@ class ConfirmationCLITests(unittest.TestCase):
             patch.object(carrier, "make_key", side_effect=lambda name, entropy: self.stage.writer.keys[name]),
             patch.object(carrier, "draft"),
             patch.object(carrier, "embed"),
+            patch.object(carrier, "scrub_magnitude"),
             patch.object(panel, "distort", return_value=self.image),
             patch.object(panel.core, "binarize_sscd", return_value=np.ones((1, 128), dtype=np.uint8)),
             patch.object(panel.Panel, "rgb", return_value=self.image),
@@ -323,13 +328,18 @@ class PanelFixture:
                         {"sha256": self.image_digest, "metrics": self.checkpoint_metrics})
 
     def make_calibration(self):
-        weights = [.02] * 128
+        weights = [.5 / 65] * 128
         pc = {arm: score(arm, 0)["drift"] for arm in p.DRIFTS}
         for row in self.cohorts["aux_pc_100"]:
-            self.store.save(f"aux_pc_100/{row['uid']}/pc", {"source": row},
+            prefix = f"aux_pc_100/{row['uid']}"
+            self.store.path(f"{prefix}/native", ".png").parent.mkdir(parents=True, exist_ok=True)
+            self.store.path(f"{prefix}/native", ".png").write_bytes(png_bytes(self.writer.runtime.generate.return_value))
+            self.store.save(f"{prefix}/native", {"source": row},
+                            {"sha256": self.image_digest, "metrics": self.checkpoint_metrics})
+            self.store.save(f"{prefix}/pc", {"source": row, "native_sha256": self.image_digest},
                             {"outcome": pc, "metrics": self.checkpoint_metrics})
-        for row in self.cohorts["aux_appd_24"]:
-            case = panel.Case("aux_appd_24", row)
+        for row in self.cohorts["aux_appd_64"]:
+            case = panel.Case("aux_appd_64", row)
             for arm in (p.BARE, p.APPD):
                 self.release(case, arm)
             self.store.save(f"{case.prefix}/weights", {**self.writer.identity(case),
@@ -355,8 +365,10 @@ class PanelFixture:
         keys = {name: digest for name, digest in self.digests.items() if name.startswith("block_")}
         for row in self.cohorts["null200"]:
             self.store.save(f"null200/{row['uid']}", {"row": row, "calibration_sha256": cal_sha, "keys": keys},
-                            {"outcome": {name: {arm: score(arm, None, rejected=True) for arm in p.ARMS}
-                                         for name in keys}, "metrics": self.checkpoint_metrics})
+                            {"outcome": {"trials": {name: {arm: score(arm, None, rejected=True) for arm in p.ARMS}
+                                                    for name in keys},
+                                         "pc_drift": {arm: score(arm, 0)["drift"] for arm in p.DRIFTS}},
+                             "metrics": self.checkpoint_metrics})
         reader = panel.Panel({"cohorts": self.cohorts}, None, self.store, self.digests)
         fpr = panel.summarize_null(reader.null(self.calibration, cal_sha), self.cohorts["null200"])
         return {"status": "NULL_COMPLETE", "fpr": fpr, "run_sha256": self.store.run_sha,
@@ -367,6 +379,20 @@ class PanelFixture:
 
 
 class ImprintAdapterTests(unittest.TestCase):
+    def test_reference_cover_and_inversion_receive_same_vae_range(self):
+        pixels = Image.fromarray(np.array([[[0, 127, 255], [255, 0, 127]]], dtype=np.uint8))
+        worker = runtime.SDXLRuntime.__new__(runtime.SDXLRuntime)
+        worker.torch = torch
+        vae = MagicMock()
+        vae.encode.side_effect = lambda image: SimpleNamespace(latent_dist=SimpleNamespace(mean=image))
+        vae.config.scaling_factor = 1
+        worker.float_vae = lambda: nullcontext(vae)
+        with patch.object(runtime, "rgb1024", return_value=pixels), patch.object(torch.Tensor, "cuda", lambda x: x):
+            cover = worker.encode_image(pixels)
+            reference = worker.encode_image(pixels, reference=True)
+        torch.testing.assert_close(reference, cover)
+        self.assertEqual((float(reference.min()), float(reference.max())), (-1., 1.))
+
     def fake_runtime(self, update):
         worker = runtime.SDXLRuntime.__new__(runtime.SDXLRuntime)
         worker.torch, worker.dtype, worker.update = torch, torch.float32, update
@@ -382,14 +408,15 @@ class ImprintAdapterTests(unittest.TestCase):
 
         class UNet:
             def __init__(self):
-                self.blocks = [SimpleNamespace(gradient_checkpointing=True), SimpleNamespace(
-                    gradient_checkpointing=False, _gradient_checkpointing_func="original")]
+                self.dropout = SimpleNamespace(training=False)
+                self.blocks = [SimpleNamespace(gradient_checkpointing=True, training=False), SimpleNamespace(
+                    gradient_checkpointing=False, training=False, _gradient_checkpointing_func="original")]
                 self.cpu = MagicMock()
                 self.cuda = MagicMock()
                 self.modes = set()
 
             def modules(self):
-                return [self, *self.blocks]
+                return [self, *self.blocks, self.dropout]
 
             def enable_gradient_checkpointing(self):
                 for block in self.blocks:
@@ -402,8 +429,9 @@ class ImprintAdapterTests(unittest.TestCase):
                     block._gradient_checkpointing_func = None
 
             def __call__(self, current, timestep, **kwargs):
-                self.modes.add(tuple(block.gradient_checkpointing for block in self.blocks))
-                if self.blocks[0].gradient_checkpointing and torch.is_grad_enabled():
+                if torch.is_grad_enabled():
+                    self.modes.add(tuple(block.training and block.gradient_checkpointing for block in self.blocks))
+                if self.blocks[0].training and self.blocks[0].gradient_checkpointing and torch.is_grad_enabled():
                     return (checkpoint(lambda x: x.square() * .0001, current, use_reentrant=False),)
                 return (current.square() * .0001,)
 
@@ -443,17 +471,24 @@ class ImprintAdapterTests(unittest.TestCase):
             self.assert_restored(worker)
             self.assertEqual(sync.call_count, 14)
             reset.assert_called_once()
-            self.assertEqual(worker.metrics, [{"stage": "imprint5", "seconds": 13,
+            metrics = worker.metrics[0].copy()
+            losses = metrics.pop("loss_by_step")
+            self.assertEqual(len(losses), 5)
+            self.assertTrue(all(a > b for a, b in zip(losses, losses[1:])))
+            self.assertEqual(metrics, {"stage": "imprint5", "seconds": 13,
                              "setup_seconds": 1, "adam_updates": 5, "adam_mean_seconds": 1,
-                             "allocated_mib": 1, "reserved_mib": 2, "inner_checkpointing": mode}])
+                             "allocated_mib": 1, "reserved_mib": 2, "inner_checkpointing": mode})
         for step in (4, 5):
             self.assertTrue(torch.equal(outputs[0][step], outputs[1][step]))
 
     def assert_restored(self, worker):
         first, second = worker.pipe.unet.blocks
         self.assertTrue(first.gradient_checkpointing)
+        self.assertFalse(first.training)
         self.assertFalse(hasattr(first, "_gradient_checkpointing_func"))
         self.assertFalse(second.gradient_checkpointing)
+        self.assertFalse(second.training)
+        self.assertFalse(worker.pipe.unet.dropout.training)
         self.assertEqual(second._gradient_checkpointing_func, "original")
         worker.pipe.unet.cpu.assert_called_once()
 

@@ -3,6 +3,7 @@
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
+from types import SimpleNamespace
 import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
@@ -16,13 +17,15 @@ from experiments.gateE_sdxl_dct128.runtime import SIZE, distort
 from tools.repo_policy.policy import COMPUTE_POLICY
 
 
-def result(arm, index=99, score=.5, flagged=False):
+def result(arm, index=99, score=.5, flagged=False, z1=10.):
     drift = {"ham_bits": 45 if flagged else 5}
     if arm == protocol.DCT:
         drift["cos_drift"] = .1
     return {"raw_matches": 17000 if index is not None else 16000, "index_hat": index,
             "score": score if arm != protocol.BARE and index is not None else None,
-            "drift": drift if arm != protocol.BARE and index is not None else None}
+            "drift": drift if arm != protocol.BARE and index is not None else None,
+            "Z1_all": z1 if arm != protocol.BARE and index is not None else None,
+            "Z1_shell": z1 if arm == protocol.DCT and index is not None else None}
 
 
 class GeometryTests(unittest.TestCase):
@@ -69,6 +72,27 @@ class GeometryTests(unittest.TestCase):
                 self.assertEqual(out.mode, "RGB")
         self.assertEqual(np.count_nonzero(np.asarray(distort(source, "erasing25", 19))[:, :, 0] == 0), 513**2)
 
+    def test_shell_scrub_preserves_low_frequency_and_uses_only_untouched_shell_for_veto(self):
+        key = type("Key", (), {"k_prng": b"a" * 32})()
+        signs = np.random.default_rng(0).choice((-1, 1), size=carrier.DIM)
+        z = carrier.embed(protocol.DCT, signs, key, 22, np.zeros(128, dtype=np.uint8))
+        obs = carrier.coefficients(z, protocol.DCT)
+        scrub = carrier.coefficients(carrier.scrub_magnitude(protocol.DCT, z, 303, shell_only=True), protocol.DCT)
+        np.testing.assert_allclose(scrub[~carrier.SHELL], obs[~carrier.SHELL], atol=2e-7)
+        np.testing.assert_array_equal(np.sign(scrub), np.sign(obs))
+        slots, magnitude, flipped, _ = carrier.slot_parameters(protocol.DCT, 22, key.k_prng)
+
+        def z1(coeffs):
+            return carrier.reference_statistics(protocol.DCT, coeffs, signs, 22, key.k_prng,
+                                                slots, magnitude, flipped)
+
+        changed = obs.copy()
+        changed[slots] = -100
+        changed[~carrier.SHELL] = 100
+        self.assertEqual(z1(obs)["Z1_shell"], z1(changed)["Z1_shell"])
+        self.assertGreater(z1(obs)["Z1_shell"], 5)
+        self.assertLess(z1(scrub)["Z1_shell"], 5)
+
 
 class CalibrationTests(unittest.TestCase):
     def setUp(self):
@@ -84,8 +108,8 @@ class CalibrationTests(unittest.TestCase):
             self.assertEqual(cal["operating_secondary"][arm], {"threshold": .01, "accepted": 23})
             self.assertFalse(protocol.decision(arm, result(arm, score=.01), cal)["accepted"])
             self.assertTrue(protocol.decision(arm, result(arm), cal)["accepted"])
-            self.assertEqual(protocol.decision(arm, result(arm, flagged=True), cal),
-                             {"pre_pc_accept": True, "pc_flag": True, "accepted": False})
+            flagged = protocol.decision(arm, result(arm, flagged=True), cal)
+            self.assertEqual((flagged["pre_pc_verdict"], flagged["verdict"]), ("Watermarked", "Forged"))
         self.assertEqual(cal["operating"][protocol.BARE]["threshold"], 16815)
 
     def test_missing_secondary_allows_primary_and_missing_primary_blocks(self):
@@ -111,13 +135,24 @@ class CalibrationTests(unittest.TestCase):
         self.assertTrue(all(spec["accepted"] == 24 for spec in cal["operating"].values()))
         self.assertEqual(cal["operating_secondary"], {arm: cal["operating"][arm] for arm in protocol.DRIFTS})
 
-    def test_pc_requires_all_100_natural_rows(self):
+    def test_pc_requires_all_100_synthetic_rows(self):
         self.aux[protocol.APPD][-1] = {"ham_bits": 105}
         cal = protocol.freeze_calibration(self.clean, self.aux, self.weights, {})
         self.assertAlmostEqual(cal["pc"][protocol.APPD]["ham_bits"], 6)
         self.aux[protocol.APPD].pop()
         with self.assertRaisesRegex(ValueError, "100 independent auxiliary PC rows"):
             protocol.freeze_calibration(self.clean, self.aux, self.weights, {})
+
+    def test_four_verdicts_and_unconditional_reference_veto(self):
+        cal = protocol.freeze_calibration(self.clean, self.aux, self.weights, {})
+        arm = protocol.DCT
+        for score in (None, .8):
+            self.assertEqual(protocol.decision(arm, result(arm, score=score, z1=4.99), cal)["verdict"], "Forged")
+        self.assertEqual(protocol.decision(arm, result(arm, score=None, z1=5.), cal)["verdict"], "Unverified")
+        self.assertEqual(protocol.decision(arm, result(arm, z1=5.), cal)["verdict"], "Watermarked")
+        self.assertEqual(protocol.decision(arm, result(arm, index=None), cal)["verdict"], "Unwatermarked")
+        appd = protocol.APPD
+        self.assertTrue(protocol.decision(appd, result(appd, score=None, z1=4.99), cal)["reference_veto"])
 
 
 class CustodyTests(unittest.TestCase):
@@ -171,7 +206,7 @@ class CustodyTests(unittest.TestCase):
               patch.object(assets, "output_path") as output,
               patch.object(run, "writer_lock") as lock,
               patch.object(run.sys, "stderr")):
-            for host, gpu in (("196", 0), ("196", 1), ("196", 5), ("196", 7), ("249", 2), ("249", 3), ("249", 6)):
+            for host, gpu in (("196", 5), ("196", 7), ("249", 2), ("249", 3), ("249", 6)):
                 with self.subTest(host=host, gpu=gpu):
                     self.assertEqual(run.main([*argv, "--host", host, "--gpu", str(gpu)]), 2)
             query.assert_not_called()
@@ -180,7 +215,7 @@ class CustodyTests(unittest.TestCase):
 
     def test_each_authorized_gpu_is_queried_by_its_physical_slot(self):
         for host in COMPUTE_POLICY.hosts.values():
-            slots = (2, 3) if host.host == "196" else (5, 7)
+            slots = (0, 1, 2, 3) if host.host == "196" else (5, 7)
             for slot in slots:
                 uuid = host.authorized_gpu_uuids[slot]
                 with (self.subTest(host=host.host, gpu=slot),
@@ -215,13 +250,17 @@ class PairedAuditTests(unittest.TestCase):
                 identity = {"uid": uid, "cover_uid": 500 + uid, "reprompt_uid": 600 + uid}
                 expected[-1]["pairs"].append(identity)
                 outcomes = {arm: {c: {"pre_pc_accept": True, "pc_flag": arm == protocol.DCT,
-                                     "accepted": arm != protocol.DCT, "decoded_assigned_index": True}
+                                     "accepted": arm != protocol.DCT, "decoded_assigned_index": True,
+                                     "verdict": "Forged" if arm == protocol.DCT else "Watermarked",
+                                     "pre_pc_verdict": "Watermarked", "reference_veto": False}
                                   for c in protocol.CONDITIONS} for arm in protocol.ARMS}
                 blocks[-1].append({**identity, "key_sha256": keys[f"block_{block}"], "outcomes": outcomes})
         result = panel.summarize_confirmation(blocks, expected, keys)
         paired = result["clean"]["paired"][f"{protocol.BARE}_minus_{protocol.DCT}"]
         self.assertEqual(paired["by_block"], [1.] * 4)
         self.assertEqual(paired["exact_block_sign_p"], .125)
+        self.assertEqual(paired["exact_mcnemar_p"], 2 / 2**32)
+        self.assertEqual(result["clean"]["rates"][protocol.DCT]["benign_ffr"], {"forged": 32, "n": 32, "rate": 1.})
         broken = deepcopy(blocks)
         broken[0][0]["cover_uid"] = 888
         with self.assertRaisesRegex(ValueError, "Unpaired"):
@@ -233,7 +272,8 @@ class PairedAuditTests(unittest.TestCase):
 
     def test_null_union_counts_photographs(self):
         expected = [{"uid": i} for i in range(200)]
-        rows = [{"uid": i, "trials": {f"block_{b}": {arm: {"accepted": i < b} for arm in protocol.ARMS}
+        rows = [{"uid": i, "trials": {f"block_{b}": {arm: {"accepted": i < b,
+                "verdict": "Watermarked" if i < b else "Unwatermarked"} for arm in protocol.ARMS}
                                      for b in range(4)}} for i in range(200)]
         bare = panel.summarize_null(rows, expected)[protocol.BARE]
         self.assertEqual(bare["any_key"]["false_positives"], 3)
@@ -244,14 +284,33 @@ class PairedAuditTests(unittest.TestCase):
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_pipeline_barrier_requires_both_complete_shard_receipts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args = SimpleNamespace(output=Path(tmp))
+            expected = [{"null200": 100}] * 2
+            processes = [MagicMock(pid=101, exitcode=0), MagicMock(pid=102, exitcode=0)]
+            for slot in (0, 1):
+                publish_json(args.output / f"null-gpu{slot}.json",
+                             {"status": "SHARD_COMPLETE", "stage": "null", "pid": 101 + slot,
+                              "counts": {"null200": 100 if slot == 0 else 99}, "run_sha256": "run",
+                              "gpu": {"slot": slot}})
+            with patch.object(run.multiprocessing, "get_context") as context, patch("builtins.print"):
+                context.return_value.Process.side_effect = processes
+                with self.assertRaisesRegex(ValueError, "Incomplete or foreign null shard on GPU 1"):
+                    run.run_pipeline_stage(args, {}, (), {}, "run", {}, "null", expected)
+            for process in processes:
+                process.start.assert_called_once()
+                process.join.assert_called_once()
+
     def test_freeze_uses_disjoint_coco_inputs_and_is_deterministic(self):
         captions = {"annotations": [{"id": i + 40, "image_id": i, "caption": f"captions for sample{i}"}
                                     for i in range(1, 20)]}
         train = {"annotations": [{"caption": "CAPTIONS for   sample8"}]}
         files = {i: f"{i:012d}.jpg" for i in range(1, 20)}
-        pinned = ({"val": captions, "train": train}, {"gate_d": protocol.GATE_D_SHA}, {2, 3},
+        pinned = ({"val": captions, "train": train, "gate_c": {}, "protocol": {}},
+                  {"gate_d": protocol.GATE_D_SHA}, {2, 3},
                   {"captions for sample4"}, {sha256(files[5].encode()).hexdigest()}, set())
-        splits = {"cal24": 2, "aux_pc_100": 2, "aux_appd_24": 2, "confirm32": 2, "cross_covers32": 2,
+        splits = {"cal24": 2, "aux_pc_100": 2, "aux_appd_64": 2, "confirm32": 2, "cross_covers32": 2,
                   "reprompt32": 2, "null200": 2}
 
         def fake_photo(path):
@@ -279,6 +338,7 @@ class WorkflowTests(unittest.TestCase):
         runtime.feature.side_effect = lambda arm, img: np.ones(128 if arm == protocol.APPD else 512, dtype=np.uint8)
         rng_key = MagicMock()
         rng_key.encode_signs.return_value = (np.ones(carrier.DIM), None, None)
+        rng_key.decode_blind.return_value = {"gs_raw_match": 0, "index_hat": None, "detected": False}
         rng_key.k_prng = b"x" * 32
         rows = [{"uid": i, "prompt": f"test photo {i}", "seed": 100 + i, "sibling_seed": 200 + i}
                 for i in range(4)]
@@ -290,8 +350,8 @@ class WorkflowTests(unittest.TestCase):
                                  projection=np.ones((512, 128)))
             with patch.object(worker, "rgb", return_value=image):
                 observed = worker.smoke()
-            self.assertEqual(runtime.generate.call_count, 10)
-            self.assertEqual(runtime.invert.call_count, 18)
+            self.assertEqual(runtime.generate.call_count, 22)
+            self.assertEqual(runtime.invert.call_count, 30)
             self.assertEqual(runtime.imprint.call_count, 12)
             self.assertEqual(set(observed[0]["outcomes"]), set(protocol.ARMS))
             auditor = panel.Panel(queue, None, store, keys)
