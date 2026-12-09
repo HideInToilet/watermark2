@@ -194,11 +194,22 @@ def reference_fid_moments(features):
 
 def fid_score(reference, generated):
     ref_mean, ref_trace, ref_root = reference
-    mean, covariance = moments(generated)
-    middle = ref_root @ covariance @ ref_root
+    if len(generated) < generated.shape[1]:
+        if len(generated) < 2:
+            raise ValueError("FID requires at least two feature vectors per distribution")
+        values = generated.astype(np.float64)
+        mean = values.mean(axis=0)
+        factor = (values - mean) / math.sqrt(len(values) - 1)
+        trace = float(np.sum(factor ** 2))
+        projected = factor @ ref_root
+        # A.T @ A and A @ A.T have the same nonzero eigenvalues.
+        middle = projected @ projected.T
+    else:
+        mean, covariance = moments(generated)
+        trace = float(np.trace(covariance))
+        middle = ref_root @ covariance @ ref_root
     spectrum = positive_eigenvalues(linalg.eigvalsh((middle + middle.T) / 2))
     squared_mean = float(np.sum((mean - ref_mean) ** 2))
-    trace = float(np.trace(covariance))
     score = squared_mean + ref_trace + trace - 2 * float(np.sqrt(spectrum).sum())
     # Rank-deficient covariance products can yield roundoff close to zero.
     if score < -1e-7 * max(1.0, ref_trace + trace + squared_mean):
