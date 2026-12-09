@@ -138,10 +138,11 @@ def lint_compute_and_gpu_policy(
 
     uuids_196 = _extract_dict_literal(tree, "SERVER196_AUTHORIZED_UUIDS")
     uuids_249 = _extract_dict_literal(tree, "SERVER249_AUTHORIZED_UUIDS")
-    expected_196 = dict(COMPUTE_POLICY.hosts["196"].authorized_gpu_uuids)
+    # The shared Gate C/D runner map pins its existing two device slots.
+    expected_196 = {i: uuid for i, uuid in COMPUTE_POLICY.hosts["196"].authorized_gpu_uuids.items() if i in (2, 3)}
     expected_249 = dict(COMPUTE_POLICY.hosts["249"].authorized_gpu_uuids)
 
-    if uuids_196 != expected_196:
+    if expected_196.keys() != {2, 3} or uuids_196 != expected_196:
         findings.append(
             LintFinding("LINT-02", core_rel, f"SERVER196_AUTHORIZED_UUIDS={uuids_196!r} != {expected_196!r}")
         )

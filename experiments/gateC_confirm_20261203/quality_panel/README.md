@@ -4,10 +4,10 @@ The P1 runner generates the four paired SD 2.1 Base arms on the fixed COCO-1K co
 
 | Host | Authorized physical `--gpu` | Output parent |
 | --- | --- | --- |
-| `196` | `2` or `3` | `/data/liyanlei/watermark2_exp/gateD_quality_panel` |
+| `196` | `0` or `1` | `/data/liyanlei/watermark2_exp/p1_coco1k_quality` |
 | `249` | `5` or `7` | `/data0/liyanlei/watermark_research/gateD_quality_panel` |
 
-Set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`. Set `CUDA_VISIBLE_DEVICES` to the single physical UUID for the selected slot in `tools/repo_policy/policy.py`. Use the host's project environment with the pinned PRC dependencies on the Python import path. On `249` this is `envs/semantic_forgery_py310/bin/python` under the policy workspace, with `envs/phase1_prc_extra` on `PYTHONPATH`. The entry point requires an idle device and verifies the matching physical UUID.
+Set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`. Set `CUDA_VISIBLE_DEVICES` to the single physical UUID for the selected slot in `tools/repo_policy/policy.py`. Use `/data/liyanlei/envs/stego_attack/bin/python` on `196`. On `249` use `envs/semantic_forgery_py310/bin/python` under the policy workspace, with `envs/phase1_prc_extra` on `PYTHONPATH`. The entry point requires an idle device and verifies the matching physical UUID.
 
 ```bash
 python -B -m experiments.gateC_confirm_20261203.quality_panel.run_p1 \
@@ -18,6 +18,10 @@ python -B -m experiments.gateC_confirm_20261203.quality_panel.run_p1 \
   --pytorch-fid-lib "$FID_LIB" --fid-weights "$FID_WEIGHTS" \
   --clip-backend transformers_vitl14 --clip-model-dir "$CLIP_MODEL_DIR"
 ```
+
+On `196`, give both `--render-shard` processes the same dedicated full output directory and frozen `--manifest`, with the GPU 0 or 1 UUID visible to each process. GPU 0 renders the even manifest positions and GPU 1 renders the odd positions. Each writes its own `gpu0` or `gpu1` release tree and `P1_SHARD_DONE` receipt. After both processes succeed, run `--merge-shards` on GPU 0 with the same arguments and full output directory. The merger checks every release against the shared run and the shard receipt, computes the metrics over all 1,000 pairs, and writes `coco1k.json` and then `P1_COCO1K_DONE`.
+
+Keep smoke output in a separate directory. The smoke process writes `smoke.json` and exits with a failure when PSNR includes positive infinity, including self-pairings with zero mean squared error. The report preserves these values as `"Infinity"`.
 
 Use absolute asset paths. `--pytorch-fid-lib` points to the parent of `pytorch_fid/` containing the published `__init__.py` and `inception.py` from version 0.3.0. `--fid-weights` points to the published TensorFlow-compatible Inception weights with SHA-256 `6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2`. On `249` these are `assets/lib` and `assets/fid.pth` under `/data0/liyanlei/watermark_research/runs/rgb_moments_phase1_20261120`.
 

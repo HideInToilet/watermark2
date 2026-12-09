@@ -24,7 +24,7 @@ import numpy as np
 from tools.repo_policy.policy import COMPUTE_POLICY, validate_env_offline_contract
 
 from ..stageC2_pgd_pc import config_sha256, file_sha256
-from .build_manifest import DEFAULT_SELECTION_SEED, build_manifest, read_json, write_json
+from .build_manifest import DEFAULT_SELECTION_SEED, PANEL_SIZES, build_manifest, read_json, write_json
 from .evaluate import METRIC_CONFIG, clip_score, fid_score, reference_fid_moments, sha
 from .p1_generation import ARMS, Generator, gate_c_module, measure, paired_rows, release_checkpoint
 from .p1_metrics import (CLIP_BACKENDS, CLIP_MODEL_FILES, DEFAULT_CLIP_BACKEND, FID_SOURCE, FID_WEIGHTS_SHA256,
@@ -35,6 +35,9 @@ from .p1_metrics import (CLIP_BACKENDS, CLIP_MODEL_FILES, DEFAULT_CLIP_BACKEND, 
 BATCH = {"fid": 16, "clip": 8}
 BOOTSTRAP_SEED = 2026120601
 BOOTSTRAP_DRAWS = 2000
+P1_196_SLOTS = (0, 1)
+P1_196_PYTHON = "/data/liyanlei/envs/stego_attack/bin/python"
+FULL_DONE = "P1_COCO1K_DONE"
 
 
 def tree_sha256(path, names=None):
@@ -91,7 +94,8 @@ def check_assets(lock, host_paths, *, fid_weights, fid_lib, clip_backend, clip_m
 
 def isolated_output(path, host):
     output = path.resolve()
-    allowed = Path(host.workspace_root) / "gateD_quality_panel"
+    name = "p1_coco1k_quality" if host.host == "196" else "gateD_quality_panel"
+    allowed = Path(host.workspace_root) / name
     if allowed.resolve() != allowed or not output.is_relative_to(allowed) or output == allowed:
         raise ValueError(f"Place P1 output under {allowed}")
     if (allowed.exists() and allowed.stat().st_uid != os.getuid()
@@ -119,18 +123,19 @@ def require_idle_gpu(slot, expected):
         return subprocess.check_output(["nvidia-smi", "-i", str(slot), fields,
                                         "--format=csv,noheader,nounits"], text=True).strip()
 
-    seen_uuid, util = (field.strip() for field in query("--query-gpu=uuid,utilization.gpu").split(","))
-    if seen_uuid != expected or int(util) != 0 or query("--query-compute-apps=pid"):
+    seen_uuid, util, used = (field.strip() for field in
+                            query("--query-gpu=uuid,utilization.gpu,memory.used").split(","))
+    if seen_uuid != expected or int(util) != 0 or int(used) >= 100 or query("--query-compute-apps=pid"):
         raise ValueError(f"GPU {slot} is occupied or its UUID differs")
 
 
 @contextmanager
-def run_lock(root):
+def run_lock(root, *, wait=False):
     import fcntl
 
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (root / ".p1.lock").open("ab") as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(stream, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
 
@@ -257,6 +262,106 @@ def artifact_size(root):
     return {"files": len(files), "bytes": sum(p.stat().st_size for p in files)}
 
 
+def render_releases(output, rows, run_sha, torch, make_generator):
+    generator, model_load = None, {}
+
+    def produce(arm, row):
+        nonlocal generator
+        if generator is None:
+            generator, model_load["sd21_and_hashers"] = measure(torch, make_generator)
+        return generator.generate(arm, row)
+
+    generation, releases = {}, {}
+    for arm in ARMS:
+        entries, stage = measure(torch, lambda: [
+            release_checkpoint(output / "releases", arm, row, run_sha, lambda: produce(arm, row))
+            for row in rows
+        ])
+        releases[arm] = [record for record, _ in entries]
+        generated = sum(not hit for _, hit in entries)
+        peaks = [stage, *model_load.values()] if arm == ARMS[0] and model_load else [stage]
+        generation[arm] = {**stage, "generated": generated, "reused": len(rows) - generated,
+                           "peak_allocated_bytes": max(p["peak_allocated_bytes"] for p in peaks),
+                           "peak_reserved_bytes": max(p["peak_reserved_bytes"] for p in peaks),
+                           "png_bytes": sum(record["bytes"] for record, _ in entries)}
+    return generation, releases, model_load
+
+
+def shard_rows(rows, slot):
+    if (len(rows) != PANEL_SIZES["coco1k"] or len({r["sample_id"] for r in rows}) != len(rows)
+            or len({r["image_id"] for r in rows}) != len(rows)):
+        raise ValueError("Expected 1,000 distinct manifest samples")
+    return rows[P1_196_SLOTS.index(slot)::len(P1_196_SLOTS)]
+
+
+def shard_digest(releases):
+    return config_sha256({arm: [record["sha256"] for record in releases[arm]] for arm in ARMS})
+
+
+def load_shard(output, rows, run_sha, slot, uuid):
+    receipt = read_json(output / "P1_SHARD_DONE")
+    expected = {"run_sha256": run_sha, "gpu_slot": slot, "gpu_uuid": uuid, "n_paired": len(rows)}
+    if any(receipt[k] != v for k, v in expected.items()):
+        raise ValueError(f"P1 shard {slot} receipt differs from the frozen run")
+    release_root = output / "releases"
+    expected_names = {f"{row['image_id']:012d}.{ext}" for row in rows for ext in ("png", "json")}
+    if {p.name for p in release_root.iterdir()} != set(ARMS):
+        raise ValueError(f"P1 shard {slot} arm inventory differs")
+
+    def missing():
+        raise ValueError(f"P1 shard {slot} has an incomplete release checkpoint")
+
+    releases = {}
+    for arm in ARMS:
+        if {p.name for p in (release_root / arm).iterdir()} != expected_names:
+            raise ValueError(f"P1 shard {slot}/{arm} image or ledger inventory differs")
+        releases[arm] = [release_checkpoint(release_root, arm, row, run_sha, missing)[0] for row in rows]
+    if receipt["release_sha256"] != shard_digest(releases):
+        raise ValueError(f"P1 shard {slot} release digest differs")
+    return releases, receipt
+
+
+def gather_shards(output, rows, run_sha, uuids):
+    shards, receipts = [], []
+    for slot in P1_196_SLOTS:
+        releases, receipt = load_shard(output / f"gpu{slot}", shard_rows(rows, slot), run_sha, slot, uuids[slot])
+        shards.append(releases)
+        receipts.append(receipt)
+    merged = {arm: [record for pair in zip(*(s[arm] for s in shards), strict=True) for record in pair]
+              for arm in ARMS}
+    return merged, receipts
+
+
+def freeze_run(root, identity, manifest):
+    frozen = root / "run.json"
+    panel_path = root / "manifest.json"
+    if panel_path.exists() and read_json(panel_path) != manifest:
+        raise ValueError("P1 manifest differs from the frozen output directory")
+    if frozen.exists():
+        if read_json(frozen) != identity or not panel_path.is_file():
+            raise ValueError("P1 inputs differ from the frozen output directory")
+    else:
+        if not panel_path.exists():
+            write_json(panel_path, manifest)
+        write_json(frozen, identity)
+    return config_sha256(identity)
+
+
+def check_quality_scores(scores, n):
+    infinite_psnr = 0
+    for arm in ARMS:
+        score = scores[arm]
+        if not np.isfinite(score["fid"]) or score["fid"] < 0 or not -1.000001 <= score["clip_score"] <= 1.000001:
+            raise ValueError(f"Invalid FID or CLIP score for {arm}")
+        for baseline, metrics in score["paired_against"].items():
+            for metric, summary in metrics.items():
+                if summary["n"] != n or not 0 <= summary["n_infinite"] <= n:
+                    raise ValueError(f"Invalid {metric} sample count for {arm}/{baseline}")
+                if metric == "psnr_db":
+                    infinite_psnr += summary["n_infinite"]
+    return infinite_psnr
+
+
 def smoke_estimate(generation, model_load, stages, caches, clip_backend):
     if (any(arm["generated"] != 8 for arm in generation.values())
             or any(cache["cache_hit"] for cache in caches.values())):
@@ -272,35 +377,38 @@ def smoke_estimate(generation, model_load, stages, caches, clip_backend):
         variable += sum(stage["seconds"] for name, stage in stages.items()
                         if name.startswith(arm + "/") and not name.endswith("/fid_score"))
         per_arm[arm] = 125 * variable
-    pairs = [(a, b) for a in ARMS for b in ARMS if a < b]
-    balanced = min(max(sum(per_arm[a] for a in pair), sum(per_arm[a] for a in ARMS if a not in pair))
-                   for pair in pairs)
+    generation_seconds = 125 * (sum(row["seconds"] for row in generation.values()) - sd21_load)
     clip_dims = metric_config("clip", clip_backend)["dimensions"]
     feature_bytes = 8 * 4 * (len(ARMS) * (2048 + clip_dims) + clip_dims)
     return {"single_gpu_seconds": shared + text + sum(per_arm.values()),
-            "two_gpu_seconds_if_both_idle": shared + sd21_load + clip_load + text + balanced,
+            "two_gpu_seconds_if_both_idle": shared + text + sum(per_arm.values()) - generation_seconds / 2,
             "fixed_fid_reference_extract_seconds": max(
                 0.0, caches["fid_reference"]["extract_seconds"] - stages["fid_model_load"]["seconds"]),
             "estimated_png_and_feature_bytes": 125 * (sum(row["png_bytes"] for row in generation.values())
                                                        + feature_bytes)
             + caches["fid_reference"]["bytes"],
             "assumptions": "125x cold 8-row generation, extraction, pairing and PNG sizes. Both GPUs match the smoke GPU "
-                           "throughput with balanced arms and shared reference/text work. FID scoring growth and "
+                           "throughput with half the rows per arm. GPU 0 evaluates all rows. FID scoring growth and "
                            "production IO contention are unmeasured."}
 
 
 def run(args):
     host = COMPUTE_POLICY.hosts[args.host]
-    if args.gpu not in host.authorized_gpu_uuids:
-        raise ValueError(f"Host {args.host} permits GPUs {sorted(host.authorized_gpu_uuids)}, got {args.gpu}")
+    slots = P1_196_SLOTS if args.host == "196" else tuple(host.authorized_gpu_uuids)
+    if args.gpu not in slots:
+        raise ValueError(f"Host {args.host} permits GPUs {sorted(slots)} for P1, got {args.gpu}")
+    sharded = args.render_shard or args.merge_shards
+    if sharded and (args.host != "196" or (args.merge_shards and args.gpu != P1_196_SLOTS[0])):
+        raise ValueError("P1 shards use host 196 GPUs 0/1, with aggregation on GPU 0")
     expected_uuid = host.authorized_gpu_uuids[args.gpu]
     errors = validate_env_offline_contract(os.environ, host, {args.gpu: expected_uuid})
     if os.environ.get("CUDA_VISIBLE_DEVICES") != expected_uuid:
         errors.append(f"CUDA_VISIBLE_DEVICES must explicitly be {expected_uuid}")
     if errors:
         raise ValueError(", ".join(errors))
+    python = P1_196_PYTHON if args.host == "196" else host.primary_python
     if (not sys.platform.startswith("linux") or not Path(host.workspace_root).is_dir()
-            or (host.primary_python and Path(sys.executable) != Path(host.primary_python))):
+            or Path(sys.executable) != Path(python)):
         raise ValueError(f"Run P1 with the authorized host {args.host} Linux environment")
     os.environ.setdefault("HF_HOME", host.hf_home)
     core = gate_c_module("gateC_core")
@@ -323,6 +431,8 @@ def run(args):
     manifest = build_manifest(args.val_captions, args.train_captions, args.image_dir,
                               host_paths["manifest"], host_paths["proto"], panel="coco1k",
                               seed=DEFAULT_SELECTION_SEED, gate_d_manifest=args.gate_d_manifest)
+    if args.manifest is not None and read_json(args.manifest) != manifest:
+        raise ValueError("P1 inputs differ from the supplied frozen manifest")
     with np.load(paths["projections"], allow_pickle=False) as archive:
         projection = np.ascontiguousarray(archive["Q128"], dtype=np.float64)
     if hashlib.sha256(projection.tobytes()).hexdigest() != read_json(
@@ -337,68 +447,83 @@ def run(args):
              source.parents[2] / "tools/repo_policy/policy.py"]
     code = {p.name: file_sha256(p) for p in files}
     require_idle_gpu(args.gpu, expected_uuid)
-    with run_lock(output):
+    work = output / f"gpu{args.gpu}" if args.render_shard else output
+    with run_lock(work):
         require_idle_gpu(args.gpu, expected_uuid)
         import torch
 
         device = core.bind_gpu_by_uuid(expected_uuid)
         torch.cuda.synchronize()
         start = time.perf_counter()
-        before = artifact_size(output)
+        before = artifact_size(work)
         separate_cache = not feature_cache.is_relative_to(output)
         cache_before = artifact_size(feature_cache) if separate_cache else None
-        key, key_sha = panel_key(output, core)
-        identity = {"schema_version": 2, "manifest_sha256": config_sha256(manifest), "weights": weights,
+        identity = {"schema_version": 3, "manifest_sha256": config_sha256(manifest), "weights": weights,
                     "clip_backend": clip_backend, "fid_source_sha256": FID_SOURCE,
-                    "host": args.host, "gpu_slot": args.gpu, "gpu_uuid": expected_uuid,
-                    "key_sha256": key_sha, "runtime": runtime, "code": code,
+                    "host": args.host, "runtime": runtime, "code": code,
                     "sampler": {"steps": 50, "width": 512, "height": 512, "guidance_scale": 7.5,
                                 "solver_order": 1, "dtype": "float16", "batch": 1,
                                 "device_model": torch.cuda.get_device_name()}}
-        frozen = output / "run.json"
-        panel_path = output / "manifest.json"
-        if frozen.exists():
-            if read_json(frozen) != identity or read_json(panel_path) != manifest:
-                raise ValueError("P1 inputs differ from the frozen output directory")
+        if sharded:
+            identity["shard_gpu_uuids"] = {str(i): host.authorized_gpu_uuids[i] for i in P1_196_SLOTS}
         else:
-            write_json(panel_path, manifest)
-            write_json(frozen, identity)
-        run_sha = config_sha256(identity)
-        generator, model_load = None, {}
+            identity.update(gpu_slot=args.gpu, gpu_uuid=expected_uuid, smoke=args.smoke)
 
-        def produce(arm, row):
-            nonlocal generator
-            if generator is None:
-                generator, model_load["sd21_and_hashers"] = measure(
-                    torch, lambda: Generator(torch, core, c1, key, projection))
-            return generator.generate(arm, row)
+        def freeze():
+            key, identity["key_sha256"] = panel_key(output, core)
+            return key, freeze_run(output, identity, manifest)
 
-        generation, releases = {}, {}
-        for arm in ARMS:
-            entries, stage = measure(torch, lambda: [
-                release_checkpoint(output / "releases", arm, row, run_sha, lambda: produce(arm, row)) for row in rows
-            ])
-            releases[arm] = [record for record, _ in entries]
-            generated = sum(not hit for _, hit in entries)
-            peaks = [stage, *model_load.values()] if arm == ARMS[0] and model_load else [stage]
-            generation[arm] = {**stage, "generated": generated, "reused": len(rows) - generated,
-                               "peak_allocated_bytes": max(p["peak_allocated_bytes"] for p in peaks),
-                               "peak_reserved_bytes": max(p["peak_reserved_bytes"] for p in peaks),
-                               "png_bytes": sum(record["bytes"] for record, _ in entries)}
-        del generator
+        if args.render_shard:
+            with run_lock(output, wait=True):
+                key, run_sha = freeze()
+            rows = shard_rows(rows, args.gpu)
+            receipt = work / "P1_SHARD_DONE"
+            if receipt.exists():
+                load_shard(work, rows, run_sha, args.gpu, expected_uuid)
+                return receipt
+        else:
+            key, run_sha = freeze()
+
+        name = "smoke.json" if args.smoke else "coco1k.json"
+        report_path = output / name
+        done = output / FULL_DONE
+        if not args.render_shard and not args.smoke and done.exists():
+            if read_json(done) != {"run_sha256": run_sha, "report_sha256": file_sha256(report_path),
+                                   "manifest_file_sha256": file_sha256(output / "manifest.json")}:
+                raise ValueError("P1 completion marker does not match the frozen report")
+            return report_path
+
+        receipts = []
+        if args.merge_shards:
+            releases, receipts = gather_shards(output, rows, run_sha, host.authorized_gpu_uuids)
+            generation, model_load = {}, {}
+        else:
+            generation, releases, model_load = render_releases(
+                work, rows, run_sha, torch, lambda: Generator(torch, core, c1, key, projection))
+        if args.render_shard:
+            write_json(receipt, {"run_sha256": run_sha, "n_paired": len(rows), "release_sha256": shard_digest(releases),
+                                 "gpu_slot": args.gpu, "gpu_uuid": expected_uuid, "device": device,
+                                 "seconds": time.perf_counter() - start, "generation": generation,
+                                 "model_load": model_load})
+            return receipt
+
         gc.collect()
         torch.cuda.empty_cache()
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
         scores, stages, caches = extract_quality(feature_cache, args.image_dir, manifest, rows, releases, paths,
                                                 identity, torch)
+        infinite_psnr = check_quality_scores(scores, len(rows))
+        smoke_failed = args.smoke and infinite_psnr > 0
         after = artifact_size(output)
-        report = {"schema_version": 2, "status": "complete", "smoke": args.smoke,
+        report = {"schema_version": 3, "status": "failed" if smoke_failed else "complete", "smoke": args.smoke,
                   "clip_backend": clip_backend, "host": args.host, "gpu_slot": args.gpu,
                   "n_paired": len(rows), "pairing": [{"sample_id": r["sample_id"], "seed": r["seed"]} for r in rows],
-                  "run_sha256": run_sha, "device": device, "seconds": time.perf_counter() - start,
-                  "invalid_values": 0, "ooms": 0, "fid_reference_n": manifest["fid_reference"]["n"],
-                  "model_load": model_load, "generation": generation, "scores": scores,
+                  "run_sha256": run_sha, "manifest_file_sha256": file_sha256(output / "manifest.json"),
+                  "device": device, "seconds": time.perf_counter() - start,
+                  "invalid_values": infinite_psnr if args.smoke else 0, "infinite_psnr_pairs": infinite_psnr,
+                  "ooms": 0, "fid_reference_n": manifest["fid_reference"]["n"],
+                  "model_load": model_load, "generation": generation, "shards": receipts, "scores": scores,
                   "evaluation_stages": stages, "caches": caches,
                   "bootstrap": {"seed": BOOTSTRAP_SEED, "draws": BOOTSTRAP_DRAWS,
                                 "unit": "COCO image and matched generation seed", "interval": "percentile for mean"},
@@ -409,9 +534,13 @@ def run(args):
             report["shared_cache_delta"] = {k: cache_after[k] - cache_before[k] for k in cache_after}
         if args.smoke:
             report["coco1k_estimate"] = smoke_estimate(generation, model_load, stages, caches, clip_backend)
-        name = "smoke.json" if args.smoke else "coco1k.json"
-        write_json(output / name, report)
-        return output / name
+        write_json(report_path, report)
+        if smoke_failed:
+            raise ValueError(f"Smoke PSNR is +Infinity for {infinite_psnr} matched pairs; report: {report_path}")
+        if not args.smoke:
+            write_json(done, {"run_sha256": run_sha, "report_sha256": file_sha256(report_path),
+                              "manifest_file_sha256": report["manifest_file_sha256"]})
+        return report_path
 
 
 def main(argv=None):
@@ -425,9 +554,12 @@ def main(argv=None):
     parser.add_argument("--clip-backend", choices=CLIP_BACKENDS, default=DEFAULT_CLIP_BACKEND)
     parser.add_argument("--clip-model-dir", type=Path, help="Local Transformers CLIP ViT-L/14 model and tokenizer")
     parser.add_argument("--feature-cache", type=Path, help="Reuse frozen feature objects across P1 output directories")
+    parser.add_argument("--manifest", type=Path, help="Require the COCO1K manifest to match this frozen file")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--smoke", action="store_true", help="Generate the first eight frozen COCO1K samples")
     mode.add_argument("--run-full", action="store_true", help="Generate the authorized complete 1,000-sample panel")
+    mode.add_argument("--render-shard", action="store_true", help="Render the GPU's 500 paired rows on host 196")
+    mode.add_argument("--merge-shards", action="store_true", help="Evaluate both complete shards on host 196 GPU 0")
     args = parser.parse_args(argv)
     try:
         print(run(args))

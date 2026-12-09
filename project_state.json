@@ -38,9 +38,9 @@
   "compute_hosts": {
     "196": {
       "workspace_root": "/data/liyanlei/watermark2_exp",
-      "allowed_gpu_indices": [2, 3],
-      "excluded_gpu_indices": [0, 1],
-      "max_concurrent_gpus": 2
+      "allowed_gpu_indices": [0, 1, 2, 3],
+      "excluded_gpu_indices": [],
+      "max_concurrent_gpus": 4
     },
     "249": {
       "workspace_root": "/data0/liyanlei/watermark_research",

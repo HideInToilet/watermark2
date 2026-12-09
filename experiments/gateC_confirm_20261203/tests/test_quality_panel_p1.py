@@ -279,6 +279,7 @@ class TestP1(unittest.TestCase):
                                        atol=1e-12)
             self.assertEqual(scores["bare_gspp"]["paired_against"]["bare_gspp"]["psnr_db"]["mean"], "Infinity")
             self.assertEqual(scores["bare_gspp"]["paired_against"]["unwatermarked_sd21"]["lpips"]["mean"], 0.125)
+            self.assertEqual(run_p1.check_quality_scores(scores, len(rows)), 4)
             self.assertFalse(caches["fid_reference"]["cache_hit"])
             self.assertTrue(run_p1.extract_quality(*args)[2]["fid_reference"]["cache_hit"])
             self.assertEqual(fake.fid.call_count, 5)
@@ -299,7 +300,7 @@ class TestP1(unittest.TestCase):
               patch.object(run_p1.subprocess, "check_output") as query):
             self.assertEqual(run_p1.main([*argv, "--gpu", "7"]), 1)
             self.assertIn("HF_HUB_OFFLINE", stderr.write.call_args_list[0].args[0])
-            for host, gpu in (("196", 0), ("196", 5), ("196", 7), ("249", 2), ("249", 3), ("249", 6)):
+            for host, gpu in (("196", 2), ("196", 3), ("196", 5), ("196", 7), ("249", 2), ("249", 3), ("249", 6)):
                 with self.subTest(host=host, gpu=gpu):
                     stderr.reset_mock()
                     self.assertEqual(run_p1.main([*argv, "--host", host, "--gpu", str(gpu)]), 1)
@@ -311,11 +312,53 @@ class TestP1(unittest.TestCase):
     def test_entry_accepts_smoke_on_each_policy_gpu(self):
         argv = self.entry_argv()
         for host in COMPUTE_POLICY.hosts.values():
-            for gpu, uuid in host.authorized_gpu_uuids.items():
+            slots = run_p1.P1_196_SLOTS if host.host == "196" else host.authorized_gpu_uuids
+            python = run_p1.P1_196_PYTHON if host.host == "196" else host.primary_python
+            for gpu in slots:
+                uuid = host.authorized_gpu_uuids[gpu]
                 with (self.subTest(host=host.host, gpu=gpu), patch.object(run_p1.sys, "platform", "linux"),
-                      patch.object(run_p1.sys, "executable", host.primary_python), patch.object(run_p1.sys, "stderr"),
+                      patch.object(run_p1.sys, "executable", python), patch.object(run_p1.sys, "stderr"),
                       patch.object(Path, "is_dir", return_value=True),
                       patch.dict(run_p1.os.environ, {**COMPUTE_POLICY.offline_env, "CUDA_VISIBLE_DEVICES": uuid}, clear=True),
                       patch.object(run_p1, "gate_c_module", side_effect=ValueError("fixture reached")) as gate):
                     self.assertEqual(run_p1.main([*argv, "--host", host.host, "--gpu", str(gpu)]), 1)
                     gate.assert_called_once_with("gateC_core")
+
+    def test_full_shards_partition_all_rows_without_overlap(self):
+        rows = [{"sample_id": f"coco:{i}", "image_id": i} for i in range(1000)]
+        even, odd = (run_p1.shard_rows(rows, slot) for slot in run_p1.P1_196_SLOTS)
+        self.assertEqual((len(even), len(odd)), (500, 500))
+        self.assertEqual([row for pair in zip(even, odd) for row in pair], rows)
+
+    def test_gather_requires_both_receipts_and_verifies_exact_image_inventory(self):
+        rows = [{"sample_id": f"coco:{i}", "image_id": i, "seed": i + 100} for i in range(4)]
+        uuids = COMPUTE_POLICY.hosts["196"].authorized_gpu_uuids
+        run_sha = "1" * 64
+
+        def render(slot):
+            shard = self.root / f"gpu{slot}"
+            selected = rows[slot::2]
+            releases = {
+                arm: [p1_generation.release_checkpoint(
+                    shard / "releases", arm, row, run_sha,
+                    lambda: Image.new("RGB", (512, 512), (row["image_id"], 0, 0)))[0] for row in selected]
+                for arm in p1_generation.ARMS
+            }
+            manifest.write_json(shard / "P1_SHARD_DONE", {
+                "run_sha256": run_sha, "gpu_slot": slot, "gpu_uuid": uuids[slot], "n_paired": len(selected),
+                "release_sha256": run_p1.shard_digest(releases),
+            })
+
+        with patch.dict(run_p1.PANEL_SIZES, coco1k=4):
+            render(0)
+            with self.assertRaises(FileNotFoundError):
+                run_p1.gather_shards(self.root, rows, run_sha, uuids)
+            render(1)
+            merged, receipts = run_p1.gather_shards(self.root, rows, run_sha, uuids)
+            self.assertEqual([r["gpu_slot"] for r in receipts], [0, 1])
+            for records in merged.values():
+                self.assertEqual([r["identity"]["sample_id"] for r in records], [r["sample_id"] for r in rows])
+            extra = self.root / "gpu1" / "releases" / p1_generation.ARMS[0] / "extra.png"
+            extra.touch()
+            with self.assertRaisesRegex(ValueError, "image or ledger inventory differs"):
+                run_p1.gather_shards(self.root, rows, run_sha, uuids)
