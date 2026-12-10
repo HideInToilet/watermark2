@@ -103,7 +103,8 @@ def build_runtime():
             self.pipe_sd15 = None
             self.img2img_sd15 = None
             self.sscd_model = torch.jit.load(str(assets.SSCD), map_location="cuda").eval()
-            self.sscd_model.requires_grad_(False)
+            for parameter in self.sscd_model.parameters():
+                parameter.requires_grad_(False)
             self.sscd_tf = transforms.Compose([
                 transforms.Resize((320, 320)), transforms.ToTensor(),
                 transforms.Normalize([.485, .456, .406], [.229, .224, .225]),
