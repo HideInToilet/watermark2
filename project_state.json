@@ -1,14 +1,15 @@
 {
   "schema_version": 4,
   "project_name": "watermark2",
-  "updated_at": "2026-12-08",
-  "status": "gateD_two_gpu_recovery_frozen",
+  "updated_at": "2026-12-10",
+  "status": "gateD_unsealed_p1_complete_196_halted",
   "active_experiment": "experiments/gateD_dct128_20261208",
-  "execution_authorized": true,
+  "execution_authorized": false,
   "active_runs": [],
   "queued_runs": [],
   "evidence_index": "reports/README.md",
-  "latest_progress_report": "experiments/gateC_confirm_20261203/stageC_results/tables/tables.md",
+  "latest_progress_report": "experiments/gateD_dct128_20261208/results/report.md",
+  "p1_quality_report": "experiments/gateC_confirm_20261203/quality_panel/results/p1_coco1k_summary.md",
   "gate_c_artifacts": {
     "aux_fit": "experiments/gateC_confirm_20261203/stageC1_frozen/tripwire_appD_aux_fit.json",
     "cal50_thresholds": "experiments/gateC_confirm_20261203/stageC1_frozen/cal50_frozen_thresholds.json",
@@ -26,7 +27,9 @@
     "cal64_thresholds": "experiments/gateD_dct128_20261208/frozen/cal64_frozen_thresholds.json",
     "pc_calibration": "experiments/gateD_dct128_20261208/frozen/pc_disjoint_cal100.json",
     "release": "experiments/gateD_dct128_20261208/frozen/release.json",
-    "recovery": "experiments/gateD_dct128_20261208/frozen/recovery.json"
+    "recovery": "experiments/gateD_dct128_20261208/frozen/recovery.json",
+    "reconcile_audit": "experiments/gateD_dct128_20261208/results/gateD_reconcile.json",
+    "results_report": "experiments/gateD_dct128_20261208/results/report.md"
   },
   "baseline_status": {
     "native_sembind_full_matrix_complete": false,
