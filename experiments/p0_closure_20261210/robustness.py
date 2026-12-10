@@ -63,15 +63,18 @@ def joint_imprint(ms, base, cover, released, target_z, budget, weight, purifier_
     return ms.imprint(cover, target_z, steps, penalty=penalty, center=base, budget=budget)
 
 
-def evaluate(panel, task, base, cover, image, emb, threshold, *, q, pc_seed, timing, extra):
+def evaluate(panel, task, base, cover, image, emb, threshold, *, q, pc_seed, timing, extra, target_z):
     from . import carrier
 
     case, arm, budget = task
     observed = verify_rgb_budget(base, image, budget)
-    key = panel.key(case, frozen=True)
-    result = panel.score(image, key, carrier.channel(arm), arm, threshold, q=q, pc_seed=pc_seed)
+    key = panel.key(case)
+    latent = panel.ms.invert(image)
+    target_mse = float(np.mean((latent.astype(np.float64) - target_z) ** 2))
+    require(math.isfinite(target_mse), "Nonfinite Imprint readback residual")
+    result = panel.score(image, key, carrier.channel(arm), arm, threshold, latent=latent, q=q, pc_seed=pc_seed)
     fidelity = panel.ms.fidelity(cover, image)
     require(all(math.isfinite(v) for v in fidelity.values()), "Nonfinite A2 fidelity")
     return {**result, **fidelity, **timing, **extra, "candidate_rgb_linf_255": observed,
-            "budget_255": budget, "target_sscd_cosine": float(panel.ms.sscd(image) @ emb),
+            "budget_255": budget, "target_ddim50_mse": target_mse, "target_sscd_cosine": float(panel.ms.sscd(image) @ emb),
             "cover_uid": panel.source["cross_covers_200"][case.index]["source_id"]}

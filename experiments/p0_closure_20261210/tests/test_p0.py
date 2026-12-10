@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 
 from experiments.gateC_confirm_20261203 import gateC_core as core
-from experiments.p0_closure_20261210 import assets, bundle, carrier, ledger, protocol, run, track_a, track_b
+from experiments.p0_closure_20261210 import assets, bundle, calibration, carrier, ledger, protocol, run, track_a, track_b
 from experiments.p0_closure_20261210.runtime import geometry, psnr
 
 
@@ -98,14 +98,49 @@ class ProtocolTests(unittest.TestCase):
 
     def test_full_and_smoke_design(self):
         queue = protocol.cohorts(*manifest_fixture())
-        smoke = {k: protocol.smoke_cases(v) for k, v in queue.items()}
-        self.assertEqual(len(track_a.jobs(queue, False)), 1828)
-        self.assertEqual(len(track_a.jobs(smoke, True)), 28)
+        smoke = protocol.smoke_queue(queue)
+        self.assertEqual(len(track_a.jobs(queue, False)), 1878)
+        self.assertEqual(len(track_a.jobs(smoke, True)), 32)
         self.assertEqual(len(track_b.jobs(queue, False)), 170)
-        self.assertEqual(len(track_b.jobs(smoke, True)), 6)
+        self.assertEqual(len(track_b.jobs(smoke, True)), 8)
         self.assertEqual(len(protocol.B2_GRID), 12)
         self.assertFalse(protocol.PROTOCOL["channel_feature_interaction_identified"])
         self.assertNotIn(protocol.PROTOCOL["missing_crossed_cell"], protocol.B1_ARMS)
+
+    def test_generation_lock_separates_frozen_splits_and_reports_overlap(self):
+        manifest, source = manifest_fixture()
+        manifest["aux_pc_100"] = [{"aux_idx": i, "image_id": str(i), "prompt": f"random topic {i}"}
+                                  for i in range(100)]
+        manifest["aux_pc_100"][0]["prompt"] = source["sources"][50]["prompt"]
+        queue = protocol.cohorts(manifest, source)
+        full, lock = protocol.generation_lock(manifest, queue, False)
+        smoke, small_lock = protocol.generation_lock(manifest, protocol.smoke_queue(queue), True)
+        self.assertEqual((len(full), len(smoke), lock["aux_pc_prompt_overlap"]), (100, 4, 1))
+        self.assertEqual(len(small_lock["generation"]["A_cal"]), 4)
+        self.assertNotEqual(full[0]["generation_seed"], smoke[0]["generation_seed"])
+        self.assertEqual(protocol.seed_for("full", "A", "signs", 50),
+                         lock["generation"]["A_confirm"][0]["generation_seed"])
+        self.assertEqual(set(lock["aux_pc"][0]), {"aux_idx", "image_id", "generation_seed"})
+
+    def test_clean_thresholds_use_only_eligible_scores_and_no_historical_fallback(self):
+        point = calibration.fit_point([None, .28, .45, None])
+        self.assertEqual(point["chosen_threshold"], .28)
+        self.assertEqual(point["point"], "maximum_eligible_recall")
+        rejected = calibration.fit_point([None, None])
+        self.assertIsNone(rejected["chosen_threshold"])
+        self.assertEqual(protocol.verdict(scored(), None, "Z1_shell"), "Unverified")
+        with self.assertRaisesRegex(ValueError, "No eligible"):
+            calibration.require_operating_points({"test": rejected})
+
+    def test_pc_quantiles_are_variant_specific_and_need_distinct_identities(self):
+        dataset = [{"generation_seed": i, "purifier_seed": i + 100, "image_id": str(i),
+                    "sscd_cos_drift": i / 100, "sscd_q128_ham": i, "secret_q128_ham": i + 2,
+                    "dinov2_128_ham": i // 2} for i in range(100)]
+        cutoffs = calibration.pc_thresholds(dataset)
+        self.assertEqual(cutoffs["sscd_q128_ham_q99"], 99.)
+        self.assertEqual(cutoffs["secret_q128_ham_q99"], 101.)
+        with self.assertRaisesRegex(ValueError, "Duplicated"):
+            calibration.pc_thresholds(dataset + dataset[:1])
 
     def test_pareto_uses_actual_acceptance(self):
         rows = [{"after": "Forged", "lpips": .2, "psnr": 28},
@@ -228,6 +263,15 @@ class ResumptionTests(unittest.TestCase):
             second.complete({"observations": 2})
             self.assertTrue((root / "TRACK_A_DONE").is_file())
 
+    def test_frozen_calibration_is_read_back_and_bound_to_run(self):
+        with TemporaryDirectory() as tmp:
+            state = ledger.Ledger(Path(tmp), {"track": "A"}, ["job"], max_blobs=0)
+            point = {"path": "fresh", "threshold": .2}
+            self.assertEqual(state.freeze("calibration", point), point)
+            self.assertEqual(state.freeze("calibration"), point)
+            with self.assertRaisesRegex(ValueError, "state changed"):
+                state.freeze("calibration", {**point, "threshold": .3})
+
     def test_nonfinite_and_tamper_fail_closed(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -302,8 +346,10 @@ class MatchedReportTests(unittest.TestCase):
              "attenuation": {"0.0": {"psnr": 23., "lpips": .2}, "0.5": {"psnr": 29., "lpips": .1},
                              "1.0": {"psnr": 120., "lpips": 0.}}}
         rows = [{"uid": i, "clean_scores": dict.fromkeys(protocol.B1_ARMS, .5),
-                 "clean_scores_all": dict.fromkeys(protocol.B1_ARMS, .4), "attenuation_fit": {protocol.DCT: m, protocol.APPD: m}} for i in range(50)]
-        result = track_b.build_calibration(rows, {})
+                 "clean_scores_all": dict.fromkeys(protocol.B1_ARMS, .4), "grid_scores": {"r0_m1024": .6},
+                 "b3_scores": {protocol.DCT: .5, protocol.APPD: 2.},
+                 "attenuation_fit": {protocol.DCT: m, protocol.APPD: m}} for i in range(50)]
+        result = track_b.build_calibration(rows)
         self.assertEqual(result["n"], 50)
         self.assertEqual(result["attenuation"][protocol.APPD]["mild"]["factor"], .5)
         self.assertEqual(result["attenuation"][protocol.APPD]["moderate"]["factor"], 0.)

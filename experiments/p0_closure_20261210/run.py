@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime
 from hashlib import sha256
+import hmac
 import json
 import os
 from pathlib import Path
@@ -13,9 +14,10 @@ from time import time
 import numpy as np
 
 from . import assets, carrier, track_a, track_b
+from .calibration import shared_pc
 from .ledger import MAX_BLOB_BYTES, MAX_CACHE_BYTES, MAX_ROW_BYTES, Ledger, entropy, exclusive, read, replace
 from .panel import Panel
-from .protocol import PROTOCOL, PROTOCOL_SHA, cohorts, digest, require, smoke_cases
+from .protocol import PROTOCOL, PROTOCOL_SHA, cohorts, digest, generation_lock, require, smoke_queue
 from .runtime import build_runtime
 
 MODULE = "experiments.p0_closure_20261210.run"
@@ -51,7 +53,7 @@ def planned_jobs(queue, track, smoke):
 
 def max_full_bytes():
     config = cohorts(assets.read(assets.MANIFEST), assets.read(assets.SOURCE))
-    max_rows = sum(len(planned_jobs(config, track, False)) for track in ("A", "B"))
+    max_rows = PROTOCOL["pc_cal_n"] + sum(len(planned_jobs(config, track, False)) for track in ("A", "B"))
     latent_count = len(config["a1"]) * len(track_a.A3_CONDITIONS)
     # Seed rows, summaries, source bundle, logs and filesystem allocation overhead.
     headroom = 128 * 2**20
@@ -65,8 +67,8 @@ def owned_scope(path):
                 f"Foreign output path {ancestor}")
 
 
-def preflight(track, smoke, archive):
-    report = assets.check_assets(track=track, smoke=smoke, archive=archive)
+def preflight(track, smoke):
+    report = assets.check_assets(track=track, smoke=smoke)
     report["time"] = timestamp()
     report["gpu_idle_receipt"] = assets.gpu_receipt(idle=True)
     if not report["errors"]:
@@ -76,8 +78,27 @@ def preflight(track, smoke, archive):
     return report
 
 
+def key_material(smoke, *, initialize=False):
+    phase = assets.RUN_ROOT / ("smoke" if smoke else "full")
+    directory = phase / "keys"
+    owned_scope(directory)
+    if initialize:
+        phase.mkdir(exist_ok=True, mode=0o700)
+        directory.mkdir(exist_ok=True, mode=0o700)
+        require(not (directory / ".private_entropy").is_symlink(), "Unsafe key store")
+        if not (directory / ".private_entropy").exists():
+            require(not any((phase / name / "run.json").exists() for name in ("A", "B", "pc")),
+                    "Existing run lost its original key material")
+    require(directory.is_dir() and directory.stat().st_mode & 0o777 == 0o700, "Invalid key directory mode")
+    if not initialize:
+        require((directory / ".private_entropy").is_file(), "Missing initialized P0 key material")
+    secret = entropy(directory)
+    return secret, sha256(b"p0-fresh-key-set-v1|" + secret).hexdigest()
+
+
 def run_worker(args):
     assets.require_host()
+    os.umask(0o077)
     track = args.track
     uuid = assets.GPU["A" if args.smoke else track]
     expected_env = assets.environment(uuid)
@@ -101,25 +122,28 @@ def run_worker(args):
             report_path = assets.RUN_ROOT / ("smoke_launch.json" if args.smoke else "full_launch.json")
             launch = read(report_path)
             require(not launch["errors"] and launch["code"] == code_receipt(args.commit)
-                    and launch["archive"] == str(args.archive), "No compatible successful launcher gate")
+                    and launch["smoke"] == args.smoke, "No compatible successful launcher gate")
             assets.disk_receipt()
             source = assets.read(assets.SOURCE)
-            queue = cohorts(assets.read(assets.MANIFEST), source)
+            manifest = assets.read(assets.MANIFEST)
+            queue = cohorts(manifest, source)
             if args.smoke:
-                queue = {k: smoke_cases(v) for k, v in queue.items()}
+                queue = smoke_queue(queue)
+            aux, generation = generation_lock(manifest, queue, args.smoke)
+            require(generation == launch["pins"]["generation_lock"], "Generation lock changed after preflight")
             with np.load(assets.PROJECTIONS, allow_pickle=False) as bundle:
                 q = np.ascontiguousarray(bundle["Q128"], dtype="<f8")
             require(carrier.array_sha(q) == assets.Q128_SHA, "Public projection changed after preflight")
-            cal = assets.read(assets.C1_FROZEN / "cal50_frozen_thresholds.json")
             weights = np.asarray(assets.read(assets.C1_FROZEN / "tripwire_appD_aux_fit.json")["p_j"])
             require(weights.shape == (128,) and np.isfinite(weights).all()
                     and ((weights > 0.) & (weights < .5)).all(), "Invalid frozen AppD weights")
-            pc = assets.read(assets.D_FROZEN / "pc_disjoint_cal100.json")
-            secret = entropy(root)
+            secret, key_set_id = key_material(args.smoke)
+            require(key_set_id == launch["key_set_id"], "Run key-set mismatch")
+            secret_q = carrier.projection(hmac.digest(secret, b"p0-projection-key-v1", "sha256"))
             config = {"track": track, "smoke": args.smoke, "code": launch["code"], "uuid": uuid,
                       "cohorts": {k: [c.uid for c in v] for k, v in queue.items()},
                       "asset_pins_sha256": digest({k: v for k, v in launch["pins"].items() if k != "disk"}),
-                      "private_key_commitment": sha256(b"p0-private-commitment" + secret).hexdigest()}
+                      "key_set_id": key_set_id}
             ledger = Ledger(root, config, planned_jobs(queue, track, args.smoke),
                             max_blobs=len(queue["a1"]) * len(track_a.A3_CONDITIONS) if track == "A" else 0)
             ledger.progress("running", phase="loading_models")
@@ -128,17 +152,28 @@ def run_worker(args):
             require(torch.cuda.device_count() == 1, "Expected exactly one UUID visible to CUDA")
             capability = torch.cuda.get_device_properties(0)
             require(capability.total_memory >= 24000 * 2**20, "GPU is below the 24 GiB operating profile")
-            ms = build_runtime(pc)
-            panel = Panel(ms, ledger, pc, weights, q, source, secret, args.archive)
+            ms = build_runtime()
+            pc_config = {"track": "PC", "smoke": args.smoke, "code": launch["code"],
+                         "key_set_id": key_set_id, "generation_lock_sha256": digest(generation),
+                         "producer_gpu_policy": "one shared writer on either authorized UUID"}
+
+            def load_pc():
+                ledger.progress("running", phase="shared_pc_calibration")
+                receipt = shared_pc(root.parent / "pc", ms, aux, pc_config, q, secret_q)
+                ledger.progress("running", phase="confirmation")
+                return receipt
+
+            panel = Panel(ms, ledger, weights, q, source, secret, "smoke" if args.smoke else "full", track, load_pc)
             started = time()
             if track == "A":
-                result = track_a.run(panel, queue, cal, smoke=args.smoke)
+                result = track_a.run(panel, queue, secret_q, smoke=args.smoke)
             else:
-                result = track_b.run(panel, queue, cal, smoke=args.smoke)
+                result = track_b.run(panel, queue, smoke=args.smoke)
             ledger.complete({"track": track, "smoke": args.smoke, "device_uuid": uuid, "pid": os.getpid(),
                              "torch_gpu_name": capability.name, "total_seconds": time() - started, "oom": 0,
                              "nonfinite_metrics": 0, "code": launch["code"], "progress_time": timestamp(),
                              "protocol_sha256": PROTOCOL_SHA, "purifier": ms.purifier_metadata,
+                             "pc_calibration": panel.pc, "key_set_id": key_set_id,
                              "disk": assets.disk_receipt(), **result})
         except BaseException as exc:
             if ledger is not None:
@@ -162,7 +197,7 @@ def start_worker(track, smoke, args):
         prior = read(pid_file)["pid"]
         require(not Path(f"/proc/{prior}").exists(), f"Existing live PID {prior} in {pid_file}")
     command = ["nohup", str(assets.PYTHON), "-u", "-m", MODULE, "worker", "--track", track,
-               "--archive", str(args.archive), "--commit", args.commit]
+               "--commit", args.commit]
     if smoke:
         command.append("--smoke")
     with (root / "stdout.log").open("ab") as stdout, (root / "stderr.log").open("ab") as stderr:
@@ -173,13 +208,42 @@ def start_worker(track, smoke, args):
     return process, receipt
 
 
+def finish_smoke(code, gate):
+    a = read(file_scope("A", True) / "summary.json")
+    b = read(file_scope("B", True) / "summary.json")
+    require(a["a1"]["conditions"]["clean"]["n"] == a["a3"]["clean"]["constant8"]["n"] == 2,
+            "Wrong Track A smoke cohort")
+    require(all(cell["n"] == 2 for cell in a["a2"]["cells"]) and
+            len({cell["tier"] for cell in a["a2"]["cells"]}) == 4, "Missing A2 smoke tiers")
+    require(len(b["b1"]["arms"]) == 4 and all(arm["n"] == 2 for arm in b["b1"]["arms"].values())
+            and all(conditions["clean"]["n"] == 2 for conditions in b["b3"].values()), "Wrong Track B smoke cohort")
+    for row in (a, b):
+        require(row["oom"] == row["nonfinite_metrics"] == 0 and row["code"] == code
+                and row["pc_calibration"]["n"] == PROTOCOL["smoke_pc_n"]
+                and row["calibration"]["n"] == PROTOCOL["smoke_cal50_n"], "Incomplete smoke evidence")
+    disk = assets.disk_receipt()
+    projected = disk["run_allocated_bytes"] + max_full_bytes()
+    require(projected < assets.BUDGET_BYTES, "Projected P0 high-water storage exceeds 4 GiB")
+    replace(assets.RUN_ROOT / "smoke_evidence.json", {
+        "code": code, "observed_disk": disk, "before_smoke": gate["disk_before_start"],
+        "projected_high_water_bytes": projected, "confirm_n": 2, "cal_n": PROTOCOL["smoke_cal50_n"],
+        "pc_n": PROTOCOL["smoke_pc_n"], "a2_cells": a["a2"]["cells"],
+        "a_seconds": a["total_seconds"], "b_seconds": b["total_seconds"],
+        "oom": 0, "nonfinite_metrics": 0,
+    })
+
+
 def launch(args):
     assets.require_host()
+    os.umask(0o077)
     owned_scope(assets.RUN_ROOT)
     with exclusive(assets.RUN_ROOT / "launcher"):
         code = code_receipt(args.commit)
         smoke = args.action == "smoke"
         if not smoke:
+            recorded = read(assets.RUN_ROOT / "smoke_evidence.json")
+            require(recorded["code"] == code and recorded["projected_high_water_bytes"] < assets.BUDGET_BYTES,
+                    "Missing successful smoke storage and coverage evidence")
             for track in ("A", "B"):
                 root = file_scope(track, True)
                 marker = read(root / f"TRACK_{track}_DONE")
@@ -188,18 +252,19 @@ def launch(args):
                         and marker["status"] == "complete" and summary["oom"] == summary["nonfinite_metrics"] == 0,
                         f"Invalid Track {track} smoke evidence")
         if smoke:
-            gate = preflight("A", True, args.archive)
+            gate = preflight("A", True)
         else:
-            gate = preflight("A", False, args.archive)
-            b_gate = preflight("B", False, args.archive)
+            gate = preflight("A", False)
+            b_gate = preflight("B", False)
             gate["errors"].extend(b_gate["errors"])
             gate["pins"].update(b_gate["pins"])
-        gate.update(code=code, archive=str(args.archive), smoke=smoke)
+        gate.update(code=code, smoke=smoke)
         gate_path = assets.RUN_ROOT / ("smoke_launch.json" if smoke else "full_launch.json")
         replace(gate_path, gate)
         require(not gate["errors"], f"Asset preflight failed: {gate['errors']}")
         gate["gpu_idle_receipt"] = assets.gpu_receipt(idle=True)
         gate["disk_before_start"] = assets.disk_receipt()
+        _, gate["key_set_id"] = key_material(smoke, initialize=True)
         replace(gate_path, gate)
         if smoke:
             for track in ("A", "B"):
@@ -208,6 +273,7 @@ def launch(args):
                 process, receipt = start_worker(track, True, args)
                 print(json.dumps(receipt), flush=True)
                 require(process.wait() == 0, f"Track {track} smoke failed; see {receipt['scope']}")
+            finish_smoke(code, gate)
         else:
             for track in ("A", "B"):
                 _, receipt = start_worker(track, False, args)
@@ -220,10 +286,9 @@ def main():
     parser.add_argument("--track", choices=("A", "B"), default="A")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--commit")
-    parser.add_argument("--archive", type=Path, default=assets.ARCHIVE)
     args = parser.parse_args()
     if args.action == "preflight":
-        result = preflight(args.track, args.smoke, args.archive)
+        result = preflight(args.track, args.smoke)
         print(json.dumps(result, indent=2))
         return int(bool(result["errors"]))
     if args.action == "worker":

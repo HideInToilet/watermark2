@@ -56,7 +56,7 @@ def geometry(image, condition):
     return out
 
 
-def build_runtime(pc):
+def build_runtime():
     import sys
 
     sys.modules.setdefault("gateC_core", core)
@@ -124,10 +124,13 @@ def build_runtime(pc):
             self.mean = torch.tensor([.485, .456, .406], device="cuda").view(1, 3, 1, 1)
             self.std = torch.tensor([.229, .224, .225], device="cuda").view(1, 3, 1, 1)
             actual = inspect_purifier_metadata(self)
-            expected = pc["purifier_metadata"]
-            for name in ("pipeline_class", "scheduler_class", "solver_order", "prediction_type",
-                         "timesteps", "n_denoising_steps", "strength", "num_inference_steps_total",
-                         "guidance_scale", "prompt", "vae_encode_mode"):
+            expected = {"pipeline_class": "StableDiffusionImg2ImgPipeline",
+                        "scheduler_class": "DPMSolverMultistepScheduler", "solver_order": 1,
+                        "prediction_type": "epsilon", "timesteps": list(range(50, 0, -5)),
+                        "n_denoising_steps": 10, "strength": .05, "num_inference_steps_total": 200,
+                        "guidance_scale": 1., "prompt": "",
+                        "vae_encode_mode": "posterior_sample_seeded_via_img2img_prepare_latents"}
+            for name in expected:
                 require(actual[name] == expected[name], f"Purifier metadata mismatch: {name}")
             self.purifier_metadata = actual
 
@@ -279,7 +282,8 @@ def build_runtime(pc):
                     return self.quantized_rgb(decoded)
 
                 scope = {"torch": torch, "optim": optim, "z0": z0, "diffpipe": diffpipe, "zT_retrieved": target_t}
-                last_loss = None
+                loss_trace = []
+                start = time.perf_counter()
                 for step in range(1, steps + 1):
                     if penalty is None:
                         exec(self.update, scope)
@@ -290,9 +294,12 @@ def build_runtime(pc):
                         loss.backward()
                         optim.step()
                     last_loss = float(loss.detach())
+                    loss_trace.append(last_loss)
                     require(math.isfinite(last_loss) and bool(torch.isfinite(z0).all()), "Nonfinite Imprint optimization")
                     if step == 1 or step % 25 == 0 or step == steps:
                         print(f"Imprint {step}/{steps} loss {last_loss:.6g}", flush=True)
                 with torch.no_grad():
-                    return self.as_image(decode()), {"updates": steps, "inversion_steps": 50, "loss": last_loss}
+                    return self.as_image(decode()), {"updates": steps, "inversion_steps": 50,
+                                                     "initial_loss": loss_trace[0], "loss": loss_trace[-1],
+                                                     "seconds": time.perf_counter() - start}
     return Runtime()

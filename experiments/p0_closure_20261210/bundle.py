@@ -14,11 +14,11 @@ D = "experiments/gateD_dct128_20261208"
 E = "experiments/gateE_sdxl_dct128"
 CODE = (
     *(f"{P0}/{n}.py" for n in ("assets", "carrier", "ledger", "panel", "protocol",
-                             "robustness", "run", "runtime", "track_a", "track_b", "inspect_run")),
+                             "robustness", "run", "runtime", "track_a", "track_b", "inspect_run", "calibration")),
     *(f"{C}/{n}" for n in ("gateC_core.py", "stageC1_confirm100_runner.py", "stageC2_pgd_pc.py",
-                          "stageC1_frozen/cal50_frozen_thresholds.json", "stageC1_frozen/tripwire_appD_aux_fit.json",
+                          "stageC1_frozen/tripwire_appD_aux_fit.json",
                           "post_gateC_prep/native_baselines.py", "post_gateC_prep/sdxl_layout_check.py")),
-    f"{D}/manifest.py", f"{D}/frozen/pc_disjoint_cal100.json",
+    f"{D}/manifest.py",
     *(f"{E}/{n}.py" for n in ("assets", "carrier", "checkpoints", "cohorts", "protocol", "runtime")),
     "tools/repo_policy/policy.py", "scripts/defense/codeword_binding.py", "scripts/defense/run_published_imprint_full.py",
 )

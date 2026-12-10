@@ -11,7 +11,7 @@ from time import time
 
 import numpy as np
 
-from experiments.gateE_sdxl_dct128.checkpoints import publish, writer_lock
+from experiments.gateE_sdxl_dct128.checkpoints import publish
 
 from .assets import BUDGET_BYTES, disk_receipt
 from .protocol import PROTOCOL_SHA, canonical, digest, require
@@ -88,14 +88,15 @@ class Ledger:
         row = self._row(name)
         if row is not None:
             return row
+        started = time()
         payload = evaluate()
         require(isinstance(payload, dict) and payload, f"Empty payload from {name}")
         body = canonical({"run_sha256": self.run_sha, "job": name, "status": "complete",
-                          "payload": payload, "payload_sha256": digest(payload)})
+                          "payload": payload, "payload_sha256": digest(payload), "seconds": time() - started})
         require(len(body) <= MAX_ROW_BYTES, f"Checkpoint {name} exceeds reserved space")
         publish(self.root / "rows" / (name + ".json"), body)
         self.completed.add(name)
-        if len(self.completed) % 25 == 0:
+        if len(self.completed) % 10 == 0:
             disk_receipt()
         self.progress("running", last=name)
         print(f"{name}: {len(self.completed)}/{len(self.jobs)} complete", flush=True)
@@ -118,6 +119,19 @@ class Ledger:
     def fail(self, exc):
         self.progress("failed", reason=f"{type(exc).__name__}: {exc}")
         replace(self.root / f"TRACK_{self.track}_FAILED", read(self.root / "progress.json"))
+
+    def freeze(self, name, payload=None):
+        path = self.root / "state" / (valid_name(name) + ".json")
+        if not path.exists():
+            require(payload is not None, f"Missing frozen run state {name}")
+            publish(path, canonical({"run_sha256": self.run_sha, "payload": payload,
+                                     "payload_sha256": digest(payload)}))
+        document = read(path)
+        require(document["run_sha256"] == self.run_sha and document["payload_sha256"] == digest(document["payload"]),
+                f"Untrusted frozen run state {name}")
+        if payload is not None:
+            require(digest(payload) == document["payload_sha256"], f"Frozen run state changed for {name}")
+        return document["payload"]
 
     def seeds(self, name, count):
         valid_name(name)
@@ -163,9 +177,15 @@ def digest_latent(z):
 
 
 @contextmanager
-def exclusive(root):
-    with writer_lock(root):
-        require(root.is_dir() and not root.is_symlink(), "Unexpected run root")
+def exclusive(root, *, blocking=False):
+    import fcntl
+
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    require(root.is_dir() and not root.is_symlink(), "Unexpected run root")
+    path = root / ".writer.lock"
+    require(not path.is_symlink(), "Linked writer lock")
+    with path.open("ab") as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
         yield
 
 

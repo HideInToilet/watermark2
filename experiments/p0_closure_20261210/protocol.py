@@ -31,7 +31,7 @@ RELEASE_POLICIES = ("public_q128", "secret_q128")
 MANIFEST_SHA = "68e9334ab5c435d99f1d2030392fa5113bb0352366bf5e500c84c5c1296d745c"
 SOURCE_PROTOCOL_SHA = "ac2a2bed4a41479adb92a3d1717d970c04e8c9864dc52e1c4202ff8ea7ce38fb"
 Q128_SHA = "9e72ef6719ac3ce02e6ed03445f62e512e2d24083f280c54a8c71a5c69ec321e"
-CAL_SHA = "379e86828b99c3d858b19699793530d5a8df530653b4d3b169853d2e3ffabc85"
+# Historical Gate C audit pins are checked by offline tests. Fresh verification uses P0 keys.
 FROZEN_KEYS = (
     "375b56102d9fd4541e5698905f88fc9ae716c54b9e29a029e24b81130f58bb9f",
     "00683b792e7e9d08eb94c672ba675a7b2116babb6118c7569217209a391c9b25",
@@ -45,7 +45,7 @@ CONTRASTS = {
     "dinov2_vs_sscd_given_dct_shell": (SHELL_DINO, SHELL_SSCD),
 }
 PROTOCOL = {
-    "schema": 1, "a1_positions_per_stratum_per_block": 5,
+    "schema": 2, "generation_scope": "fresh_paired", "a1_positions_per_stratum_per_block": 5,
     "a2_first_blocks": 4, "a2_positions_per_stratum_per_block": 4,
     "b_positions_per_stratum_per_block": 4, "projection": "Q128",
     "cohort_manifest": MANIFEST_SHA, "source_protocol": SOURCE_PROTOCOL_SHA,
@@ -62,6 +62,7 @@ PROTOCOL = {
     "missing_crossed_cell": "dct_r0_2048_128_dinov2",
     "spatial_full_payload_anchor": FULL,
     "psnr_max_db": 120.0, "query_input": "RGB PIL, 512x512, bicubic",
+    "smoke_cal50_n": 4, "smoke_pc_n": 4, "pc_cal_n": 100,
     "smoke_budget_255": 8, "smoke_lambda": 0.5, "smoke_imprint_updates": 2,
 }
 
@@ -135,12 +136,49 @@ def cohorts(manifest, source_protocol):
     return {"a1": a1, "a2": a2, "b": b, "cal": cal}
 
 
+def seed_for(*parts):
+    text = canonical(parts)
+    return int.from_bytes(sha256(b"p0-fresh-generation-v1|" + text).digest()[:8], "big") & (2**63 - 1)
+
+
+def generation_lock(manifest, queue, smoke):
+    cal = queue["cal"]
+    confirm = queue["a1"]
+    aux = manifest["aux_pc_100"]
+    require(len(aux) == PROTOCOL["pc_cal_n"] and [r["aux_idx"] for r in aux] == list(range(100)),
+            "Wrong frozen randomized-PC source table")
+    require(len({r["image_id"] for r in aux}) == len(aux), "Duplicated PC source identity")
+    require(len({c.uid for c in (*cal, *confirm)}) == len(cal) + len(confirm), "Calibration/confirm source overlap")
+    prefix = "smoke" if smoke else "full"
+    normalize = lambda prompt: " ".join(prompt.casefold().split())
+    prompt_set = {normalize(c.prompt) for c in (*cal, *confirm)}
+    selected = aux[:PROTOCOL["smoke_pc_n"]] if smoke else aux
+    identities = [{"aux_idx": r["aux_idx"], "image_id": str(r["image_id"]), "prompt": r["prompt"],
+                   "generation_seed": seed_for(prefix, "aux-pc", r["image_id"])} for r in selected]
+    generation = {name: [{"uid": c.uid, "generation_seed": seed_for(prefix, track, "signs", c.uid)}
+                         for c in cases] for name, track, cases in (
+                             ("A_cal", "A", cal), ("A_confirm", "A", confirm),
+                             ("B_cal", "B", cal), ("B_confirm", "B", queue["b"]))}
+    seeds = [r["generation_seed"] for rows in generation.values() for r in rows] + [
+        r["generation_seed"] for r in identities]
+    require(len(seeds) == len(set(seeds)), "Generation recipes must have disjoint seeds")
+    lock = {"generation": generation, "aux_pc": [{k: v for k, v in r.items() if k != "prompt"} for r in identities],
+            "aux_pc_prompt_overlap": sum(normalize(r["prompt"]) in prompt_set for r in identities)}
+    return identities, lock
+
+
+def smoke_queue(queue):
+    return {**{name: smoke_cases(rows) for name, rows in queue.items() if name != "cal"},
+            "cal": [c for dataset in ("COCO", "SDP") for c in [c for c in queue["cal"] if c.dataset == dataset][:PROTOCOL["smoke_cal50_n"] // 2]]}
+
+
 def smoke_cases(rows):
     return [next(c for c in rows if c.dataset == dataset) for dataset in ("COCO", "SDP")]
 
 
 def verdict(row, threshold, reference, *, lower=None, appd=False):
-    require(math.isfinite(threshold) and (lower is None or math.isfinite(lower) and lower <= threshold),
+    require((threshold is None or math.isfinite(threshold)) and
+            (lower is None or threshold is not None and math.isfinite(lower) and lower <= threshold),
             "Invalid operating point")
     if not row["sign"]:
         return "Unwatermarked"
@@ -156,6 +194,8 @@ def verdict(row, threshold, reference, *, lower=None, appd=False):
         return "Unverified"
     if score is None:
         return "Forged"
+    if threshold is None:
+        return "Unverified"
     if score >= threshold:
         return "Watermarked"
     return "Unverified" if lower is not None and score >= lower else "Forged"

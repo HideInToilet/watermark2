@@ -1,16 +1,13 @@
-"""Track A evaluation on archived Gate C releases and saved inverted A1 latents."""
+"""Track A evaluation on fresh paired releases and saved inverted A1 latents."""
 
 from itertools import product
 
 import numpy as np
 
-from experiments.gateC_confirm_20261203 import gateC_core as core
-
-from . import assets, carrier, robustness
-from .panel import seed_for
+from . import carrier, robustness
+from .calibration import eligible_score, fit_points, require_operating_points
 from .protocol import (APPD, BENIGN, BUDGETS, DCT, LAMBDAS, PROTOCOL, RELEASE_POLICIES, SCRUBS,
-                       outcome_counts, pareto, require, verdict)
-from .runtime import open_rgb
+                       outcome_counts, pareto, require, seed_for, verdict)
 
 A3_CONDITIONS = ("clean", "jpeg25", "blur3")
 ATTACKS = (("tier1_q128", 0.), ("tier1_sscd512", 0.),
@@ -21,6 +18,7 @@ ATTACK_CELLS = tuple((arm, q_mode, budget, tier, weight)
                          (DCT, APPD), RELEASE_POLICIES, BUDGETS, ATTACKS)
                      if arm == DCT or q_mode == "public_q128")
 THRESHOLD_OFFSETS = (0., .025, .05, .10, .15, .25)
+VARIANTS = ((DCT, "public_q128"), (DCT, "secret_q128"), (APPD, "public_q128"))
 
 
 def attack_name(case, cell):
@@ -36,22 +34,39 @@ def attack_cells(smoke):
 
 
 def jobs(cohorts, smoke):
-    return ([f"a1.{case.id}" for case in cohorts["a1"]]
+    return ([f"a.cal.{case.id}" for case in cohorts["cal"]]
+            + [f"a1.{case.id}" for case in cohorts["a1"]]
             + [f"a3.{case.id}" for case in cohorts["a1"]]
             + [attack_name(case, cell) for case, cell in product(cohorts["a2"], attack_cells(smoke))])
 
 
-def threshold(cal, arm):
-    point = cal["arms"][arm]["plain_ddim50"]["primary_94"]
-    require(point["feasible"], f"Frozen Gate C t94 point is infeasible for {arm}")
-    return float(point["threshold"])
+def variant_name(arm, mode):
+    return f"{arm}.{mode}"
 
+
+def fresh_release(panel, case, key, signs, arm, q, drafts):
+    ch = carrier.channel(arm)
+    if ch.is_dct not in drafts:
+        drafts[ch.is_dct] = panel.draft(case, key, signs, dct=ch.is_dct)
+    image, _, payload = panel.release(case, arm, key, signs, ch, drafts[ch.is_dct], q=q)
+    return image, ch, payload
+
+
+def calibration_case(panel, case, secret_q):
+    key, signs = panel.key(case), panel.signs(case)
+    scores, drafts = {}, {}
+    for arm, mode in VARIANTS:
+        q = secret_q if mode == "secret_q128" else panel.q
+        image, ch, _ = fresh_release(panel, case, key, signs, arm, q, drafts)
+        row = panel.observation(image, key, ch, arm, q=q)
+        scores[variant_name(arm, mode)] = eligible_score(row, arm, "Z1_shell" if ch.is_dct else "Z1_all")
+    return {"uid": case.uid, "dataset": case.dataset, "clean_scores": scores}
 
 def a1(panel, case, operating_point):
     ms, ledger = panel.ms, panel.ledger
-    release = open_rgb(assets.release_path(case, DCT, panel.archive))
-    key = panel.key(case, frozen=True)
-    ch = carrier.channel(DCT)
+    key, signs = panel.key(case), panel.signs(case)
+    release, ch, payload = fresh_release(panel, case, key, signs, DCT, panel.q, {})
+    ledger.freeze(f"a1.{case.id}.payload", {"bits": payload.tolist()})
     rows = {}
     for condition in BENIGN:
         query = ms.distortion(release, condition, seed_for("a1", case.uid, condition) % 2**32)
@@ -73,27 +88,14 @@ def a1(panel, case, operating_point):
 
 
 def a3(panel, case):
-    key = panel.key(case, frozen=True)
+    key = panel.key(case)
     ch = carrier.channel(DCT)
-    path = assets.frozen_arm(case, DCT, panel.archive) / "rel_features.npz"
-    with np.load(path, allow_pickle=False) as features:
-        expected = features["h_true"][case.pos]
-    require(expected.shape == (128,) and np.isin(expected, [0, 1]).all(), "Invalid frozen payload")
+    expected = np.asarray(panel.ledger.freeze(f"a1.{case.id}.payload")["bits"], dtype=np.uint8)
+    require(expected.shape == (128,) and np.isin(expected, [0, 1]).all(), "Invalid generated payload")
     results = {condition: carrier.decoder_comparison(
         panel.ledger.latent(f"a1.{case.id}.{condition}"), key, ch, case.pos, expected)
         for condition in A3_CONDITIONS}
     return {"uid": case.uid, "dataset": case.dataset, "n": len(results), "conditions": results}
-
-
-def private_release(panel, case, key, ch, q):
-    prep_path = assets.frozen_block(case, panel.archive) / "block_prep.npz"
-    with np.load(prep_path, allow_pickle=False) as prep:
-        signs = prep["sw"][case.pos], prep["sn"][case.pos]
-        draft_feature = prep["emb_ddct"][case.pos]
-    bits = core.binarize_sscd(draft_feature[None], q)[0]
-    baked = ch.embed(case.pos, key.k_prng, *signs, bits)
-    require(not baked["fallback"], "Private projection release exhausted the frozen slots")
-    return panel.ms.generate(case.prompt, baked["z_wm"])
 
 
 def run_attack(panel, case, cell, threshold_value, secret_q, *, prepared, smoke):
@@ -101,7 +103,7 @@ def run_attack(panel, case, cell, threshold_value, secret_q, *, prepared, smoke)
     name = attack_name(case, cell)
     ms = panel.ms
     q = secret_q if q_mode == "secret_q128" else panel.q
-    base, cover, released, embedding, target_z = prepared
+    base, cover, released, embedding, target_z, base_fit = prepared
     updates = PROTOCOL["smoke_imprint_updates" if smoke else "imprint_updates"]
     n_eot = (PROTOCOL["pgd_steps"] * PROTOCOL["eot_draws"] if tier == "tier2_eot"
              else updates if tier == "tier3_imprint" else 0)
@@ -110,7 +112,8 @@ def run_attack(panel, case, cell, threshold_value, secret_q, *, prepared, smoke)
              "uid": case.uid, "dataset": case.dataset, "operating_point": threshold_value,
              "pgd_steps": PROTOCOL["pgd_steps"] if tier != "tier3_imprint" else None,
              "n_optimization_purifications": n_eot,
-             "projection_sha256": carrier.array_sha(q) if arm == DCT else None}
+             "projection_sha256": carrier.array_sha(q) if arm == DCT else None,
+             "base_imprint": base_fit}
     with ms.measure() as timing:
         if tier == "tier1_q128":
             image = robustness.released_q_pgd(ms, base, released, panel.q, budget)
@@ -125,7 +128,8 @@ def run_attack(panel, case, cell, threshold_value, secret_q, *, prepared, smoke)
         else:
             raise ValueError(f"Unknown attack tier {tier}")
         scored = robustness.evaluate(panel, (case, arm, budget), base, cover, image, embedding,
-                                     threshold_value, q=q, pc_seed=pc_seed, timing={}, extra=extra)
+                                     threshold_value, q=q, pc_seed=pc_seed, timing={}, extra=extra,
+                                     target_z=target_z)
     return {**scored, **timing}
 
 
@@ -198,28 +202,39 @@ def a2_summary(rows, smoke):
     return {"cells": cells, "tier3_pareto": front}
 
 
-def run(panel, cohorts, cal, *, smoke):
+def run(panel, cohorts, secret_q, *, smoke):
     ledger = panel.ledger
-    operating_points = {arm: threshold(cal, arm) for arm in (DCT, APPD)}
-    a1_rows = [ledger.run(f"a1.{c.id}", lambda: a1(panel, c, operating_points[DCT])) for c in cohorts["a1"]]
+    panel.ensure_pc()
+    clean = [ledger.run(f"a.cal.{c.id}", lambda: calibration_case(panel, c, secret_q)) for c in cohorts["cal"]]
+    calibration = ledger.freeze("semantic_calibration", {
+        "n": len(clean), "uids": [row["uid"] for row in clean], "points": fit_points(clean, "clean_scores"),
+    })
+    require_operating_points(calibration["points"])
+    operating_points = {name: point["chosen_threshold"] for name, point in calibration["points"].items()}
+    public_point = operating_points[variant_name(DCT, "public_q128")]
+    a1_rows = [ledger.run(f"a1.{c.id}", lambda: a1(panel, c, public_point)) for c in cohorts["a1"]]
     a3_rows = [ledger.run(f"a3.{c.id}", lambda: a3(panel, c)) for c in cohorts["a1"]]
-    q_secret = carrier.projection(panel.secret)
     a2_rows = []
+    steps = PROTOCOL["smoke_imprint_updates" if smoke else "imprint_updates"]
     for case in cohorts["a2"]:
         cover = panel.cover(case)
-        key = panel.key(case, frozen=True)
-        for arm, mode in ((DCT, "public_q128"), (DCT, "secret_q128"), (APPD, "public_q128")):
+        key, signs = panel.key(case), panel.signs(case)
+        drafts = {}
+        for arm, mode in VARIANTS:
             cells = [cell for cell in attack_cells(smoke) if cell[:2] == (arm, mode)]
             prepared = None
             for cell in cells:
                 def evaluate():
                     nonlocal prepared
                     if prepared is None:
-                        base = open_rgb(assets.imprint_path(case, arm, panel.archive))
-                        released = (private_release(panel, case, key, carrier.channel(arm), q_secret)
-                                    if mode == "secret_q128"
-                                    else open_rgb(assets.release_path(case, arm, panel.archive)))
-                        prepared = base, cover, released, panel.ms.sscd(released), panel.ms.invert(released)
-                    return run_attack(panel, case, cell, operating_points[arm], q_secret, prepared=prepared, smoke=smoke)
+                        q = secret_q if mode == "secret_q128" else panel.q
+                        released, _, _ = fresh_release(panel, case, key, signs, arm, q, drafts)
+                        target_z = panel.ms.invert(released)
+                        with panel.ms.measure() as timing:
+                            base, objective = panel.ms.imprint(cover, target_z, steps)
+                        prepared = base, cover, released, panel.ms.sscd(released), target_z, {**objective, **timing}
+                    return run_attack(panel, case, cell, operating_points[variant_name(arm, mode)],
+                                      secret_q, prepared=prepared, smoke=smoke)
                 a2_rows.append(ledger.run(attack_name(case, cell), evaluate))
-    return {"a1": a1_summary(a1_rows, operating_points[DCT]), "a2": a2_summary(a2_rows, smoke), "a3": a3_summary(a3_rows)}
+    return {"calibration": calibration, "a1": a1_summary(a1_rows, public_point),
+            "a2": a2_summary(a2_rows, smoke), "a3": a3_summary(a3_rows)}

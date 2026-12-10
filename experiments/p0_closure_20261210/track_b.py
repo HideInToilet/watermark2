@@ -8,11 +8,11 @@ from PIL import ImageFilter
 from experiments.gateC_confirm_20261203 import gateC_core as core
 
 from . import assets, carrier
-from .panel import seed_for
+from .calibration import eligible_score, fit_points, require_operating_points
 from .protocol import (APPD, ATTENUATION, B1_ARMS, B2_GRID, CONTRASTS, DCT, DIST9, FULL,
-                       GEOMETRY, PROTOCOL, REGEN, SHELL_DINO, SHELL_SSCD, SPATIAL, outcome_counts, require, with_pc)
+                       GEOMETRY, PROTOCOL, REGEN, SHELL_DINO, SHELL_SSCD, SPATIAL,
+                       outcome_counts, require, seed_for, with_pc)
 from .runtime import geometry, pixel_sha
-from .track_a import threshold as frozen_threshold
 
 B1_CONDITIONS = ("clean", *DIST9, "reprompt_sd21", "sibling_imprint_150", "cross_imprint_150")
 B2_CONDITIONS = ("clean", *DIST9)
@@ -29,12 +29,12 @@ def jobs(cohorts, smoke):
 
 
 def make_drafts(panel, case, key, signs):
-    return {is_dct: panel.ms.generate(case.prompt, carrier.draft_latent(key, case.pos, signs[0], dct=is_dct))
+    return {is_dct: panel.draft(case, key, signs, dct=is_dct)
             for is_dct in (False, True)}
 
 
-def releases_b1(panel, case, key, signs):
-    drafts = make_drafts(panel, case, key, signs)
+def releases_b1(panel, case, key, signs, *, drafts=None):
+    drafts = make_drafts(panel, case, key, signs) if drafts is None else drafts
     anchor = core.binarize_sscd(panel.ms.sscd(drafts[True])[None], panel.q)[0]
     results = {}
     for arm in B1_ARMS:
@@ -72,47 +72,49 @@ def loss_points(ms, case, image, z, *, smoke):
     return {"blur": blur, "attenuation": points}
 
 
+def grid_releases(panel, case, key, signs, draft, *, skip=()):
+    payload = core.binarize_sscd(panel.ms.sscd(draft)[None], panel.q)[0]
+    for radius, slots in B2_GRID:
+        if (radius, slots) in skip:
+            continue
+        ch = carrier.channel(SHELL_SSCD, r_min=radius, slots=slots)
+        embedded = ch.embed(case.pos, key.k_prng, *signs, payload)
+        image = panel.ms.generate(case.prompt, embedded["z_wm"])
+        yield f"r{radius}_m{slots}", ch, embedded, image
+
+
 def calibration_case(panel, case, *, smoke):
     key, signs = panel.key(case), panel.signs(case)
-    releases, _ = releases_b1(panel, case, key, signs)
+    drafts = make_drafts(panel, case, key, signs)
+    releases, _ = releases_b1(panel, case, key, signs, drafts=drafts)
     scores, all_coordinate_scores = {}, {}
     for arm, (image, ch, _) in releases.items():
-        scored = panel.observation(image, key, ch, arm)
-        ref = "Z1_shell" if ch.is_dct else "Z1_all"
-        score = scored["score"]
-        z = scored[ref]["z"]
-        scores[arm] = score if score is not None and z is not None and z >= 5. else None
-        z_all = scored["Z1_all"]["z"]
-        all_coordinate_scores[arm] = score if score is not None and z_all is not None and z_all >= 5. else None
-
-    drafts = make_drafts(panel, case, key, signs)
+        row = panel.observation(image, key, ch, arm)
+        scores[arm] = eligible_score(row, arm, "Z1_shell" if ch.is_dct else "Z1_all")
+        all_coordinate_scores[arm] = eligible_score(row, arm, "Z1_all")
+    grid_scores = {}
+    if not smoke:
+        grid_scores = {"r0_m2048": scores[FULL], "r24_m2048": scores[SHELL_SSCD]}
+        for cell, ch, _, image in grid_releases(panel, case, key, signs, drafts[True], skip=((0, 2048), (24, 2048))):
+            row = panel.observation(image, key, ch, SHELL_SSCD)
+            grid_scores[cell] = eligible_score(row, SHELL_SSCD, "Z1_shell")
     b3 = releases_b3(panel, case, key, signs, drafts)
+    b3_scores = {}
+    for arm, (image, ch, _) in b3.items():
+        row = panel.observation(image, key, ch, arm)
+        b3_scores[arm] = eligible_score(row, arm, "Z1_shell" if ch.is_dct else "Z1_all")
     fit = {arm: loss_points(panel.ms, case, im, z, smoke=smoke) for arm, (im, _, z) in b3.items()}
     return {"uid": case.uid, "dataset": case.dataset, "clean_scores": scores,
-            "clean_scores_all": all_coordinate_scores, "attenuation_fit": fit}
-
+            "clean_scores_all": all_coordinate_scores, "grid_scores": grid_scores, "b3_scores": b3_scores,
+            "attenuation_fit": fit}
 
 def mean(values):
     return float(np.mean(values))
 
 
-def build_calibration(rows, cal):
-    def calibrate(arm, field):
-        eligible = [r[field][arm] for r in rows]
-        result = core.calibrate_unconditional_threshold([v if v is not None else float("-inf") for v in eligible],
-                                                        PROTOCOL["cal_target_tpr"])
-        if result["feasible"]:
-            result["chosen_threshold"] = result["threshold"]
-            result["point"] = "cal50_t94"
-        else:
-            finite = [score for score in eligible if score is not None]
-            spillover = frozen_threshold(cal, APPD if arm == SHELL_DINO else DCT)
-            result["chosen_threshold"] = min(finite) if finite else spillover
-            result["point"] = "maximum_eligible_recall" if finite else "frozen_same_score_transfer_zero_eligible"
-        return result
-
-    results = {arm: calibrate(arm, "clean_scores") for arm in B1_ARMS}
-    common_all = {arm: calibrate(arm, "clean_scores_all") for arm in B1_ARMS}
+def build_calibration(rows):
+    results = fit_points(rows, "clean_scores")
+    common_all = fit_points(rows, "clean_scores_all")
     fitted = {}
     for arm in (DCT, APPD):
         measurements = [x["attenuation_fit"][arm] for x in rows]
@@ -133,7 +135,8 @@ def build_calibration(rows, cal):
                                "scaled_squared_error": distance(factor, level)}
                        for level, factor in zip(ATTENUATION, (mild, moderate))}
     return {"n": len(rows), "cohort_uids": [r["uid"] for r in rows], "arm_points": results,
-            "arm_points_all": common_all, "attenuation": fitted}
+            "arm_points_all": common_all, "grid_points": fit_points(rows, "grid_scores"),
+            "b3_points": fit_points(rows, "b3_scores"), "attenuation": fitted}
 
 
 def b1(panel, case, calibration, *, smoke):
@@ -147,9 +150,10 @@ def b1(panel, case, calibration, *, smoke):
             "sscd_to_paired_shell_release": releases[SHELL_SSCD][2]["sscd"],
             "lpips_to_paired_shell_release": releases[SHELL_SSCD][2]["lpips"]}
     observations = {}
-    sibling = None if smoke else panel.sibling(case)
-    cover = None if smoke else panel.cover(case)
-    conditions = tuple(c for c in B1_CONDITIONS if not smoke or c not in IMPRINTS)
+    sibling = panel.sibling(case)
+    cover = panel.cover(case)
+    conditions = B1_CONDITIONS
+    steps = PROTOCOL["smoke_imprint_updates" if smoke else "imprint_updates"]
     matched_seeds = panel.ledger.seeds(f"b1.{case.id}.matched", len(conditions))
     for arm, (release, ch, fidelity) in releases.items():
         measures = {}
@@ -162,7 +166,7 @@ def b1(panel, case, calibration, *, smoke):
                 query = panel.reprompt(case, clean)
             elif condition in IMPRINTS:
                 background = sibling if condition == IMPRINTS[0] else cover
-                query, objective = panel.ms.imprint(background, clean, PROTOCOL["imprint_updates"])
+                query, objective = panel.ms.imprint(background, clean, steps)
             else:
                 query = panel.ms.distortion(release, condition, seed_for("b1", case.uid, condition) % 2**32)
                 z = clean if condition == "clean" else None
@@ -179,32 +183,28 @@ def b1(panel, case, calibration, *, smoke):
 
 def b2(panel, case, calibration):
     key, signs = panel.key(case), panel.signs(case)
-    draft = panel.ms.generate(case.prompt, carrier.draft_latent(key, case.pos, signs[0], dct=True))
-    bits = core.binarize_sscd(panel.ms.sscd(draft)[None], panel.q)[0]
+    draft = panel.draft(case, key, signs, dct=True)
     results = {}
-    for radius, slots in B2_GRID:
-        ch = carrier.channel(SHELL_SSCD, r_min=radius, slots=slots)
-        e = ch.embed(case.pos, key.k_prng, *signs, bits)
-        cell = f"r{radius}_m{slots}"
-        image = panel.ms.generate(case.prompt, e["z_wm"])
-        embedding = {k: e[k] for k in ("cos_z", "energy_l2_sq", "ll_leak_l2_sq", "ll_leak_frac", "slot_sig", "fallback")}
+    for cell, ch, embedded, image in grid_releases(panel, case, key, signs, draft):
+        embedding = {k: embedded[k] for k in (
+            "cos_z", "energy_l2_sq", "ll_leak_l2_sq", "ll_leak_frac", "slot_sig", "fallback")}
         statistic = {}
         for condition in B2_CONDITIONS:
             query = panel.ms.distortion(image, condition, seed_for("b2", case.uid, condition) % 2**32)
-            point = calibration["arm_points"][SHELL_SSCD]["chosen_threshold"]
+            point = calibration["grid_points"][cell]["chosen_threshold"]
             statistic[condition] = panel.score(query, key, ch, SHELL_SSCD, point)
         results[cell] = {"pass1_pass2": {**embedding, **panel.ms.fidelity(draft, image)}, "conditions": statistic}
     return {"uid": case.uid, "dataset": case.dataset, "cells": results}
 
 
-def b3(panel, case, calibration, cal):
+def b3(panel, case, calibration):
     key, signs = panel.key(case), panel.signs(case)
     drafts = make_drafts(panel, case, key, signs)
     outputs = {}
     pc_seeds = panel.ledger.seeds(f"b3.{case.id}.matched", len(B3_CONDITIONS))
     for arm, (release, ch, z) in releases_b3(panel, case, key, signs, drafts).items():
         outcomes = {}
-        point = frozen_threshold(cal, arm)
+        point = calibration["b3_points"][arm]["chosen_threshold"]
         for condition, pc_seed in zip(B3_CONDITIONS, pc_seeds):
             setting = {}
             if condition == "clean":
@@ -281,6 +281,30 @@ def summarize_b2(rows):
             for cell in rows[0]["cells"]} if rows else {}
 
 
+def b2_progression(rows):
+    radii = sorted({r for r, _ in B2_GRID})
+    slots = sorted({m for _, m in B2_GRID})
+    pairs = [(f"r{r}_m{m}", f"r{r_next}_m{m}", "radius") for r, r_next in zip(radii, radii[1:]) for m in slots]
+    pairs += [(f"r{r}_m{m}", f"r{r}_m{m_next}", "slots") for m, m_next in zip(slots, slots[1:]) for r in radii]
+    result = []
+    for base, comparison, coordinate in pairs:
+        blocks = [(row["cells"][base], row["cells"][comparison]) for row in rows]
+        metrics = {metric: mean([b["pass1_pass2"][metric] - a["pass1_pass2"][metric] for a, b in blocks])
+                   for metric in FIDELITY}
+        conditions = {}
+        for condition in B2_CONDITIONS:
+            paired = [(a["conditions"][condition], b["conditions"][condition]) for a, b in blocks]
+            conditions[condition] = {
+                "delta_ecc": mean([int(b["ecc"]) - int(a["ecc"]) for a, b in paired]),
+                "delta_acceptance": mean([int(b["before"] == "Watermarked") - int(a["before"] == "Watermarked")
+                                          for a, b in paired]),
+            }
+        result.append({"n_pairs": len(blocks), "base": base, "comparison": comparison,
+                       "coordinate": coordinate, "delta_pass1_pass2": metrics, "conditions": conditions})
+    return result
+
+
+
 def summarize_b3(rows):
     summary = {}
     for arm in (DCT, APPD):
@@ -302,13 +326,17 @@ def summarize_b3(rows):
     return summary
 
 
-def run(panel, cohorts, cal, *, smoke):
+def run(panel, cohorts, *, smoke):
     ledger = panel.ledger
     observations = [ledger.run(f"b.cal.{c.id}", lambda: calibration_case(panel, c, smoke=smoke)) for c in cohorts["cal"]]
-    calibration = build_calibration(observations, cal)
+    calibration = ledger.freeze("semantic_calibration", build_calibration(observations))
+    for name in ("arm_points", "arm_points_all", "b3_points"):
+        require_operating_points(calibration[name])
+    panel.ensure_pc()
     rows_1 = [ledger.run(f"b1.{c.id}", lambda: b1(panel, c, calibration, smoke=smoke)) for c in cohorts["b"]]
     rows_2 = ([] if smoke else
               [ledger.run(f"b2.{c.id}", lambda: b2(panel, c, calibration)) for c in cohorts["b"]])
-    rows_3 = [ledger.run(f"b3.{c.id}", lambda: b3(panel, c, calibration, cal)) for c in cohorts["b"]]
+    rows_3 = [ledger.run(f"b3.{c.id}", lambda: b3(panel, c, calibration)) for c in cohorts["b"]]
     return {"calibration": calibration, "b1": summarize_b1(rows_1), "b2": summarize_b2(rows_2),
+            "b2_paired_progression": b2_progression(rows_2) if rows_2 else [],
             "b3": summarize_b3(rows_3)}

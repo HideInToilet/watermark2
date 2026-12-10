@@ -13,18 +13,16 @@ import numpy as np
 from experiments.gateC_confirm_20261203.stageC2_pgd_pc import file_sha256
 from experiments.gateE_sdxl_dct128.assets import tree_files, tree_sha256, verify_published_source
 
-from .protocol import (APPD, CAL_SHA, DCT, FROZEN_KEYS, MANIFEST_SHA, Q128_SHA,
-                       SOURCE_PROTOCOL_SHA, cohorts, require, smoke_cases)
+from .protocol import (MANIFEST_SHA, Q128_SHA, SOURCE_PROTOCOL_SHA, cohorts, generation_lock,
+                       require, smoke_queue)
 
 BASE = Path("/data0/liyanlei/watermark_research")
 RUN_ROOT = BASE / "p0_closure_20261210"
 PYTHON = BASE / "envs/semantic_forgery_py310/bin/python"
 PRC = BASE / "envs/phase1_prc_extra"
 GATE_C = BASE / "exp_tripwire_beat/gateC_20261203"
-ARCHIVE = GATE_C / "stageC1_confirm100"
 ROOT = Path(__file__).resolve().parents[2]
 C1_FROZEN = ROOT / "experiments/gateC_confirm_20261203/stageC1_frozen"
-D_FROZEN = ROOT / "experiments/gateD_dct128_20261208/frozen"
 GPU = {
     "A": "GPU-e6f35928-0155-f121-e707-1eaf3c14965c",
     "B": "GPU-9644fb82-cb6f-7311-8017-eaee41409bb7",
@@ -56,9 +54,7 @@ FILE_PINS = {
     MASKER: "85f98477bc5c3ae37d429b527d852384fefe70a4c69b25b483759635f3e9ebfd",
     SEMBIND_SOURCE: "ee22217258acd3c86899ce616cc5d7dbb6d14948208145a1daa7ace0c1943da3",
     ALEXNET: "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
-    C1_FROZEN / "cal50_frozen_thresholds.json": CAL_SHA,
     C1_FROZEN / "tripwire_appD_aux_fit.json": "07dbfb46cded09a798acda7707952897426dd828698edb174714d56a952df727",
-    D_FROZEN / "pc_disjoint_cal100.json": "0d8ce70903a43859d45ade0dfe71e51047fe915ce49a5a63c8898a5772477919",
 }
 VERSIONS = {"torch": "2.5.1", "torchvision": "0.20.1", "diffusers": "0.31.0",
             "transformers": "4.46.3", "lpips": "0.1.4", "galois": "0.4.1", "ldpc": "0.1.51",
@@ -144,38 +140,7 @@ def cover_path(source, case):
     return path
 
 
-def frozen_key_path(case, archive=ARCHIVE):
-    return archive / "keys" / f"confirm_block_{case.block}.pkl"
-
-
-def frozen_block(case, archive=ARCHIVE):
-    return archive / "confirm100" / f"block_{case.block}"
-
-
-def frozen_arm(case, arm, archive=ARCHIVE):
-    return frozen_block(case, archive) / "arms" / arm
-
-
-def release_path(case, arm, archive=ARCHIVE):
-    base = frozen_arm(case, arm, archive)
-    meta = read(base / "prep_meta.json")
-    row = meta["rows"][case.pos]
-    require((meta["block_id"], meta["arm"], row["pos"], row["source_uid"], row["dataset"]) ==
-            (case.block, arm, case.pos, case.uid, case.dataset), "Frozen release identity mismatch")
-    path = base / "images" / f"{case.pos:02d}.png"
-    pinned(path, row["png_sha256"])
-    return path
-
-
-def imprint_path(case, arm, archive=ARCHIVE):
-    base = frozen_arm(case, arm, archive) / "imprint_live/cross_imprint"
-    row = read(base / f"{case.pos:02d}_loss.json")
-    path = base / f"{case.pos:02d}_s150.png"
-    pinned(path, row["sha256_s150"])
-    return path
-
-
-def check_assets(*, track, smoke=False, archive=ARCHIVE):
+def check_assets(*, track, smoke=False):
     require_host()
     report = {"pins": {}, "errors": []}
     pins, errors = report["pins"], report["errors"]
@@ -212,7 +177,12 @@ def check_assets(*, track, smoke=False, archive=ARCHIVE):
         return report
     try:
         source = read(SOURCE)
-        queue = cohorts(read(MANIFEST), source)
+        manifest = read(MANIFEST)
+        queue = cohorts(manifest, source)
+        if smoke:
+            queue = smoke_queue(queue)
+        _, lock = generation_lock(manifest, queue, smoke)
+        pins["generation_lock"] = lock
         with np.load(PROJECTIONS, allow_pickle=False) as values:
             q = np.ascontiguousarray(values["Q128"], dtype="<f8")
         from .carrier import array_sha
@@ -227,28 +197,7 @@ def check_assets(*, track, smoke=False, archive=ARCHIVE):
         return report
 
     cross = (*queue["a2"], *queue["b"]) if smoke else (queue["a2"] if track == "A" else queue["b"])
-    if smoke:
-        cross = smoke_cases(cross)
     for case in {c.id: c for c in cross}.values():
         attempt(f"cross_cover_{case.id}", lambda: str(cover_path(source, case)))
 
-    if track == "A" or smoke:
-        if not archive.is_dir():
-            errors.append(f"Missing frozen Gate C confirmation archive {archive}")
-            return report
-        a1 = smoke_cases(queue["a1"]) if smoke else queue["a1"]
-        a2 = smoke_cases(queue["a2"]) if smoke else queue["a2"]
-        for case in {c.block: c for c in a1}.values():
-            attempt(f"frozen_key_{case.block}", lambda: pinned(frozen_key_path(case, archive), FROZEN_KEYS[case.block]))
-            prep = frozen_block(case, archive) / "block_prep.npz"
-            attempt(f"block_prep_{case.block}", lambda: file_sha256(prep))
-        for case in a1:
-            attempt(f"frozen_release_{case.id}_{DCT}", lambda: file_sha256(release_path(case, DCT, archive)))
-            features = frozen_arm(case, DCT, archive) / "rel_features.npz"
-            if f"dct_features_{case.block}" not in pins:
-                attempt(f"dct_features_{case.block}", lambda: file_sha256(features))
-        for case in a2:
-            attempt(f"frozen_release_{case.id}_{APPD}", lambda: file_sha256(release_path(case, APPD, archive)))
-            for arm in (DCT, APPD):
-                attempt(f"frozen_imprint_{case.id}_{arm}", lambda: file_sha256(imprint_path(case, arm, archive)))
     return report

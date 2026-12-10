@@ -1,6 +1,5 @@
 """Common blind observations and release generation for both P0 tracks."""
 
-from hashlib import sha256
 import hmac
 
 import numpy as np
@@ -9,43 +8,45 @@ from experiments.gateC_confirm_20261203 import gateC_core as core
 from experiments.gateE_sdxl_dct128.protocol import APPD as PC_APPD, DCT as PC_DCT, pc_flag
 
 from . import assets, carrier
-from .protocol import APPD, SHELL_DINO, require, with_pc
+from .protocol import APPD, SHELL_DINO, require, seed_for, with_pc
 from .runtime import open_rgb, pixel_sha
 
 
-def seed_for(*parts):
-    text = "|".join(map(str, parts)).encode()
-    return int.from_bytes(sha256(b"p0-closure|" + text).digest()[:8], "big") & (2**63 - 1)
-
-
 class Panel:
-    def __init__(self, runtime, ledger, pc, weights, q, source, secret, archive):
+    def __init__(self, runtime, ledger, weights, q, source, secret, scope, track, load_pc):
         self.ms = runtime
         self.ledger = ledger
-        self.pc = pc
+        self.pc = None
+        self.load_pc = load_pc
         self.weights = weights
         self.q = q
         self.source = source
         self.secret = secret
-        self.archive = archive
+        self.scope = scope
+        self.track = track
         self.keys = {}
 
-    def key(self, case, *, frozen=False):
-        identity = (frozen, case.block)
-        if identity not in self.keys:
-            if frozen:
-                path = assets.frozen_key_path(case, self.archive)
-                assets.pinned(path, assets.FROZEN_KEYS[case.block])
-                self.keys[identity] = core.BlindGSPP.load(path)
-            else:
-                key_id = f"p0-matched-block-{case.block}"
-                key_seed = hmac.digest(self.secret, key_id.encode(), "sha256")
-                self.keys[identity] = core.BlindGSPP.keygen_fresh(key_id=key_id, secret_entropy=key_seed)
-        return self.keys[identity]
+    def key(self, case):
+        if case.block not in self.keys:
+            role = "calibration" if case.block == -1 else f"confirmation-block-{case.block}"
+            key_id = f"p0-fresh-v1|{self.scope}|{self.track}|{role}"
+            key_seed = hmac.digest(self.secret, key_id.encode(), "sha256")
+            self.keys[case.block] = core.BlindGSPP.keygen_fresh(key_id=key_id, secret_entropy=key_seed)
+        return self.keys[case.block]
 
     def signs(self, case):
         key = self.key(case)
-        return key.encode_signs(case.pos, np.random.default_rng(seed_for("signs", case.uid)))[:2]
+        seed = seed_for(self.scope, self.track, "signs", case.uid)
+        return key.encode_signs(case.pos, np.random.default_rng(seed))[:2]
+
+    def draft(self, case, key, signs, *, dct):
+        latent = carrier.draft_latent(key, case.pos, signs[0], dct=dct)
+        return self.ms.generate(case.prompt, latent)
+
+    def ensure_pc(self):
+        if self.pc is None:
+            self.pc = self.load_pc()
+        return self.pc
 
     def cover(self, case):
         return open_rgb(assets.cover_path(self.source, case))
@@ -56,7 +57,7 @@ class Panel:
         return self.ms.generate(row["prompt"], latent)
 
     def sibling(self, case):
-        latent = np.random.default_rng(seed_for("sibling", case.uid)).standard_normal((4, 64, 64))
+        latent = np.random.default_rng(seed_for(self.scope, self.track, "sibling", case.uid)).standard_normal((4, 64, 64))
         return self.ms.generate(case.prompt, latent.astype(np.float32))
 
     def release(self, case, arm, key, signs, ch, draft, payload=None, *, q=None):
@@ -79,11 +80,13 @@ class Panel:
         drift = None
         alert = None
         if pc_seed is not None:
+            require(self.pc is not None, "PC calibration is required for purification decisions")
             drift = self.ms.drift(feature, image, arm, q, pc_seed)
             if arm in (APPD, SHELL_DINO):
                 alert = pc_flag(PC_APPD, drift, {"ham_bits": self.pc["dinov2_128_ham_q99"]})
             else:
-                alert = pc_flag(PC_DCT, drift, {"ham_bits": self.pc["sscd_q128_ham_q99"],
+                label = "sscd_q128_ham_q99" if np.array_equal(q, self.q) else "secret_q128_ham_q99"
+                alert = pc_flag(PC_DCT, drift, {"ham_bits": self.pc[label],
                                                 "cos_drift": self.pc["sscd_cos_drift_q99"]})
         return {**row, "pc_alert": alert, "pc_drift": drift,
                 "pc_seed": pc_seed, "pixel_sha256": pixel_sha(image)}
