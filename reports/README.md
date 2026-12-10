@@ -8,6 +8,7 @@
 - **[P1 MS-COCO 1K 四臂图像质量面板](../experiments/gateC_confirm_20261203/quality_panel/results/p1_coco1k_summary.md)**：1,000 条未见 `val2017` 提示词 × 4 臂（4,000 图）对照全量 5,000 张 `val2017` 真图 FID 与本地 CLIP ViT-L/14：`DCT-128` **`FID = 55.3345` / `CLIP = 0.26442`**，相对无水印 SD 2.1（`55.9004` / `0.26549`）与 Bare GS++（`55.0852` / `0.26465`）零分布退化；`Tripwire AppD vs Bare GS++` 配对 `LPIPS = 0.6566` 在千图尺度上验证了全空间反射漂移。
 - **[Gate E SDXL Base 1.0 (`P2-A v2.1`) 跨骨干设计](../experiments/gateE_sdxl_dct128/README.md)**：已固化壳层隔离 `Z1_shell`、合成图 `aux_pc_100`、`aux_appd_64` 与 `[-1,1]` Imprint 编码，并完成 2 图 `1024×1024` 冒烟（壳层擦除 `Z1_all = 19.3/20.3` vs `Z1_shell = 5.32/1.40`）与 5 步 `--imprint-inner-ckpt off` 微基准（`1.347×` 提速，峰值 `10.6 GiB`）；全量 Core 作业按 2026-12-10 停用 196 指令主动中止，待迁卡续跑。
 - **[Gate C 完整确认表](../experiments/gateC_confirm_20261203/stageC_results/tables/tables.md)**：已归档 `AdjSwap-64`、`DCT-128`、`Tripwire AppD`、`Tripwire Full SSCD`、`FarSwap-64`、`Spatial/DCT GS++` 与 `Null-2000`（`0/2,000` 跨 5 密钥）。
+- **[P0 盲审闭环工程模块 (`p0_closure_20261210`)](../experiments/p0_closure_20261210/README.md)**：已在本地冻结 A1（`Z1_shell` 壳层否决与良性 FFR / 双阈值 `Unverified`）、A2（密钥化 `Q128(K)` + 随机化 PC + Tier 1–3 鲁棒性）、A3（径向方差 `max_bp_iter=20` 纯译码诊断）、B1（2×2 因果消融）、B2（`(r_min, M)` 12 格尺度律）与 B3（几何/带限/SD 1.5 跨模型 Regen）自包含框架，并在 249 GPU 5 完成 2 图端到端冒烟（`0 OOM`、`0` 非有限、预计磁盘峰值 `1.55 GiB < 4 GiB`）；全量运行已按停实验指令中止并归档至 249 `archive_9324b5a/`（重启前待优化 SD 2.1 Imprint 批处理、移除 A2 中对 AppD 跑 SSCD 的错配项及热启动 Tier 3）。
 
 ## 前向承诺与中步流形引导（Commit-then-Steer 无库内容绑定）
 
