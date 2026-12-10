@@ -38,6 +38,19 @@ def scored(**kwargs):
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_frozen_confirmation_key_pins_match_both_gate_c_audits(self):
+        gate_c = assets.ROOT / "experiments/gateC_confirm_20261203"
+        self.assertEqual(len(protocol.FROZEN_KEYS), 5)
+        expected = {}
+        for block, pin in enumerate(protocol.FROZEN_KEYS):
+            with self.subTest(block=block):
+                self.assertRegex(pin, r"\A[0-9a-f]{64}\Z")
+            expected[f"confirm_block_{block}"] = pin
+        null_audit = assets.read(gate_c / "stageC3_results/null2000_rgb_audit.json")
+        full_audit = assets.read(gate_c / "stageC_results/gateC_full_summary.json")
+        self.assertEqual(expected, null_audit["saved_confirmation_key_sha256"])
+        self.assertEqual(expected, full_audit["stage_c3"]["saved_confirmation_key_sha256"])
+
     def test_balanced_disjoint_frozen_subsets(self):
         queue = protocol.cohorts(*manifest_fixture())
         for name, count in (("a1", 25), ("a2", 16), ("b", 20), ("cal", 25)):
