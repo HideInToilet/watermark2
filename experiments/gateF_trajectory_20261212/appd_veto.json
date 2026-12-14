@@ -1,0 +1,1854 @@
+{
+  "arm": "tripwire_appD_dinov2_128",
+  "partial": false,
+  "thresholds": {
+    "residual": -0.174793292,
+    "spectral": -0.31148147000000004,
+    "joint": -0.44557774000000006
+  },
+  "results": {
+    "clean": {
+      "base": {
+        "post": 113,
+        "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          12,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "residual": {
+        "post": 111,
+        "mask": "f7fffbffbfbcfb7fdffff7ffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          12,
+          14,
+          15,
+          15,
+          12,
+          13
+        ]
+      },
+      "spectral": {
+        "post": 113,
+        "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          12,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "joint": {
+        "post": 113,
+        "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          12,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "sibling_imprint_s150": {
+      "base": {
+        "post": 109,
+        "mask": "b77b7b7fbfbfff7fdfbbffffffd69dff",
+        "by_block": [
+          12,
+          13,
+          14,
+          15,
+          13,
+          16,
+          13,
+          13
+        ]
+      },
+      "residual": {
+        "post": 9,
+        "mask": "14000005020000000020008004400000",
+        "by_block": [
+          2,
+          2,
+          1,
+          0,
+          1,
+          1,
+          2,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 59,
+        "mask": "17431921ad310f73c722633be4d49944",
+        "by_block": [
+          7,
+          5,
+          8,
+          9,
+          7,
+          9,
+          8,
+          6
+        ]
+      },
+      "joint": {
+        "post": 20,
+        "mask": "14000001081001208422402824509000",
+        "by_block": [
+          2,
+          1,
+          2,
+          2,
+          4,
+          3,
+          4,
+          2
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "cross_imprint_s150": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "jpeg70": {
+      "base": {
+        "post": 106,
+        "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          14,
+          15,
+          11,
+          12
+        ]
+      },
+      "residual": {
+        "post": 106,
+        "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          14,
+          15,
+          11,
+          12
+        ]
+      },
+      "spectral": {
+        "post": 106,
+        "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          14,
+          15,
+          11,
+          12
+        ]
+      },
+      "joint": {
+        "post": 106,
+        "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          14,
+          15,
+          11,
+          12
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "blur3": {
+      "base": {
+        "post": 101,
+        "mask": "f7bbf3ff3ff4ff7fdfdff67fdb82f5ef",
+        "by_block": [
+          13,
+          14,
+          11,
+          15,
+          14,
+          13,
+          8,
+          13
+        ]
+      },
+      "residual": {
+        "post": 100,
+        "mask": "f7bb73ff3ff4ff7fdfdff67fdb82f5ef",
+        "by_block": [
+          13,
+          13,
+          11,
+          15,
+          14,
+          13,
+          8,
+          13
+        ]
+      },
+      "spectral": {
+        "post": 100,
+        "mask": "f7bb73ff3ff4ff7fdfdff67fdb82f5ef",
+        "by_block": [
+          13,
+          13,
+          11,
+          15,
+          14,
+          13,
+          8,
+          13
+        ]
+      },
+      "joint": {
+        "post": 100,
+        "mask": "f7bb73ff3ff4ff7fdfdff67fdb82f5ef",
+        "by_block": [
+          13,
+          13,
+          11,
+          15,
+          14,
+          13,
+          8,
+          13
+        ]
+      },
+      "pre_disagreements": 1,
+      "newly_ineligible_positives": 1
+    },
+    "noise001": {
+      "base": {
+        "post": 112,
+        "mask": "f7fffbffbebcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "residual": {
+        "post": 111,
+        "mask": "f7fffbffbebcfb7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          11,
+          14,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "spectral": {
+        "post": 112,
+        "mask": "f7fffbffbebcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "joint": {
+        "post": 112,
+        "mask": "f7fffbffbebcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "median7": {
+      "base": {
+        "post": 106,
+        "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          13,
+          15,
+          10,
+          14
+        ]
+      },
+      "residual": {
+        "post": 106,
+        "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          13,
+          15,
+          10,
+          14
+        ]
+      },
+      "spectral": {
+        "post": 106,
+        "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          13,
+          15,
+          10,
+          14
+        ]
+      },
+      "joint": {
+        "post": 106,
+        "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          13,
+          15,
+          10,
+          14
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "resize05": {
+      "base": {
+        "post": 110,
+        "mask": "f7ffbbffbebdff7fdfbffffffbc3f5ef",
+        "by_block": [
+          15,
+          14,
+          12,
+          15,
+          14,
+          16,
+          11,
+          13
+        ]
+      },
+      "residual": {
+        "post": 109,
+        "mask": "f7ffbbffbebdfb7fdfbffffffbc3f5ef",
+        "by_block": [
+          15,
+          14,
+          12,
+          14,
+          14,
+          16,
+          11,
+          13
+        ]
+      },
+      "spectral": {
+        "post": 110,
+        "mask": "f7ffbbffbebdff7fdfbffffffbc3f5ef",
+        "by_block": [
+          15,
+          14,
+          12,
+          15,
+          14,
+          16,
+          11,
+          13
+        ]
+      },
+      "joint": {
+        "post": 110,
+        "mask": "f7ffbbffbebdff7fdfbffffffbc3f5ef",
+        "by_block": [
+          15,
+          14,
+          12,
+          15,
+          14,
+          16,
+          11,
+          13
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "jpeg25": {
+      "base": {
+        "post": 87,
+        "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf",
+        "by_block": [
+          12,
+          10,
+          8,
+          15,
+          11,
+          11,
+          9,
+          11
+        ]
+      },
+      "residual": {
+        "post": 87,
+        "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf",
+        "by_block": [
+          12,
+          10,
+          8,
+          15,
+          11,
+          11,
+          9,
+          11
+        ]
+      },
+      "spectral": {
+        "post": 87,
+        "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf",
+        "by_block": [
+          12,
+          10,
+          8,
+          15,
+          11,
+          11,
+          9,
+          11
+        ]
+      },
+      "joint": {
+        "post": 87,
+        "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf",
+        "by_block": [
+          12,
+          10,
+          8,
+          15,
+          11,
+          11,
+          9,
+          11
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "noise005": {
+      "base": {
+        "post": 91,
+        "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf",
+        "by_block": [
+          12,
+          12,
+          7,
+          15,
+          13,
+          13,
+          9,
+          10
+        ]
+      },
+      "residual": {
+        "post": 91,
+        "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf",
+        "by_block": [
+          12,
+          12,
+          7,
+          15,
+          13,
+          13,
+          9,
+          10
+        ]
+      },
+      "spectral": {
+        "post": 91,
+        "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf",
+        "by_block": [
+          12,
+          12,
+          7,
+          15,
+          13,
+          13,
+          9,
+          10
+        ]
+      },
+      "joint": {
+        "post": 91,
+        "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf",
+        "by_block": [
+          12,
+          12,
+          7,
+          15,
+          13,
+          13,
+          9,
+          10
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "bright2": {
+      "base": {
+        "post": 105,
+        "mask": "f7fffbffbeb5ff7fdffff7bfdf82b5eb",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          14,
+          9,
+          11
+        ]
+      },
+      "residual": {
+        "post": 105,
+        "mask": "f7fffbffbeb5ff7fdffff7bfdf82b5eb",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          14,
+          9,
+          11
+        ]
+      },
+      "spectral": {
+        "post": 101,
+        "mask": "f5fff3ffbeb5ff7fdffff7b7df82b5ea",
+        "by_block": [
+          14,
+          14,
+          11,
+          15,
+          15,
+          13,
+          9,
+          10
+        ]
+      },
+      "joint": {
+        "post": 105,
+        "mask": "f7fffbffbeb5ff7fdffff7bfdf82b5eb",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          14,
+          9,
+          11
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "erasing25": {
+      "base": {
+        "post": 106,
+        "mask": "f7bf73ffb6b5ff7fdfbfffffeef3bdcf",
+        "by_block": [
+          14,
+          13,
+          10,
+          15,
+          14,
+          16,
+          12,
+          12
+        ]
+      },
+      "residual": {
+        "post": 106,
+        "mask": "f7bf73ffb6b5ff7fdfbfffffeef3bdcf",
+        "by_block": [
+          14,
+          13,
+          10,
+          15,
+          14,
+          16,
+          12,
+          12
+        ]
+      },
+      "spectral": {
+        "post": 105,
+        "mask": "f7bf73ffb6b5ef7fdfbfffffeef3bdcf",
+        "by_block": [
+          14,
+          13,
+          10,
+          14,
+          14,
+          16,
+          12,
+          12
+        ]
+      },
+      "joint": {
+        "post": 106,
+        "mask": "f7bf73ffb6b5ff7fdfbfffffeef3bdcf",
+        "by_block": [
+          14,
+          13,
+          10,
+          15,
+          14,
+          16,
+          12,
+          12
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "regen_s06": {
+      "base": {
+        "post": 112,
+        "mask": "b3fffbffbefcff7fdfffffffff97f5ef",
+        "by_block": [
+          13,
+          15,
+          12,
+          15,
+          15,
+          16,
+          13,
+          13
+        ]
+      },
+      "residual": {
+        "post": 112,
+        "mask": "b3fffbffbefcff7fdfffffffff97f5ef",
+        "by_block": [
+          13,
+          15,
+          12,
+          15,
+          15,
+          16,
+          13,
+          13
+        ]
+      },
+      "spectral": {
+        "post": 112,
+        "mask": "b3fffbffbefcff7fdfffffffff97f5ef",
+        "by_block": [
+          13,
+          15,
+          12,
+          15,
+          15,
+          16,
+          13,
+          13
+        ]
+      },
+      "joint": {
+        "post": 112,
+        "mask": "b3fffbffbefcff7fdfffffffff97f5ef",
+        "by_block": [
+          13,
+          15,
+          12,
+          15,
+          15,
+          16,
+          13,
+          13
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "vae_rt": {
+      "base": {
+        "post": 113,
+        "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          14,
+          13,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "residual": {
+        "post": 113,
+        "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          14,
+          13,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "spectral": {
+        "post": 113,
+        "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          14,
+          13,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "joint": {
+        "post": 113,
+        "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          14,
+          13,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "reprompt_sd21": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "reprompt_sd15": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "scrub_mag": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "scrub_q25": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "reflect05": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "sibling_imprint_s151": {
+      "base": {
+        "post": 112,
+        "mask": "b77b7bffbfbfff7fdffbffffffde9dff",
+        "by_block": [
+          12,
+          14,
+          14,
+          15,
+          14,
+          16,
+          14,
+          13
+        ]
+      },
+      "residual": {
+        "post": 10,
+        "mask": "14000085020000000020008004400000",
+        "by_block": [
+          2,
+          3,
+          1,
+          0,
+          1,
+          1,
+          2,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 60,
+        "mask": "17431921ad310f73c762633be4d49944",
+        "by_block": [
+          7,
+          5,
+          8,
+          9,
+          8,
+          9,
+          8,
+          6
+        ]
+      },
+      "joint": {
+        "post": 21,
+        "mask": "14000001081001208422402824509040",
+        "by_block": [
+          2,
+          1,
+          2,
+          2,
+          4,
+          3,
+          4,
+          3
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "cross_imprint_s151": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "pgd_2": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "pgd_4": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "pgd_8": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "pgd_12": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "residual": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "spectral": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pre_disagreements": 0,
+      "newly_ineligible_positives": 0
+    },
+    "dist9": {
+      "base": {
+        "post": 924,
+        "n": 1152,
+        "by_block": [
+          122,
+          123,
+          92,
+          135,
+          123,
+          129,
+          91,
+          109
+        ],
+        "worst_post": 87
+      },
+      "residual": {
+        "post": 921,
+        "n": 1152,
+        "by_block": [
+          122,
+          122,
+          92,
+          133,
+          123,
+          129,
+          91,
+          109
+        ],
+        "worst_post": 87
+      },
+      "spectral": {
+        "post": 918,
+        "n": 1152,
+        "by_block": [
+          121,
+          121,
+          92,
+          134,
+          123,
+          128,
+          91,
+          108
+        ],
+        "worst_post": 87
+      },
+      "joint": {
+        "post": 923,
+        "n": 1152,
+        "by_block": [
+          122,
+          122,
+          92,
+          135,
+          123,
+          129,
+          91,
+          109
+        ],
+        "worst_post": 87
+      }
+    }
+  },
+  "joint_minus_base": {
+    "clean": {
+      "block_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "sibling_imprint_s150": {
+      "block_deltas": [
+        -10,
+        -12,
+        -12,
+        -13,
+        -9,
+        -13,
+        -9,
+        -11
+      ],
+      "difference": -0.6953125,
+      "interval": [
+        -0.7578125,
+        -0.625
+      ]
+    },
+    "cross_imprint_s150": {
+      "block_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "dist9": {
+      "block_deltas": [
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "difference": -0.0008680555555555555,
+      "interval": [
+        -0.0026041666666666665,
+        0.0
+      ]
+    }
+  },
+  "cal_eligible": 50,
+  "files": {
+    "cal_0_clean.json": "a58b3cb61eecf2248f892e6147b7c94f644f3d3d4bf62e5f61a1eb4620769483",
+    "D_0_clean.json": "20fd847ed28e079d811a61b158121c5a1f01ce978f3d16f82d2a838343ed9a9a",
+    "D_4_clean.json": "df5c214a2528bc0769167c4c8c7f6f6f20514d1846a4abd8f41a990466d2895c",
+    "D_0_sibling_imprint_s150.json": "c48cc17ed37c7071636c6de72d2cb3a291256dd2f1eaa7349e9fb79b74b98580",
+    "D_4_sibling_imprint_s150.json": "9c860157e1ef9aacce5ffbfc037f90fa1786c2616d9f0a72c7beb72c589ca8e2",
+    "D_0_cross_imprint_s150.json": "7d7d634a9c75aa00a8cdae1b4650e0e1904102f7f01b11e6b6f52023ef8d0c40",
+    "D_4_cross_imprint_s150.json": "b8bceb8b301dac8a20e1434a6b444d41ba5190d56330122fc2ea358891893838",
+    "D_0_jpeg70.json": "9874ec0878121bd749982590b8562e15fd63a5e934595a5856c25ad4058768a2",
+    "D_4_jpeg70.json": "7d15003bb80c051f1f518225ad634c131577cfa449e609ba53621a26899f31bd",
+    "D_0_blur3.json": "d3cb6729ecbc606dbbc252521c61d647d5d4a738d770e9fbe40724f639806867",
+    "D_4_blur3.json": "f76df7f37ac48bd6340132cd8d1879cfd9903cd9cfc95a4773ca907a9d77af87",
+    "D_0_noise001.json": "24d39af50e8ced25a9c3d73633b95def9440a996a9bf93691b92993f936fe4fe",
+    "D_4_noise001.json": "4a9e7b907adc1d89af697d45bd18e3dc7239d166e846312401c0aa4f65caf360",
+    "D_0_median7.json": "1078d90e4794fa65bc28eb7c432572d40c13307d16eee4e70bccfdba164c168f",
+    "D_4_median7.json": "df2cfcd8128734de65d7db76e33d3a12d34698f9135ba0c9c99de130101e095e",
+    "D_0_resize05.json": "512009087ccb399ae618221847c13e253bff7d80984108bdbbf4e260185ded97",
+    "D_4_resize05.json": "7f3484164cf14e8241a677770ed3b0d5d6af7c99bd1d16c949787d33a658c55a",
+    "D_0_jpeg25.json": "a4f4525175e468e87eecf4c25b1464bec363d129324cbcaaa1fff417d7ed27d8",
+    "D_4_jpeg25.json": "1fba6cbd9911581dfb662182f9cd71b5808ad2f4741bb87936d26857c5091066",
+    "D_0_noise005.json": "b148210cb24d534ce3bd9548e453b9e43df4d64b2c81ed3bb564845860fc78dd",
+    "D_4_noise005.json": "72434de5a75d5b82b1e17cdd216dcded985e832b27d9c793c14c2146a1ffadd5",
+    "D_0_bright2.json": "fe2d012571602b94ed99b45be69d9916507ff5b7f3c69c9e8b7c47b4c8fd6c05",
+    "D_4_bright2.json": "0f25739a829591c0a739e1562f832a9c0a4019632ec518d4edb7d7e80ed46681",
+    "D_0_erasing25.json": "396e5087f997ba3daee997ecbc2eca76c100758a007b2dc91484a901022350f9",
+    "D_4_erasing25.json": "2e3bfdd14a0ddf126aad84e84d9d52762d0b298258bf6d4b024ff40c82ae4668",
+    "D_0_regen_s06.json": "23071ab0094a517f4763a7e90f212b4d1762cbb5ab8df99c1588bf7b31d5e004",
+    "D_4_regen_s06.json": "8ed1bdf82736d981b3a7f12dbf334648c7d049029e53c9da0265f68b8a523ebb",
+    "D_0_vae_rt.json": "4a77d60ab0d035f319ebcef28bac2f5a5b2c05ae518204ed3bac5213cd0fbf01",
+    "D_4_vae_rt.json": "956f925937d488cbf78a7fa6da05ad44de32d589984175177b1fadd5b820327b",
+    "D_0_reprompt_sd21.json": "6bc75da902a4491b58847c7f423ce381b35f00de7a741801b2acbc490cc4747f",
+    "D_4_reprompt_sd21.json": "7f13447bea8e9e8da03ad9d7a9c65985956e34190e911b11f308abb4a1057d42",
+    "D_0_reprompt_sd15.json": "17e4208bce035cf56f9afc08bb8439e04f5a3af9ffa52dc838c0a401a0ef7bba",
+    "D_4_reprompt_sd15.json": "8306efda8e77efd57d7b3e58167491f1c52fdd276f035f3ae001bf9f09885e8f",
+    "D_0_scrub_mag.json": "96c3a9cc63cc02c889bbc19e57c7e2b26c2ee6cb145877f487e573e8acbe34ae",
+    "D_4_scrub_mag.json": "2e7e321dea76a550925c5ea42826cfcbb68d82b9a30a107b6a8ffdc9d4883386",
+    "D_0_scrub_q25.json": "60aa8020c8960ff73f557a95fcca655941156ec5304ba4c93bdf98a45e3a2e30",
+    "D_4_scrub_q25.json": "154eaf132dee3b5fa2a86743ec782574438a58711df887c3cbcb74d9c33f0beb",
+    "D_0_reflect05.json": "1637d6cd49dd0e64b3893cc6769b732e2bc86f088cf2379abef15347e6931587",
+    "D_4_reflect05.json": "b74001c39dd7b5c32cdb6f260cec456dcf13f5a8734be988b34017f4f8e93e77",
+    "D_0_sibling_imprint_s151.json": "9e476db88c5a421e87eb9c4b81ea023d0e68dea7bbd34f2b2828d1a3a301929f",
+    "D_4_sibling_imprint_s151.json": "2a329f2c1355a6b2183dd3dfe96650819372efe19b4205618ef1474678db57de",
+    "D_0_cross_imprint_s151.json": "177d245815fed12efcba6607794cecc3d28d936a33fabfcccd42b73a320d6dca",
+    "D_4_cross_imprint_s151.json": "d5f1a595dd6a24f45e8835f39d71357148a7444fa5f2a77ffae02bfe8315460f",
+    "D_0_pgd_2.json": "37001d4f1c0a921e20d7e7986f6dee90351a4ec31f14e717eda6224e378dc492",
+    "D_4_pgd_2.json": "377d7122ee4428e46d594a587bba6bbca61466e2a12971708934a84b09771aea",
+    "D_0_pgd_4.json": "e329d322375828ef08a49dd9bd15aabf0a198cc132aa8596cadaa1c1496a7dea",
+    "D_4_pgd_4.json": "ffb6085622cb714b92f41aa42148068e67c7a939a75977eaca49ab50b362022d",
+    "D_0_pgd_8.json": "1905c253a1e65b07e9575ae7b5a1ea57b68c6c8c75f13c816a4f4fba2840bbe5",
+    "D_4_pgd_8.json": "5b8a4f981d11c63cf9c01ee7b87bf0ae60291c90020256423a49812fe1889c67",
+    "D_0_pgd_12.json": "cbcd04b3a34ede75187b3e859422f984721f1c791fb46a83869cda0236ddc20a",
+    "D_4_pgd_12.json": "01739cbfd73a6cf41b12ccaf6f24680374d74313083aaa1a77e9cd8fd7d4d340",
+    "D_1_clean.json": "c57c2f06941411ce008264452e38b50a882824582828481b6bdc9a32f6f26ed2",
+    "D_5_clean.json": "d8e9dc7e080edd971310d8b7ff2c7648548cdda2576e5c5a40f9a99fb15836e6",
+    "D_1_sibling_imprint_s150.json": "0ccc99045c61f2cca67619ee9f5c39ab1ed6fd7cf39f3dbbfeb46ef886ec0ee2",
+    "D_5_sibling_imprint_s150.json": "00e3f75590f4097de365f49798701f45720ac5466446405b466caf3311afdaa4",
+    "D_1_cross_imprint_s150.json": "aa56c2b65fbf0cd84eb8084027d5c2508a1faf3366caee61241b7d2e90ceb710",
+    "D_5_cross_imprint_s150.json": "64246a37848bc73e93c7d65854978ce11191030b7aa220f33782197b9ab69ad7",
+    "D_1_jpeg70.json": "d4496547644d393c2fe0ef431393f06528be7bf8c100dafa9cc4368b851b4af7",
+    "D_5_jpeg70.json": "f428a056632a98d176abaa918c9f93bdfc3352bb31053c561b227171de594c6b",
+    "D_1_blur3.json": "7778dff74dad84faeea58ac8f726b1a9f2f67487da11414cb023763772066bf3",
+    "D_5_blur3.json": "78cd0e6dc65681df35a24a138fde4d0caf78d9baf6586361c322bac406182d26",
+    "D_1_noise001.json": "503b69b86cee229620453c7e551474bc586bf00edda3eccebf402f0017d93d3a",
+    "D_5_noise001.json": "3d121b0d7fe5f8c3f11b8d3beb7a5aa5271733a4cb7f650c7ef4fd105b7a4011",
+    "D_1_median7.json": "c6b3ae58df54a400b1867a5535e992713efe959e98c27574785213a3509eaa0f",
+    "D_5_median7.json": "8cd6132c1181940877f95f7a259f502c8eac23862f37d2523823a36f342cee45",
+    "D_1_resize05.json": "6cb124b4c55e77dd94673b999a26446fd2e3c037f7195ad739d60bcd3c4fd191",
+    "D_5_resize05.json": "0be2c9fa6f84dd83cf4a52fc51ec6a41675d9f2e023089abf014ef8d3115cbc5",
+    "D_1_jpeg25.json": "900e861c5a318b049ae45e5566fb91bec23775066b2b244bc7e22299ce109025",
+    "D_5_jpeg25.json": "28824b5bfa87528d676c963bc094d0754241e2c5fe13f18545544dddf37c9915",
+    "D_1_noise005.json": "7cd8f9ea8a3016dcff8f2d3868a224a6a1a08f03ef9a2502a6f527e505e95fac",
+    "D_5_noise005.json": "006179a7702062e1948be893f26e1edd42cef1fda5e7dd7928ac08861c55e510",
+    "D_1_bright2.json": "7980828c8b06316be691b5aab0950c9f2deffcb37f3b62c7743d12fad81fcaff",
+    "D_5_bright2.json": "f893acf2948fbaa671ff2f3d781cf608c0f1b7def77fa170f653c1dce3420c29",
+    "D_1_erasing25.json": "8b2c592577adcc1523e07be0936918e13ecc9baa8b57d0395722dc9c2dcfe5dc",
+    "D_5_erasing25.json": "6acd9a37af3dd3b3b98589765927d9cf898ecad99978a6b0a9c98da7c7d55db1",
+    "D_1_regen_s06.json": "d4c92e4a44507e5024e7e86cabd2590fee91724056bf627e30ef4c510cee49b0",
+    "D_5_regen_s06.json": "7ebdc6adcf3e67cfdeb294159ce5c02e45051500eb236bd4d8724de004737093",
+    "D_1_vae_rt.json": "4dbebc251ae924ebccb01be7e1c98b878ceaf1046ca2d00e1f1f87fb3dd3e96e",
+    "D_5_vae_rt.json": "a6898f8c29438affe488e1716644f6501a6fe5fa8eba3521741791e57c3e0958",
+    "D_1_reprompt_sd21.json": "c873a1ece3086453e11da1608d3587626c5f9e0218538f2e3a16d4ec76a874ee",
+    "D_5_reprompt_sd21.json": "acbdea5d74723016fc6646f8603afd8c63dc70fb8b0d9241446a33e2ee37c29d",
+    "D_1_reprompt_sd15.json": "bb4ffc0be9ae71e0cc567d4083ad8288fe95444eada790c181972ec480c39d64",
+    "D_5_reprompt_sd15.json": "f4064dd0146e3d9f3a6ff19092c13b826c5787cb746a70484a426aab49297e26",
+    "D_1_scrub_mag.json": "9ca89846979d02223128330021fe36f1d537372630c0fa27b8c8ff6816319302",
+    "D_5_scrub_mag.json": "6143a9b90318fb01fd22e278ea8addb769fad4d7dd554c65f12230da0e78d405",
+    "D_1_scrub_q25.json": "20b2094637eb3c5438dee453c034ae98d836a2ee3b2b764cf00b02d12df7f200",
+    "D_5_scrub_q25.json": "440c011431eb3ac31d42cfda45ee597c86f58a4ba8b8cd78e9190121a666e84c",
+    "D_1_reflect05.json": "2b4cd894ac6157a962b1f890521214bc8aa032327d3e828891b5411eca521e1a",
+    "D_5_reflect05.json": "1c941b3ac5ca141f9c6acc825e015f8c56cb550086a1f6b3096b93963c955592",
+    "D_1_sibling_imprint_s151.json": "888d23c86135b7bc5d15a5aa5b03a6b9eaf0a76ce68cb47de14e410c8f751b05",
+    "D_5_sibling_imprint_s151.json": "19b891a0636ba4b15c8491e2a3f55c5cf459114024525d67321d06ef95b09dd7",
+    "D_1_cross_imprint_s151.json": "1be1328eafd5c814f6b241dbf19ee5aea95f608a9ea7f9989a15bd2155023300",
+    "D_5_cross_imprint_s151.json": "8dd6827920cad3f1a4c851540140bc0f052d34315c9ff3902276cb4ca914461d",
+    "D_1_pgd_2.json": "0f80548712e9f98f1a79fa4ad5b72ad5421528929bfa8cfeb15ceb96fbc6c3fc",
+    "D_5_pgd_2.json": "65e4f4e4ce7361444e8ff7ad111a7c9fe6d0f29e8ab9dd1b1d29dadf98c23a63",
+    "D_1_pgd_4.json": "a989b5f1167a321741d56fbcd9fa14c333acd0e2551bf1885fc3b26470b62fc7",
+    "D_5_pgd_4.json": "c5d8e77f7151cb6cdd1d8c1ef0d1ad1ed9ffb0b88995a8fec2069828c7eaa1da",
+    "D_1_pgd_8.json": "7f6060679b59dd70e5f532d8e9499702a0655ccd9d0210792dd8d530b7e7044d",
+    "D_5_pgd_8.json": "a123f3c7ed39a446a7d2fae14eac10a2260e7731340b90b3de022cd55c471b43",
+    "D_1_pgd_12.json": "982da781035904aaac3a1aa412986714a3d63f2be41ccd9de6f211718e65ce04",
+    "D_5_pgd_12.json": "9b1c4d1c4230babe112a9fa158262175552e3de4bb838308a9d99415f74ea513",
+    "D_2_clean.json": "9af8ea921f329afe03883e0ac452ed3045aece5d4608ef3c3908fab8dadf7e3b",
+    "D_6_clean.json": "e98a05aed814a8dd9aab669ddbc6b3f8c98c9f101ca7e52073650ef742f093c7",
+    "D_2_sibling_imprint_s150.json": "916f650d63671666bd699c84b537ca9f44010cee5ac25238e72a643458f30fd5",
+    "D_6_sibling_imprint_s150.json": "8de4eb551bf909ee2fc22d7e1525fd2be1dac6b2e448228cf3edf453b9085ec8",
+    "D_2_cross_imprint_s150.json": "a7b63d40fd5bcba8c7d39a91e73e622aa0d0bb191d4effd8648b2d10ad5e7a23",
+    "D_6_cross_imprint_s150.json": "0f20a29a84aa0992ccd78860e41dd3a82d9a73d665a107e2e2344edd760dc8b7",
+    "D_2_jpeg70.json": "e48dd32ce234fb6d1b7ae870e05a3a7493ee37814a39d00669e9ecdde323caf3",
+    "D_6_jpeg70.json": "51c15d136502b3537a652185ac038f8c403195a37256617be4e44aa2508e6794",
+    "D_2_blur3.json": "1363cde823c650b412988579315888cb5bf1ce69ae6f4ce52026fe74cccb1bea",
+    "D_6_blur3.json": "8931a4ba3212289db57b013126d0aebdf46a318a20b20d3f0874e2a94a08b928",
+    "D_2_noise001.json": "07568833f95a24ad386d26efb0cd4d651b7793ce466b38069a930abdc6355c12",
+    "D_6_noise001.json": "816992251cb0e3003e06a11dad228f257b7771e92f432603dd9ff0a90fd82af5",
+    "D_2_median7.json": "b48f68cec6eb21421eec031f1b6c69c0795589bac7c5ca209b6cacd87ca3f288",
+    "D_6_median7.json": "026682d7c143466bf4fd46b4908ee413ee4ec7eb8e26489841f9039a5244c857",
+    "D_2_resize05.json": "6b61fddb6ef46475eae31687797a4c6b4b100ecbc8717fcd82706aa373bac92d",
+    "D_6_resize05.json": "cecc512b44e5f8e1a00dfcc78c7cadc1ce8a70e856a970dd34f210f7d022ed23",
+    "D_2_jpeg25.json": "0c9409c1f024f4e3dcd3e70ea303763267fb67278d2f3df9fc5e518206be5c6e",
+    "D_6_jpeg25.json": "bd2c79868507971b3180496b17fd2e6544090136ed83f96200d19df68091d650",
+    "D_2_noise005.json": "ba1129b6effc629fb4de603ae0a0a11c8f49488f2c0ac0199c3587fe07f8804d",
+    "D_6_noise005.json": "8435fa1921f819d075edadaab6a3a19633dd1484c46153dac75ef6e7fd309d5a",
+    "D_2_bright2.json": "dedade5ba87e9c327bfb11b9b32a428e87d7492fe4797806876ef2d60c6f6a0c",
+    "D_6_bright2.json": "6e2586158a02264be3d93961231d255358680c4b0375c9b1d2d18105fd038add",
+    "D_2_erasing25.json": "2c88723fbbc2a67e760ddd1922bbb03f41840e162f05c37de9fdb04f9e72e0ff",
+    "D_6_erasing25.json": "3df6d0f8d16957d1b766a6c910c1cf7d1c6ddb34e87fbe704082d0b7e02d1c3f",
+    "D_2_regen_s06.json": "cb59c84c05acc551315fa4e37679c2d83f9115ce91cfda691d640aada466126b",
+    "D_6_regen_s06.json": "681548e9d2cedf6c715e7b15e3260be91520f8f59a27065adfa5b11eec424ed8",
+    "D_2_vae_rt.json": "90208e2e760e95fe00267134edb952ed498ae50ed9d49f5f6528fc9889ae500a",
+    "D_6_vae_rt.json": "40c7f7fd67bb7c4144ba0bda3f2eb8c750f47621507ba436692d52cd8c9b092a",
+    "D_2_reprompt_sd21.json": "58573e439d938499783b563976b70112c1a51ffff8d4bf49be6c872241f7c1e8",
+    "D_6_reprompt_sd21.json": "8b90464573bd1cfa35d8ded42e7e05f3198abe88a524a57005ad15608e9f10ea",
+    "D_2_reprompt_sd15.json": "0d2db206837879fc9b602d149103a969f16f7d8b0454ad33bbe4bda73b841cc2",
+    "D_6_reprompt_sd15.json": "f66d5b06abb661d2ef06d8b66630b619d144198ef454e42ae9c0b6d6b80b07fe",
+    "D_2_scrub_mag.json": "8d951a2b07dfac235608caa72f4c7e37e5c89ef247a68989e4b9feb1bb2eaca4",
+    "D_6_scrub_mag.json": "f4daab3a0ec9913d5b58074fc9c6ea64d7bdf9aa50c56fb7ade2977c567e9742",
+    "D_2_scrub_q25.json": "23186a3a97d50070b09507c652af0b60e8ee0a4e66b55076c2cb53d24bfd9ead",
+    "D_6_scrub_q25.json": "693cc84aec511a2f6a37f4207da3996802ad48061bfa725c782ee86d06a852c7",
+    "D_2_reflect05.json": "eacfaeb919a00925d8c7a38ea3a8f98c81915297e7a8eda4b9d30ec7c616e09c",
+    "D_6_reflect05.json": "66042a490595574ddb614b1d707e997549c1437a5132fae2c5c8f29078c46702",
+    "D_2_sibling_imprint_s151.json": "5223a70372d1c45f7315c99a53ed859de27e53b4d18127366dfad6521593a98c",
+    "D_6_sibling_imprint_s151.json": "d524ff7e2bb7998fb0f4ef47e26ced9b36c3568ee252139946b31194c1a9ff38",
+    "D_2_cross_imprint_s151.json": "d303a0ca177b87cce3c736a2696cd0abc4b9d99071a055e25e4102292b6ebe3e",
+    "D_6_cross_imprint_s151.json": "15744e3f20cec4dfce0b7ba7e6bf5090954a6b14dbd7240cfd3e788cd40baf64",
+    "D_2_pgd_2.json": "a1f953adb2b17830387c3b47d69846cb609472f6b05cad32c7531657eee2f929",
+    "D_6_pgd_2.json": "8fc729c375c2c3acbe173f9d277300c1508a598f8f103d9f885f94792f358e9f",
+    "D_2_pgd_4.json": "3cf930516c74849ddd281305e24c13109f098864624ceb2fcf2855341042cdaa",
+    "D_6_pgd_4.json": "375daccad85f61d691323ec02a17d1cbb93603b53061e7d97f171978281c0380",
+    "D_2_pgd_8.json": "6dd450b3a9d80f375f028c4f67774932fa5b9547c8fe9ac5d5895fa629564d8f",
+    "D_6_pgd_8.json": "0fb766afd70b58cf62f7c179d7991263804de831e4e4cbcd87df3bacb732755e",
+    "D_2_pgd_12.json": "672f57944ea58c573eb05a2c4a7f461a620355a957e2b2cd76720f1365c0936d",
+    "D_6_pgd_12.json": "0febdecee23e61c95fed9f10d5128e32ac5ac91b3edb2d927c681b077856f4ca",
+    "D_3_clean.json": "e86b20c6a93cbad3494aecc771730f2c09f21cd3295796bf0cff0d5ec8ea7cdc",
+    "D_7_clean.json": "8906501a9108678f620faccef498be4cd6cf6c54e0c29492b02120887b207b72",
+    "D_3_sibling_imprint_s150.json": "50ee95af970993c6acdbcb84034b28a53a775246b85dfdc6f5d145ee2a2dd18d",
+    "D_7_sibling_imprint_s150.json": "a5ae65e29ae234579959820855b28c262cd27afbb0894cef9e500673912892b6",
+    "D_3_cross_imprint_s150.json": "e31ef8a1091b403861ea5ef22c3c756b064c7e70b7461f523b39e1091652e002",
+    "D_7_cross_imprint_s150.json": "bf22d7b2ffbc454a6624aca1cc43894b6ee6602ae05e96d8e444f80561a6b0ba",
+    "D_3_jpeg70.json": "1c510334ea246d4076021cf346f7b7739da55b9c610222bccb77353e73e1fc4f",
+    "D_7_jpeg70.json": "d5288115507b5a896923ec9dec6241beae7f74c10dbd17744065a1eaadb3991a",
+    "D_3_blur3.json": "313a15fa2e9858b8be6acc8cf3ea6397b59b804152271bdab83cafe34244d80b",
+    "D_7_blur3.json": "79e11e68bdb51ce0c9129a359ad0e4f435e38c2edf271a8c1619fafee62054ea",
+    "D_3_noise001.json": "9389270372253641a8e2d4123f6833c1a10948de0cd8f0c27fae47002580e9cf",
+    "D_7_noise001.json": "fd80053a36502531e83e51d0d97392d3aa871fc23d61758eda61b7d19abf40b1",
+    "D_3_median7.json": "86c21666c51b87bca61f4feb5961da4d757eb98e9b45081040c411fa0f10af8c",
+    "D_7_median7.json": "7c9c0ea00b245958497f0ad52f2f5b7d69aa88aa7319e3969bfe9c843fea36bf",
+    "D_3_resize05.json": "6fb13427da1fe1f5c98e02010c82c58d6c585cda026ac26c0c641b1cb7d17724",
+    "D_7_resize05.json": "fd23b1d6af3f3fe8d665ecef7d2d12f2119ed51b7dc8fa452e8d274232e2e11b",
+    "D_3_jpeg25.json": "0e3f72c542546c88f43510b49f1489f4006848416a0624025358bfd638fb12d2",
+    "D_7_jpeg25.json": "e4c1ad447a36ae460f28a847989f67b2b13180c6dd403ac482181385f02d6768",
+    "D_3_noise005.json": "f6c47f31f045421c6ad058d22f603c9cf08a12258e0bc0732d8265d2038453ac",
+    "D_7_noise005.json": "6a3d3b7308862dd376239c7e0b00bba6a7d1a10042788f09ef0cf96b1b25043e",
+    "D_3_bright2.json": "0826ea6b03c223f68842fc1ddb92c9bdf3a5a09693048ae55d878bd4a048fc16",
+    "D_7_bright2.json": "bcf08ac8b4710840f5955e4ac18d2c015b6864b70e8bf46acbd2aaa797e11c2b",
+    "D_3_erasing25.json": "d047e95d47d8cceca508a280063e4fa1765ceb0e5f437118e8c01f68c6f8c5b2",
+    "D_7_erasing25.json": "28f8e944764603d58697052ddb047272b3bd3e5012cfccc6762be513e2e49217",
+    "D_3_regen_s06.json": "108b5bff3a69a195d0f97d4c75f78c4b56b3f4c229d4d58893e951f38d8995c8",
+    "D_7_regen_s06.json": "58640e8cd081dcf8fdf831e0a0a75cb7d272485c47eebb53186a30679fd0552f",
+    "D_3_vae_rt.json": "fc92cf234237cd0907425c5c6bd9e4cfc44b977a440d569d7344664951815faa",
+    "D_7_vae_rt.json": "fd739ca4bf97a3c96ea9826759135617c451029c4a333aa4e6306dcbbd22a623",
+    "D_3_reprompt_sd21.json": "171ea54f155550e252235fc0d401bb003c83f6560308c2023f60d313477ed4b6",
+    "D_7_reprompt_sd21.json": "14dc0c8e13c07cdde48da7031723b032113863006fbe033a70286e4451368589",
+    "D_3_reprompt_sd15.json": "d095ec921a8c75dd5b281a6c469d6b4abb0fe3576b3c8eb3b217894ecf9f0dd7",
+    "D_7_reprompt_sd15.json": "6eb115a9c0028ea8cbba2b672825e668e4819bc200b498b567884e9f1c8fac32",
+    "D_3_scrub_mag.json": "91ef03c89f82d79376f03b47077081270e2956d1cbb142accb2568a662e02415",
+    "D_7_scrub_mag.json": "420fd0dc8b51923725fa196cd69c5cd017d8f90ed27ec51d6d92d6e802be40b5",
+    "D_3_scrub_q25.json": "1b313d8b3409fc90e08f1be0f945d7811a060a371b07a038c154a2beabdb11e5",
+    "D_7_scrub_q25.json": "79269649e293b245aee8bb219cf16782befab87b11b8225d645ae6d65400e523",
+    "D_3_reflect05.json": "ca8bc8560a0bf4759f66a2189c133f8e7d425b110be23a82d03b73f9566aff1c",
+    "D_7_reflect05.json": "a155ea67c29633222698189c6a76fd6513971d3b6580e74c0be2d8ecbb2eae10",
+    "D_3_sibling_imprint_s151.json": "1c1ab293487797cf013da1d8bae0af5e42e7988fb0cd58ba71a71182aed01dad",
+    "D_7_sibling_imprint_s151.json": "1cc09d3bf4c627e961d00b303e14a0d54cd0887608d15611b10e66afa8827ad0",
+    "D_3_cross_imprint_s151.json": "e723cecb8b6283787c7e960b9a819a849ecc45a1ccfe0e55d2ab27a331bb0a97",
+    "D_7_cross_imprint_s151.json": "497290d9dc3f9ea1e96670417ec19fbd16560bfab052695ff5cb7ca09812a769",
+    "D_3_pgd_2.json": "d9a435b7390803088c83f3118082123ddc69d2f1edbef12c12da328bae98049b",
+    "D_7_pgd_2.json": "7a4c16edb93f096c1591ea1a828d22c554f501fd5108106112a32f6a30dc8f1b",
+    "D_3_pgd_4.json": "6da96ddf79224cd1bdcd8ef489c038a9f57c98e7b84c21410172f11b9094e747",
+    "D_7_pgd_4.json": "3a5a48bce982752c5756e1ce00ec8d9d354d8d25f173a60e4d33067abaa1069a",
+    "D_3_pgd_8.json": "bb3803dfb73dc15feac4d52fd7589e86715714254140aefa819d0be88055a2a7",
+    "D_7_pgd_8.json": "0f77f445c087f256e4ae7536b3f586144493982066677ee32e4068fbe5cc9d69",
+    "D_3_pgd_12.json": "322af9a078f28f0ee260911ac8394623f078bb5c1884df36631092d97b2a426e",
+    "D_7_pgd_12.json": "4a34902887a2c6f3a30558162dec148cee8f11d91e54353cbb157cb1bcfe2666"
+  },
+  "audit": {
+    "rgb_checked": 3250,
+    "unique_key_files": 9,
+    "unique_noncal_sources": 128
+  },
+  "code": "75560aa6e731e2fc5a263780fd54b94fe88060d964b1281a9e858f14f2fd603f",
+  "veto_sha": "4fe72c466fc7b39a5a645d2b21f4f66d0bc5cfd0cd0f0b4f2261caee8c59b951"
+}

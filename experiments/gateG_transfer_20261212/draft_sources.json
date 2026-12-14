@@ -1,0 +1,42 @@
+{
+  "script": "57d4f3eac97bf7910063f92bb5e4f316d3f146e24755e1c505815661b22f4443",
+  "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7",
+  "offset": 404,
+  "sources": [
+    {
+      "uid": 97686,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 322802,
+      "prompt": "Many refrigerators standing by some trees in a dirt field."
+    },
+    {
+      "uid": 293011,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 604392,
+      "prompt": "a cake decorated with an airplane has lit candles in it"
+    },
+    {
+      "uid": 477566,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 231525,
+      "prompt": "A black computer keyboard sitting on a desk."
+    },
+    {
+      "uid": 376358,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 629906,
+      "prompt": "a brown cow is laying in a pin"
+    }
+  ],
+  "reprompt_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "protocol": "ac2a2bed4a41479adb92a3d1717d970c04e8c9864dc52e1c4202ff8ea7ce38fb"
+}

@@ -4,11 +4,30 @@
 
 ## DCT-128 + PC 预注册确认、千图画质面板与 SDXL 跨骨干（2026-12）
 
+- **[Gate G 两批新密钥复核](../experiments/gateG_transfer_20261212/draft_four.md)**。第一批的 Reprompt 优势未复现。第二批锁定语义阈值后，新方案通过 4/4 原图和 7/12 良性编辑，Reprompt 误通过 0/8。DCT-128 与 AppD 分别通过 7/12 和 8/12 良性编辑，Reprompt 均为 0/8。暂不扩样。
+
+- **[Gate G 保留草图低频与分频读回](../experiments/gateG_transfer_20261212/draft_lock.md)**。8 个已见来源上，与同批重跑的 Full-SSCD 对照相比，原图通过从 6/8 升至 8/8，良性编辑从 17/24 升至 19/24，Reprompt 误通过从 3/16 降至 1/16。JPEG25 少通过 1 张，SD 1.5 出现 1 个新漏检。保留为小样本候选。
+
+- **[Gate G 跨攻击与反演幅度复核](../experiments/gateG_transfer_20261212/amplitude.md)**。固定位置的八个 Full-SSCD 来源中，保留基线的 23 次正常图通过，同提示词 Imprint 通过数由 3 降至 0。Reprompt 原有的 3 次漏检均未修复。按历史漏检选出的另一批样本改善较大，单独报告。暂缓加入幅度检查。
+
+- **[Gate G 仅用正常图片拟合的跨密钥验证](../experiments/gateG_transfer_20261212/heldout.md)**。在四把密钥、八个来源的开发验证中，排除对应密钥后，投影残差判据保留 AppD 原有的 25 次正常图通过，同提示词 Imprint s150 通过数从 8 降至 0。只拼接起点和终点对模板的余弦仍通过 7 张。原始投影内积与偏余弦本轮判定相同。
+
+- **[Gate G 跨模型遮挡误拒与阈值对照](../experiments/gateG_transfer_20261212/xl_transfer.md)**。SDXL 的八个来源共用四个密钥。AppD 通过的七张遮挡图中，原附加判据保留一张，补充分数方案保留七张。事后增加的单阈值对照在本轮逐图回放中与联合判据一致。SDXL 伪造接受率仍未评测。
+
+- **[Gate G 几何分数对照与凸包分析](../experiments/gateG_transfer_20261212/geometry.md)**。前八个来源中，基线误接受的五张伪造有四张落在良性样本的全局余弦与局部距离凸包内。固定阈值的两状态判据在同一子集保留 17 次良性通过、拒绝五张伪造。[图表](../experiments/gateG_transfer_20261212/geometry_comparison.pdf)只呈现通过基线的观测。
+
+- **[Gate G 生成与验证联合评估](../experiments/gateG_transfer_20261212/issuer.md)**。在 23 组开发样本中，[低频保留重嵌](../experiments/gateG_transfer_20261212/binding.md)触发三次，三张新图已分别重测同提示词 Imprint。联合方案原图通过 23/23，良性编辑通过 178/207，s150 伪造通过 0/23。另八组新样本未触发重嵌，原图通过 7/8，遮挡通过 6/8，未测试伪造。
+
+- **[Gate G 独立密钥小样本筛选](../experiments/gateG_transfer_20261212/screen.md)**。23 组中，两套预设阈值均使同提示词 Imprint 接受数从 18 降到 0，原图保持 20/23。采用 DCT 上确定的阈值时，九项良性编辑保留全部 161 次原有通过。[附加检查的排序与计时](../experiments/gateG_transfer_20261212/ranking.md)包含同一额外误拒约束下的终点与两状态对照。该批次用于选型。
+
+- **[Gate F 轨迹判据、附加否决与千图验真](../experiments/gateF_trajectory_20261212/report.md)**。复用 128 张图的八个密钥块后，在 DCT 数据上拟合的两状态检查用于 AppD 时，同提示词 Imprint 原有 109 次误接受降到 0 次，原图通过数从 113 降至 111。该结果属于探索。独立的千图面板检验了简化判据。[Gate G 验证设计](../experiments/gateG_transfer_20261212/README.md)固定了两状态候选与独立抽样规则。
+
 - **[Gate D Confirm-128 与 Stage D2 解盲对账报告](../experiments/gateD_dct128_20261208/results/report.md)**（[原始对账 JSON](../experiments/gateD_dct128_20261208/results/gateD_reconcile.json)，`AUDIT_PASSED`）：8 独立密钥块 × 16 = 128 图双轨道盲确认。预注册主工作点 `matched92` 为 **`4/6`（`primary_pass = false`）**——同提示词兄弟图 Imprint **`12/128 (9.4%)` vs `AppD 109/128 (85.2%)`**（`-75.78 pp`，8/8 块同向，`p = 0.0078125`）与跨提示词 Imprint **`0/128` vs `1/128`** 双轨道均通过，Clean **`110/128 (85.9%)` vs `113/128 (88.3%)`**（点差 `-2.34 pp`，95% CI `[-10.94, +5.49] pp` 未过 `-5 pp` 下界）；次要工作点 `cal64_94` 为 **`6/6` 全通过**（Clean `118/128` vs `114/128`，`+3.13 pp`；Sibling Imprint `21/128` vs `113/128`，`p = 0.0078125`）。Stage D2 白盒 PGD（2/4/8/12 / 255）经 PC 后四档均 **`DCT-128 0/128` vs `AppD 1/128`**，Clean/JPEG70 PC 误警 **`1/128` 与 `0/128`**（AppD `7/128` 与 `5/128`）。
-- **[P1 MS-COCO 1K 四臂图像质量面板](../experiments/gateC_confirm_20261203/quality_panel/results/p1_coco1k_summary.md)**：1,000 条未见 `val2017` 提示词 × 4 臂（4,000 图）对照全量 5,000 张 `val2017` 真图 FID 与本地 CLIP ViT-L/14：`DCT-128` **`FID = 55.3345` / `CLIP = 0.26442`**，相对无水印 SD 2.1（`55.9004` / `0.26549`）与 Bare GS++（`55.0852` / `0.26465`）零分布退化；`Tripwire AppD vs Bare GS++` 配对 `LPIPS = 0.6566` 在千图尺度上验证了全空间反射漂移。
-- **[Gate E SDXL Base 1.0 (`P2-A v2.1`) 跨骨干设计](../experiments/gateE_sdxl_dct128/README.md)**：已固化壳层隔离 `Z1_shell`、合成图 `aux_pc_100`、`aux_appd_64` 与 `[-1,1]` Imprint 编码，并完成 2 图 `1024×1024` 冒烟（壳层擦除 `Z1_all = 19.3/20.3` vs `Z1_shell = 5.32/1.40`）与 5 步 `--imprint-inner-ckpt off` 微基准（`1.347×` 提速，峰值 `10.6 GiB`）；全量 Core 作业按 2026-12-10 停用 196 指令主动中止，待迁卡续跑。
+- **[Gate D 密钥块敏感性与验真权衡](gateD_block_sensitivity_20261212/report.md)**。逐一剔除任意一块后，主工作点同提示词伪造接受率降幅为 75.00 至 76.79 个百分点。次工作点下，DCT-128 比主工作点多接受 8 张原图和 9 张同提示词伪造图。
+- **[P1 MS-COCO 1K 四臂图像质量面板](../experiments/gateC_confirm_20261203/quality_panel/results/p1_coco1k_summary.md)**。1,000 条未见提示词共生成 4,000 张图，FID 参照 5,000 张 `val2017` 真图。DCT-128 的 FID / CLIP 为 **55.3345 / 0.26442**，无水印 SD 2.1 为 55.9004 / 0.26549，Bare GS++ 为 55.0852 / 0.26465。这些点估计接近，尚未检验画质等效性。Tripwire AppD 与 Bare GS++ 的配对 LPIPS 为 0.6566。
+- **[Gate E SDXL Base 1.0 跨骨干结果](../experiments/gateE_sdxl_dct128/recovery_20261212/report.md)**。4 个密钥块共 32 图、3 臂、10 个条件的 960 条判定通过复核。DCT 与 AppD 经 PC 后原图通过 28 与 30 张，壳层幅值重采样后通过 8 与 26 张，局部遮挡后通过 11 与 27 张。SDXL Imprint 尚未评测。[设计与实验范围](../experiments/gateE_sdxl_dct128/README.md)
 - **[Gate C 完整确认表](../experiments/gateC_confirm_20261203/stageC_results/tables/tables.md)**：已归档 `AdjSwap-64`、`DCT-128`、`Tripwire AppD`、`Tripwire Full SSCD`、`FarSwap-64`、`Spatial/DCT GS++` 与 `Null-2000`（`0/2,000` 跨 5 密钥）。
-- **[P0 盲审闭环工程模块 (`p0_closure_20261210`)](../experiments/p0_closure_20261210/README.md)**：已在本地冻结 A1（`Z1_shell` 壳层否决与良性 FFR / 双阈值 `Unverified`）、A2（密钥化 `Q128(K)` + 随机化 PC + Tier 1–3 鲁棒性）、A3（径向方差 `max_bp_iter=20` 纯译码诊断）、B1（2×2 因果消融）、B2（`(r_min, M)` 12 格尺度律）与 B3（几何/带限/SD 1.5 跨模型 Regen）自包含框架，并在 249 GPU 5 完成 2 图端到端冒烟（`0 OOM`、`0` 非有限、预计磁盘峰值 `1.55 GiB < 4 GiB`）；全量运行已按停实验指令中止并归档至 249 `archive_9324b5a/`（重启前待优化 SD 2.1 Imprint 批处理、移除 A2 中对 AppD 跑 SSCD 的错配项及热启动 Tier 3）。
+- **[P0 盲审闭环工程模块 (`p0_closure_20261210`)](../experiments/p0_closure_20261210/README.md)**：已在本地冻结 A1（`Z1_shell` 壳层否决与良性 FFR / 双阈值 `Unverified`）、A2（密钥化 `Q128(K)` + 随机化 PC + Tier 1–3 鲁棒性）、A3（径向方差 `max_bp_iter=20` 纯译码诊断）、B1（通道与特征的配对消融，缺少全 DCT × DINOv2 组合，无法估计交互效应）、B2（`(r_min, M)` 12 格尺度律）与 B3（几何/带限/SD 1.5 跨模型 Regen）自包含框架，并在 249 GPU 5 完成 2 图端到端冒烟（`0 OOM`、`0` 非有限、预计磁盘峰值 `1.55 GiB < 4 GiB`）；共享 PC 校准完成 100/100，A、B 两轨分别在原图校准 22/50、10/50 时停止，已归档至 249 `archive_9324b5a/`（重启前待优化 SD 2.1 Imprint 批处理、移除 A2 中对 AppD 跑 SSCD 的错配项及热启动 Tier 3）。
 
 ## 前向承诺与中步流形引导（Commit-then-Steer 无库内容绑定）
 

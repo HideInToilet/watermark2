@@ -1,0 +1,1407 @@
+{
+  "pre_masks": {
+    "clean": {
+      "pc": "00010000000010000000000000080000",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "f7fffbffbfbcff7fdfffffffffc3f5ef",
+      "dct": "ebbebfb5ffefefffffffbfeffff1eff3",
+      "semantic": [
+        "efbfbff7ffffffffffffbfeffffffff3",
+        "efbfbff7ffffffffffffbfeffffffff3",
+        "ffffbff7ffffffffffffbfeffffffff3"
+      ],
+      "endpoint": [
+        "ffbfbff7ffffffffffffffffff7dfbf3",
+        "ffbffffffffffffffffffffffffdffff",
+        "ffbfffffffffffffffffffffffffffff"
+      ],
+      "unkeyed": [
+        "ffffbff5ffffffbffdffffefffeffff7",
+        "ffffbff5fffffffffdffffefffeffff7",
+        "ffffbff5ffffffffffffffefffeffff7"
+      ],
+      "partial": [
+        "effffff7fffffaefffffeffbf77fefbf",
+        "fffffff7fffffafffffffffbf77fefff",
+        "fffffff7ffffffffffffffffffffffff"
+      ],
+      "full": [
+        "effffff7fefff6fffeffe777ff6ff7b7",
+        "effffff7fefff6ffffffef7fff6ff7bf",
+        "ffffffffffffffffffffffffffefffff"
+      ],
+      "path_only": [
+        "effffff7feffe6fffeefe777ff6ff7be",
+        "effffff7feffe6fffeffe777ff6ff7bf",
+        "ffffffffffffffffffffffffffefffff"
+      ],
+      "residual": [
+        "ffffbff75ffffbe7fff76ffbef7fef7f",
+        "fffffff75ffffbe7fff76ffbff7fef7f",
+        "fffffff7fffffbffffffefffffffffff"
+      ],
+      "residual_plus_semantic": [
+        "ffbebff5fffffb7ffd7fbfeaff79eff3",
+        "ffbfbff5ffffffffffffffefff79eff3",
+        "ffffbff7ffffffffffffffffff7feff3"
+      ],
+      "bounded_residual": [
+        "ffbebff5fffffb7ffd7fbfeaff79eff3",
+        "ffbfbff5ffffffffffffffefff79eff3",
+        "ffffbff7ffffffffffffffffff7feff3"
+      ],
+      "semantic_floor": [
+        "ffbebff5fffffb7ffd7fbfeaff79eff3",
+        "ffbfbff5ffffffffffffffefff79eff3",
+        "ffffbff7ffffffffffffffffff7feff3"
+      ]
+    },
+    "sibling_imprint_s150": {
+      "pc": "22000f0400100100003224a0c6414a00",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "b77b7b7fbfbfff7fdfbbffffffd69dff",
+      "dct": "00020000040022000800090810080011",
+      "semantic": [
+        "240200050400b3080801490810080011",
+        "240200050400b3080801490810080011",
+        "240200050400f3180881490810080291"
+      ],
+      "endpoint": [
+        "00000000000000000000000000000000",
+        "00000000000000008000000000000000",
+        "00000000000002008000000000000000"
+      ],
+      "unkeyed": [
+        "00000000000020000000000000000010",
+        "00000000000020000000400810000010",
+        "20020000000020000000400810000010"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "00000000000000000020008000000000",
+        "00000000000000000020008000000000",
+        "04100020400000000020008000100800"
+      ],
+      "residual_plus_semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "bounded_residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "semantic_floor": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "cross_imprint_s150": {
+      "pc": "99663e2a5cb8f4d2f224fe5635f89345",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "00000000000001000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "endpoint": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "unkeyed": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "10000000000000020020000020000000",
+        "10000000000000020020000020100000",
+        "10100000400000020020040060102000"
+      ],
+      "residual_plus_semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "bounded_residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "semantic_floor": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "jpeg70": {
+      "pc": "00000000000010000100000000000000",
+      "eligible": "efefffffffffffffffdffb7ffffff79f",
+      "appd": "b3fffbffbebcff7fdfbfff7fff83f5cf",
+      "dct": "efafbfb5ffefeffffcdfbb6ffff9e793",
+      "semantic": [
+        "efafbff5ffffffffffdfbb6ffffbf793",
+        "efafbff7ffffffffffdfbb6ffffff793",
+        "efeffff7ffffffffffdfbb6ffffff793"
+      ],
+      "endpoint": [
+        "afafffffffefffffffdffb7fff79f397",
+        "efafffffffffffffffdffb7ffffff39f",
+        "efafffffffffffffffdffb7ffffff39f"
+      ],
+      "unkeyed": [
+        "efefbfb5fffffffffddffb6fffeff797",
+        "efefbff5fffffffffddffb6fffeff797",
+        "efefbff5ffffffffffdffb6fffeff797"
+      ],
+      "partial": [
+        "efefffffffffffffffdffb7ffffff79f",
+        "efefffffffffffffffdffb7ffffff79f",
+        "efefffffffffffffffdffb7ffffff79f"
+      ],
+      "full": [
+        "efeffff7fffff7ffffdffb7fffeff79f",
+        "efeffffffffff7ffffdffb7fffeff79f",
+        "efefffffffffffffffdffb7fffeff79f"
+      ],
+      "path_only": [
+        "efeffffffffff6ffffdffb7fffeff79f",
+        "efeffffffffff6ffffdffb7fffeff79f",
+        "efefffffffffffffffdffb7ffffff79f"
+      ],
+      "residual": [
+        "efefffffffffffffffdffb7ffffff79f",
+        "efefffffffffffffffdffb7ffffff79f",
+        "efefffffffffffffffdffb7ffffff79f"
+      ],
+      "residual_plus_semantic": [
+        "efefffffffffffffffdffb7ffffff797",
+        "efefffffffffffffffdffb7ffffff797",
+        "efefffffffffffffffdffb7ffffff79f"
+      ],
+      "bounded_residual": [
+        "efefffffffffffffffdffb6ffffff793",
+        "efefffffffffffffffdffb7ffffff797",
+        "efefffffffffffffffdffb7ffffff797"
+      ],
+      "semantic_floor": [
+        "efefffffffffffffffdffb6ffffff793",
+        "efefffffffffffffffdffb6ffffff793",
+        "efefffffffffffffffdffb7ffffff797"
+      ]
+    },
+    "blur3": {
+      "pc": "00910000000040002220048100018009",
+      "eligible": "eaef7fffbffffffd3edfff7fdfee779f",
+      "appd": "f7bbf3ff3ff4ff7fdfdff67fdb82f5ef",
+      "dct": "ea2e3fb5bfefbffd1cdfbb6edfec6792",
+      "semantic": [
+        "eaaf3fb5bffffffd3cdfbf6fdfee6793",
+        "eaaf3fb5bffffffd3cdfbf6fdfee7793",
+        "eaaf3fb7bffffffd3edfbf6fdfee7793"
+      ],
+      "endpoint": [
+        "eaaf7fb5bffffffd3edfff7fdfec639b",
+        "eaaf7ff5bffffffd3edfff7fdfec639b",
+        "eaaf7ffdbffffffd3edfff7fdfee779b"
+      ],
+      "unkeyed": [
+        "eaef3ff5bfffffbd3cdfff6fdfee7797",
+        "eaef3ff5bffffffd3cdfff7fdfee7797",
+        "eaef3fffbffffffd3edfff7fdfee7797"
+      ],
+      "partial": [
+        "eaef7ff7bfeffffd3edfff3fdfee779f",
+        "eaef7ff7bfeffffd3edfff7fdfee779f",
+        "eaef7fffbffffffd3edfff7fdfee779f"
+      ],
+      "full": [
+        "eaef7fffbffff6bd3edfff77dfee779f",
+        "eaef7fffbffff7fd3edfff77dfee779f",
+        "eaef7fffbffffffd3edfff7fdfee779f"
+      ],
+      "path_only": [
+        "eaef7fffbffff6fd3edfe777dfee779f",
+        "eaef7fffbffff6fd3edff777dfee779f",
+        "eaef7fffbffffffd3edfff7fdfee779f"
+      ],
+      "residual": [
+        "eaef7fffbffffffd3edfff7fdfee779f",
+        "eaef7fffbffffffd3edfff7fdfee779f",
+        "eaef7fffbffffffd3edfff7fdfee779f"
+      ],
+      "residual_plus_semantic": [
+        "eaef7ff7bffffffd3edfff7fdfee7797",
+        "eaef7fffbffffffd3edfff7fdfee7797",
+        "eaef7fffbffffffd3edfff7fdfee779f"
+      ],
+      "bounded_residual": [
+        "eaef7ff7bffffffd3edfff6fdfee7793",
+        "eaef7fffbffffffd3edfff7fdfee7793",
+        "eaef7fffbffffffd3edfff7fdfee779f"
+      ],
+      "semantic_floor": [
+        "eaef7ff7bffffffd3edfff6fdfee7793",
+        "eaef7fffbffffffd3edfff6fdfee7793",
+        "eaef7fffbffffffd3edfff7fdfee7797"
+      ]
+    },
+    "noise001": {
+      "pc": "00000000000000000000000000000000",
+      "eligible": "ffffffffffffffffffffff7fffffffff",
+      "appd": "f7fffbffbebcff7fdfffffffffc3f5ef",
+      "dct": "ebbfbfb5ffeffffffdffbf6ffff9fff3",
+      "semantic": [
+        "efbfbff5ffffffffffffbf6ffff9fff3",
+        "efbfbff7ffffffffffffbf6ffffffff3",
+        "efbffff7ffffffffffffbf6ffffffff3"
+      ],
+      "endpoint": [
+        "ffbfbff7ffffbfffffffff6fff7dfbfb",
+        "ffbfffffffffbfffffffff7ffffdfffb",
+        "ffbfffffffffffffffffff7ffffdffff"
+      ],
+      "unkeyed": [
+        "ffefbff5ffffffbffdffff6fffeffff7",
+        "ffffbff5ffffffffffffff6fffeffff7",
+        "ffffbff5ffffffffffffff6fffeffff7"
+      ],
+      "partial": [
+        "fffffffffffffbffffffff7fff7fefff",
+        "fffffffffffffbffffffff7fff7fffff",
+        "ffffffffffffffffffffff7fffffffff"
+      ],
+      "full": [
+        "fffffff7fefff2ffffffff71ff6fffff",
+        "fffffffffefff7ffffffff7fffefffff",
+        "ffffffffffffffffffffff7fffefffff"
+      ],
+      "path_only": [
+        "fffffffffefff6ffffffe771ffeff7ff",
+        "fffffffffefff6ffffffef75ffeff7ff",
+        "ffffffffffffffffffffff7fffffffff"
+      ],
+      "residual": [
+        "fffffffffffffbffffffff7fffffff7f",
+        "fffffffffffffbffffffff7fffffff7f",
+        "ffffffffffffffffffffff7fffffffff"
+      ],
+      "residual_plus_semantic": [
+        "ffffbff5ffffffffffffff6fff7feff3",
+        "ffffbff5ffffffffffffff6fff7feff7",
+        "ffffffffffffffffffffff7fffffffff"
+      ],
+      "bounded_residual": [
+        "ffffbff5ffffffffffffff6fff7feff3",
+        "ffffbff5ffffffffffffff6fff7feff3",
+        "ffffffffffffffffffffff7fffffffff"
+      ],
+      "semantic_floor": [
+        "ffffbff5ffffffffffffff6fff7feff3",
+        "ffffbff5ffffffffffffff6fff7feff3",
+        "ffffffffffffffffffffff7ffffffff7"
+      ]
+    },
+    "median7": {
+      "pc": "00000000c1000001002000c501000000",
+      "eligible": "efefffffbffffffd7edfff7fdfffff9f",
+      "appd": "f2fffbffbef4ff7fdf9ffeffdb93f5ff",
+      "dct": "ebaebfb53eeffffc7cdfbf2ade79ef93",
+      "semantic": [
+        "efafbfb5bffffffd7cdfbf2edff9ef93",
+        "efafbfb5bffffffd7cdfbf6edffbef93",
+        "efafbfb7bffffffd7edfbf6fdfffff93"
+      ],
+      "endpoint": [
+        "efeeffffbffffffd7edfff7fdff9fb9f",
+        "efefffffbffffffd7edfff7fdffffb9f",
+        "efefffffbffffffd7edfff7fdffffb9f"
+      ],
+      "unkeyed": [
+        "efefffffbffffffd7edfff7fdfefff9f",
+        "efefffffbffffffd7edfff7fdfefff9f",
+        "efefffffbffffffd7edfff7fdfefff9f"
+      ],
+      "partial": [
+        "efeffff7bfeffffd7edfff7fdfff779f",
+        "efeffff7bffffffd7edfff7fdffff79f",
+        "efefffffbffffffd7edfff7fdfffff9f"
+      ],
+      "full": [
+        "efefffffbffff7fd7edfff77dfef7f9f",
+        "efefffffbffff7fd7edfff7fdfefff9f",
+        "efefffffbffffffd7edfff7fdfefff9f"
+      ],
+      "path_only": [
+        "efefffffbffff6fd7edff777dfeff79f",
+        "efefffffbffff6fd7edfff77dfefff9f",
+        "efefffffbffffffd7edfff7fdfefff9f"
+      ],
+      "residual": [
+        "efefffffbffffffd7edfff7fdfffff9f",
+        "efefffffbffffffd7edfff7fdfffff9f",
+        "efefffffbffffffd7edfff7fdfffff9f"
+      ],
+      "residual_plus_semantic": [
+        "efeffff7bffffffd7edfff7fdfffff9f",
+        "efeffff7bffffffd7edfff7fdfffff9f",
+        "efefffffbffffffd7edfff7fdfffff9f"
+      ],
+      "bounded_residual": [
+        "efeffff7bffffffd7edfff7fdfffff97",
+        "efeffff7bffffffd7edfff7fdfffff97",
+        "efefffffbffffffd7edfff7fdfffff9f"
+      ],
+      "semantic_floor": [
+        "efeffff7bffffffd7edfff7fdfffff97",
+        "efeffff7bffffffd7edfff7fdfffff97",
+        "efefffffbffffffd7edfff7fdfffff9f"
+      ]
+    },
+    "resize05": {
+      "pc": "00010000800000000000000000000000",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "f7ffbbffbebdff7fdfbffffffbc3f5ef",
+      "dct": "efbebfb57feffffffdffbfeefff9eff3",
+      "semantic": [
+        "efbfbff5ffffffffffffbfefffffeff3",
+        "efbfbff7ffffffffffffbfefffffeff3",
+        "ffffbff7ffffffffffffbfeffffffff3"
+      ],
+      "endpoint": [
+        "ffbffff7fffffffffffffffeff79ebf7",
+        "ffbffffffffffffffffffffffff9fbf7",
+        "ffbffffffffffffffffffffffff9ffff"
+      ],
+      "unkeyed": [
+        "ffffbff5fffffffffdffffefffeffff7",
+        "fffffff5ffffffffffffffffffeffff7",
+        "fffffff5ffffffffffffffffffefffff"
+      ],
+      "partial": [
+        "effffff7ffffffffffffffffffffffff",
+        "effffff7ffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "full": [
+        "effffffffffff6fffffff7ffffefffff",
+        "fffffffffffffeffffffffffffefffff",
+        "ffffffffffffffffffffffffffefffff"
+      ],
+      "path_only": [
+        "fffffffffffffeffffffe7ffffefffff",
+        "fffffffffffffeffffffe7ffffefffff",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "residual": [
+        "fffffffffffffbffffffffffffffffff",
+        "fffffffffffffbffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "residual_plus_semantic": [
+        "fffebff7ffffffffffffffffffffeff7",
+        "ffffbff7fffffffffffffffffffffff7",
+        "fffffff7fffffffffffffffffffffff7"
+      ],
+      "bounded_residual": [
+        "fffebff7ffffffffffffffffffffeff3",
+        "ffffbff7fffffffffffffffffffffff3",
+        "fffffff7fffffffffffffffffffffff7"
+      ],
+      "semantic_floor": [
+        "fffebff7ffffffffffffbfffffffeff3",
+        "ffffbff7fffffffffffffffffffffff3",
+        "fffffff7fffffffffffffffffffffff7"
+      ]
+    },
+    "jpeg25": {
+      "pc": "00810002000000402100000400000000",
+      "eligible": "62e77f5fbfeffff95adfb33f9fee1796",
+      "appd": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf",
+      "dct": "62263f15bfefbfb958dfb32b9fe80792",
+      "semantic": [
+        "62a73f17bfeffff95adfb32f9fee0792",
+        "62a73f17bfeffff95adfb32f9fee0792",
+        "62e77f57bfeffff95adfb32f9fee1792"
+      ],
+      "endpoint": [
+        "22a77f5fbfeffff95adfb33f9f681396",
+        "22a77f5fbfeffff95adfb33f9f681396",
+        "62a77f5fbfeffff95adfb33f9fec1396"
+      ],
+      "unkeyed": [
+        "62e77f15bfeffff958dfb32f9f6e1796",
+        "62e77f55bfeffff95adfb32f9fee1796",
+        "62e77f55bfeffff95adfb32f9fee1796"
+      ],
+      "partial": [
+        "62e77f5fbfeffff95adfb33f9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796"
+      ],
+      "full": [
+        "62e7775fbeeff6f95adfb33d9fee1796",
+        "62e77f5fbfeff7f95adfb33f9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796"
+      ],
+      "path_only": [
+        "62e7775fbeeff6f95adfa33d9fee1796",
+        "62e77f5fbeeff6f95adfb33d9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796"
+      ],
+      "residual": [
+        "62e77f5fbfeffff95adfb33f9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796"
+      ],
+      "residual_plus_semantic": [
+        "62e77f5fbfeffff95adfb33f9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796"
+      ],
+      "bounded_residual": [
+        "62e77f5fbfeffff95adfb32f9fee1792",
+        "62e77f5fbfeffff95adfb33f9fee1796",
+        "62e77f5fbfeffff95adfb33f9fee1796"
+      ],
+      "semantic_floor": [
+        "62e77f5fbfeffff95adfb32f9fee1792",
+        "62e77f5fbfeffff95adfb32f9fee1792",
+        "62e77f5fbfeffff95adfb33f9fee1796"
+      ]
+    },
+    "noise005": {
+      "pc": "00000004000010050000010400040c00",
+      "eligible": "ebe7df7fbfedfffd1adfbb3f97eeb796",
+      "appd": "e37f737fb4a4ff7f5fdffb7ddb9235cf",
+      "dct": "eba79d31bfedeff81adfba2b97e8b192",
+      "semantic": [
+        "eba79d35bfedfffd1adfbb2f97e8b592",
+        "eba79d35bfedfffd1adfbb2f97e8b592",
+        "eba7df75bfedfffd1adfbb2f97eab792"
+      ],
+      "endpoint": [
+        "aba7df7fbfedbffd1adfbb2f9768b392",
+        "aba7df7fbfedbffd1adfbb3f9768b392",
+        "eba7df7fbfedfffd1adfbb3f97eeb796"
+      ],
+      "unkeyed": [
+        "eba79d35bfedb7fd18dfbb2f97e8b592",
+        "ebe79f75bfedfffd1adfbb2f97eeb796",
+        "ebe7df75bfedfffd1adfbb2f97eeb796"
+      ],
+      "partial": [
+        "ebe7df7fbfedbffd1adfbb3f97eeb796",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796"
+      ],
+      "full": [
+        "ebe7df77beedb6fd1adfb33197eeb796",
+        "ebe7df7fbeedb6fd1adfbb3997eeb796",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796"
+      ],
+      "path_only": [
+        "ebe7df7fbeedb6fd1adfa33197eeb796",
+        "ebe7df7fbeedb6fd1adfa33997eeb796",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796"
+      ],
+      "residual": [
+        "ebe7df7fbfedfffd1adfbb3f97eeb796",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796"
+      ],
+      "residual_plus_semantic": [
+        "ebe7df7fbfedfffd1adfbb3f97eeb796",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796"
+      ],
+      "bounded_residual": [
+        "ebe7df7fbfedfffd1adfbb2f97eeb792",
+        "ebe7df7fbfedfffd1adfbb2f97eeb792",
+        "ebe7df7fbfedfffd1adfbb3f97eeb796"
+      ],
+      "semantic_floor": [
+        "eba7df77bfedfffd1adfbb2f97eeb792",
+        "ebe7df7fbfedfffd1adfbb2f97eeb792",
+        "ebe7df7fbfedfffd1adfbb2f97eeb796"
+      ]
+    },
+    "bright2": {
+      "pc": "00810000001a1040018000c04004440a",
+      "eligible": "ffeffffffffffffffbdfff7bdffeffff",
+      "appd": "f7fffbffbeb5ff7fdffff7bfdf82b5eb",
+      "dct": "eb2ebf35ffe5efbffa5fbf2b9ffab9f1",
+      "semantic": [
+        "ebafbff5ffeffffffbdfbf6bdffefff3",
+        "ebafbff5ffeffffffbdfbf6bdffefff3",
+        "ebaffff7ffeffffffbdfbf6bdffefff3"
+      ],
+      "endpoint": [
+        "abaeb735feeff7fbd9dfbf23df78f3f3",
+        "abaeb7b7feeff7fbfbdfbf23df7cfbf7",
+        "efafb7fffeeffffbfbdfff73dffcfbf7"
+      ],
+      "unkeyed": [
+        "ffeffff5fffffffffbdffd6bdfeefff7",
+        "ffeffff5fffffffffbdfff6bdfeefff7",
+        "ffeffff5fffffffffbdfff7bdfeefff7"
+      ],
+      "partial": [
+        "efefffffffeffffffbdfff3bdffef7bf",
+        "efefffffffeffffffbdfff3bdffef7bf",
+        "efeffffffffffffffbdfff7bdffeffff"
+      ],
+      "full": [
+        "ffeffff7fefff6fffbdfff73dfeeffbf",
+        "ffeffffffefff7fffbdfff7bdfeeffbf",
+        "ffeffffffffffffffbdfff7bdffeffff"
+      ],
+      "path_only": [
+        "ffeffffffefff6fffbdfef73dfeeffbe",
+        "ffeffffffefff6fffbdfff7bdfeeffbf",
+        "ffeffffffffffffffbdfff7bdffeffff"
+      ],
+      "residual": [
+        "ffeffffffffffffffbdfff7bdffeffff",
+        "ffeffffffffffffffbdfff7bdffeffff",
+        "ffeffffffffffffffbdfff7bdffeffff"
+      ],
+      "residual_plus_semantic": [
+        "ffeffff7fffffffffbdfff7bdffefff7",
+        "ffeffff7fffffffffbdfff7bdffefff7",
+        "ffeffffffffffffffbdfff7bdffeffff"
+      ],
+      "bounded_residual": [
+        "ffeffff7fffffffffbdfff6bdffefff7",
+        "ffeffff7fffffffffbdfff7bdffefff7",
+        "ffeffffffffffffffbdfff7bdffeffff"
+      ],
+      "semantic_floor": [
+        "fbeffff7fffffffffbdfff6bdffefff7",
+        "ffeffff7fffffffffbdfff6bdffefff7",
+        "ffeffffffffffffffbdfff7bdffefff7"
+      ]
+    },
+    "erasing25": {
+      "pc": "0207000280800400010104c001000008",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "f7bf73ffb6b5ff7fdfbfffffeef3bdcf",
+      "dct": "e9a8bf953f6ffb7ffcfebb2bdef9e9f3",
+      "semantic": [
+        "efbebf95bfeffb7ffdffbf2ffff9e9f3",
+        "efbebff5ffeffb7ffdffff2ffff9e9f3",
+        "efbfbff7ffefffffffffffeffff9fff3"
+      ],
+      "endpoint": [
+        "ef8cb3d5faadb3bbdccfffe2fd79eaf2",
+        "efbdb3f5faedbbbbfeffffe7fd79eaf2",
+        "efbfb7f7ffeffbfbffffffeffd79ebf3"
+      ],
+      "unkeyed": [
+        "ffffbff7ffffffffffffffeffffffff7",
+        "fffffff7ffffffffffffffeffffffff7",
+        "fffffff7ffffffffffffffefffffffff"
+      ],
+      "partial": [
+        "cf6effd7bfedfabbbedfe3339f7dc796",
+        "effefff7bfeffaffbedfe333dffde7b6",
+        "effffffffffffbffffffffffffffffff"
+      ],
+      "full": [
+        "effffff7fffffffffffff77ffffff7b7",
+        "efffffffffffffffffffff7ffffff7ff",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "path_only": [
+        "effffffffefffffffffff77ffffff7bf",
+        "efffffffffffffffffffff7ffffff7bf",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "residual": [
+        "ffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "residual_plus_semantic": [
+        "effebff5ffeffb3fffffffabfff9eff3",
+        "effebff5ffeffbbfffffffebfffdeff3",
+        "ffffbff7fffffbffffffffebffffeff7"
+      ],
+      "bounded_residual": [
+        "effebff5ffeffb3fffffffabfff9eff3",
+        "effebff5ffeffbbfffffffebfffdeff3",
+        "ffffbff7fffffbffffffffebffffeff7"
+      ],
+      "semantic_floor": [
+        "effebff5ffeffb3fffffffabfff9eff3",
+        "effebff5ffeffbbfffffffebfffdeff3",
+        "ffffbff7fffffbffffffffebffffeff3"
+      ]
+    },
+    "regen_s06": {
+      "pc": "00000000000000000000000000010000",
+      "eligible": "ebefffffbfffffff7fdfff7fdfeeffbf",
+      "appd": "b3fffbffbefcff7fdfffffffff97f5ef",
+      "dct": "ebafbfb7bfefffff7fdfbf6fdfe8ffb3",
+      "semantic": [
+        "ebafbff7bfffffff7fdfbf6fdfecffb3",
+        "ebafbff7bfffffff7fdfbf6fdfecffb3",
+        "ebefbff7bfffffff7fdfbf6fdfeeffb3"
+      ],
+      "endpoint": [
+        "ebafbfffbfffffff7fdfff7fdfecfbbf",
+        "ebafffffbfffffff7fdfff7fdfeefbbf",
+        "ebafffffbfffffff7fdfff7fdfeeffbf"
+      ],
+      "unkeyed": [
+        "ebefbff5bfffffff7ddfff6fdfecffb7",
+        "ebefbff5bfffffff7ddfff6fdfeeffb7",
+        "ebefbff5bfffffff7fdfff6fdfeeffb7"
+      ],
+      "partial": [
+        "ebefffffbfffffff7fdfff7fdfeeffbf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf"
+      ],
+      "full": [
+        "ebefffffbfffffff7fdfff7fdfeeffbf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf"
+      ],
+      "path_only": [
+        "ebefffffbfffffff7fdfff7fdfeef7bf",
+        "ebefffffbfffffff7fdfff7fdfeef7bf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf"
+      ],
+      "residual": [
+        "ebefffffbfffffff7fdfff7fdfeeffbf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf"
+      ],
+      "residual_plus_semantic": [
+        "ebefffffbfffffff7fdfff7fdfeeffbf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf",
+        "ebefffffbfffffff7fdfff7fdfeeffbf"
+      ],
+      "bounded_residual": [
+        "ebefffffbfffffff7fdfff6fdfeeffb3",
+        "ebefffffbfffffff7fdfff7fdfeeffb3",
+        "ebefffffbfffffff7fdfff7fdfeeffbf"
+      ],
+      "semantic_floor": [
+        "ebeffff7bfffffff7fdfbf6fdfeeffb3",
+        "ebefffffbfffffff7fdfff6fdfeeffb3",
+        "ebefffffbfffffff7fdfff7fdfeeffb7"
+      ]
+    },
+    "vae_rt": {
+      "pc": "00800000000000000200000000000000",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "f7fff3ffbfbdff7fdfffffffffc3f5ef",
+      "dct": "eb3fbfb5ffeffffffdffbfeffff9eff3",
+      "semantic": [
+        "efbfbfb7ffffffffffffbfeffffffff3",
+        "efbfbff7ffffffffffffbfeffffffff3",
+        "ffbfbff7ffffffffffffbfeffffffff3"
+      ],
+      "endpoint": [
+        "bfbfbff7ffffffffffffffffff7dfbff",
+        "ffbffffffffffffffffffffffffdfbff",
+        "ffbfffffffffffffffffffffffffffff"
+      ],
+      "unkeyed": [
+        "efabab35fdf7f33ffd7ffdeefd694ff3",
+        "ffbbbff5fffff7bffd7fffefffeddff7",
+        "ffffbff5ffffffbffdffffefffedfff7"
+      ],
+      "partial": [
+        "fffffff7ffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "full": [
+        "effffff7fefff6fffedff777ffedf7bf",
+        "effffff7fefff6ffffffff7fffeff7bf",
+        "ffffffffffffffffffffffffffefffff"
+      ],
+      "path_only": [
+        "effffffffeffe6fffedfe777ffeff7bf",
+        "effffffffefff6fffeffe77fffeff7bf",
+        "ffffffffffffffffffffffffffefffbf"
+      ],
+      "residual": [
+        "ffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "residual_plus_semantic": [
+        "ffffbff7fffffffffffffffffffffff7",
+        "fffffff7fffffffffffffffffffffff7",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "bounded_residual": [
+        "ffffbff7ffffffffffffffeffffffff3",
+        "fffffff7fffffffffffffffffffffff3",
+        "ffffffffffffffffffffffffffffffff"
+      ],
+      "semantic_floor": [
+        "ffffbff7ffffffffffffffeffffffff3",
+        "fffffff7ffffffffffffffeffffffff3",
+        "fffffffffffffffffffffffffffffff7"
+      ]
+    },
+    "reprompt_sd21": {
+      "pc": "00300400400000069142400024004500",
+      "eligible": "ebcf7b5b83eebffd0f9f3fbfd96ebe97",
+      "appd": "00000000000000000000000000000000",
+      "dct": "00000000000200100000080000000000",
+      "semantic": [
+        "00000000000200100000080000000000",
+        "00000000000210100000080000000000",
+        "00000000000210100000082001000000"
+      ],
+      "endpoint": [
+        "89817110022200b000800c3041088800",
+        "89897110022200b000800c3049088a04",
+        "89897110022a82b80c810c30490c8a04"
+      ],
+      "unkeyed": [
+        "0080094000a218150080082811008004",
+        "c189394000a2391500811828190c8404",
+        "e18b394100ee395d00811c38194c8404"
+      ],
+      "partial": [
+        "2981334200cab0fd00970c3501648a06",
+        "298d334201eab2fd009f0c35116caa16",
+        "eb8d7b5a03eeb3fd079f3e3d596ebe97"
+      ],
+      "full": [
+        "6984334200eea2b9008f0c3d196e8a96",
+        "69c6335200eea2f9028f0c3d596e8a96",
+        "e9cf7b5b80eebffd039f1f3f596ebe97"
+      ],
+      "path_only": [
+        "69c7335b80eea2fd029f0f3f596eaa97",
+        "69c7335b80eea3fd029f1f3f596eaa97",
+        "ebcf7b5b83eebffd0b9f3fbfd96ebe97"
+      ],
+      "residual": [
+        "ebcf7b5b83eebffd0f9f3fbfd96ebe97",
+        "ebcf7b5b83eebffd0f9f3fbfd96ebe97",
+        "ebcf7b5b83eebffd0f9f3fbfd96ebe97"
+      ],
+      "residual_plus_semantic": [
+        "69087140002a3b3504830c3901088a04",
+        "6908714000aa3bf505830d39096c8a04",
+        "e98d714001eebbfd05831f39196ebe07"
+      ],
+      "bounded_residual": [
+        "08082100002210100001082001008000",
+        "08082100002212150001083009088004",
+        "e98d7140016a1af501811d3919088c04"
+      ],
+      "semantic_floor": [
+        "08082100002210100001082001008000",
+        "08082100002210100001082001008000",
+        "09092100016a12150101083019088004"
+      ]
+    },
+    "reprompt_sd15": {
+      "pc": "001040004a01080a0100004080016340",
+      "eligible": "eacf7fdf97eaf5fc5b9fbbafdd269dbf",
+      "appd": "00000000000000000000000000000000",
+      "dct": "00000080000200000000082040000000",
+      "semantic": [
+        "00000080000200000000082040000000",
+        "00000080000200000000082041000000",
+        "80002080010200004000082041000000"
+      ],
+      "endpoint": [
+        "88806190048a80000000082145008008",
+        "888a6390048a80004000082145008028",
+        "888a679116cac0805a0208214d20882c"
+      ],
+      "unkeyed": [
+        "200020c010028000500008200d008000",
+        "e00822c01482a000500008205d028104",
+        "e00823c114cae000500108205d22812d"
+      ],
+      "partial": [
+        "400d77da15eaf0c8529b0b215d22892a",
+        "488d7fda95eaf0dc529b0b255d22892e",
+        "ea8f7fdf97eaf4fc539f1b25dd268dbf"
+      ],
+      "full": [
+        "400f35db94eae0f8408b08201d22811c",
+        "408f37db94eae0f8508b09245d22811c",
+        "e0cf7fdf94eaf5fc539f9ba7dd268dbf"
+      ],
+      "path_only": [
+        "408f7fdf94eae4fc529b0b24dd22859f",
+        "60cf7fdf94eae4fc529b9b24dd228dbf",
+        "eacf7fdf96eaf5fc5b9fbbafdd269dbf"
+      ],
+      "residual": [
+        "eacf7fdf97eaf5fc5b9fbbafdd269dbf",
+        "eacf7fdf97eaf5fc5b9fbbafdd269dbf",
+        "eacf7fdf97eaf5fc5b9fbbafdd269dbf"
+      ],
+      "residual_plus_semantic": [
+        "e80c23d415aaf020400208214d22892d",
+        "e80c33d515aaf020500208214d22892d",
+        "e88d77dd15eaf16453130b234d26892f"
+      ],
+      "bounded_residual": [
+        "80082180010200004000082145008008",
+        "c0082180010a0000400008214d008828",
+        "e808339515cad040410108214d228928"
+      ],
+      "semantic_floor": [
+        "80082180010200004000082145008008",
+        "80082180010200004000082145008008",
+        "c0082180114a0000400008214d008828"
+      ]
+    },
+    "scrub_mag": {
+      "pc": "00100000000000020000000000000000",
+      "eligible": "00000000000000000000000000000000",
+      "appd": "00000000000000000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "endpoint": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "unkeyed": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual_plus_semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "bounded_residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "semantic_floor": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "scrub_q25": {
+      "pc": "00900000020004000108000000000000",
+      "eligible": "00000000000000000000000000000000",
+      "appd": "00000000000000000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "endpoint": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "unkeyed": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual_plus_semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "bounded_residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "semantic_floor": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "reflect05": {
+      "pc": "4c18848042100102a1480480a0516462",
+      "eligible": "00000000000000000000000000000000",
+      "appd": "00000000000000000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "endpoint": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "unkeyed": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual_plus_semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "bounded_residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "semantic_floor": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "sibling_imprint_s151": {
+      "pc": "22040d2400188500003204a006414800",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "b77b7bffbfbfff7fdffbffffffde9dff",
+      "dct": "00020000040022000800090810080011",
+      "semantic": [
+        "240200050400a3080801490810080011",
+        "240200050400b3080801490810080011",
+        "240200050400f3180881490810080291"
+      ],
+      "endpoint": [
+        "00000000000000000000000000000000",
+        "00000000000000008000000000000000",
+        "00000000000002008000000000000000"
+      ],
+      "unkeyed": [
+        "00000000000020000000000000000010",
+        "00000000000020000000000810000010",
+        "20020000000020000000400810000010"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "00000000000000000020008000000000",
+        "00000000000000000020008000000000",
+        "04100020400000000020008000100800"
+      ],
+      "residual_plus_semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "bounded_residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "semantic_floor": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "cross_imprint_s151": {
+      "pc": "9a67141a58acf152f0876ed775bc1294",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "00000000000001000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "endpoint": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "unkeyed": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "10000000000000020020000020000000",
+        "10000000000000020020000020100000",
+        "18100000400000020020040060102000"
+      ],
+      "residual_plus_semantic": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "bounded_residual": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "semantic_floor": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "pgd_2": {
+      "pc": "ffffffffffffffffffffffffffffffff",
+      "eligible": "ffffffffffffffffffffffffffffffff",
+      "appd": "00000000000001000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "aaafb61dbfaef379dd75bf2fdd71c8d3",
+        "aaafb61dbfeef37bdd75bf2fdd71c8d3",
+        "abffbe7fffeef37fdd75bfaffdf9efd3"
+      ],
+      "endpoint": [
+        "a0000010808420008040840225100000",
+        "a200001090842200c040940225100000",
+        "a2008014928c2228d040940335104040"
+      ],
+      "unkeyed": [
+        "20062010100400084000800280000040",
+        "a00e2015b00620384061b4028d000850",
+        "a20e2015b906733ac071be0add000851"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "98100040200000020020048160102040",
+        "98100040200000020020048160102040",
+        "98100040628000028020058160102840"
+      ],
+      "residual_plus_semantic": [
+        "800000102000000040200c0040000040",
+        "800000102080000040200c0040000840",
+        "8808001021800100c0208d0040102850"
+      ],
+      "bounded_residual": [
+        "800000102000000040200c0040000040",
+        "800000102080000040200c0040000840",
+        "8808001021800100c0208d0040102850"
+      ],
+      "semantic_floor": [
+        "800000102000000040200c0040000040",
+        "800000102080000040200c0040000840",
+        "8808001021800100c0208d0040102850"
+      ]
+    },
+    "pgd_4": {
+      "pc": "ffffffffffffffffffffffffffffffff",
+      "eligible": "ffffffffffffffff7fffff7fffffdfff",
+      "appd": "00000000000001000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "eaafbf75ffefff7f5f7dbf2fdd7dcdf3",
+        "ebafbf75ffefff7f5ffdbf2ffd7dcdf3",
+        "fbffbf7dffefff7f7ffdbf6ffd7dcff3"
+      ],
+      "endpoint": [
+        "a20082149084202a4040b40235104000",
+        "a2088214928c202a5040b40235104040",
+        "a208b255d28cb22a5c58b54ab5514a61"
+      ],
+      "unkeyed": [
+        "a00e20149086303a4060b702900008d1",
+        "a20e2015b186303a4c79b70add2108d1",
+        "a20e3215bda6b03a5d79bf2add65c8f3"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "991000402280000200200d0160100840",
+        "991000402280000200200d0160100850",
+        "993010706392480224200d1170500a50"
+      ],
+      "residual_plus_semantic": [
+        "800820103180000244208d0050000850",
+        "80082010318001024420ad00d0400850",
+        "a8282050338623224521bd00dc700850"
+      ],
+      "bounded_residual": [
+        "800820103180000244208d0050000850",
+        "80082010318001024420ad00d0400850",
+        "a8282050338623224521bd00dc700850"
+      ],
+      "semantic_floor": [
+        "800820103180000244208d0050000850",
+        "80082010318001024420ad00d0400850",
+        "a8282050338623224521bd00dc700850"
+      ]
+    },
+    "pgd_8": {
+      "pc": "ffffffffffffffffffffffffffffffff",
+      "eligible": "7befefbfdfffbfff7ffffa7effffd7bf",
+      "appd": "00000000000001000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "6bafaf15dfefbf7f5fffba6eff79c5b3",
+        "6befaf35dfefbf7f5fffba6eff79c5b3",
+        "6befafbfdfefbf7f5fffba6eff79c5b3"
+      ],
+      "endpoint": [
+        "2a0882149284222a4c40b002b5304020",
+        "2a28a2159284322a5c58b00ab5314032",
+        "2aaea215d38cb22a5c5ab87ab5794033"
+      ],
+      "unkeyed": [
+        "220e20159186303a4c79b002952000b1",
+        "220e22159d86323a4c79ba2a9d21c0b3",
+        "222e26159faeb23e5d79ba2add75c4b3"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "192800304b9208022020081070700230",
+        "192802304b9208022021081070700230",
+        "19a802304f92090267310878fd791234"
+      ],
+      "residual_plus_semantic": [
+        "08082010138603024521b800dc700030",
+        "28282010138623324561b800dd7000b0",
+        "392e22151f862b3a4d71b82afd7180b2"
+      ],
+      "bounded_residual": [
+        "08082010138603024521b800dc700030",
+        "28282010138623324561b800dd7000b0",
+        "392e22151f862b3a4d71b82afd7180b2"
+      ],
+      "semantic_floor": [
+        "08082010138603024521b800dc700030",
+        "28282010138623324561b800dd7000b0",
+        "392e22151f862b3a4d71b82afd7180b2"
+      ]
+    },
+    "pgd_12": {
+      "pc": "ffffffffffffffffffffffffffffffff",
+      "eligible": "7ac7edafdeffbfff7fcffe6ebed6c58b",
+      "appd": "00000000000001000000000000000000",
+      "dct": "00000000000000000000000000000000",
+      "semantic": [
+        "6a87ad25deefbf7f5fcfbe6ebe50c583",
+        "6a87ad25deefbf7f5fcfbe6ebe50c583",
+        "7ac7adaddeffbf7f5fcfbe6ebed4c583"
+      ],
+      "endpoint": [
+        "2200a0059284322a5c4ab42ab4104002",
+        "2a84a005928c322a5c4ab46ab4104002",
+        "3a84a00dd68cba2b5d4bbc6ab4504083"
+      ],
+      "unkeyed": [
+        "220620059c86303a4c49be2a9c008081",
+        "220620059e863a3b5c49be2e9c40c083",
+        "2a0725059e9fba3f5d49be2e9cc4c083"
+      ],
+      "partial": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "full": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "path_only": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ],
+      "residual": [
+        "188000284a92090267010c68bcd20000",
+        "188000284e920b0267010c68bcd20000",
+        "38848d2e5ef70b6267458c68bcd6410a"
+      ],
+      "residual_plus_semantic": [
+        "080420041e862b3a4d41bc28bc400082",
+        "280420041e863b3a4d41bc2abc500082",
+        "3886a025de8f3b3b5f41be6abc50c082"
+      ],
+      "bounded_residual": [
+        "080420041e862b3a4d41bc28bc400082",
+        "280420041e863b3a4d41bc2abc500082",
+        "3886a025de8f3b3b5f41be6abc50c082"
+      ],
+      "semantic_floor": [
+        "080420041e862b3a4d41bc28bc400082",
+        "280420041e863b3a4d41bc2abc500082",
+        "3886a025de8f3b3b5f41be6abc50c082"
+      ]
+    }
+  },
+  "script_sha": "a40495060eb70e706cf55a048606d4bc660dd9eff84f088141a80abd00665fd2",
+  "analytic_sha": "796795aeed3ce0f39fca45715e4d855062d537a280fe9408ae08f75d48a7a50b",
+  "frozen_sha": "f1cd6942e1ecc8b35ea662410549ec20175310724941da0af067494ba71634a0"
+}

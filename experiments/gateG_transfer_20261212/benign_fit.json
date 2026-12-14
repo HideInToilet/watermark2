@@ -1,0 +1,4362 @@
+{
+  "code": "62c1d31b6d0366b2c754820ea78e6c8c0943c779c21cd3fc903a1487999372d8",
+  "manifest": "3f9b9740eb3ce198da1cafd2486ed589fc37d7cfae64ed83b21761f8db509088",
+  "screen": "736f46c9f4a61f63f0aaea7288273bf4c645fc156b3f26160184aa5461ad2019",
+  "xl": "86da7d957392bcdcf725adf4ba5c565a71e6fd14c88c23382811d963e93f9ff2",
+  "paired": "cfc0959e5081d738fc5ca6f3e55858c53adfffaf0ab0813cf74fe8277c853ee7",
+  "n_pos": 359,
+  "n_cal": {
+    "clean": 50,
+    "jpeg70": 47,
+    "blur3": 44,
+    "noise001": 49,
+    "median7": 46,
+    "resize05": 49,
+    "jpeg25": 34,
+    "noise005": 38,
+    "bright2": 48,
+    "erasing25": 49
+  },
+  "methods": {
+    "frozen": {
+      "weights": [
+        22.396273023255205,
+        12.39889366720679,
+        11.127138633936836,
+        -8.105301784405725,
+        9.656509800913474,
+        5.302210112812709,
+        4.8616648446654915,
+        -1.6601178428029757,
+        52.520536423236955,
+        -9.604348685074878,
+        7.756501137109203,
+        20.277626420905996,
+        47.02629806375855,
+        15.979012087439111
+      ],
+      "minima": {
+        "clean": 20.884640106912848,
+        "jpeg70": 30.17254929356094,
+        "blur3": 25.59676173611894,
+        "noise001": 24.67052249567331,
+        "median7": 31.44195076180464,
+        "resize05": 27.572679434880353,
+        "jpeg25": 30.84227701500664,
+        "noise005": 33.351581505359746,
+        "bright2": 30.06694228757138,
+        "erasing25": 23.927650981259568
+      },
+      "cutoffs": {
+        "clean": 20.88464010691284,
+        "all_edits": 20.884640106912848
+      },
+      "rows": [
+        {
+          "uid": 0,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 27.948644122238342
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 39.99586632445218
+        },
+        {
+          "uid": 0,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 32.27749872608435
+        },
+        {
+          "uid": 0,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 35.717119171043095
+        },
+        {
+          "uid": 0,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 33.99708836067581
+        },
+        {
+          "uid": 0,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 32.831197949396476
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 38.42636482675284
+        },
+        {
+          "uid": 0,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 37.67747823538966
+        },
+        {
+          "uid": 0,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 34.23582084309621
+        },
+        {
+          "uid": 0,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 23.533061404015555
+        },
+        {
+          "uid": 0,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": -6.119300342561035
+        },
+        {
+          "uid": 0,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": -5.965874318444315
+        },
+        {
+          "uid": 1,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 39.979895559946534
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 46.54847446792717
+        },
+        {
+          "uid": 1,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 36.19352398703455
+        },
+        {
+          "uid": 1,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 46.91065824095713
+        },
+        {
+          "uid": 1,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 39.07402649181352
+        },
+        {
+          "uid": 1,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 43.937871676631026
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 36.72074390419086
+        },
+        {
+          "uid": 1,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 32.348826009066336
+        },
+        {
+          "uid": 1,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 4.257036792542135
+        },
+        {
+          "uid": 1,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 4.4141953687557605
+        },
+        {
+          "uid": 2,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 38.469775055083396
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 47.57160304872478
+        },
+        {
+          "uid": 2,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 39.99272368294165
+        },
+        {
+          "uid": 2,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 42.139390455926055
+        },
+        {
+          "uid": 2,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 49.55991425891502
+        },
+        {
+          "uid": 2,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 43.11398792082103
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 49.735425753445355
+        },
+        {
+          "uid": 2,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 50.05368279019318
+        },
+        {
+          "uid": 2,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 42.764535525117786
+        },
+        {
+          "uid": 2,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 36.050249673297685
+        },
+        {
+          "uid": 2,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 3.5341470806533617
+        },
+        {
+          "uid": 2,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 3.7173670342545355
+        },
+        {
+          "uid": 3,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 42.59564433580717
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 48.1534341731382
+        },
+        {
+          "uid": 3,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 35.64575756233028
+        },
+        {
+          "uid": 3,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 44.30842200216671
+        },
+        {
+          "uid": 3,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 37.77233139438265
+        },
+        {
+          "uid": 3,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 48.4498416207395
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 43.95428236949015
+        },
+        {
+          "uid": 3,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 48.40725095618148
+        },
+        {
+          "uid": 3,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 45.843558979887426
+        },
+        {
+          "uid": 3,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 34.82236329155671
+        },
+        {
+          "uid": 3,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": -4.975474379236291
+        },
+        {
+          "uid": 3,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": -4.883848486735378
+        },
+        {
+          "uid": 4,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 36.80373611019026
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 25.092107616808104
+        },
+        {
+          "uid": 4,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 30.49062625943292
+        },
+        {
+          "uid": 4,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 36.38764109408817
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 25.671153134232593
+        },
+        {
+          "uid": 4,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 27.187046067416546
+        },
+        {
+          "uid": 4,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 14.670243992220207
+        },
+        {
+          "uid": 4,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 14.622198052674724
+        },
+        {
+          "uid": 5,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 44.32215868058376
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 48.01289277736353
+        },
+        {
+          "uid": 5,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 39.27448951591587
+        },
+        {
+          "uid": 5,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 46.66682819369621
+        },
+        {
+          "uid": 5,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 47.65090123439717
+        },
+        {
+          "uid": 5,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 47.16907236383916
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 44.94691689171435
+        },
+        {
+          "uid": 5,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 49.17376064847511
+        },
+        {
+          "uid": 5,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 41.587596209987076
+        },
+        {
+          "uid": 5,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 38.68316972694219
+        },
+        {
+          "uid": 5,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 7.947712150397156
+        },
+        {
+          "uid": 5,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 8.097281740812116
+        },
+        {
+          "uid": 6,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 32.34549517707763
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 45.26792239974526
+        },
+        {
+          "uid": 6,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 38.81205240545914
+        },
+        {
+          "uid": 6,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 38.499143430018556
+        },
+        {
+          "uid": 6,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 43.617588299070746
+        },
+        {
+          "uid": 6,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 37.47525083001864
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 42.81060694968775
+        },
+        {
+          "uid": 6,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 43.48273804675797
+        },
+        {
+          "uid": 6,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 41.701176499276215
+        },
+        {
+          "uid": 6,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 32.123609738652064
+        },
+        {
+          "uid": 6,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.891824829511771
+        },
+        {
+          "uid": 6,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.9680734445415683
+        },
+        {
+          "uid": 7,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": false,
+          "score": 35.08955944847745
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 51.89742265884506
+        },
+        {
+          "uid": 7,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 42.76398061624668
+        },
+        {
+          "uid": 7,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 45.93869959108197
+        },
+        {
+          "uid": 7,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 48.45015311630497
+        },
+        {
+          "uid": 7,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 42.774818127293194
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 47.20881550996783
+        },
+        {
+          "uid": 7,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 53.12759335970045
+        },
+        {
+          "uid": 7,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 42.989232711860716
+        },
+        {
+          "uid": 7,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 32.2544939795262
+        },
+        {
+          "uid": 7,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": -0.5392626907215782
+        },
+        {
+          "uid": 7,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": -0.2394890626489765
+        },
+        {
+          "uid": 133567,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 29.6342847715071
+        },
+        {
+          "uid": 133567,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 37.253002623844516
+        },
+        {
+          "uid": 133567,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": false,
+          "score": 20.824683159682255
+        },
+        {
+          "uid": 371552,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 26.761917086663452
+        },
+        {
+          "uid": 371552,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 32.07201263522902
+        },
+        {
+          "uid": 371552,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 16.93886406367551
+        },
+        {
+          "uid": 534394,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 25.728638351087724
+        },
+        {
+          "uid": 534394,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 34.48348225068362
+        },
+        {
+          "uid": 534394,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 18.128467255503015
+        },
+        {
+          "uid": 129135,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 29.81811037486913
+        },
+        {
+          "uid": 129135,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 33.46166038609753
+        },
+        {
+          "uid": 129135,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 20.469040249743937
+        }
+      ],
+      "results": {
+        "clean": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 52
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 0
+          }
+        },
+        "all_edits": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 52
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 0
+          }
+        }
+      }
+    },
+    "endpoint": {
+      "weights": [
+        0.7381528402093038,
+        0.33698991600954203,
+        -0.15672292520410136,
+        -0.13334751692481855,
+        -0.09758229947714513,
+        0.17406986393311,
+        0.5093151507105752,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minima": {
+        "clean": 0.7129036063184888,
+        "jpeg70": 0.6525920822685767,
+        "blur3": 0.519763037865902,
+        "noise001": 0.6825162500523718,
+        "median7": 0.5359677027855363,
+        "resize05": 0.6926666123493538,
+        "jpeg25": 0.6026505742533099,
+        "noise005": 0.5551571268011715,
+        "bright2": 0.5719653380428654,
+        "erasing25": 0.5907073057256993
+      },
+      "cutoffs": {
+        "clean": 0.7129036063184888,
+        "all_edits": 0.519763037865902
+      },
+      "rows": [
+        {
+          "uid": 0,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.9988319965128167
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8731267921683372
+        },
+        {
+          "uid": 0,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6430619381167902
+        },
+        {
+          "uid": 0,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9376502839768964
+        },
+        {
+          "uid": 0,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.740278079933365
+        },
+        {
+          "uid": 0,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8932909515361331
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.636657707002882
+        },
+        {
+          "uid": 0,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6302176840510539
+        },
+        {
+          "uid": 0,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8465234201851148
+        },
+        {
+          "uid": 0,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8141665247873298
+        },
+        {
+          "uid": 0,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.6921366470411828
+        },
+        {
+          "uid": 0,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.6912371606282481
+        },
+        {
+          "uid": 1,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.9574207989802542
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7010070294779734
+        },
+        {
+          "uid": 1,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6597541688025921
+        },
+        {
+          "uid": 1,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.779403469252949
+        },
+        {
+          "uid": 1,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6944347052259225
+        },
+        {
+          "uid": 1,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8686218576618803
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5310519679638506
+        },
+        {
+          "uid": 1,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7537370828756524
+        },
+        {
+          "uid": 1,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.6421247587360217
+        },
+        {
+          "uid": 1,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.643598681909928
+        },
+        {
+          "uid": 2,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 1.1920605497303236
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.1175983528278959
+        },
+        {
+          "uid": 2,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8729953449994682
+        },
+        {
+          "uid": 2,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.1854976621852187
+        },
+        {
+          "uid": 2,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.0154302399006576
+        },
+        {
+          "uid": 2,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.1182745616083085
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.97428986926875
+        },
+        {
+          "uid": 2,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.0450399332275098
+        },
+        {
+          "uid": 2,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9878196524147506
+        },
+        {
+          "uid": 2,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9683894260836926
+        },
+        {
+          "uid": 2,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.7461846189577901
+        },
+        {
+          "uid": 2,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.7467027520120776
+        },
+        {
+          "uid": 3,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 1.1450827681877398
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.0118331492566053
+        },
+        {
+          "uid": 3,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.622722643611909
+        },
+        {
+          "uid": 3,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.126375035306343
+        },
+        {
+          "uid": 3,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6034045851724819
+        },
+        {
+          "uid": 3,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9814748187344207
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7648381388355383
+        },
+        {
+          "uid": 3,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9166269912951612
+        },
+        {
+          "uid": 3,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7704326311744893
+        },
+        {
+          "uid": 3,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8098149460442805
+        },
+        {
+          "uid": 3,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.7632006580510412
+        },
+        {
+          "uid": 3,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.7652768995741361
+        },
+        {
+          "uid": 4,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.9019349775551341
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5596438172388103
+        },
+        {
+          "uid": 4,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5994201215611943
+        },
+        {
+          "uid": 4,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7138728680938111
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5466092093698913
+        },
+        {
+          "uid": 4,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.707101534740382
+        },
+        {
+          "uid": 4,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.6842127218626752
+        },
+        {
+          "uid": 4,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.6835316849457134
+        },
+        {
+          "uid": 5,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 1.0037997376164363
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9279793104896743
+        },
+        {
+          "uid": 5,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6670633649434242
+        },
+        {
+          "uid": 5,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9939273760703358
+        },
+        {
+          "uid": 5,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7016592877318806
+        },
+        {
+          "uid": 5,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8863092185829059
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7619380890480625
+        },
+        {
+          "uid": 5,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8669591755510624
+        },
+        {
+          "uid": 5,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8260806298155707
+        },
+        {
+          "uid": 5,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7724962558747877
+        },
+        {
+          "uid": 5,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.8331658928132714
+        },
+        {
+          "uid": 5,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.8341462407073843
+        },
+        {
+          "uid": 6,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 1.1742778019162379
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9934891033347735
+        },
+        {
+          "uid": 6,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7974532571681594
+        },
+        {
+          "uid": 6,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.1003056193153433
+        },
+        {
+          "uid": 6,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8851064178427049
+        },
+        {
+          "uid": 6,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 1.0796741875884157
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7391395217416032
+        },
+        {
+          "uid": 6,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.808772916328815
+        },
+        {
+          "uid": 6,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.806576806123648
+        },
+        {
+          "uid": 6,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.91540266371396
+        },
+        {
+          "uid": 6,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.8663891373083971
+        },
+        {
+          "uid": 6,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.8671035555920591
+        },
+        {
+          "uid": 7,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": false,
+          "score": 1.1106174654998946
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.9087700529512264
+        },
+        {
+          "uid": 7,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7036801572722879
+        },
+        {
+          "uid": 7,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 1.0472437677351714
+        },
+        {
+          "uid": 7,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.805798256763182
+        },
+        {
+          "uid": 7,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 1.0188675412631587
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7465712001621212
+        },
+        {
+          "uid": 7,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7878966217422729
+        },
+        {
+          "uid": 7,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.777430470052859
+        },
+        {
+          "uid": 7,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.9061689254532517
+        },
+        {
+          "uid": 7,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.8080072178664567
+        },
+        {
+          "uid": 7,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.8076555530914648
+        },
+        {
+          "uid": 133567,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 1.0673445341607222
+        },
+        {
+          "uid": 133567,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.8931826869331669
+        },
+        {
+          "uid": 133567,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": false,
+          "score": 0.7646500214494161
+        },
+        {
+          "uid": 371552,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 1.0196791300246957
+        },
+        {
+          "uid": 371552,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.7363166665511757
+        },
+        {
+          "uid": 371552,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.7642899159237169
+        },
+        {
+          "uid": 534394,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 1.110309136823063
+        },
+        {
+          "uid": 534394,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.9892026438476438
+        },
+        {
+          "uid": 534394,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.8081010560661601
+        },
+        {
+          "uid": 129135,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 1.0446762199425053
+        },
+        {
+          "uid": 129135,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.8378030484261333
+        },
+        {
+          "uid": 129135,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.7998107146366518
+        }
+      ],
+      "results": {
+        "clean": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 37
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 3
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 3
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 3
+          }
+        },
+        "all_edits": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 52
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 5
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 5
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 3
+          }
+        }
+      }
+    },
+    "residual": {
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.0
+      ],
+      "minima": {
+        "clean": -0.152643292,
+        "jpeg70": -0.060318488,
+        "blur3": -0.007054864000000001,
+        "noise001": -0.12235277,
+        "median7": -0.014603352000000002,
+        "resize05": -0.103198136,
+        "jpeg25": 0.026751702000000002,
+        "noise005": 0.005654169999999998,
+        "bright2": -0.083275778,
+        "erasing25": -0.091627608
+      },
+      "cutoffs": {
+        "clean": -0.152643292,
+        "all_edits": -0.152643292
+      },
+      "rows": [
+        {
+          "uid": 0,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": -0.13131488800000002
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.007553964000000001
+        },
+        {
+          "uid": 0,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.025540568000000003
+        },
+        {
+          "uid": 0,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.053209468
+        },
+        {
+          "uid": 0,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.010788442
+        },
+        {
+          "uid": 0,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.07260794
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.063901076
+        },
+        {
+          "uid": 0,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.05675122600000001
+        },
+        {
+          "uid": 0,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.028849958
+        },
+        {
+          "uid": 0,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.108931078
+        },
+        {
+          "uid": 0,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": -0.27599123400000003
+        },
+        {
+          "uid": 0,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": -0.274857004
+        },
+        {
+          "uid": 1,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": -0.02292382
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.10272470800000001
+        },
+        {
+          "uid": 1,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.05721367
+        },
+        {
+          "uid": 1,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.07992617000000002
+        },
+        {
+          "uid": 1,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.06841049
+        },
+        {
+          "uid": 1,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.030816734000000005
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.093345568
+        },
+        {
+          "uid": 1,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.010477112
+        },
+        {
+          "uid": 1,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": -0.15365999000000002
+        },
+        {
+          "uid": 1,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": -0.153407708
+        },
+        {
+          "uid": 2,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": -0.10619933000000002
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.013178652
+        },
+        {
+          "uid": 2,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.045296526
+        },
+        {
+          "uid": 2,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.079167334
+        },
+        {
+          "uid": 2,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.030191002
+        },
+        {
+          "uid": 2,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.057728468
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.072639392
+        },
+        {
+          "uid": 2,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.031495002
+        },
+        {
+          "uid": 2,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.0009039460000000012
+        },
+        {
+          "uid": 2,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.057061982000000004
+        },
+        {
+          "uid": 2,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": -0.267748486
+        },
+        {
+          "uid": 2,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": -0.266646624
+        },
+        {
+          "uid": 3,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": -0.05434554800000001
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.044060634
+        },
+        {
+          "uid": 3,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.079626458
+        },
+        {
+          "uid": 3,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.032432762
+        },
+        {
+          "uid": 3,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.09666218000000001
+        },
+        {
+          "uid": 3,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.06101134800000001
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.11135931000000002
+        },
+        {
+          "uid": 3,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.09053918400000001
+        },
+        {
+          "uid": 3,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.106112876
+        },
+        {
+          "uid": 3,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.015898804000000002
+        },
+        {
+          "uid": 3,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": -0.258619808
+        },
+        {
+          "uid": 3,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": -0.25865634600000004
+        },
+        {
+          "uid": 4,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.009896916000000002
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.030867148
+        },
+        {
+          "uid": 4,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.059695568000000004
+        },
+        {
+          "uid": 4,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.059296588000000004
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.066050078
+        },
+        {
+          "uid": 4,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.00478118
+        },
+        {
+          "uid": 4,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": -0.09812612000000001
+        },
+        {
+          "uid": 4,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": -0.098639162
+        },
+        {
+          "uid": 5,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 2.0250000000001278e-05
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.049671042
+        },
+        {
+          "uid": 5,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.09028003
+        },
+        {
+          "uid": 5,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.015373824000000003
+        },
+        {
+          "uid": 5,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.100547274
+        },
+        {
+          "uid": 5,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.052776878
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.092401068
+        },
+        {
+          "uid": 5,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.074910606
+        },
+        {
+          "uid": 5,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.025064166000000002
+        },
+        {
+          "uid": 5,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.032632457999999996
+        },
+        {
+          "uid": 5,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": -0.23725393
+        },
+        {
+          "uid": 5,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": -0.236512694
+        },
+        {
+          "uid": 6,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": -0.116191846
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.03312265
+        },
+        {
+          "uid": 6,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.056496456
+        },
+        {
+          "uid": 6,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.04127361
+        },
+        {
+          "uid": 6,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.043688832000000004
+        },
+        {
+          "uid": 6,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": -0.050203635999999996
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.09369533199999999
+        },
+        {
+          "uid": 6,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.07913046400000001
+        },
+        {
+          "uid": 6,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.06932538
+        },
+        {
+          "uid": 6,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": -0.054015066
+        },
+        {
+          "uid": 6,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": -0.27170987
+        },
+        {
+          "uid": 6,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": -0.27146176000000005
+        },
+        {
+          "uid": 7,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": false,
+          "score": -0.09841099000000002
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.080315582
+        },
+        {
+          "uid": 7,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.086370298
+        },
+        {
+          "uid": 7,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.0072860580000000015
+        },
+        {
+          "uid": 7,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.094393136
+        },
+        {
+          "uid": 7,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": false,
+          "score": -0.013009964000000002
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.129396242
+        },
+        {
+          "uid": 7,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.13402142
+        },
+        {
+          "uid": 7,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.056505396000000006
+        },
+        {
+          "uid": 7,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": -0.043972199999999996
+        },
+        {
+          "uid": 7,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": -0.281518922
+        },
+        {
+          "uid": 7,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": -0.279999376
+        },
+        {
+          "uid": 133567,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": -0.10413470600000001
+        },
+        {
+          "uid": 133567,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.011740688000000003
+        },
+        {
+          "uid": 133567,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": false,
+          "score": -0.09097111600000002
+        },
+        {
+          "uid": 371552,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": -0.13038638200000002
+        },
+        {
+          "uid": 371552,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": -0.00233095
+        },
+        {
+          "uid": 371552,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": -0.138148192
+        },
+        {
+          "uid": 534394,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": -0.160035602
+        },
+        {
+          "uid": 534394,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": -0.051549236000000005
+        },
+        {
+          "uid": 534394,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": -0.13339262400000002
+        },
+        {
+          "uid": 129135,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": -0.095631374
+        },
+        {
+          "uid": 129135,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.002057068000000001
+        },
+        {
+          "uid": 129135,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": -0.09554401800000001
+        }
+      ],
+      "results": {
+        "clean": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 52
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 3
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 3
+          }
+        },
+        "all_edits": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 52
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 3
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 3
+          }
+        }
+      }
+    },
+    "equal": {
+      "weights": [
+        0.0,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.0,
+        0.0,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.0
+      ],
+      "minima": {
+        "clean": 0.5169163920000001,
+        "jpeg70": 0.5213118800000001,
+        "blur3": 0.44288878800000003,
+        "noise001": 0.5424587040000001,
+        "median7": 0.49583044400000004,
+        "resize05": 0.5453115980000001,
+        "jpeg25": 0.5054445660000001,
+        "noise005": 0.5068642160000001,
+        "bright2": 0.46613388,
+        "erasing25": 0.46111272600000003
+      },
+      "cutoffs": {
+        "clean": 0.5169163920000001,
+        "all_edits": 0.44288878800000003
+      },
+      "rows": [
+        {
+          "uid": 0,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.6546298200000001
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6446278879999999
+        },
+        {
+          "uid": 0,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.4839621220000001
+        },
+        {
+          "uid": 0,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6629283199999999
+        },
+        {
+          "uid": 0,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5542313799999998
+        },
+        {
+          "uid": 0,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.649166642
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.48347616000000004
+        },
+        {
+          "uid": 0,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.49865100000000007
+        },
+        {
+          "uid": 0,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.621666882
+        },
+        {
+          "uid": 0,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5349960100000002
+        },
+        {
+          "uid": 0,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.385265136
+        },
+        {
+          "uid": 0,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.3863241439999998
+        },
+        {
+          "uid": 1,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.6476550680000001
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5370419100000001
+        },
+        {
+          "uid": 1,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.43275170600000007
+        },
+        {
+          "uid": 1,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5601224300000001
+        },
+        {
+          "uid": 1,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.490584538
+        },
+        {
+          "uid": 1,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6195899739999999
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.465460538
+        },
+        {
+          "uid": 1,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5292197419999999
+        },
+        {
+          "uid": 1,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.4075290840000001
+        },
+        {
+          "uid": 1,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.4082247100000001
+        },
+        {
+          "uid": 2,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.7737583340000002
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7956968660000001
+        },
+        {
+          "uid": 2,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.643373412
+        },
+        {
+          "uid": 2,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.785905656
+        },
+        {
+          "uid": 2,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7427165319999999
+        },
+        {
+          "uid": 2,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.783739802
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7263740120000002
+        },
+        {
+          "uid": 2,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7559181160000001
+        },
+        {
+          "uid": 2,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7034184520000001
+        },
+        {
+          "uid": 2,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6770776580000001
+        },
+        {
+          "uid": 2,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.506195932
+        },
+        {
+          "uid": 2,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.507711418
+        },
+        {
+          "uid": 3,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.7704237640000001
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7652014580000001
+        },
+        {
+          "uid": 3,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.514723158
+        },
+        {
+          "uid": 3,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.770600024
+        },
+        {
+          "uid": 3,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5133024580000001
+        },
+        {
+          "uid": 3,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.747628296
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6672744799999999
+        },
+        {
+          "uid": 3,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6964610120000001
+        },
+        {
+          "uid": 3,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7105771340000002
+        },
+        {
+          "uid": 3,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6599939280000002
+        },
+        {
+          "uid": 3,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.44413299400000006
+        },
+        {
+          "uid": 3,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.445128808
+        },
+        {
+          "uid": 4,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.63790034
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.41985753400000003
+        },
+        {
+          "uid": 4,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.453322474
+        },
+        {
+          "uid": 4,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5523759359999999
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.45918867
+        },
+        {
+          "uid": 4,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.510629776
+        },
+        {
+          "uid": 4,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.4618659340000001
+        },
+        {
+          "uid": 4,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.4621818840000001
+        },
+        {
+          "uid": 5,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.7727570260000001
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.752696658
+        },
+        {
+          "uid": 5,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.55278629
+        },
+        {
+          "uid": 5,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7716131559999999
+        },
+        {
+          "uid": 5,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6361176159999999
+        },
+        {
+          "uid": 5,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.749762978
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6778003520000001
+        },
+        {
+          "uid": 5,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7185162960000002
+        },
+        {
+          "uid": 5,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6852476240000002
+        },
+        {
+          "uid": 5,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6439414320000001
+        },
+        {
+          "uid": 5,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.40863290200000013
+        },
+        {
+          "uid": 5,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.40978007199999983
+        },
+        {
+          "uid": 6,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.747895312
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7578664860000001
+        },
+        {
+          "uid": 6,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.587251594
+        },
+        {
+          "uid": 6,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7641351860000001
+        },
+        {
+          "uid": 6,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.679810032
+        },
+        {
+          "uid": 6,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7530556199999999
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.63542197
+        },
+        {
+          "uid": 6,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.63971739
+        },
+        {
+          "uid": 6,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.6086326879999999
+        },
+        {
+          "uid": 6,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.6535343700000001
+        },
+        {
+          "uid": 6,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.471906012
+        },
+        {
+          "uid": 6,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.4728361540000002
+        },
+        {
+          "uid": 7,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": false,
+          "score": 0.730681018
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7431217620000001
+        },
+        {
+          "uid": 7,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.591566584
+        },
+        {
+          "uid": 7,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.772873284
+        },
+        {
+          "uid": 7,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.6364707980000001
+        },
+        {
+          "uid": 7,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7392163700000001
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.6504227940000001
+        },
+        {
+          "uid": 7,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7027364300000001
+        },
+        {
+          "uid": 7,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.6939052800000001
+        },
+        {
+          "uid": 7,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.621852214
+        },
+        {
+          "uid": 7,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.39894926
+        },
+        {
+          "uid": 7,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.400825734
+        },
+        {
+          "uid": 133567,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 0.6692237580000002
+        },
+        {
+          "uid": 133567,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.6349841839999999
+        },
+        {
+          "uid": 133567,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": false,
+          "score": 0.5453643560000001
+        },
+        {
+          "uid": 371552,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 0.647617418
+        },
+        {
+          "uid": 371552,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.5194050039999999
+        },
+        {
+          "uid": 371552,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.5179387480000001
+        },
+        {
+          "uid": 534394,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 0.671005142
+        },
+        {
+          "uid": 534394,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.6650100560000001
+        },
+        {
+          "uid": 534394,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.5738336880000001
+        },
+        {
+          "uid": 129135,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 0.6236248940000002
+        },
+        {
+          "uid": 129135,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.5232861420000001
+        },
+        {
+          "uid": 129135,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.50091368
+        }
+      ],
+      "results": {
+        "clean": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 40
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 2
+          }
+        },
+        "all_edits": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 50
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 2
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 2
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 3
+          }
+        }
+      }
+    },
+    "positive": {
+      "weights": [
+        0.17030953445969596,
+        0.16693047799460758,
+        0.06832196920389748,
+        0.01711057129086118,
+        0.11222262330416939,
+        0.25147818584713494,
+        0.312800614197872,
+        -0.1784153700113799,
+        0.27354289392326897,
+        0.31778741647701103,
+        0.6748589682292911,
+        0.22046928691549084,
+        0.22957603255085135,
+        -0.009782951719616254
+      ],
+      "minima": {
+        "clean": 0.6054247869496681,
+        "jpeg70": 0.6802434920691429,
+        "blur3": 0.5199243344324374,
+        "noise001": 0.6399049700362045,
+        "median7": 0.6089584645435581,
+        "resize05": 0.6678501512336261,
+        "jpeg25": 0.6031601033580315,
+        "noise005": 0.6254720813121261,
+        "bright2": 0.5748802976225701,
+        "erasing25": 0.5788374756933491
+      },
+      "cutoffs": {
+        "clean": 0.6054247869496681,
+        "all_edits": 0.5199243344324374
+      },
+      "rows": [
+        {
+          "uid": 0,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.6771522334356528
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.757564950387256
+        },
+        {
+          "uid": 0,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5964162233534899
+        },
+        {
+          "uid": 0,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7297638261001514
+        },
+        {
+          "uid": 0,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6604854411394592
+        },
+        {
+          "uid": 0,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6971764955488308
+        },
+        {
+          "uid": 0,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6004198343641884
+        },
+        {
+          "uid": 0,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5850260782052854
+        },
+        {
+          "uid": 0,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7157430846995781
+        },
+        {
+          "uid": 0,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5695370520739619
+        },
+        {
+          "uid": 0,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.2824521588052259
+        },
+        {
+          "uid": 0,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.2837277675794535
+        },
+        {
+          "uid": 1,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.7642304601887863
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6800150341622708
+        },
+        {
+          "uid": 1,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.561689941867591
+        },
+        {
+          "uid": 1,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7027432685380309
+        },
+        {
+          "uid": 1,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6146690962131363
+        },
+        {
+          "uid": 1,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.758312059825525
+        },
+        {
+          "uid": 1,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 1,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5788121457375046
+        },
+        {
+          "uid": 1,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6476194537166745
+        },
+        {
+          "uid": 1,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.4066892647696848
+        },
+        {
+          "uid": 1,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.40775370151293405
+        },
+        {
+          "uid": 2,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.8409554173440382
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8954130673869642
+        },
+        {
+          "uid": 2,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7966810035247003
+        },
+        {
+          "uid": 2,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8743868527675528
+        },
+        {
+          "uid": 2,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.891231022864842
+        },
+        {
+          "uid": 2,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8699340774138554
+        },
+        {
+          "uid": 2,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8899124236791047
+        },
+        {
+          "uid": 2,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8993395900431129
+        },
+        {
+          "uid": 2,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8156048898172984
+        },
+        {
+          "uid": 2,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7728064724737552
+        },
+        {
+          "uid": 2,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.40600358405413467
+        },
+        {
+          "uid": 2,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.40848970537427537
+        },
+        {
+          "uid": 3,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.8528458064055057
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9005772069613329
+        },
+        {
+          "uid": 3,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6601882305608227
+        },
+        {
+          "uid": 3,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8678760301048561
+        },
+        {
+          "uid": 3,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6345767442961956
+        },
+        {
+          "uid": 3,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.9194991201401836
+        },
+        {
+          "uid": 3,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8235476624298446
+        },
+        {
+          "uid": 3,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.875144452941608
+        },
+        {
+          "uid": 3,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8721889195934569
+        },
+        {
+          "uid": 3,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7703139595501514
+        },
+        {
+          "uid": 3,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.40960990206201486
+        },
+        {
+          "uid": 3,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.4107870358645767
+        },
+        {
+          "uid": 4,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.7675777068258834
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5040699109248844
+        },
+        {
+          "uid": 4,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5560594186420043
+        },
+        {
+          "uid": 4,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6802871202761841
+        },
+        {
+          "uid": 4,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": null
+        },
+        {
+          "uid": 4,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.5994477482061963
+        },
+        {
+          "uid": 4,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.6216758577654099
+        },
+        {
+          "uid": 4,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.5200981370406798
+        },
+        {
+          "uid": 4,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.5197971827460062
+        },
+        {
+          "uid": 5,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.8763453556196649
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8863717599702522
+        },
+        {
+          "uid": 5,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7179444942103786
+        },
+        {
+          "uid": 5,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.896510589729115
+        },
+        {
+          "uid": 5,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7546691937628376
+        },
+        {
+          "uid": 5,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8786718960050742
+        },
+        {
+          "uid": 5,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8204987083321457
+        },
+        {
+          "uid": 5,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8749349252781241
+        },
+        {
+          "uid": 5,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.7937430251961688
+        },
+        {
+          "uid": 5,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.767957496874266
+        },
+        {
+          "uid": 5,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.31229996430817475
+        },
+        {
+          "uid": 5,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.3141690188193404
+        },
+        {
+          "uid": 6,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": true,
+          "score": 0.818154949745517
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.883202390339181
+        },
+        {
+          "uid": 6,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7375936795807431
+        },
+        {
+          "uid": 6,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8665213265135915
+        },
+        {
+          "uid": 6,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8018884558883479
+        },
+        {
+          "uid": 6,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": true,
+          "score": 0.8662493846491864
+        },
+        {
+          "uid": 6,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7441342479159624
+        },
+        {
+          "uid": 6,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7852025175125834
+        },
+        {
+          "uid": 6,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7706204904209455
+        },
+        {
+          "uid": 6,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7696974142287374
+        },
+        {
+          "uid": 6,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": true,
+          "score": 0.4152365306273001
+        },
+        {
+          "uid": 6,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": true,
+          "score": 0.4166425868468327
+        },
+        {
+          "uid": 7,
+          "condition": "clean",
+          "group": "sd21_clean",
+          "base": false,
+          "score": 0.7725543744376049
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg70",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.8733806883414919
+        },
+        {
+          "uid": 7,
+          "condition": "blur3",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.726329762011666
+        },
+        {
+          "uid": 7,
+          "condition": "noise001",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.8951013174126655
+        },
+        {
+          "uid": 7,
+          "condition": "median7",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7824714408778676
+        },
+        {
+          "uid": 7,
+          "condition": "resize05",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.8422066612368609
+        },
+        {
+          "uid": 7,
+          "condition": "jpeg25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.787243730674638
+        },
+        {
+          "uid": 7,
+          "condition": "noise005",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.8749462332925394
+        },
+        {
+          "uid": 7,
+          "condition": "bright2",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7819161046420258
+        },
+        {
+          "uid": 7,
+          "condition": "erasing25",
+          "group": "sd21_edits",
+          "base": false,
+          "score": 0.7311765760033037
+        },
+        {
+          "uid": 7,
+          "condition": "s150",
+          "group": "sd21_s150",
+          "base": false,
+          "score": 0.2997844641214883
+        },
+        {
+          "uid": 7,
+          "condition": "s151",
+          "group": "sd21_s151",
+          "base": false,
+          "score": 0.3023601466484932
+        },
+        {
+          "uid": 133567,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 0.7140352285081173
+        },
+        {
+          "uid": 133567,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.7278048798736769
+        },
+        {
+          "uid": 133567,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": false,
+          "score": 0.6029272574527729
+        },
+        {
+          "uid": 371552,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 0.6582467816813953
+        },
+        {
+          "uid": 371552,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.5706561119465017
+        },
+        {
+          "uid": 371552,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.5272978366670237
+        },
+        {
+          "uid": 534394,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 0.6874401687825994
+        },
+        {
+          "uid": 534394,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.7381613362655496
+        },
+        {
+          "uid": 534394,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.5998646516452018
+        },
+        {
+          "uid": 129135,
+          "condition": "clean",
+          "group": "xl_clean",
+          "base": true,
+          "score": 0.6588777882383148
+        },
+        {
+          "uid": 129135,
+          "condition": "jpeg70",
+          "group": "xl_jpeg70",
+          "base": true,
+          "score": 0.5855828335082444
+        },
+        {
+          "uid": 129135,
+          "condition": "erasing25",
+          "group": "xl_erasing25",
+          "base": true,
+          "score": 0.5394396267697893
+        }
+      ],
+      "results": {
+        "clean": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 43
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 2
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 0
+          }
+        },
+        "all_edits": {
+          "sd21_clean": {
+            "n": 8,
+            "base": 7,
+            "keep": 7
+          },
+          "sd21_edits": {
+            "n": 72,
+            "base": 52,
+            "keep": 51
+          },
+          "sd21_s150": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "sd21_s151": {
+            "n": 8,
+            "base": 5,
+            "keep": 0
+          },
+          "xl_clean": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_jpeg70": {
+            "n": 4,
+            "base": 4,
+            "keep": 4
+          },
+          "xl_erasing25": {
+            "n": 4,
+            "base": 3,
+            "keep": 3
+          }
+        }
+      }
+    }
+  }
+}

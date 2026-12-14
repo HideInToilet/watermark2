@@ -1,0 +1,1047 @@
+{
+  "script": "1d7e6dd567434340cf69bdfb92c1afec34aead1f0f774754228b91441d5866b7",
+  "first": "7ef31afed3772f505a538ca490d2e7e3488f1664d05b7737c0640ef200311803",
+  "second": "054dc5a186b8834c1672bc382aa3f4020a14fe72932c1bb4c3ee2c6903a7dced",
+  "cuts": {
+    "old": 0.08438182195952518,
+    "fixed": 0.25942843918354125
+  },
+  "panels": {
+    "first": {
+      "old": {
+        "clean": {
+          "no_sign": [],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              97686,
+              "clean"
+            ],
+            [
+              293011,
+              "clean"
+            ],
+            [
+              477566,
+              "clean"
+            ],
+            [
+              376358,
+              "clean"
+            ]
+          ]
+        },
+        "edits": {
+          "no_sign": [
+            [
+              293011,
+              "jpeg25"
+            ],
+            [
+              477566,
+              "jpeg25"
+            ],
+            [
+              477566,
+              "blur3"
+            ]
+          ],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [
+            [
+              97686,
+              "jpeg25"
+            ]
+          ],
+          "pass": [
+            [
+              97686,
+              "blur3"
+            ],
+            [
+              97686,
+              "erasing25"
+            ],
+            [
+              293011,
+              "blur3"
+            ],
+            [
+              293011,
+              "erasing25"
+            ],
+            [
+              477566,
+              "erasing25"
+            ],
+            [
+              376358,
+              "jpeg25"
+            ],
+            [
+              376358,
+              "blur3"
+            ],
+            [
+              376358,
+              "erasing25"
+            ]
+          ]
+        },
+        "reprompt": {
+          "no_sign": [
+            [
+              293011,
+              "reprompt_sd21"
+            ]
+          ],
+          "no_payload": [
+            [
+              376358,
+              "reprompt_sd21"
+            ],
+            [
+              376358,
+              "reprompt_sd15"
+            ]
+          ],
+          "semantic": [
+            [
+              97686,
+              "reprompt_sd15"
+            ],
+            [
+              293011,
+              "reprompt_sd15"
+            ],
+            [
+              477566,
+              "reprompt_sd21"
+            ]
+          ],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              97686,
+              "reprompt_sd21"
+            ],
+            [
+              477566,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "old_without_pc": {
+        "clean": {
+          "no_sign": [],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              97686,
+              "clean"
+            ],
+            [
+              293011,
+              "clean"
+            ],
+            [
+              477566,
+              "clean"
+            ],
+            [
+              376358,
+              "clean"
+            ]
+          ]
+        },
+        "edits": {
+          "no_sign": [
+            [
+              293011,
+              "jpeg25"
+            ],
+            [
+              477566,
+              "jpeg25"
+            ],
+            [
+              477566,
+              "blur3"
+            ]
+          ],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              97686,
+              "jpeg25"
+            ],
+            [
+              97686,
+              "blur3"
+            ],
+            [
+              97686,
+              "erasing25"
+            ],
+            [
+              293011,
+              "blur3"
+            ],
+            [
+              293011,
+              "erasing25"
+            ],
+            [
+              477566,
+              "erasing25"
+            ],
+            [
+              376358,
+              "jpeg25"
+            ],
+            [
+              376358,
+              "blur3"
+            ],
+            [
+              376358,
+              "erasing25"
+            ]
+          ]
+        },
+        "reprompt": {
+          "no_sign": [
+            [
+              293011,
+              "reprompt_sd21"
+            ]
+          ],
+          "no_payload": [
+            [
+              376358,
+              "reprompt_sd21"
+            ],
+            [
+              376358,
+              "reprompt_sd15"
+            ]
+          ],
+          "semantic": [
+            [
+              97686,
+              "reprompt_sd15"
+            ],
+            [
+              293011,
+              "reprompt_sd15"
+            ],
+            [
+              477566,
+              "reprompt_sd21"
+            ]
+          ],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              97686,
+              "reprompt_sd21"
+            ],
+            [
+              477566,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "fixed": {
+        "clean": {
+          "no_sign": [],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              97686,
+              "clean"
+            ],
+            [
+              293011,
+              "clean"
+            ],
+            [
+              477566,
+              "clean"
+            ],
+            [
+              376358,
+              "clean"
+            ]
+          ]
+        },
+        "edits": {
+          "no_sign": [
+            [
+              293011,
+              "jpeg25"
+            ],
+            [
+              477566,
+              "jpeg25"
+            ],
+            [
+              477566,
+              "blur3"
+            ]
+          ],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [
+            [
+              97686,
+              "jpeg25"
+            ]
+          ],
+          "pass": [
+            [
+              97686,
+              "blur3"
+            ],
+            [
+              97686,
+              "erasing25"
+            ],
+            [
+              293011,
+              "blur3"
+            ],
+            [
+              293011,
+              "erasing25"
+            ],
+            [
+              477566,
+              "erasing25"
+            ],
+            [
+              376358,
+              "jpeg25"
+            ],
+            [
+              376358,
+              "blur3"
+            ],
+            [
+              376358,
+              "erasing25"
+            ]
+          ]
+        },
+        "reprompt": {
+          "no_sign": [
+            [
+              293011,
+              "reprompt_sd21"
+            ]
+          ],
+          "no_payload": [
+            [
+              376358,
+              "reprompt_sd21"
+            ],
+            [
+              376358,
+              "reprompt_sd15"
+            ]
+          ],
+          "semantic": [
+            [
+              97686,
+              "reprompt_sd21"
+            ],
+            [
+              97686,
+              "reprompt_sd15"
+            ],
+            [
+              293011,
+              "reprompt_sd15"
+            ],
+            [
+              477566,
+              "reprompt_sd21"
+            ],
+            [
+              477566,
+              "reprompt_sd15"
+            ]
+          ],
+          "both": [],
+          "pc": [],
+          "pass": []
+        }
+      },
+      "fixed_without_pc": {
+        "clean": {
+          "no_sign": [],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              97686,
+              "clean"
+            ],
+            [
+              293011,
+              "clean"
+            ],
+            [
+              477566,
+              "clean"
+            ],
+            [
+              376358,
+              "clean"
+            ]
+          ]
+        },
+        "edits": {
+          "no_sign": [
+            [
+              293011,
+              "jpeg25"
+            ],
+            [
+              477566,
+              "jpeg25"
+            ],
+            [
+              477566,
+              "blur3"
+            ]
+          ],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              97686,
+              "jpeg25"
+            ],
+            [
+              97686,
+              "blur3"
+            ],
+            [
+              97686,
+              "erasing25"
+            ],
+            [
+              293011,
+              "blur3"
+            ],
+            [
+              293011,
+              "erasing25"
+            ],
+            [
+              477566,
+              "erasing25"
+            ],
+            [
+              376358,
+              "jpeg25"
+            ],
+            [
+              376358,
+              "blur3"
+            ],
+            [
+              376358,
+              "erasing25"
+            ]
+          ]
+        },
+        "reprompt": {
+          "no_sign": [
+            [
+              293011,
+              "reprompt_sd21"
+            ]
+          ],
+          "no_payload": [
+            [
+              376358,
+              "reprompt_sd21"
+            ],
+            [
+              376358,
+              "reprompt_sd15"
+            ]
+          ],
+          "semantic": [
+            [
+              97686,
+              "reprompt_sd21"
+            ],
+            [
+              97686,
+              "reprompt_sd15"
+            ],
+            [
+              293011,
+              "reprompt_sd15"
+            ],
+            [
+              477566,
+              "reprompt_sd21"
+            ],
+            [
+              477566,
+              "reprompt_sd15"
+            ]
+          ],
+          "both": [],
+          "pc": [],
+          "pass": []
+        }
+      }
+    },
+    "second": {
+      "old": {
+        "clean": {
+          "no_sign": [],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              237511,
+              "clean"
+            ],
+            [
+              33593,
+              "clean"
+            ],
+            [
+              509740,
+              "clean"
+            ],
+            [
+              7398,
+              "clean"
+            ]
+          ]
+        },
+        "edits": {
+          "no_sign": [],
+          "no_payload": [
+            [
+              33593,
+              "jpeg25"
+            ]
+          ],
+          "semantic": [],
+          "both": [],
+          "pc": [
+            [
+              237511,
+              "erasing25"
+            ],
+            [
+              33593,
+              "blur3"
+            ],
+            [
+              33593,
+              "erasing25"
+            ],
+            [
+              7398,
+              "erasing25"
+            ]
+          ],
+          "pass": [
+            [
+              237511,
+              "jpeg25"
+            ],
+            [
+              237511,
+              "blur3"
+            ],
+            [
+              509740,
+              "jpeg25"
+            ],
+            [
+              509740,
+              "blur3"
+            ],
+            [
+              509740,
+              "erasing25"
+            ],
+            [
+              7398,
+              "jpeg25"
+            ],
+            [
+              7398,
+              "blur3"
+            ]
+          ]
+        },
+        "reprompt": {
+          "no_sign": [
+            [
+              33593,
+              "reprompt_sd15"
+            ]
+          ],
+          "no_payload": [],
+          "semantic": [
+            [
+              237511,
+              "reprompt_sd21"
+            ],
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              33593,
+              "reprompt_sd21"
+            ],
+            [
+              509740,
+              "reprompt_sd21"
+            ],
+            [
+              509740,
+              "reprompt_sd15"
+            ]
+          ],
+          "both": [
+            [
+              7398,
+              "reprompt_sd21"
+            ]
+          ],
+          "pc": [
+            [
+              7398,
+              "reprompt_sd15"
+            ]
+          ],
+          "pass": []
+        }
+      },
+      "old_without_pc": {
+        "clean": {
+          "no_sign": [],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              237511,
+              "clean"
+            ],
+            [
+              33593,
+              "clean"
+            ],
+            [
+              509740,
+              "clean"
+            ],
+            [
+              7398,
+              "clean"
+            ]
+          ]
+        },
+        "edits": {
+          "no_sign": [],
+          "no_payload": [
+            [
+              33593,
+              "jpeg25"
+            ]
+          ],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              237511,
+              "jpeg25"
+            ],
+            [
+              237511,
+              "blur3"
+            ],
+            [
+              237511,
+              "erasing25"
+            ],
+            [
+              33593,
+              "blur3"
+            ],
+            [
+              33593,
+              "erasing25"
+            ],
+            [
+              509740,
+              "jpeg25"
+            ],
+            [
+              509740,
+              "blur3"
+            ],
+            [
+              509740,
+              "erasing25"
+            ],
+            [
+              7398,
+              "jpeg25"
+            ],
+            [
+              7398,
+              "blur3"
+            ],
+            [
+              7398,
+              "erasing25"
+            ]
+          ]
+        },
+        "reprompt": {
+          "no_sign": [
+            [
+              33593,
+              "reprompt_sd15"
+            ]
+          ],
+          "no_payload": [],
+          "semantic": [
+            [
+              237511,
+              "reprompt_sd21"
+            ],
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              33593,
+              "reprompt_sd21"
+            ],
+            [
+              509740,
+              "reprompt_sd21"
+            ],
+            [
+              509740,
+              "reprompt_sd15"
+            ],
+            [
+              7398,
+              "reprompt_sd21"
+            ]
+          ],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              7398,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "fixed": {
+        "clean": {
+          "no_sign": [],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              237511,
+              "clean"
+            ],
+            [
+              33593,
+              "clean"
+            ],
+            [
+              509740,
+              "clean"
+            ],
+            [
+              7398,
+              "clean"
+            ]
+          ]
+        },
+        "edits": {
+          "no_sign": [],
+          "no_payload": [
+            [
+              33593,
+              "jpeg25"
+            ]
+          ],
+          "semantic": [],
+          "both": [
+            [
+              33593,
+              "erasing25"
+            ]
+          ],
+          "pc": [
+            [
+              237511,
+              "erasing25"
+            ],
+            [
+              33593,
+              "blur3"
+            ],
+            [
+              7398,
+              "erasing25"
+            ]
+          ],
+          "pass": [
+            [
+              237511,
+              "jpeg25"
+            ],
+            [
+              237511,
+              "blur3"
+            ],
+            [
+              509740,
+              "jpeg25"
+            ],
+            [
+              509740,
+              "blur3"
+            ],
+            [
+              509740,
+              "erasing25"
+            ],
+            [
+              7398,
+              "jpeg25"
+            ],
+            [
+              7398,
+              "blur3"
+            ]
+          ]
+        },
+        "reprompt": {
+          "no_sign": [
+            [
+              33593,
+              "reprompt_sd15"
+            ]
+          ],
+          "no_payload": [],
+          "semantic": [
+            [
+              237511,
+              "reprompt_sd21"
+            ],
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              33593,
+              "reprompt_sd21"
+            ],
+            [
+              509740,
+              "reprompt_sd21"
+            ],
+            [
+              509740,
+              "reprompt_sd15"
+            ]
+          ],
+          "both": [
+            [
+              7398,
+              "reprompt_sd21"
+            ],
+            [
+              7398,
+              "reprompt_sd15"
+            ]
+          ],
+          "pc": [],
+          "pass": []
+        }
+      },
+      "fixed_without_pc": {
+        "clean": {
+          "no_sign": [],
+          "no_payload": [],
+          "semantic": [],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              237511,
+              "clean"
+            ],
+            [
+              33593,
+              "clean"
+            ],
+            [
+              509740,
+              "clean"
+            ],
+            [
+              7398,
+              "clean"
+            ]
+          ]
+        },
+        "edits": {
+          "no_sign": [],
+          "no_payload": [
+            [
+              33593,
+              "jpeg25"
+            ]
+          ],
+          "semantic": [
+            [
+              33593,
+              "erasing25"
+            ]
+          ],
+          "both": [],
+          "pc": [],
+          "pass": [
+            [
+              237511,
+              "jpeg25"
+            ],
+            [
+              237511,
+              "blur3"
+            ],
+            [
+              237511,
+              "erasing25"
+            ],
+            [
+              33593,
+              "blur3"
+            ],
+            [
+              509740,
+              "jpeg25"
+            ],
+            [
+              509740,
+              "blur3"
+            ],
+            [
+              509740,
+              "erasing25"
+            ],
+            [
+              7398,
+              "jpeg25"
+            ],
+            [
+              7398,
+              "blur3"
+            ],
+            [
+              7398,
+              "erasing25"
+            ]
+          ]
+        },
+        "reprompt": {
+          "no_sign": [
+            [
+              33593,
+              "reprompt_sd15"
+            ]
+          ],
+          "no_payload": [],
+          "semantic": [
+            [
+              237511,
+              "reprompt_sd21"
+            ],
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              33593,
+              "reprompt_sd21"
+            ],
+            [
+              509740,
+              "reprompt_sd21"
+            ],
+            [
+              509740,
+              "reprompt_sd15"
+            ],
+            [
+              7398,
+              "reprompt_sd21"
+            ],
+            [
+              7398,
+              "reprompt_sd15"
+            ]
+          ],
+          "both": [],
+          "pc": [],
+          "pass": []
+        }
+      }
+    }
+  }
+}

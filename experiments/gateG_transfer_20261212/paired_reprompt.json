@@ -1,0 +1,200 @@
+[
+  {
+    "index": 7,
+    "script": "a58c917ed65ed75a7655f2841178315c14d2d02cded80790c70c5dfb93f50b21",
+    "protocol": "ac2a2bed4a41479adb92a3d1717d970c04e8c9864dc52e1c4202ff8ea7ce38fb",
+    "source_sha": "8e3aef06d9298de7650e7506f4cf003ecdf6b188adea1c72ecd0137d59fd477a",
+    "original": "b0cb7a6f842491fc214b2c051512bce1af1c5d88ee51b517ebe79a8e2fa4c04b",
+    "projected": "519183f2757b881e3898535f10b6527d7d0492af3baae775d431488131676386",
+    "rows": {
+      "sd21": {
+        "original": {
+          "png": "99cea4e0ecaea9ef419f2398b1e813d8ca72d8e07fad710a0019ecc70fed3e2b",
+          "pc_seed": 1020152,
+          "base": false,
+          "drift": 3,
+          "decision": {
+            "semantic": -101.39370945035164,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 35.482060579887246,
+            "accepted": false
+          }
+        },
+        "projected": {
+          "png": "896608a8cbbfe89df3c1dcc3d5b7e8dd43abe91b4250196d704e198c1827a22e",
+          "pc_seed": 1020152,
+          "base": false,
+          "drift": 1,
+          "decision": {
+            "semantic": -98.28243059039636,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 29.320129941953546,
+            "accepted": false
+          }
+        }
+      },
+      "sd15": {
+        "original": {
+          "png": "8e4e39aadbb2900a128f79600497e8c7831e8c3ec41b873053fad9338954f691",
+          "pc_seed": 1020153,
+          "base": false,
+          "drift": 10,
+          "decision": {
+            "semantic": -99.75163601020787,
+            "pc_flag": true,
+            "eligible": true,
+            "geometry": 42.5400421952994,
+            "accepted": false
+          }
+        },
+        "projected": {
+          "png": "34066d5b2c6cd1dd25ff654a378025ec66b8afa8d2d1c086c0a663ec65dbf811",
+          "pc_seed": 1020153,
+          "base": false,
+          "drift": 3,
+          "decision": {
+            "semantic": -96.87129670593104,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 29.919798723352944,
+            "accepted": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "index": 17,
+    "script": "a58c917ed65ed75a7655f2841178315c14d2d02cded80790c70c5dfb93f50b21",
+    "protocol": "ac2a2bed4a41479adb92a3d1717d970c04e8c9864dc52e1c4202ff8ea7ce38fb",
+    "source_sha": "8673cb6ad8fd58e9867d3226cdf283906f051e93bef0b327a85243774a230020",
+    "original": "7285cb20e0ea006b200e40bc3881ac3a8eabbcc19ddc68d16cba10b0e9c03ef9",
+    "projected": "ac43c513bd4f63d0f0fb2ba0fc9dc1430d88fd4e29d58d1cd4776e5ca68662c3",
+    "rows": {
+      "sd21": {
+        "original": {
+          "png": "de09c39d1fb18f42fb610f2adf375ea5dd20bbcb52d9c419f48f6871ab79a392",
+          "pc_seed": 1020352,
+          "base": false,
+          "drift": 3,
+          "decision": {
+            "semantic": -83.2560471786237,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 41.17660574586154,
+            "accepted": false
+          }
+        },
+        "projected": {
+          "png": "633727040f54e0ca3c94db3e111c8f2edd5b398b082a5a7e843c6e10d0e755b5",
+          "pc_seed": 1020352,
+          "base": false,
+          "drift": 1,
+          "decision": {
+            "semantic": -84.3850654154281,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 34.892729698231975,
+            "accepted": false
+          }
+        }
+      },
+      "sd15": {
+        "original": {
+          "png": "9f97d95f13d56f3340f2f99f50e19e598db6b71c4f0a0233da878560c02c7aa4",
+          "pc_seed": 1020353,
+          "base": false,
+          "drift": 0,
+          "decision": {
+            "semantic": -80.59020880519728,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 41.23556261665826,
+            "accepted": false
+          }
+        },
+        "projected": {
+          "png": "af1ba427dc601f9e50f640a8c0aa6da9f893873950456d9167d3e356b005ccb8",
+          "pc_seed": 1020353,
+          "base": false,
+          "drift": 3,
+          "decision": {
+            "semantic": -84.75963920115055,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 36.84048559681602,
+            "accepted": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "index": 23,
+    "script": "a58c917ed65ed75a7655f2841178315c14d2d02cded80790c70c5dfb93f50b21",
+    "protocol": "ac2a2bed4a41479adb92a3d1717d970c04e8c9864dc52e1c4202ff8ea7ce38fb",
+    "source_sha": "ec1addf61c93a2b8017736efae9a208ddcd46225c8e820bf78f9a1da4d40d7d9",
+    "original": "c15198a789be4220539b944fc159794e25c776c9968e32aeb76808ee6d5bcbeb",
+    "projected": "4fd1a962b6b03e12e699e86879dbf356975b6cd727d69b46950a3a00b1e81f5f",
+    "rows": {
+      "sd21": {
+        "original": {
+          "png": "ebac2c2a5c618cc0d3f3d00ff1c77d7a53a68dbeb4a2be8727276b488513deae",
+          "pc_seed": 1020472,
+          "base": false,
+          "drift": 0,
+          "decision": {
+            "semantic": null,
+            "pc_flag": false,
+            "eligible": false,
+            "geometry": null,
+            "accepted": false
+          }
+        },
+        "projected": {
+          "png": "9139a02c50b43786a284522cc4f5ee546c78973538eba02b0bace13e23393127",
+          "pc_seed": 1020472,
+          "base": false,
+          "drift": 0,
+          "decision": {
+            "semantic": null,
+            "pc_flag": false,
+            "eligible": false,
+            "geometry": null,
+            "accepted": false
+          }
+        }
+      },
+      "sd15": {
+        "original": {
+          "png": "64d51310b22f502abde22b08d1aafec40abf18864a57dfbaabe98b5dbf9cf0b6",
+          "pc_seed": 1020473,
+          "base": false,
+          "drift": 3,
+          "decision": {
+            "semantic": -100.04911524117891,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 38.46172046894544,
+            "accepted": false
+          }
+        },
+        "projected": {
+          "png": "62259c36546587c5c75371daca8e0cd8ffd391800f34ee0a54b65fac8bc4e5b5",
+          "pc_seed": 1020473,
+          "base": false,
+          "drift": 0,
+          "decision": {
+            "semantic": -88.99236567354086,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 34.15258463735281,
+            "accepted": false
+          }
+        }
+      }
+    }
+  }
+]

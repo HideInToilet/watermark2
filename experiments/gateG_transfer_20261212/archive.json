@@ -1,0 +1,1519 @@
+{
+  "scope": "retrospective",
+  "script": "21c46a1ab4407240d6758d294ed2db3116b4c36611d61a2d08400573192c4785",
+  "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7",
+  "results": {
+    "clean": {
+      "base": {
+        "post": 113,
+        "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          12,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "target": {
+        "post": 111,
+        "mask": "f7fffbffbfbcfb7fdfffefffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          12,
+          14,
+          15,
+          15,
+          12,
+          13
+        ]
+      },
+      "source": {
+        "post": 112,
+        "mask": "f7fffbffbfbcfb7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          12,
+          14,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "without_semantic": {
+        "post": 123,
+        "mask": "ffffffffffbffbfffffffffffffbf5ff",
+        "by_block": [
+          16,
+          16,
+          15,
+          15,
+          16,
+          16,
+          15,
+          14
+        ]
+      }
+    },
+    "sibling_imprint_s150": {
+      "base": {
+        "post": 109,
+        "mask": "b77b7b7fbfbfff7fdfbbffffffd69dff",
+        "by_block": [
+          12,
+          13,
+          14,
+          15,
+          13,
+          16,
+          13,
+          13
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "cross_imprint_s150": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "jpeg70": {
+      "base": {
+        "post": 106,
+        "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          14,
+          15,
+          11,
+          12
+        ]
+      },
+      "target": {
+        "post": 106,
+        "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          14,
+          15,
+          11,
+          12
+        ]
+      },
+      "source": {
+        "post": 106,
+        "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          14,
+          15,
+          11,
+          12
+        ]
+      },
+      "without_semantic": {
+        "post": 113,
+        "mask": "b3fffbffbebdffffffffff7fff8bf7df",
+        "by_block": [
+          13,
+          15,
+          12,
+          16,
+          16,
+          15,
+          12,
+          14
+        ]
+      }
+    },
+    "blur3": {
+      "base": {
+        "post": 101,
+        "mask": "f7bbf3ff3ff4ff7fdfdff67fdb82f5ef",
+        "by_block": [
+          13,
+          14,
+          11,
+          15,
+          14,
+          13,
+          8,
+          13
+        ]
+      },
+      "target": {
+        "post": 100,
+        "mask": "f7bb73ff3ff4ff7fdfdff67fdb82f5ef",
+        "by_block": [
+          13,
+          13,
+          11,
+          15,
+          14,
+          13,
+          8,
+          13
+        ]
+      },
+      "source": {
+        "post": 100,
+        "mask": "f7bb73ff3ff4ff7fdfdff67fdb82f5ef",
+        "by_block": [
+          13,
+          13,
+          11,
+          15,
+          14,
+          13,
+          8,
+          13
+        ]
+      },
+      "without_semantic": {
+        "post": 106,
+        "mask": "f7bb77ff3ff4ffffffdff67fdbaaf5ff",
+        "by_block": [
+          13,
+          14,
+          11,
+          16,
+          15,
+          13,
+          10,
+          14
+        ]
+      }
+    },
+    "noise001": {
+      "base": {
+        "post": 112,
+        "mask": "f7fffbffbebcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "target": {
+        "post": 111,
+        "mask": "f7fffbffbebcfb7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          11,
+          14,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "source": {
+        "post": 112,
+        "mask": "f7fffbffbebcff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "without_semantic": {
+        "post": 121,
+        "mask": "ffffffffbebeffffffffffffffcbffff",
+        "by_block": [
+          16,
+          16,
+          12,
+          16,
+          16,
+          16,
+          13,
+          16
+        ]
+      }
+    },
+    "median7": {
+      "base": {
+        "post": 106,
+        "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          13,
+          15,
+          10,
+          14
+        ]
+      },
+      "target": {
+        "post": 106,
+        "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          13,
+          15,
+          10,
+          14
+        ]
+      },
+      "source": {
+        "post": 106,
+        "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff",
+        "by_block": [
+          13,
+          15,
+          11,
+          15,
+          13,
+          15,
+          10,
+          14
+        ]
+      },
+      "without_semantic": {
+        "post": 117,
+        "mask": "fefffffffef4ffffffdffeffdbbbffff",
+        "by_block": [
+          15,
+          16,
+          12,
+          16,
+          15,
+          15,
+          12,
+          16
+        ]
+      }
+    },
+    "resize05": {
+      "base": {
+        "post": 110,
+        "mask": "f7ffbbffbebdff7fdfbffffffbc3f5ef",
+        "by_block": [
+          15,
+          14,
+          12,
+          15,
+          14,
+          16,
+          11,
+          13
+        ]
+      },
+      "target": {
+        "post": 109,
+        "mask": "f7ffbbffbebdfb7fdfbffffffbc3f5ef",
+        "by_block": [
+          15,
+          14,
+          12,
+          14,
+          14,
+          16,
+          11,
+          13
+        ]
+      },
+      "source": {
+        "post": 110,
+        "mask": "f7ffbbffbebdff7fdfbffffffbc3f5ef",
+        "by_block": [
+          15,
+          14,
+          12,
+          15,
+          14,
+          16,
+          11,
+          13
+        ]
+      },
+      "without_semantic": {
+        "post": 122,
+        "mask": "ffffbfffffbfffffffbffffffbebffff",
+        "by_block": [
+          16,
+          15,
+          15,
+          16,
+          15,
+          16,
+          13,
+          16
+        ]
+      }
+    },
+    "jpeg25": {
+      "base": {
+        "post": 87,
+        "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf",
+        "by_block": [
+          12,
+          10,
+          8,
+          15,
+          11,
+          11,
+          9,
+          11
+        ]
+      },
+      "target": {
+        "post": 87,
+        "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf",
+        "by_block": [
+          12,
+          10,
+          8,
+          15,
+          11,
+          11,
+          9,
+          11
+        ]
+      },
+      "source": {
+        "post": 87,
+        "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf",
+        "by_block": [
+          12,
+          10,
+          8,
+          15,
+          11,
+          11,
+          9,
+          11
+        ]
+      },
+      "without_semantic": {
+        "post": 94,
+        "mask": "c3ff736eb4edffff3f9fbb3ddbbae5df",
+        "by_block": [
+          12,
+          10,
+          10,
+          16,
+          12,
+          11,
+          11,
+          12
+        ]
+      }
+    },
+    "noise005": {
+      "base": {
+        "post": 91,
+        "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf",
+        "by_block": [
+          12,
+          12,
+          7,
+          15,
+          13,
+          13,
+          9,
+          10
+        ]
+      },
+      "target": {
+        "post": 91,
+        "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf",
+        "by_block": [
+          12,
+          12,
+          7,
+          15,
+          13,
+          13,
+          9,
+          10
+        ]
+      },
+      "source": {
+        "post": 91,
+        "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf",
+        "by_block": [
+          12,
+          12,
+          7,
+          15,
+          13,
+          13,
+          9,
+          10
+        ]
+      },
+      "without_semantic": {
+        "post": 97,
+        "mask": "e37f737fb4a5ffff7fdffb7ddbba35df",
+        "by_block": [
+          12,
+          12,
+          8,
+          16,
+          14,
+          13,
+          11,
+          11
+        ]
+      }
+    },
+    "bright2": {
+      "base": {
+        "post": 105,
+        "mask": "f7fffbffbeb5ff7fdffff7bfdf82b5eb",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          14,
+          9,
+          11
+        ]
+      },
+      "target": {
+        "post": 104,
+        "mask": "f7fffbffbeb5fb7fdffff7bfdf82b5eb",
+        "by_block": [
+          15,
+          15,
+          11,
+          14,
+          15,
+          14,
+          9,
+          11
+        ]
+      },
+      "source": {
+        "post": 105,
+        "mask": "f7fffbffbeb5ff7fdffff7bfdf82b5eb",
+        "by_block": [
+          15,
+          15,
+          11,
+          15,
+          15,
+          14,
+          9,
+          11
+        ]
+      },
+      "without_semantic": {
+        "post": 112,
+        "mask": "fffffbffbeb7ff7ffffff7bfdfaab7fb",
+        "by_block": [
+          16,
+          15,
+          12,
+          15,
+          16,
+          14,
+          11,
+          13
+        ]
+      }
+    },
+    "erasing25": {
+      "base": {
+        "post": 106,
+        "mask": "f7bf73ffb6b5ff7fdfbfffffeef3bdcf",
+        "by_block": [
+          14,
+          13,
+          10,
+          15,
+          14,
+          16,
+          12,
+          12
+        ]
+      },
+      "target": {
+        "post": 103,
+        "mask": "f7bf73ffb6b5fa7fdfbfefffeef3bdcf",
+        "by_block": [
+          14,
+          13,
+          10,
+          13,
+          14,
+          15,
+          12,
+          12
+        ]
+      },
+      "source": {
+        "post": 105,
+        "mask": "f7bf73ffb6b5fb7fdfbfffffeef3bdcf",
+        "by_block": [
+          14,
+          13,
+          10,
+          14,
+          14,
+          16,
+          12,
+          12
+        ]
+      },
+      "without_semantic": {
+        "post": 117,
+        "mask": "f7bffbfff6bffb7fffbfffffeffbffff",
+        "by_block": [
+          14,
+          15,
+          13,
+          14,
+          15,
+          16,
+          14,
+          16
+        ]
+      }
+    },
+    "regen_s06": {
+      "base": {
+        "post": 112,
+        "mask": "b3fffbffbefcff7fdfffffffff97f5ef",
+        "by_block": [
+          13,
+          15,
+          12,
+          15,
+          15,
+          16,
+          13,
+          13
+        ]
+      },
+      "target": {
+        "post": 112,
+        "mask": "b3fffbffbefcff7fdfffffffff97f5ef",
+        "by_block": [
+          13,
+          15,
+          12,
+          15,
+          15,
+          16,
+          13,
+          13
+        ]
+      },
+      "source": {
+        "post": 112,
+        "mask": "b3fffbffbefcff7fdfffffffff97f5ef",
+        "by_block": [
+          13,
+          15,
+          12,
+          15,
+          15,
+          16,
+          13,
+          13
+        ]
+      },
+      "without_semantic": {
+        "post": 120,
+        "mask": "bbfffbffbffeff7fffffffffffbffdff",
+        "by_block": [
+          14,
+          15,
+          14,
+          15,
+          16,
+          16,
+          15,
+          15
+        ]
+      }
+    },
+    "vae_rt": {
+      "base": {
+        "post": 113,
+        "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          14,
+          13,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "target": {
+        "post": 113,
+        "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          14,
+          13,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "source": {
+        "post": 113,
+        "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef",
+        "by_block": [
+          15,
+          14,
+          13,
+          15,
+          15,
+          16,
+          12,
+          13
+        ]
+      },
+      "without_semantic": {
+        "post": 121,
+        "mask": "fffff7ffbfbdffffffffffffffcbffff",
+        "by_block": [
+          16,
+          15,
+          13,
+          16,
+          16,
+          16,
+          13,
+          16
+        ]
+      }
+    },
+    "reprompt_sd21": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 76,
+        "mask": "caeebd2830e8c5ef5f9f3f29dadea717",
+        "by_block": [
+          10,
+          8,
+          6,
+          11,
+          12,
+          9,
+          11,
+          9
+        ]
+      }
+    },
+    "reprompt_sd15": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 76,
+        "mask": "ea6d3d6235a8577f4f9bbab3d92c9bf9",
+        "by_block": [
+          10,
+          8,
+          7,
+          12,
+          10,
+          10,
+          8,
+          11
+        ]
+      }
+    },
+    "scrub_mag": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 54,
+        "mask": "d94c527943711026593d06ccb8720921",
+        "by_block": [
+          8,
+          8,
+          7,
+          4,
+          9,
+          6,
+          8,
+          4
+        ]
+      }
+    },
+    "scrub_q25": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "reflect05": {
+      "base": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 13,
+        "mask": "0100000000000414080c088810000101",
+        "by_block": [
+          1,
+          0,
+          0,
+          3,
+          3,
+          3,
+          1,
+          2
+        ]
+      }
+    },
+    "sibling_imprint_s151": {
+      "base": {
+        "post": 112,
+        "mask": "b77b7bffbfbfff7fdffbffffffde9dff",
+        "by_block": [
+          12,
+          14,
+          14,
+          15,
+          14,
+          16,
+          14,
+          13
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "cross_imprint_s151": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "pgd_2": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "pgd_4": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "pgd_8": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "pgd_12": {
+      "base": {
+        "post": 1,
+        "mask": "00000000000001000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "target": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "without_semantic": {
+        "post": 0,
+        "mask": "00000000000000000000000000000000",
+        "by_block": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "dist9": {
+      "base": {
+        "post": 924,
+        "n": 1152,
+        "by_block": [
+          122,
+          123,
+          92,
+          135,
+          123,
+          129,
+          91,
+          109
+        ],
+        "worst_post": 87
+      },
+      "target": {
+        "post": 917,
+        "n": 1152,
+        "by_block": [
+          122,
+          122,
+          92,
+          130,
+          123,
+          128,
+          91,
+          109
+        ],
+        "worst_post": 87
+      },
+      "source": {
+        "post": 922,
+        "n": 1152,
+        "by_block": [
+          122,
+          122,
+          92,
+          134,
+          123,
+          129,
+          91,
+          109
+        ],
+        "worst_post": 87
+      },
+      "without_semantic": {
+        "post": 999,
+        "n": 1152,
+        "by_block": [
+          127,
+          128,
+          105,
+          141,
+          134,
+          129,
+          107,
+          128
+        ],
+        "worst_post": 94
+      }
+    }
+  }
+}

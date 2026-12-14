@@ -1,0 +1,217 @@
+{
+  "code": "7494806f4e6e7bf30a37a34e2057794afda974388cf8cce57b0207fd8d21dace",
+  "rows": [
+    {
+      "identity": {
+        "slot": 0,
+        "uid": 133567,
+        "arm": "sdxl_tripwire_appD",
+        "condition": "erasing25",
+        "source_sha": "93ca9f46a100239708fb45828b41427cd993469f834f69d76abd62dbfa1a2c2a",
+        "script": "f11a5436c1f3e1086796ed1068c815504db7dde51d5a57bbc3636ac2d044c9f4",
+        "image": "ab402ff75ce70643b94da6303774babe1f2fc1283007165ef0886ea59645ba66",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "code": "7494806f4e6e7bf30a37a34e2057794afda974388cf8cce57b0207fd8d21dace",
+      "prior": "86da7d957392bcdcf725adf4ba5c565a71e6fd14c88c23382811d963e93f9ff2",
+      "base": false,
+      "score": 20.824683159682255,
+      "keep": false,
+      "profile": [
+        0.49435411,
+        0.65312344,
+        0.64433229,
+        0.64062059,
+        0.62460748,
+        0.61899356,
+        0.62683082,
+        -0.47710526,
+        -0.12901108,
+        -0.08085617,
+        -0.08172032,
+        -0.07451334,
+        -0.08875467,
+        -0.07243497
+      ],
+      "baseline": {
+        "raw_matches": 23416,
+        "index_hat": 133567,
+        "score": 5.665385108793515,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 26.967973266297943,
+        "Z1_shell": null
+      },
+      "archived": {
+        "Z1_all": 26.95903708979938,
+        "Z1_shell": null,
+        "drift": {
+          "ham_bits": 0
+        },
+        "index_hat": 133567,
+        "raw_matches": 23422,
+        "score": 5.665385108793515
+      }
+    },
+    {
+      "identity": {
+        "slot": 1,
+        "uid": 371552,
+        "arm": "sdxl_tripwire_appD",
+        "condition": "erasing25",
+        "source_sha": "f9d1f67540be42c4bb8dccbf41d64a55f53dcd47a480c6c5ff525aedd11d73c9",
+        "script": "f11a5436c1f3e1086796ed1068c815504db7dde51d5a57bbc3636ac2d044c9f4",
+        "image": "33da59a671851a33ca49cad4648d974795e00edbedb410eebbde577180bb967b",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "code": "7494806f4e6e7bf30a37a34e2057794afda974388cf8cce57b0207fd8d21dace",
+      "prior": "86da7d957392bcdcf725adf4ba5c565a71e6fd14c88c23382811d963e93f9ff2",
+      "base": true,
+      "score": 16.93886406367551,
+      "keep": false,
+      "profile": [
+        0.49708246,
+        0.68304877,
+        0.67508498,
+        0.66688278,
+        0.63927289,
+        0.61614528,
+        0.62249157,
+        -0.45259578,
+        -0.14464547,
+        -0.15418911,
+        -0.12326728,
+        -0.13380037,
+        -0.13483873,
+        -0.11646697
+      ],
+      "baseline": {
+        "raw_matches": 23481,
+        "index_hat": 371552,
+        "score": 61.6418346375111,
+        "drift": {
+          "ham_bits": 1
+        },
+        "Z1_all": 21.402415253492556,
+        "Z1_shell": null
+      },
+      "archived": {
+        "Z1_all": 21.399454631592512,
+        "Z1_shell": null,
+        "drift": {
+          "ham_bits": 1
+        },
+        "index_hat": 371552,
+        "raw_matches": 23501,
+        "score": 61.6418346375111
+      }
+    },
+    {
+      "identity": {
+        "slot": 2,
+        "uid": 534394,
+        "arm": "sdxl_tripwire_appD",
+        "condition": "erasing25",
+        "source_sha": "94d7f6756c673c42c8a07a86a7258d2e19d1e2931594a15a6014ef9c08203f24",
+        "script": "f11a5436c1f3e1086796ed1068c815504db7dde51d5a57bbc3636ac2d044c9f4",
+        "image": "f467b8cbdcfcb82afbd551cbad6f3fa98f94e69fcd5dd030c7de1da44f74b2eb",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "code": "7494806f4e6e7bf30a37a34e2057794afda974388cf8cce57b0207fd8d21dace",
+      "prior": "86da7d957392bcdcf725adf4ba5c565a71e6fd14c88c23382811d963e93f9ff2",
+      "base": true,
+      "score": 18.128467255503015,
+      "keep": false,
+      "profile": [
+        0.50919109,
+        0.73771401,
+        0.72790486,
+        0.70976454,
+        0.68702054,
+        0.67372761,
+        0.67174148,
+        -0.51035021,
+        -0.1664222,
+        -0.12762311,
+        -0.11300412,
+        -0.13205552,
+        -0.12785817,
+        -0.12558054
+      ],
+      "baseline": {
+        "raw_matches": 24078,
+        "index_hat": 534394,
+        "score": 65.69955408308964,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 28.82086211832678,
+        "Z1_shell": null
+      },
+      "archived": {
+        "Z1_all": 28.828052419060533,
+        "Z1_shell": null,
+        "drift": {
+          "ham_bits": 0
+        },
+        "index_hat": 534394,
+        "raw_matches": 24073,
+        "score": 65.69955408308964
+      }
+    },
+    {
+      "identity": {
+        "slot": 3,
+        "uid": 129135,
+        "arm": "sdxl_tripwire_appD",
+        "condition": "erasing25",
+        "source_sha": "03c500a9fe078a9d78ba24b113d788ef42c4544dff1f845fd051ce99b295e9e5",
+        "script": "f11a5436c1f3e1086796ed1068c815504db7dde51d5a57bbc3636ac2d044c9f4",
+        "image": "270f870ac5d65ee1123983cb7fee838672a5cae71816d70d22cdf4c612045281",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "code": "7494806f4e6e7bf30a37a34e2057794afda974388cf8cce57b0207fd8d21dace",
+      "prior": "86da7d957392bcdcf725adf4ba5c565a71e6fd14c88c23382811d963e93f9ff2",
+      "base": true,
+      "score": 20.469040249743937,
+      "keep": false,
+      "profile": [
+        0.55928716,
+        0.66914891,
+        0.60216943,
+        0.59073498,
+        0.56529876,
+        0.55493641,
+        0.57564971,
+        -0.33008679,
+        -0.12599421,
+        -0.08165057,
+        -0.09000181,
+        -0.09347869,
+        -0.08659481,
+        -0.09480006
+      ],
+      "baseline": {
+        "raw_matches": 22684,
+        "index_hat": 129135,
+        "score": 38.15797804951708,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 23.638474657239662,
+        "Z1_shell": null
+      },
+      "archived": {
+        "Z1_all": 23.648281183020604,
+        "Z1_shell": null,
+        "drift": {
+          "ham_bits": 0
+        },
+        "index_hat": 129135,
+        "raw_matches": 22675,
+        "score": 38.15797804951708
+      }
+    }
+  ]
+}

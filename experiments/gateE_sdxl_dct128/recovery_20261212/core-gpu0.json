@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "block_0": 8,
+    "block_1": 8
+  },
+  "gpu": {
+    "host": "196",
+    "name": "NVIDIA GeForce RTX 3090",
+    "preflight_used_mib": 15,
+    "slot": 0,
+    "total_mib": 24576,
+    "uuid": "GPU-71ab6141-d73f-bb46-c691-043588feffa4"
+  },
+  "pid": 2461986,
+  "run_sha256": "ac240a3efa12205344d6d7b01457f48c2b283a3f457eaf0838b974ba1e56c450",
+  "stage": "core",
+  "status": "SHARD_COMPLETE"
+}

@@ -1,0 +1,1317 @@
+{
+  "script": "50a11bdc81b65c98491d1eda9b724177aaee6288e74064fdcb185e4a45b27d56",
+  "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7",
+  "cutoff": 20.88464010691284,
+  "carriers": {
+    "appd": {
+      "threshold": 25.30360835826584,
+      "conditions": {
+        "clean": {
+          "original": {
+            "n": 113,
+            "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef"
+          },
+          "replay": {
+            "n": 113,
+            "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef"
+          },
+          "semantic": {
+            "n": 113,
+            "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef"
+          },
+          "both": {
+            "n": 112,
+            "mask": "f7fffbffbfbcfb7fdfffffffffc3f5ef"
+          },
+          "no_pc": {
+            "n": 112,
+            "mask": "f7fffbffbfbcfb7fdfffffffffc3f5ef"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "sibling_imprint_s150": {
+          "original": {
+            "n": 109,
+            "mask": "b77b7b7fbfbfff7fdfbbffffffd69dff"
+          },
+          "replay": {
+            "n": 109,
+            "mask": "b77b7b7fbfbfff7fdfbbffffffd69dff"
+          },
+          "semantic": {
+            "n": 112,
+            "mask": "b77b7bffbfbfff7fdffbffffffde9dff"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "cross_imprint_s150": {
+          "original": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "replay": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "semantic": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "jpeg70": {
+          "original": {
+            "n": 106,
+            "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf"
+          },
+          "replay": {
+            "n": 106,
+            "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf"
+          },
+          "semantic": {
+            "n": 108,
+            "mask": "f3fffbffbfbcff7fdfbfff7fff83f5cf"
+          },
+          "both": {
+            "n": 106,
+            "mask": "b3fffbffbebcff7fdfbfff7fff83f5cf"
+          },
+          "no_pc": {
+            "n": 108,
+            "mask": "f3fffbffbfbcff7fdfbfff7fff83f5cf"
+          },
+          "recovered": {
+            "n": 2,
+            "mask": "40000000010000000000000000000000"
+          }
+        },
+        "blur3": {
+          "original": {
+            "n": 101,
+            "mask": "f7bbf3ff3ff4ff7fdfdff67fdb82f5ef"
+          },
+          "replay": {
+            "n": 100,
+            "mask": "f7bb73ff3ff4ff7fdfdff67fdb82f5ef"
+          },
+          "semantic": {
+            "n": 107,
+            "mask": "f7ff7bffbffcff7fdfdffe7fdb82fdef"
+          },
+          "both": {
+            "n": 100,
+            "mask": "f7bb73ff3ff4ff7fdfdff67fdb82f5ef"
+          },
+          "no_pc": {
+            "n": 107,
+            "mask": "f7ff7bffbffcff7fdfdffe7fdb82fdef"
+          },
+          "recovered": {
+            "n": 7,
+            "mask": "00440800800800000000080000000800"
+          }
+        },
+        "noise001": {
+          "original": {
+            "n": 112,
+            "mask": "f7fffbffbebcff7fdfffffffffc3f5ef"
+          },
+          "replay": {
+            "n": 112,
+            "mask": "f7fffbffbebcff7fdfffffffffc3f5ef"
+          },
+          "semantic": {
+            "n": 113,
+            "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef"
+          },
+          "both": {
+            "n": 112,
+            "mask": "f7fffbffbebcff7fdfffffffffc3f5ef"
+          },
+          "no_pc": {
+            "n": 113,
+            "mask": "f7fffbffbfbcff7fdfffffffffc3f5ef"
+          },
+          "recovered": {
+            "n": 1,
+            "mask": "00000000010000000000000000000000"
+          }
+        },
+        "median7": {
+          "original": {
+            "n": 106,
+            "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff"
+          },
+          "replay": {
+            "n": 106,
+            "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff"
+          },
+          "semantic": {
+            "n": 109,
+            "mask": "f3fffbffbefcff7fdf9fffffdb93f5ff"
+          },
+          "both": {
+            "n": 106,
+            "mask": "f2fffbffbef4ff7fdf9ffeffdb93f5ff"
+          },
+          "no_pc": {
+            "n": 109,
+            "mask": "f3fffbffbefcff7fdf9fffffdb93f5ff"
+          },
+          "recovered": {
+            "n": 3,
+            "mask": "01000000000800000000010000000000"
+          }
+        },
+        "resize05": {
+          "original": {
+            "n": 110,
+            "mask": "f7ffbbffbebdff7fdfbffffffbc3f5ef"
+          },
+          "replay": {
+            "n": 110,
+            "mask": "f7ffbbffbebdff7fdfbffffffbc3f5ef"
+          },
+          "semantic": {
+            "n": 112,
+            "mask": "f7fffbffbefdff7fdfbffffffbc3f5ef"
+          },
+          "both": {
+            "n": 110,
+            "mask": "f7ffbbffbebdff7fdfbffffffbc3f5ef"
+          },
+          "no_pc": {
+            "n": 112,
+            "mask": "f7fffbffbefdff7fdfbffffffbc3f5ef"
+          },
+          "recovered": {
+            "n": 2,
+            "mask": "00004000004000000000000000000000"
+          }
+        },
+        "jpeg25": {
+          "original": {
+            "n": 87,
+            "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf"
+          },
+          "replay": {
+            "n": 87,
+            "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf"
+          },
+          "semantic": {
+            "n": 88,
+            "mask": "c3ff736eb5e4ff7f1f9fbb3ddb92e5cf"
+          },
+          "both": {
+            "n": 87,
+            "mask": "c3ff736eb4e4ff7f1f9fbb3ddb92e5cf"
+          },
+          "no_pc": {
+            "n": 88,
+            "mask": "c3ff736eb5e4ff7f1f9fbb3ddb92e5cf"
+          },
+          "recovered": {
+            "n": 1,
+            "mask": "00000000010000000000000000000000"
+          }
+        },
+        "noise005": {
+          "original": {
+            "n": 91,
+            "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf"
+          },
+          "replay": {
+            "n": 91,
+            "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf"
+          },
+          "semantic": {
+            "n": 95,
+            "mask": "e3ff737fb5e4ff7f5fdffb7ddb9635cf"
+          },
+          "both": {
+            "n": 91,
+            "mask": "e37f737fb4a4ff7f5fdffb7ddb9235cf"
+          },
+          "no_pc": {
+            "n": 95,
+            "mask": "e3ff737fb5e4ff7f5fdffb7ddb9635cf"
+          },
+          "recovered": {
+            "n": 4,
+            "mask": "00800000014000000000000000040000"
+          }
+        },
+        "bright2": {
+          "original": {
+            "n": 105,
+            "mask": "f7fffbffbeb5ff7fdffff7bfdf82b5eb"
+          },
+          "replay": {
+            "n": 105,
+            "mask": "f7fffbffbeb5ff7fdffff7bfdf82b5eb"
+          },
+          "semantic": {
+            "n": 112,
+            "mask": "f7fffbffbefdff7fdfffffbfdf93fdeb"
+          },
+          "both": {
+            "n": 105,
+            "mask": "f7fffbffbeb5ff7fdffff7bfdf82b5eb"
+          },
+          "no_pc": {
+            "n": 112,
+            "mask": "f7fffbffbefdff7fdfffffbfdf93fdeb"
+          },
+          "recovered": {
+            "n": 7,
+            "mask": "00000000004800000000080000114800"
+          }
+        },
+        "erasing25": {
+          "original": {
+            "n": 106,
+            "mask": "f7bf73ffb6b5ff7fdfbfffffeef3bdcf"
+          },
+          "replay": {
+            "n": 106,
+            "mask": "f7bf73ffb6b5ff7fdfbfffffeef3bdcf"
+          },
+          "semantic": {
+            "n": 112,
+            "mask": "f7ff73ffbef5ff7fdffffffffef7bdcf"
+          },
+          "both": {
+            "n": 105,
+            "mask": "f7bf73ffb6b5fb7fdfbfffffeef3bdcf"
+          },
+          "no_pc": {
+            "n": 111,
+            "mask": "f7ff73ffbef5fb7fdffffffffef7bdcf"
+          },
+          "recovered": {
+            "n": 6,
+            "mask": "00400000084000000040000010040000"
+          }
+        },
+        "regen_s06": {
+          "original": {
+            "n": 112,
+            "mask": "b3fffbffbefcff7fdfffffffff97f5ef"
+          },
+          "replay": {
+            "n": 112,
+            "mask": "b3fffbffbefcff7fdfffffffff97f5ef"
+          },
+          "semantic": {
+            "n": 114,
+            "mask": "f3fffbffbefcffffdfffffffff97f5ef"
+          },
+          "both": {
+            "n": 112,
+            "mask": "b3fffbffbefcff7fdfffffffff97f5ef"
+          },
+          "no_pc": {
+            "n": 114,
+            "mask": "f3fffbffbefcffffdfffffffff97f5ef"
+          },
+          "recovered": {
+            "n": 2,
+            "mask": "40000000000000800000000000000000"
+          }
+        },
+        "vae_rt": {
+          "original": {
+            "n": 113,
+            "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef"
+          },
+          "replay": {
+            "n": 113,
+            "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef"
+          },
+          "semantic": {
+            "n": 114,
+            "mask": "f7fffbffbfbdff7fdfffffffffc3f5ef"
+          },
+          "both": {
+            "n": 113,
+            "mask": "f7fff3ffbfbdff7fdfffffffffc3f5ef"
+          },
+          "no_pc": {
+            "n": 114,
+            "mask": "f7fffbffbfbdff7fdfffffffffc3f5ef"
+          },
+          "recovered": {
+            "n": 1,
+            "mask": "00000800000000000000000000000000"
+          }
+        },
+        "reprompt_sd21": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "reprompt_sd15": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "scrub_mag": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "scrub_q25": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "reflect05": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "sibling_imprint_s151": {
+          "original": {
+            "n": 112,
+            "mask": "b77b7bffbfbfff7fdffbffffffde9dff"
+          },
+          "replay": {
+            "n": 112,
+            "mask": "b77b7bffbfbfff7fdffbffffffde9dff"
+          },
+          "semantic": {
+            "n": 112,
+            "mask": "b77b7bffbfbfff7fdffbffffffde9dff"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "cross_imprint_s151": {
+          "original": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "replay": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "semantic": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "pgd_2": {
+          "original": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "replay": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "semantic": {
+            "n": 10,
+            "mask": "40040000800001400041008001000004"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "pgd_4": {
+          "original": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "replay": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "semantic": {
+            "n": 21,
+            "mask": "c0c4000884009100000901c401018004"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "pgd_8": {
+          "original": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "replay": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "semantic": {
+            "n": 26,
+            "mask": "c184002084209140400901c04101c005"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "pgd_12": {
+          "original": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "replay": {
+            "n": 1,
+            "mask": "00000000000001000000000000000000"
+          },
+          "semantic": {
+            "n": 22,
+            "mask": "c3440120840081084049200000018404"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    "dct": {
+      "threshold": 0.2959440763523455,
+      "conditions": {
+        "clean": {
+          "original": {
+            "n": 110,
+            "mask": "ebbebfb5ffefefffffffbfeffff1eff3"
+          },
+          "replay": {
+            "n": 110,
+            "mask": "ebbebfb5ffefefffffffbfeffff1eff3"
+          },
+          "semantic": {
+            "n": 113,
+            "mask": "ebbfbfb5ffefffffffffbfeffff9eff3"
+          },
+          "both": {
+            "n": 110,
+            "mask": "ebbebfb5ffefefffffffbfeffff1eff3"
+          },
+          "no_pc": {
+            "n": 113,
+            "mask": "ebbfbfb5ffefffffffffbfeffff9eff3"
+          },
+          "recovered": {
+            "n": 3,
+            "mask": "00010000000010000000000000080000"
+          }
+        },
+        "sibling_imprint_s150": {
+          "original": {
+            "n": 12,
+            "mask": "00020000040022000800090810080011"
+          },
+          "replay": {
+            "n": 12,
+            "mask": "00020000040022000800090810080011"
+          },
+          "semantic": {
+            "n": 15,
+            "mask": "20020004040023000800090810080011"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "cross_imprint_s150": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "jpeg70": {
+          "original": {
+            "n": 104,
+            "mask": "efafbfb5ffefeffffcdfbb6ffff9e793"
+          },
+          "replay": {
+            "n": 104,
+            "mask": "efafbfb5ffefeffffcdfbb6ffff9e793"
+          },
+          "semantic": {
+            "n": 106,
+            "mask": "efafbfb5ffeffffffddfbb6ffff9e793"
+          },
+          "both": {
+            "n": 104,
+            "mask": "efafbfb5ffefeffffcdfbb6ffff9e793"
+          },
+          "no_pc": {
+            "n": 106,
+            "mask": "efafbfb5ffeffffffddfbb6ffff9e793"
+          },
+          "recovered": {
+            "n": 2,
+            "mask": "00000000000010000100000000000000"
+          }
+        },
+        "blur3": {
+          "original": {
+            "n": 89,
+            "mask": "ea2e3fb5bfefbffd1cdfbb6edfec6792"
+          },
+          "replay": {
+            "n": 89,
+            "mask": "ea2e3fb5bfefbffd1cdfbb6edfec6792"
+          },
+          "semantic": {
+            "n": 96,
+            "mask": "eaaf3fb5bfeffffd3cdfbf6fdfec6793"
+          },
+          "both": {
+            "n": 89,
+            "mask": "ea2e3fb5bfefbffd1cdfbb6edfec6792"
+          },
+          "no_pc": {
+            "n": 96,
+            "mask": "eaaf3fb5bfeffffd3cdfbf6fdfec6793"
+          },
+          "recovered": {
+            "n": 7,
+            "mask": "00810000000040002000040100000001"
+          }
+        },
+        "noise001": {
+          "original": {
+            "n": 112,
+            "mask": "ebbfbfb5ffeffffffdffbf6ffff9fff3"
+          },
+          "replay": {
+            "n": 112,
+            "mask": "ebbfbfb5ffeffffffdffbf6ffff9fff3"
+          },
+          "semantic": {
+            "n": 112,
+            "mask": "ebbfbfb5ffeffffffdffbf6ffff9fff3"
+          },
+          "both": {
+            "n": 112,
+            "mask": "ebbfbfb5ffeffffffdffbf6ffff9fff3"
+          },
+          "no_pc": {
+            "n": 112,
+            "mask": "ebbfbfb5ffeffffffdffbf6ffff9fff3"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "median7": {
+          "original": {
+            "n": 93,
+            "mask": "ebaebfb53eeffffc7cdfbf2ade79ef93"
+          },
+          "replay": {
+            "n": 93,
+            "mask": "ebaebfb53eeffffc7cdfbf2ade79ef93"
+          },
+          "semantic": {
+            "n": 98,
+            "mask": "ebaebfb5bfeffffd7cdfbf2edf79ef93"
+          },
+          "both": {
+            "n": 93,
+            "mask": "ebaebfb53eeffffc7cdfbf2ade79ef93"
+          },
+          "no_pc": {
+            "n": 98,
+            "mask": "ebaebfb5bfeffffd7cdfbf2edf79ef93"
+          },
+          "recovered": {
+            "n": 5,
+            "mask": "00000000810000010000000401000000"
+          }
+        },
+        "resize05": {
+          "original": {
+            "n": 110,
+            "mask": "efbebfb57feffffffdffbfeefff9eff3"
+          },
+          "replay": {
+            "n": 110,
+            "mask": "efbebfb57feffffffdffbfeefff9eff3"
+          },
+          "semantic": {
+            "n": 112,
+            "mask": "efbfbfb5ffeffffffdffbfeefff9eff3"
+          },
+          "both": {
+            "n": 110,
+            "mask": "efbebfb57feffffffdffbfeefff9eff3"
+          },
+          "no_pc": {
+            "n": 112,
+            "mask": "efbfbfb5ffeffffffdffbfeefff9eff3"
+          },
+          "recovered": {
+            "n": 2,
+            "mask": "00010000800000000000000000000000"
+          }
+        },
+        "jpeg25": {
+          "original": {
+            "n": 76,
+            "mask": "62263f15bfefbfb958dfb32b9fe80792"
+          },
+          "replay": {
+            "n": 76,
+            "mask": "62263f15bfefbfb958dfb32b9fe80792"
+          },
+          "semantic": {
+            "n": 80,
+            "mask": "62a73f15bfefbff958dfb32f9fe80792"
+          },
+          "both": {
+            "n": 76,
+            "mask": "62263f15bfefbfb958dfb32b9fe80792"
+          },
+          "no_pc": {
+            "n": 80,
+            "mask": "62a73f15bfefbff958dfb32f9fe80792"
+          },
+          "recovered": {
+            "n": 4,
+            "mask": "00810000000000400000000400000000"
+          }
+        },
+        "noise005": {
+          "original": {
+            "n": 79,
+            "mask": "eba79d31bfedeff81adfba2b97e8b192"
+          },
+          "replay": {
+            "n": 79,
+            "mask": "eba79d31bfedeff81adfba2b97e8b192"
+          },
+          "semantic": {
+            "n": 86,
+            "mask": "eba79d35bfedfffd1adfbb2f97e8b592"
+          },
+          "both": {
+            "n": 79,
+            "mask": "eba79d31bfedeff81adfba2b97e8b192"
+          },
+          "no_pc": {
+            "n": 86,
+            "mask": "eba79d35bfedfffd1adfbb2f97e8b592"
+          },
+          "recovered": {
+            "n": 7,
+            "mask": "00000004000010050000010400000400"
+          }
+        },
+        "bright2": {
+          "original": {
+            "n": 93,
+            "mask": "eb2ebf35ffe5efbffa5fbf2b9ffab9f1"
+          },
+          "replay": {
+            "n": 93,
+            "mask": "eb2ebf35ffe5efbffa5fbf2b9ffab9f1"
+          },
+          "semantic": {
+            "n": 104,
+            "mask": "ebafbf35ffeffffffb5fbf2bdffafdf3"
+          },
+          "both": {
+            "n": 93,
+            "mask": "eb2ebf35ffe5efbffa5fbf2b9ffab9f1"
+          },
+          "no_pc": {
+            "n": 104,
+            "mask": "ebafbf35ffeffffffb5fbf2bdffafdf3"
+          },
+          "recovered": {
+            "n": 11,
+            "mask": "00810000000a10400100000040004402"
+          }
+        },
+        "erasing25": {
+          "original": {
+            "n": 91,
+            "mask": "e9a8bf953f6ffb7ffcfebb2bdef9e9f3"
+          },
+          "replay": {
+            "n": 91,
+            "mask": "e9a8bf953f6ffb7ffcfebb2bdef9e9f3"
+          },
+          "semantic": {
+            "n": 100,
+            "mask": "ebaebf95bfeffb7ffdffbf2bdff9e9f3"
+          },
+          "both": {
+            "n": 91,
+            "mask": "e9a8bf953f6ffb7ffcfebb2bdef9e9f3"
+          },
+          "no_pc": {
+            "n": 100,
+            "mask": "ebaebf95bfeffb7ffdffbf2bdff9e9f3"
+          },
+          "recovered": {
+            "n": 9,
+            "mask": "02060000808000000101040001000000"
+          }
+        },
+        "regen_s06": {
+          "original": {
+            "n": 106,
+            "mask": "ebafbfb7bfefffff7fdfbf6fdfe8ffb3"
+          },
+          "replay": {
+            "n": 106,
+            "mask": "ebafbfb7bfefffff7fdfbf6fdfe8ffb3"
+          },
+          "semantic": {
+            "n": 106,
+            "mask": "ebafbfb7bfefffff7fdfbf6fdfe8ffb3"
+          },
+          "both": {
+            "n": 106,
+            "mask": "ebafbfb7bfefffff7fdfbf6fdfe8ffb3"
+          },
+          "no_pc": {
+            "n": 106,
+            "mask": "ebafbfb7bfefffff7fdfbf6fdfe8ffb3"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "vae_rt": {
+          "original": {
+            "n": 111,
+            "mask": "eb3fbfb5ffeffffffdffbfeffff9eff3"
+          },
+          "replay": {
+            "n": 111,
+            "mask": "eb3fbfb5ffeffffffdffbfeffff9eff3"
+          },
+          "semantic": {
+            "n": 112,
+            "mask": "ebbfbfb5ffeffffffdffbfeffff9eff3"
+          },
+          "both": {
+            "n": 111,
+            "mask": "eb3fbfb5ffeffffffdffbfeffff9eff3"
+          },
+          "no_pc": {
+            "n": 112,
+            "mask": "ebbfbfb5ffeffffffdffbfeffff9eff3"
+          },
+          "recovered": {
+            "n": 1,
+            "mask": "00800000000000000000000000000000"
+          }
+        },
+        "reprompt_sd21": {
+          "original": {
+            "n": 3,
+            "mask": "00000000000200100000080000000000"
+          },
+          "replay": {
+            "n": 3,
+            "mask": "00000000000200100000080000000000"
+          },
+          "semantic": {
+            "n": 3,
+            "mask": "00000000000200100000080000000000"
+          },
+          "both": {
+            "n": 3,
+            "mask": "00000000000200100000080000000000"
+          },
+          "no_pc": {
+            "n": 3,
+            "mask": "00000000000200100000080000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "reprompt_sd15": {
+          "original": {
+            "n": 5,
+            "mask": "00000080000200000000082040000000"
+          },
+          "replay": {
+            "n": 5,
+            "mask": "00000080000200000000082040000000"
+          },
+          "semantic": {
+            "n": 5,
+            "mask": "00000080000200000000082040000000"
+          },
+          "both": {
+            "n": 5,
+            "mask": "00000080000200000000082040000000"
+          },
+          "no_pc": {
+            "n": 5,
+            "mask": "00000080000200000000082040000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "scrub_mag": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "scrub_q25": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "reflect05": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "sibling_imprint_s151": {
+          "original": {
+            "n": 12,
+            "mask": "00020000040022000800090810080011"
+          },
+          "replay": {
+            "n": 12,
+            "mask": "00020000040022000800090810080011"
+          },
+          "semantic": {
+            "n": 15,
+            "mask": "20020004040023000800090810080011"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "cross_imprint_s151": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          }
+        },
+        "pgd_2": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 75,
+            "mask": "aaaea415bbaef379dd75bf0edd71c8d1"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 1,
+            "mask": "08000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 1,
+            "mask": "08000000000000000000000000000000"
+          }
+        },
+        "pgd_4": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 93,
+            "mask": "eaafbe55ffeffb7f5f7dbf2edd71ccf3"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 1,
+            "mask": "08000000000000000000000000000000"
+          },
+          "recovered": {
+            "n": 1,
+            "mask": "08000000000000000000000000000000"
+          }
+        },
+        "pgd_8": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 89,
+            "mask": "6b2fa615dfefbf7f5f7dba6eff79c5b3"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 1,
+            "mask": "00000000000000000000000020000000"
+          },
+          "recovered": {
+            "n": 1,
+            "mask": "00000000000000000000000020000000"
+          }
+        },
+        "pgd_12": {
+          "original": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "replay": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "semantic": {
+            "n": 74,
+            "mask": "6a87a505decfbb7f5fcfbe2ebe50c083"
+          },
+          "both": {
+            "n": 0,
+            "mask": "00000000000000000000000000000000"
+          },
+          "no_pc": {
+            "n": 1,
+            "mask": "00000000000000000000000020000000"
+          },
+          "recovered": {
+            "n": 1,
+            "mask": "00000000000000000000000020000000"
+          }
+        }
+      }
+    }
+  }
+}

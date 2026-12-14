@@ -1,0 +1,51 @@
+{
+  "script": "5fa38b29bc8a085f0b178ceb42ef8e5b9402f1d1b5b5801f468b8f6c5b543bc8",
+  "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7",
+  "offset": 408,
+  "sources": [
+    {
+      "uid": 237511,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 512678,
+      "prompt": "A girl with a bike is sitting on a park bench."
+    },
+    {
+      "uid": 33593,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 692469,
+      "prompt": "A woman holding her hand over a brown basket."
+    },
+    {
+      "uid": 509740,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 623206,
+      "prompt": "A group of people selling food behind a counter."
+    },
+    {
+      "uid": 7398,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 73097,
+      "prompt": "A meal with noodles, chicken and vegetables."
+    }
+  ],
+  "reprompt_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "protocol": "ac2a2bed4a41479adb92a3d1717d970c04e8c9864dc52e1c4202ff8ea7ce38fb",
+  "floor": "8c8521ed74e95e567c89ab4cac3511dff80268a5dfba738e4e29acefb4dd0211",
+  "cut": 0.25942843918354125,
+  "primary": "band",
+  "controls": [
+    "dct",
+    "appd",
+    "full"
+  ],
+  "advance": "All four clean, strictly more edits and no more Reprompt passes than both DCT and AppD."
+}

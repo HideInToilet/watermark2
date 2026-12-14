@@ -1,0 +1,593 @@
+{
+  "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+  "rows": [
+    {
+      "identity": {
+        "slot": 0,
+        "uid": 45229,
+        "condition": "clean",
+        "arm": "sdxl_tripwire_appD",
+        "image": "6bbcdf9003b3bec752921fe685d592c31db2ce9dd533deb05da9e657ef252c05",
+        "source_sha": "bc2aa4f6d1266af0c041a1aaaa6286d5595c78a759d7dc6d41febf43fbe7accb",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 25748,
+        "index_hat": 45229,
+        "score": 77.77027764092341,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 30.437793284221836,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 32.93014134079951,
+        "positive": 0.7077047483502691,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.83816653,
+        0.81245368,
+        0.76211504,
+        0.73256982,
+        0.71140959,
+        0.71790995,
+        0.72912971,
+        -0.28955943,
+        -0.08517653,
+        -0.09750884,
+        -0.10860766,
+        -0.10603256,
+        -0.11023048,
+        -0.09050238
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 0,
+        "uid": 45229,
+        "condition": "jpeg70",
+        "arm": "sdxl_tripwire_appD",
+        "image": "d9036cfc9426e9da640edf3dc315b818e2ba62b3fcb487e4b32c797dd99d292e",
+        "source_sha": "32317a2f01476f119ea7872b3d9de363a97fcfd53b9401cedbe24ef0b16bbe86",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 21619,
+        "index_hat": 45229,
+        "score": 77.77027764092341,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 18.88693712932769,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 38.2102393445907,
+        "positive": 0.6336248186689448,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.69953586,
+        0.62416008,
+        0.52601996,
+        0.49222678,
+        0.44556343,
+        0.45563784,
+        0.42544553,
+        -0.08591357,
+        0.06069827,
+        0.04963586,
+        0.02197886,
+        0.01992392,
+        0.00690299,
+        0.02510333
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 0,
+        "uid": 45229,
+        "condition": "erasing25",
+        "arm": "sdxl_tripwire_appD",
+        "image": "46d0474548637d20f81954e7fbf30a91860ced688123bb55d8ba49ff430f37cd",
+        "source_sha": "68d5f337a3a958ef977d20fe8ac479a2240c2dbedbc4bb6af2cd806fdca1395e",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 23290,
+        "index_hat": 45229,
+        "score": 67.46009540487805,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 24.180283100649163,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 23.5298249920474,
+        "positive": 0.592226400621011,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.57408308,
+        0.69384231,
+        0.65277335,
+        0.62581163,
+        0.61448596,
+        0.61940941,
+        0.62500817,
+        -0.45614718,
+        -0.11250592,
+        -0.1060241,
+        -0.10788108,
+        -0.09118007,
+        -0.09412038,
+        -0.0709018
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 1,
+        "uid": 135410,
+        "condition": "clean",
+        "arm": "sdxl_tripwire_appD",
+        "image": "196e3a2ae797a4eefd709c5f0cbd279e9e8e51ceca0f090ed0f30d5bab15c3d5",
+        "source_sha": "afca76ebc70a1e993e0b91c05a4e5fdb3ff9a0335faa885c43ce641d41f584fa",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 26266,
+        "index_hat": 135410,
+        "score": 56.041943373478134,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 33.495326685803064,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 29.56332559138374,
+        "positive": 0.6824171968169341,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.81887314,
+        0.83618531,
+        0.81210284,
+        0.78496951,
+        0.76043015,
+        0.74697096,
+        0.76297041,
+        -0.22543113,
+        -0.11443109,
+        -0.13003965,
+        -0.12443932,
+        -0.13884026,
+        -0.13816038,
+        -0.13559002
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 1,
+        "uid": 135410,
+        "condition": "jpeg70",
+        "arm": "sdxl_tripwire_appD",
+        "image": "06da132bdffc80c59811ae7502bff4958fcafe8f4bcd6d38f721d212430949c1",
+        "source_sha": "6b03e35c8c40755080d10d47ca62d1f37706066fa18e4aca176b8efad30a0475",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 22915,
+        "index_hat": 135410,
+        "score": 56.041943373478134,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 25.351092970757595,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 38.847052801733064,
+        "positive": 0.6949908167657851,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.70320999,
+        0.6598097,
+        0.63747199,
+        0.58580187,
+        0.56948616,
+        0.54650379,
+        0.55208189,
+        -0.03104993,
+        0.06287978,
+        0.03053472,
+        0.01533988,
+        -0.00545868,
+        -0.01968105,
+        -0.04085174
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 1,
+        "uid": 135410,
+        "condition": "erasing25",
+        "arm": "sdxl_tripwire_appD",
+        "image": "107111f3f6333e56fc3ad3276931b16164087b3d44f15b2ef8d2325d9868881f",
+        "source_sha": "8f87014a889033aaf0408ecfbd41bb1cb02663ebd6036e720d652181ea3c9289",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 23615,
+        "index_hat": 135410,
+        "score": 53.84471879614191,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 24.58348239232827,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 20.33667766921612,
+        "positive": 0.5822042397180521,
+        "keep": false,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.54007932,
+        0.69146599,
+        0.68733921,
+        0.66780231,
+        0.64497789,
+        0.63913007,
+        0.64923605,
+        -0.45660887,
+        -0.131922,
+        -0.10976047,
+        -0.11813558,
+        -0.1152337,
+        -0.11385788,
+        -0.10123111
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 2,
+        "uid": 109313,
+        "condition": "clean",
+        "arm": "sdxl_tripwire_appD",
+        "image": "4523e966bedce6266f5f2cd7cde801cd511449282792ae12f496bffe3f213071",
+        "source_sha": "147e4e9ac5f62ba5637f6a2cfd49d152aabd7e166f2069c2958b875e0b0fbb2c",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 26291,
+        "index_hat": 109313,
+        "score": 25.394889371244044,
+        "drift": {
+          "ham_bits": 2
+        },
+        "Z1_all": 28.055539810936278,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 27.628053167802097,
+        "positive": 0.6167466251519372,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.79690294,
+        0.80778673,
+        0.78991267,
+        0.76507944,
+        0.75290759,
+        0.74506893,
+        0.76239439,
+        -0.03626178,
+        -0.12837394,
+        -0.13002713,
+        -0.1509151,
+        -0.13429265,
+        -0.13528411,
+        -0.12905343
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 2,
+        "uid": 109313,
+        "condition": "jpeg70",
+        "arm": "sdxl_tripwire_appD",
+        "image": "1e32b2d918e27c6c8991098d19a9d2ff804dfe71b3c26c6537fc75c2119ed5fd",
+        "source_sha": "29e4f7a9474a2975a488325d7381db1940907c639003d63da88c8a5742283464",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 20634,
+        "index_hat": 109313,
+        "score": 25.394889371244044,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 14.547382533645974,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 34.368727343591644,
+        "positive": 0.537832688571156,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.52981048,
+        0.44121866,
+        0.4469933,
+        0.40662583,
+        0.39890493,
+        0.38752341,
+        0.39921131,
+        0.08536135,
+        0.09928906,
+        0.05636228,
+        0.04092329,
+        0.03079212,
+        0.024597,
+        0.05485951
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 2,
+        "uid": 109313,
+        "condition": "erasing25",
+        "arm": "sdxl_tripwire_appD",
+        "image": "5158612d54473f584a8d1ae6a0359e2f43bb4940537f3a654dc8b265024aad20",
+        "source_sha": "bfc04ab5934d3160ef69367f9b969050a82e99ae56de48d1acdb231918298321",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 23482,
+        "index_hat": 109313,
+        "score": 25.394889371244044,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 21.66153269392799,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 20.222581108220368,
+        "positive": 0.5688851128541752,
+        "keep": false,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.54453605,
+        0.65866752,
+        0.65858836,
+        0.63355249,
+        0.62823697,
+        0.62082221,
+        0.63001679,
+        -0.39718251,
+        -0.1375905,
+        -0.09266604,
+        -0.10495338,
+        -0.10913118,
+        -0.10036792,
+        -0.08324469
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 3,
+        "uid": 468245,
+        "condition": "clean",
+        "arm": "sdxl_tripwire_appD",
+        "image": "8277915374b8adc3d4507f98710165ac15e15bd8136f61bbda93b4f4c2a19692",
+        "source_sha": "58c431535bd2d42ecab65846f626dd7be6199b2962c6a705a1bafdf62aabdd26",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 25891,
+        "index_hat": 468245,
+        "score": 63.97315454540694,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 32.99523356888482,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 29.95477586432976,
+        "positive": 0.6888013016669097,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.82522196,
+        0.79114531,
+        0.76783677,
+        0.74380004,
+        0.72983016,
+        0.72498015,
+        0.73919388,
+        -0.27393233,
+        -0.10836481,
+        -0.11799898,
+        -0.10963705,
+        -0.11218423,
+        -0.12544066,
+        -0.13826369
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 3,
+        "uid": 468245,
+        "condition": "jpeg70",
+        "arm": "sdxl_tripwire_appD",
+        "image": "70bcd69f629e3ff92c1827bed4f004c409e934c0526eb19982f251314b37a488",
+        "source_sha": "7680509aaf04c6f61487687306d7eaf1f854d324144bceae7e1571d5173ef48d",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 21745,
+        "index_hat": 468245,
+        "score": 63.97315454540694,
+        "drift": {
+          "ham_bits": 1
+        },
+        "Z1_all": 19.450569448330736,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 37.42102082160144,
+        "positive": 0.6314724018134358,
+        "keep": true,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.66036357,
+        0.56678564,
+        0.51812995,
+        0.48164095,
+        0.46209806,
+        0.44205893,
+        0.42827669,
+        -0.02511142,
+        0.07031912,
+        0.04996613,
+        0.05442762,
+        0.02381282,
+        0.01010241,
+        0.01370392
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    },
+    {
+      "identity": {
+        "slot": 3,
+        "uid": 468245,
+        "condition": "erasing25",
+        "arm": "sdxl_tripwire_appD",
+        "image": "1591f695cc25aa67b2f22bac2c86f9d2dabffdcfb6bcdde5d5fc0c33f609a5b1",
+        "source_sha": "c7c9d40efde83a63bc2f83b437579cb5b7c8189fad0f3ddc0c8a97f20628724f",
+        "code": "12b414fe48bed200d6ecefbfaeb2b67d21ca779d7186cb8865c2e343b28ff4fb",
+        "fit": "9cb5c9eab05d29e619312823e2775f40e2f7d1fdd5f6f5c32149cb366f545d99",
+        "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7"
+      },
+      "base": true,
+      "baseline": {
+        "raw_matches": 23284,
+        "index_hat": 468245,
+        "score": 63.97315454540694,
+        "drift": {
+          "ham_bits": 0
+        },
+        "Z1_all": 24.574462860572964,
+        "Z1_shell": null
+      },
+      "decision": {
+        "frozen": 20.362445556280335,
+        "positive": 0.5669061110198911,
+        "keep": false,
+        "rescue": true,
+        "combined": true
+      },
+      "profile": [
+        0.5706503,
+        0.64734533,
+        0.62985388,
+        0.62330517,
+        0.61651577,
+        0.61423351,
+        0.6192613,
+        -0.43055535,
+        -0.12613325,
+        -0.11388242,
+        -0.1033219,
+        -0.10227663,
+        -0.10639954,
+        -0.12057158
+      ],
+      "archive_reason": "accepted",
+      "reason": "accepted"
+    }
+  ]
+}

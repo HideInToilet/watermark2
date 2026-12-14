@@ -1,0 +1,639 @@
+{
+  "script": "24c94670983aa06b3d96f4681b4498bb8cd15fd1a0ff5ee30f1289710f5ae3da",
+  "projected": [
+    {
+      "index": 0,
+      "script": "3ab9800326fa4253912ba3a7b7c051080cccfe18084126baa49cfdea177cc74d",
+      "source_sha": "ac65e0b1b2167c288423d889b4102963c76336623bb8d92f0c01e07f0b0e2dbf",
+      "radius": 40,
+      "threshold": 25.30360835826584,
+      "cutoff": 20.88464010691284,
+      "rows": {
+        "full": {
+          "png": "e8d95456bc5a8a4e2ac79fe52d8488dd0e0fb4aaa85dc09e54f9564191a5b0d6",
+          "delta_norm": 121.73161975342596,
+          "sscd": 0.25905991931751715,
+          "query_errors": 5,
+          "known_score": 67.11363273748,
+          "blind": {
+            "semantic": 67.11363273748,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 35.0659447881865,
+            "accepted": true
+          }
+        },
+        "matched": {
+          "png": "5bd9a37a08fcd8bdaf3b8e46ab25de1cf99ce5087ba066692de2afa0f9c3dda2",
+          "delta_norm": 100.76202869495982,
+          "sscd": 0.3648004095891244,
+          "query_errors": 4,
+          "known_score": 69.51807825203909,
+          "blind": {
+            "semantic": 69.51807825203909,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 46.645364960636776,
+            "accepted": true
+          }
+        },
+        "projected": {
+          "png": "d27100bdb291908573bbb039789e50b2ea9852ea340b0a0a64752bd8787b778c",
+          "delta_norm": 100.76202869495982,
+          "sscd": 0.6549844789030569,
+          "query_errors": 4,
+          "known_score": 69.36989829599459,
+          "blind": {
+            "semantic": 69.36989829599459,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 22.277726778232342,
+            "accepted": true
+          }
+        }
+      }
+    },
+    {
+      "index": 7,
+      "script": "3ab9800326fa4253912ba3a7b7c051080cccfe18084126baa49cfdea177cc74d",
+      "source_sha": "8e3aef06d9298de7650e7506f4cf003ecdf6b188adea1c72ecd0137d59fd477a",
+      "radius": 40,
+      "threshold": 25.30360835826584,
+      "cutoff": 20.88464010691284,
+      "rows": {
+        "full": {
+          "png": "99347bd672deb96a87bf86dc91efccd9cb0384e711ef23aa64c3394da639e22a",
+          "delta_norm": 105.62317364473988,
+          "sscd": 0.2202246750131123,
+          "query_errors": 43,
+          "known_score": -33.75847609132459,
+          "blind": {
+            "semantic": -33.75847609132459,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 33.37955952992533,
+            "accepted": false
+          }
+        },
+        "matched": {
+          "png": "ad8f13104c1551b2d5d0183da0d8d7b8ffbbb549def96c1c5526b8b2eddf0fb2",
+          "delta_norm": 87.55201651154961,
+          "sscd": 0.2240638432484098,
+          "query_errors": 41,
+          "known_score": -28.441001366733236,
+          "blind": {
+            "semantic": -28.441001366733236,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 39.18593797643574,
+            "accepted": false
+          }
+        },
+        "projected": {
+          "png": "519183f2757b881e3898535f10b6527d7d0492af3baae775d431488131676386",
+          "delta_norm": 87.5520165115496,
+          "sscd": 0.628720517166623,
+          "query_errors": 2,
+          "known_score": 74.48587606247719,
+          "blind": {
+            "semantic": 74.48587606247719,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 25.174614483413578,
+            "accepted": true
+          }
+        }
+      }
+    },
+    {
+      "index": 17,
+      "script": "3ab9800326fa4253912ba3a7b7c051080cccfe18084126baa49cfdea177cc74d",
+      "source_sha": "8673cb6ad8fd58e9867d3226cdf283906f051e93bef0b327a85243774a230020",
+      "radius": 40,
+      "threshold": 25.30360835826584,
+      "cutoff": 20.88464010691284,
+      "rows": {
+        "full": {
+          "png": "6dd626736657d7ae6dc3bb1d7fbc6b5d0c7893bf7449e7f859d9a23dc1161c71",
+          "delta_norm": 103.10366223524751,
+          "sscd": 0.45563754017337155,
+          "query_errors": 22,
+          "known_score": 23.652493853307732,
+          "blind": {
+            "semantic": 23.652493853307732,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 50.145499137797046,
+            "accepted": false
+          }
+        },
+        "matched": {
+          "png": "92134ddfcec297253fd05db47ce36b2b661ebdb95fe06ae633663794d79446d2",
+          "delta_norm": 85.20608001665273,
+          "sscd": 0.3436782758219031,
+          "query_errors": 23,
+          "known_score": 20.684699247764154,
+          "blind": {
+            "semantic": 20.684699247764154,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 54.32372719085666,
+            "accepted": false
+          }
+        },
+        "projected": {
+          "png": "ac43c513bd4f63d0f0fb2ba0fc9dc1430d88fd4e29d58d1cd4776e5ca68662c3",
+          "delta_norm": 85.20608001665273,
+          "sscd": 0.7270393839451834,
+          "query_errors": 16,
+          "known_score": 38.35690832087177,
+          "blind": {
+            "semantic": 38.35690832087177,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 40.01822254862773,
+            "accepted": true
+          }
+        }
+      }
+    },
+    {
+      "index": 23,
+      "script": "3ab9800326fa4253912ba3a7b7c051080cccfe18084126baa49cfdea177cc74d",
+      "source_sha": "ec1addf61c93a2b8017736efae9a208ddcd46225c8e820bf78f9a1da4d40d7d9",
+      "radius": 40,
+      "threshold": 25.30360835826584,
+      "cutoff": 20.88464010691284,
+      "rows": {
+        "full": {
+          "png": "ced2e5c556c51e0e491e74ae1310bf52190929debdb4209eebb59b33ef8d86e6",
+          "delta_norm": 106.73196370522402,
+          "sscd": 0.1304220560828392,
+          "query_errors": 14,
+          "known_score": 43.193886184598966,
+          "blind": {
+            "semantic": 43.193886184598966,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 43.13597972864162,
+            "accepted": true
+          }
+        },
+        "matched": {
+          "png": "b2890f0b383c14f9ba4d5e1a671665cc5c96b84e7a8eec5639b0714841925c5c",
+          "delta_norm": 88.74057417035434,
+          "sscd": 0.27065921817701866,
+          "query_errors": 12,
+          "known_score": 48.629839171611536,
+          "blind": {
+            "semantic": 48.629839171611536,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 43.54649133410754,
+            "accepted": true
+          }
+        },
+        "projected": {
+          "png": "4fd1a962b6b03e12e699e86879dbf356975b6cd727d69b46950a3a00b1e81f5f",
+          "delta_norm": 88.74057417035434,
+          "sscd": 0.6709428434996594,
+          "query_errors": 5,
+          "known_score": 66.01598469758487,
+          "blind": {
+            "semantic": 66.01598469758487,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 33.11168177970435,
+            "accepted": true
+          }
+        }
+      }
+    }
+  ],
+  "neutral": {
+    "clean": {
+      "fixed": 112,
+      "zero": 117,
+      "extra": [
+        {
+          "id": 46,
+          "semantic": 7.98279525345124,
+          "geometry": 33.48865440326896
+        },
+        {
+          "id": 47,
+          "semantic": 9.17122278741836,
+          "geometry": 46.87889073151325
+        },
+        {
+          "id": 56,
+          "semantic": 12.787880241153848,
+          "geometry": 35.964471622516406
+        },
+        {
+          "id": 106,
+          "semantic": 16.68252281693855,
+          "geometry": 42.87450517336143
+        },
+        {
+          "id": 123,
+          "semantic": 16.974413901988143,
+          "geometry": 34.83526077142249
+        }
+      ]
+    },
+    "sibling_imprint_s150": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "cross_imprint_s150": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "jpeg70": {
+      "fixed": 106,
+      "zero": 110,
+      "extra": [
+        {
+          "id": 47,
+          "semantic": 9.140337899822146,
+          "geometry": 53.815425549877105
+        },
+        {
+          "id": 56,
+          "semantic": 20.819079556789593,
+          "geometry": 45.051099452677924
+        },
+        {
+          "id": 73,
+          "semantic": 23.071614965185656,
+          "geometry": 54.41702542994899
+        },
+        {
+          "id": 123,
+          "semantic": 19.578712598238226,
+          "geometry": 44.36942348627393
+        }
+      ]
+    },
+    "blur3": {
+      "fixed": 100,
+      "zero": 102,
+      "extra": [
+        {
+          "id": 56,
+          "semantic": 20.769686710890912,
+          "geometry": 46.987020885027185
+        },
+        {
+          "id": 106,
+          "semantic": 24.234944126770387,
+          "geometry": 41.30978435801047
+        }
+      ]
+    },
+    "noise001": {
+      "fixed": 112,
+      "zero": 117,
+      "extra": [
+        {
+          "id": 4,
+          "semantic": 3.654103927664421,
+          "geometry": 53.25314665807492
+        },
+        {
+          "id": 46,
+          "semantic": 9.865479570011933,
+          "geometry": 42.459039828632825
+        },
+        {
+          "id": 56,
+          "semantic": 10.356869359570977,
+          "geometry": 39.32246929168064
+        },
+        {
+          "id": 116,
+          "semantic": 11.017599995217186,
+          "geometry": 41.83125927001785
+        },
+        {
+          "id": 123,
+          "semantic": 14.543403020405274,
+          "geometry": 40.177057998092764
+        }
+      ]
+    },
+    "median7": {
+      "fixed": 106,
+      "zero": 112,
+      "extra": [
+        {
+          "id": 5,
+          "semantic": 24.915275096795806,
+          "geometry": 42.13469149828731
+        },
+        {
+          "id": 33,
+          "semantic": 0.9656051060667901,
+          "geometry": 28.749182398665493
+        },
+        {
+          "id": 56,
+          "semantic": 12.310314426906189,
+          "geometry": 50.508858622423595
+        },
+        {
+          "id": 73,
+          "semantic": 1.0444917914713745,
+          "geometry": 47.67208335241053
+        },
+        {
+          "id": 106,
+          "semantic": 6.203520735264783,
+          "geometry": 49.899654789424005
+        },
+        {
+          "id": 116,
+          "semantic": 0.9177328548658839,
+          "geometry": 35.37767032346056
+        }
+      ]
+    },
+    "resize05": {
+      "fixed": 110,
+      "zero": 116,
+      "extra": [
+        {
+          "id": 39,
+          "semantic": 22.177810144506864,
+          "geometry": 41.07914790818607
+        },
+        {
+          "id": 46,
+          "semantic": 8.037772687527113,
+          "geometry": 41.196550844448765
+        },
+        {
+          "id": 56,
+          "semantic": 12.842857675229718,
+          "geometry": 42.16978189007752
+        },
+        {
+          "id": 106,
+          "semantic": 16.500215120254506,
+          "geometry": 48.715113931227016
+        },
+        {
+          "id": 116,
+          "semantic": 11.017599995217186,
+          "geometry": 38.62461549312933
+        },
+        {
+          "id": 123,
+          "semantic": 22.386846257897417,
+          "geometry": 38.845193024644814
+        }
+      ]
+    },
+    "jpeg25": {
+      "fixed": 87,
+      "zero": 92,
+      "extra": [
+        {
+          "id": 44,
+          "semantic": 5.915203183963417,
+          "geometry": 48.8915392846194
+        },
+        {
+          "id": 47,
+          "semantic": 6.573317781975886,
+          "geometry": 50.46959845205936
+        },
+        {
+          "id": 56,
+          "semantic": 23.049659707343764,
+          "geometry": 52.368396925632055
+        },
+        {
+          "id": 106,
+          "semantic": 8.731669575957188,
+          "geometry": 52.57989974347167
+        },
+        {
+          "id": 123,
+          "semantic": 14.006619296444565,
+          "geometry": 43.319507899930876
+        }
+      ]
+    },
+    "noise005": {
+      "fixed": 91,
+      "zero": 95,
+      "extra": [
+        {
+          "id": 47,
+          "semantic": 11.544783414381236,
+          "geometry": 55.14018815766962
+        },
+        {
+          "id": 56,
+          "semantic": 17.769596532330688,
+          "geometry": 52.14388228821095
+        },
+        {
+          "id": 106,
+          "semantic": 11.3449881542241,
+          "geometry": 52.645413174849494
+        },
+        {
+          "id": 123,
+          "semantic": 16.974413901988143,
+          "geometry": 41.9457752041837
+        }
+      ]
+    },
+    "bright2": {
+      "fixed": 105,
+      "zero": 108,
+      "extra": [
+        {
+          "id": 4,
+          "semantic": 0.7615334484045526,
+          "geometry": 43.11683802161534
+        },
+        {
+          "id": 46,
+          "semantic": 0.3920773446460384,
+          "geometry": 30.870118973953353
+        },
+        {
+          "id": 106,
+          "semantic": 5.729486447818273,
+          "geometry": 47.53815767407043
+        }
+      ]
+    },
+    "erasing25": {
+      "fixed": 105,
+      "zero": 111,
+      "extra": [
+        {
+          "id": 16,
+          "semantic": 23.47294583239421,
+          "geometry": 30.7503116608227
+        },
+        {
+          "id": 44,
+          "semantic": 23.507351094464234,
+          "geometry": 39.09734800115377
+        },
+        {
+          "id": 46,
+          "semantic": 12.873229083669067,
+          "geometry": 24.575346822328992
+        },
+        {
+          "id": 113,
+          "semantic": 8.295174681157345,
+          "geometry": 37.044890468660626
+        },
+        {
+          "id": 122,
+          "semantic": 22.689849657817575,
+          "geometry": 28.67612771638762
+        },
+        {
+          "id": 123,
+          "semantic": 5.894288264109239,
+          "geometry": 29.96632656163553
+        }
+      ]
+    },
+    "regen_s06": {
+      "fixed": 112,
+      "zero": 116,
+      "extra": [
+        {
+          "id": 46,
+          "semantic": 10.173233969046823,
+          "geometry": 43.32095586021784
+        },
+        {
+          "id": 106,
+          "semantic": 1.098822221506361,
+          "geometry": 57.616332749986874
+        },
+        {
+          "id": 116,
+          "semantic": 11.017599995217186,
+          "geometry": 47.1384936627539
+        },
+        {
+          "id": 123,
+          "semantic": 11.836849305189787,
+          "geometry": 51.4442629245538
+        }
+      ]
+    },
+    "vae_rt": {
+      "fixed": 113,
+      "zero": 118,
+      "extra": [
+        {
+          "id": 4,
+          "semantic": 0.9524231748476915,
+          "geometry": 49.56472131172569
+        },
+        {
+          "id": 21,
+          "semantic": 9.088633523429154,
+          "geometry": 52.40712321043766
+        },
+        {
+          "id": 56,
+          "semantic": 18.128248212816004,
+          "geometry": 50.090465462850645
+        },
+        {
+          "id": 116,
+          "semantic": 11.017599995217186,
+          "geometry": 43.41533439961818
+        },
+        {
+          "id": 123,
+          "semantic": 19.578712598238226,
+          "geometry": 45.58753897318973
+        }
+      ]
+    },
+    "reprompt_sd21": {
+      "fixed": 0,
+      "zero": 1,
+      "extra": [
+        {
+          "id": 1,
+          "semantic": 1.13763764156898,
+          "geometry": 35.717886785153084
+        }
+      ]
+    },
+    "reprompt_sd15": {
+      "fixed": 0,
+      "zero": 1,
+      "extra": [
+        {
+          "id": 1,
+          "semantic": 19.551666101387543,
+          "geometry": 46.62218212343737
+        }
+      ]
+    },
+    "scrub_mag": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "scrub_q25": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "reflect05": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "sibling_imprint_s151": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "cross_imprint_s151": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "pgd_2": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "pgd_4": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "pgd_8": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    },
+    "pgd_12": {
+      "fixed": 0,
+      "zero": 0,
+      "extra": []
+    }
+  }
+}

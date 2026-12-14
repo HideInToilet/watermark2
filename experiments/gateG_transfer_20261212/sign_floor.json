@@ -1,0 +1,231 @@
+{
+  "script": "3ea0030455bbefb69ce80d4d1b133c189075ddddafbca548e86f0078720ed11f",
+  "audit": "163e5f12d2838ba9128acf3abb99535ce37840fc3a6f2882bec982b680c93406",
+  "rows": [
+    {
+      "index": 7,
+      "source_sha": "8e3aef06d9298de7650e7506f4cf003ecdf6b188adea1c72ecd0137d59fd477a",
+      "steps": 176,
+      "projected": {
+        "sign_errors": 1174,
+        "low_error": 2.8526321737108044e-14,
+        "target_error": 59.08383209938421,
+        "mean_square": 0.9981182231686084
+      },
+      "constrained": {
+        "sign_errors": 0,
+        "low_error": 9.353640322261583e-09,
+        "target_error": 62.23758586467706,
+        "mean_square": 1.009593578435793
+      },
+      "fp16": {
+        "sign_errors": 0,
+        "low_error": 0.014966436034355157,
+        "target_error": 62.237261203600774,
+        "mean_square": 1.0095819267055024
+      },
+      "png": "e335e5040a782d86bf999089eaead976506c5c6441f5eb9bc06239b29c21f3f0",
+      "sscd": 0.6152129469477456,
+      "rows": {
+        "clean": {
+          "decision": {
+            "semantic": 19.305141361052687,
+            "pc_flag": true,
+            "eligible": true,
+            "geometry": 26.161298368818194,
+            "accepted": false
+          },
+          "raw": "Forged",
+          "drift": 10,
+          "seed": 1020140
+        },
+        "jpeg25": {
+          "decision": {
+            "semantic": 16.6368453487099,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 33.76963196767584,
+            "accepted": false
+          },
+          "raw": "Forged",
+          "drift": 8,
+          "seed": 1020146
+        },
+        "blur3": {
+          "decision": {
+            "semantic": 19.933812132508255,
+            "pc_flag": true,
+            "eligible": true,
+            "geometry": 28.952952018430043,
+            "accepted": false
+          },
+          "raw": "Forged",
+          "drift": 26,
+          "seed": 1020142
+        },
+        "median7": {
+          "decision": {
+            "semantic": null,
+            "pc_flag": false,
+            "eligible": false,
+            "geometry": null,
+            "accepted": false
+          },
+          "raw": "Unverified",
+          "drift": 9,
+          "seed": 1020144
+        }
+      }
+    },
+    {
+      "index": 17,
+      "source_sha": "8673cb6ad8fd58e9867d3226cdf283906f051e93bef0b327a85243774a230020",
+      "steps": 177,
+      "projected": {
+        "sign_errors": 1212,
+        "low_error": 2.8907249325633334e-14,
+        "target_error": 58.05419101594453,
+        "mean_square": 1.0072058351428308
+      },
+      "constrained": {
+        "sign_errors": 0,
+        "low_error": 8.763556652828197e-09,
+        "target_error": 61.04931836922597,
+        "mean_square": 1.0242214330619517
+      },
+      "fp16": {
+        "sign_errors": 0,
+        "low_error": 0.014865082032590356,
+        "target_error": 61.04937186613058,
+        "mean_square": 1.0242197578979437
+      },
+      "png": "a90ebf8f492c9243f6631ace23a2ad0bb1e5bb7bd6696ba28616b66cb035d5b8",
+      "sscd": 0.7212874529087707,
+      "rows": {
+        "clean": {
+          "decision": {
+            "semantic": 33.325147538600184,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 40.808111077016854,
+            "accepted": true
+          },
+          "raw": "Watermarked",
+          "drift": 8,
+          "seed": 1020340
+        },
+        "jpeg25": {
+          "decision": {
+            "semantic": 38.78384382389374,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 48.167075635481694,
+            "accepted": true
+          },
+          "raw": "Watermarked",
+          "drift": 3,
+          "seed": 1020346
+        },
+        "blur3": {
+          "decision": {
+            "semantic": 38.290169063907996,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 37.25792734144602,
+            "accepted": true
+          },
+          "raw": "Watermarked",
+          "drift": 6,
+          "seed": 1020342
+        },
+        "median7": {
+          "decision": {
+            "semantic": 28.304633841942998,
+            "pc_flag": true,
+            "eligible": true,
+            "geometry": 45.8362252526278,
+            "accepted": false
+          },
+          "raw": "Watermarked",
+          "drift": 21,
+          "seed": 1020344
+        }
+      }
+    },
+    {
+      "index": 23,
+      "source_sha": "ec1addf61c93a2b8017736efae9a208ddcd46225c8e820bf78f9a1da4d40d7d9",
+      "steps": 234,
+      "projected": {
+        "sign_errors": 1247,
+        "low_error": 2.888354654242386e-14,
+        "target_error": 59.30280408453801,
+        "mean_square": 0.993755055012427
+      },
+      "constrained": {
+        "sign_errors": 0,
+        "low_error": 9.361056196382858e-09,
+        "target_error": 62.4153266509764,
+        "mean_square": 1.0103164177928599
+      },
+      "fp16": {
+        "sign_errors": 0,
+        "low_error": 0.01493387600530797,
+        "target_error": 62.41580132900353,
+        "mean_square": 1.0103138528487543
+      },
+      "png": "b7ea4cea9e5e1cc8b0174c88578170126a216674a7bbcc9034bf7348ed016585",
+      "sscd": 0.6257064022841038,
+      "rows": {
+        "clean": {
+          "decision": {
+            "semantic": 58.27544650079747,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 32.40398120810197,
+            "accepted": true
+          },
+          "raw": "Watermarked",
+          "drift": 5,
+          "seed": 1020460
+        },
+        "jpeg25": {
+          "decision": {
+            "semantic": 58.8491593537653,
+            "pc_flag": false,
+            "eligible": true,
+            "geometry": 34.181255785145304,
+            "accepted": true
+          },
+          "raw": "Watermarked",
+          "drift": 5,
+          "seed": 1020466
+        },
+        "blur3": {
+          "decision": {
+            "semantic": null,
+            "pc_flag": false,
+            "eligible": false,
+            "geometry": null,
+            "accepted": false
+          },
+          "raw": "Unverified",
+          "drift": 5,
+          "seed": 1020462
+        },
+        "median7": {
+          "decision": {
+            "semantic": null,
+            "pc_flag": false,
+            "eligible": false,
+            "geometry": null,
+            "accepted": false
+          },
+          "raw": "Unverified",
+          "drift": 2,
+          "seed": 1020464
+        }
+      }
+    }
+  ]
+}

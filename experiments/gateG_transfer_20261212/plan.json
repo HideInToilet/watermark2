@@ -1,0 +1,3022 @@
+{
+  "available_ids": 118287,
+  "code_sha": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+  "cohorts": {
+    "confirm": [
+      {
+        "caption_id": 46151,
+        "dataset": "COCO",
+        "prompt": "A close-up photo of a white and brown cow.",
+        "split": "train2017",
+        "uid": 403739
+      },
+      {
+        "caption_id": 115859,
+        "dataset": "COCO",
+        "prompt": "An orange and white cat sitting on top of a laptop computer.",
+        "split": "train2017",
+        "uid": 299103
+      },
+      {
+        "caption_id": 12398,
+        "dataset": "COCO",
+        "prompt": "A fried sanndwich garnished with tomatoes and lettuce.",
+        "split": "train2017",
+        "uid": 497694
+      },
+      {
+        "caption_id": 32261,
+        "dataset": "COCO",
+        "prompt": "A man standing on a dock looking at a clock.",
+        "split": "train2017",
+        "uid": 487504
+      },
+      {
+        "caption_id": 606212,
+        "dataset": "COCO",
+        "prompt": "A baseball player looking at a white baseball.",
+        "split": "train2017",
+        "uid": 184371
+      },
+      {
+        "caption_id": 58316,
+        "dataset": "COCO",
+        "prompt": "People standing behind a clock in a clock tower filled with massive golden bells.",
+        "split": "train2017",
+        "uid": 78176
+      },
+      {
+        "caption_id": 706361,
+        "dataset": "COCO",
+        "prompt": "A man talking on a phone while standing on a corner.",
+        "split": "train2017",
+        "uid": 410574
+      },
+      {
+        "caption_id": 201786,
+        "dataset": "COCO",
+        "prompt": "The police are riding through the center of town in a motorcade",
+        "split": "train2017",
+        "uid": 43936
+      },
+      {
+        "caption_id": 611858,
+        "dataset": "COCO",
+        "prompt": "A chair that is placed in an alley way.",
+        "split": "train2017",
+        "uid": 396209
+      },
+      {
+        "caption_id": 168963,
+        "dataset": "COCO",
+        "prompt": "Breakfast for four with omelets, fried eggs, bacon, ham, french toast and pancakes.",
+        "split": "train2017",
+        "uid": 489873
+      },
+      {
+        "caption_id": 636833,
+        "dataset": "COCO",
+        "prompt": "Two zebras in the zoo by some trees.",
+        "split": "train2017",
+        "uid": 92771
+      },
+      {
+        "caption_id": 301137,
+        "dataset": "COCO",
+        "prompt": "Safety locks on kitchen cupboards keep your children safe.",
+        "split": "train2017",
+        "uid": 36091
+      },
+      {
+        "caption_id": 714107,
+        "dataset": "COCO",
+        "prompt": "A cat peers out from underneath a comforter.",
+        "split": "train2017",
+        "uid": 104482
+      },
+      {
+        "caption_id": 738358,
+        "dataset": "COCO",
+        "prompt": "some food on white plates in on a wood table",
+        "split": "train2017",
+        "uid": 356290
+      },
+      {
+        "caption_id": 154559,
+        "dataset": "COCO",
+        "prompt": "A cat looking up at a TV in a living room.",
+        "split": "train2017",
+        "uid": 178986
+      },
+      {
+        "caption_id": 504865,
+        "dataset": "COCO",
+        "prompt": "A run down rusted up boat sitting in a forest.",
+        "split": "train2017",
+        "uid": 512557
+      },
+      {
+        "caption_id": 544237,
+        "dataset": "COCO",
+        "prompt": "A YOUNG LADY ON THE COURT IS PLAYING TENNIS",
+        "split": "train2017",
+        "uid": 206700
+      },
+      {
+        "caption_id": 605648,
+        "dataset": "COCO",
+        "prompt": "A picture filled with many things all inside.",
+        "split": "train2017",
+        "uid": 538149
+      },
+      {
+        "caption_id": 123426,
+        "dataset": "COCO",
+        "prompt": "A person on a motorcycle doing a burnout.",
+        "split": "train2017",
+        "uid": 143908
+      },
+      {
+        "caption_id": 613810,
+        "dataset": "COCO",
+        "prompt": "A professional kitchen with metal counter tops with good lighting.",
+        "split": "train2017",
+        "uid": 14514
+      },
+      {
+        "caption_id": 219341,
+        "dataset": "COCO",
+        "prompt": "A restaurant kitchen with employees busy preparing food.",
+        "split": "train2017",
+        "uid": 449197
+      },
+      {
+        "caption_id": 274608,
+        "dataset": "COCO",
+        "prompt": "The people are sitting in a restaurant with planes hanging from the ceiling.",
+        "split": "train2017",
+        "uid": 401291
+      },
+      {
+        "caption_id": 203037,
+        "dataset": "COCO",
+        "prompt": "Small personal pizza being eaten with fork and knife",
+        "split": "train2017",
+        "uid": 523281
+      },
+      {
+        "caption_id": 346826,
+        "dataset": "COCO",
+        "prompt": "A black and silver oil rigger and yellow car on road.",
+        "split": "train2017",
+        "uid": 19932
+      },
+      {
+        "caption_id": 642644,
+        "dataset": "COCO",
+        "prompt": "A small bird standing alone in a field of grass.",
+        "split": "train2017",
+        "uid": 501578
+      },
+      {
+        "caption_id": 227536,
+        "dataset": "COCO",
+        "prompt": "A slice of bread with slices of banana topped with blue berries.",
+        "split": "train2017",
+        "uid": 360031
+      },
+      {
+        "caption_id": 460028,
+        "dataset": "COCO",
+        "prompt": "there is a fire truck that is built out of lego blocks",
+        "split": "train2017",
+        "uid": 453899
+      },
+      {
+        "caption_id": 525934,
+        "dataset": "COCO",
+        "prompt": "Close up of a brown horse looking into the camera, with a green field and mountain scenic as a backdrop.",
+        "split": "train2017",
+        "uid": 383293
+      },
+      {
+        "caption_id": 19084,
+        "dataset": "COCO",
+        "prompt": "A smiling surfer is catching a wave in the water.",
+        "split": "train2017",
+        "uid": 105561
+      },
+      {
+        "caption_id": 566897,
+        "dataset": "COCO",
+        "prompt": "A street sign that reads Ronald Reagan Allee.",
+        "split": "train2017",
+        "uid": 151577
+      },
+      {
+        "caption_id": 614562,
+        "dataset": "COCO",
+        "prompt": "A small canopy next to a dresser in a wood paneled room.",
+        "split": "train2017",
+        "uid": 294487
+      },
+      {
+        "caption_id": 13276,
+        "dataset": "COCO",
+        "prompt": "A bicycle parked up against a rust covered filthy alley wall.",
+        "split": "train2017",
+        "uid": 12876
+      },
+      {
+        "caption_id": 514058,
+        "dataset": "COCO",
+        "prompt": "A bus stopped on ice in the mountain area.",
+        "split": "train2017",
+        "uid": 51571
+      },
+      {
+        "caption_id": 190345,
+        "dataset": "COCO",
+        "prompt": "Various people on bicycles riding down a sidewalk.",
+        "split": "train2017",
+        "uid": 178040
+      },
+      {
+        "caption_id": 653611,
+        "dataset": "COCO",
+        "prompt": "A group of young people loading their luggage into a bus",
+        "split": "train2017",
+        "uid": 192866
+      },
+      {
+        "caption_id": 473530,
+        "dataset": "COCO",
+        "prompt": "A man that standing in the grass with a soccer ball.",
+        "split": "train2017",
+        "uid": 111277
+      },
+      {
+        "caption_id": 494936,
+        "dataset": "COCO",
+        "prompt": "A woman eating near a baby in a carriage",
+        "split": "train2017",
+        "uid": 100611
+      },
+      {
+        "caption_id": 46635,
+        "dataset": "COCO",
+        "prompt": "A skier passing some flags on a slope.",
+        "split": "train2017",
+        "uid": 362766
+      },
+      {
+        "caption_id": 218892,
+        "dataset": "COCO",
+        "prompt": "Two sheep standing next to each other on a  field.",
+        "split": "train2017",
+        "uid": 413260
+      },
+      {
+        "caption_id": 767039,
+        "dataset": "COCO",
+        "prompt": "A person wearing a red jacket while standing under a blue sky.",
+        "split": "train2017",
+        "uid": 477982
+      },
+      {
+        "caption_id": 1955,
+        "dataset": "COCO",
+        "prompt": "A surfer is in mid air while catching a wave.",
+        "split": "train2017",
+        "uid": 539879
+      },
+      {
+        "caption_id": 569562,
+        "dataset": "COCO",
+        "prompt": "Large group of people in front of castle side",
+        "split": "train2017",
+        "uid": 80082
+      },
+      {
+        "caption_id": 512638,
+        "dataset": "COCO",
+        "prompt": "A black and white photo of a snow covered bench.",
+        "split": "train2017",
+        "uid": 134343
+      },
+      {
+        "caption_id": 804405,
+        "dataset": "COCO",
+        "prompt": "A little boy eating his lunch at school.",
+        "split": "train2017",
+        "uid": 527834
+      },
+      {
+        "caption_id": 396108,
+        "dataset": "COCO",
+        "prompt": "A city garbage can with a bag of garbage near it",
+        "split": "train2017",
+        "uid": 307153
+      },
+      {
+        "caption_id": 101453,
+        "dataset": "COCO",
+        "prompt": "Urinals lined up along one wall with a handicap accessible one at the end.",
+        "split": "train2017",
+        "uid": 280320
+      },
+      {
+        "caption_id": 272320,
+        "dataset": "COCO",
+        "prompt": "A woman petting the cat of a man who is sitting next to her on a bus.",
+        "split": "train2017",
+        "uid": 339687
+      },
+      {
+        "caption_id": 381675,
+        "dataset": "COCO",
+        "prompt": "Some people are on the sandy beach flying kites.",
+        "split": "train2017",
+        "uid": 291140
+      },
+      {
+        "caption_id": 389206,
+        "dataset": "COCO",
+        "prompt": "A sink and refrigerator in a small room.",
+        "split": "train2017",
+        "uid": 422350
+      },
+      {
+        "caption_id": 386877,
+        "dataset": "COCO",
+        "prompt": "A person riding on the back of an elephant.",
+        "split": "train2017",
+        "uid": 181256
+      },
+      {
+        "caption_id": 790077,
+        "dataset": "COCO",
+        "prompt": "a couple of men are on their laptops",
+        "split": "train2017",
+        "uid": 578128
+      },
+      {
+        "caption_id": 294589,
+        "dataset": "COCO",
+        "prompt": "Some pretty sinks in a very dimly lit rest room with a bright window.",
+        "split": "train2017",
+        "uid": 402331
+      },
+      {
+        "caption_id": 774162,
+        "dataset": "COCO",
+        "prompt": "A street sign with a heart painted on it.",
+        "split": "train2017",
+        "uid": 288472
+      },
+      {
+        "caption_id": 788406,
+        "dataset": "COCO",
+        "prompt": "a elephant that is walking in some grass",
+        "split": "train2017",
+        "uid": 466852
+      },
+      {
+        "caption_id": 347257,
+        "dataset": "COCO",
+        "prompt": "A green truck with a crane on it's back next to a emergency worker.",
+        "split": "train2017",
+        "uid": 195685
+      },
+      {
+        "caption_id": 320800,
+        "dataset": "COCO",
+        "prompt": "A group of horses grazing in an open field with over cast skies.",
+        "split": "train2017",
+        "uid": 578439
+      },
+      {
+        "caption_id": 792688,
+        "dataset": "COCO",
+        "prompt": "Two people standing on top of snow with skis.",
+        "split": "train2017",
+        "uid": 207178
+      },
+      {
+        "caption_id": 288055,
+        "dataset": "COCO",
+        "prompt": "A person in a shirt and tie is holding a can.",
+        "split": "train2017",
+        "uid": 147624
+      },
+      {
+        "caption_id": 131574,
+        "dataset": "COCO",
+        "prompt": "A man is riding a horse and buggy on the beach.",
+        "split": "train2017",
+        "uid": 36765
+      },
+      {
+        "caption_id": 802204,
+        "dataset": "COCO",
+        "prompt": "Group of people standing at a dinner table with different color plates.",
+        "split": "train2017",
+        "uid": 411086
+      },
+      {
+        "caption_id": 366467,
+        "dataset": "COCO",
+        "prompt": "The view of a city's traffic light near a store.",
+        "split": "train2017",
+        "uid": 265818
+      },
+      {
+        "caption_id": 491935,
+        "dataset": "COCO",
+        "prompt": "A small kitchen with a white pantry cupboard is shown.",
+        "split": "train2017",
+        "uid": 257923
+      },
+      {
+        "caption_id": 391433,
+        "dataset": "COCO",
+        "prompt": "There are a lot of buses lined up on the street",
+        "split": "train2017",
+        "uid": 310473
+      },
+      {
+        "caption_id": 712570,
+        "dataset": "COCO",
+        "prompt": "a baseball player swings and hits the ball",
+        "split": "train2017",
+        "uid": 278297
+      },
+      {
+        "caption_id": 429563,
+        "dataset": "COCO",
+        "prompt": "A room filled with lots of wooden desk sitting side by side.",
+        "split": "train2017",
+        "uid": 147551
+      },
+      {
+        "caption_id": 188523,
+        "dataset": "COCO",
+        "prompt": "A man sitting at a wooden table topped with drink cups.",
+        "split": "train2017",
+        "uid": 150192
+      },
+      {
+        "caption_id": 567157,
+        "dataset": "COCO",
+        "prompt": "A group of people standing around a street next to buildings.",
+        "split": "train2017",
+        "uid": 68912
+      },
+      {
+        "caption_id": 704819,
+        "dataset": "COCO",
+        "prompt": "A computer desk with a monitor sitting on top of it.",
+        "split": "train2017",
+        "uid": 286690
+      },
+      {
+        "caption_id": 282201,
+        "dataset": "COCO",
+        "prompt": "Several people around a boat on the beach with an umbrella shade.",
+        "split": "train2017",
+        "uid": 180888
+      },
+      {
+        "caption_id": 364803,
+        "dataset": "COCO",
+        "prompt": "I hope he doesn't cut his hand with those scissors.",
+        "split": "train2017",
+        "uid": 282667
+      },
+      {
+        "caption_id": 670011,
+        "dataset": "COCO",
+        "prompt": "A person skis down a trail through pines.",
+        "split": "train2017",
+        "uid": 103747
+      },
+      {
+        "caption_id": 515861,
+        "dataset": "COCO",
+        "prompt": "A panting dog sitting down in the shade with a Frisbee",
+        "split": "train2017",
+        "uid": 27617
+      },
+      {
+        "caption_id": 810328,
+        "dataset": "COCO",
+        "prompt": "a large white clock is on top of a building",
+        "split": "train2017",
+        "uid": 157176
+      },
+      {
+        "caption_id": 610298,
+        "dataset": "COCO",
+        "prompt": "a desk with a laptop and extra keyboard on it",
+        "split": "train2017",
+        "uid": 169872
+      },
+      {
+        "caption_id": 609698,
+        "dataset": "COCO",
+        "prompt": "Grown men playing an indoor soccer game on turf.",
+        "split": "train2017",
+        "uid": 52943
+      },
+      {
+        "caption_id": 495118,
+        "dataset": "COCO",
+        "prompt": "A white toilet sitting next to a sink near a shower.",
+        "split": "train2017",
+        "uid": 465786
+      },
+      {
+        "caption_id": 567271,
+        "dataset": "COCO",
+        "prompt": "A young man riding a skateboard into the air.",
+        "split": "train2017",
+        "uid": 77
+      },
+      {
+        "caption_id": 126113,
+        "dataset": "COCO",
+        "prompt": "A pizza with fresh basil served on a board",
+        "split": "train2017",
+        "uid": 202154
+      },
+      {
+        "caption_id": 86840,
+        "dataset": "COCO",
+        "prompt": "a guy swing a baseball bat at the park",
+        "split": "train2017",
+        "uid": 177680
+      },
+      {
+        "caption_id": 220765,
+        "dataset": "COCO",
+        "prompt": "A man wearing a fedora talking on a cell phone.",
+        "split": "train2017",
+        "uid": 514821
+      },
+      {
+        "caption_id": 424757,
+        "dataset": "COCO",
+        "prompt": "A group of livestock gather by a wooden fence.",
+        "split": "train2017",
+        "uid": 286386
+      },
+      {
+        "caption_id": 484511,
+        "dataset": "COCO",
+        "prompt": "a collage of different photos with a fire hydrant",
+        "split": "train2017",
+        "uid": 288450
+      },
+      {
+        "caption_id": 182659,
+        "dataset": "COCO",
+        "prompt": "A blue plate with a pile of vegetables on a table.",
+        "split": "train2017",
+        "uid": 209480
+      },
+      {
+        "caption_id": 406866,
+        "dataset": "COCO",
+        "prompt": "A giraffe is standing outside in the woods.",
+        "split": "train2017",
+        "uid": 352576
+      },
+      {
+        "caption_id": 766035,
+        "dataset": "COCO",
+        "prompt": "A man is riding on a motorcycle with a little girl.",
+        "split": "train2017",
+        "uid": 537617
+      },
+      {
+        "caption_id": 347756,
+        "dataset": "COCO",
+        "prompt": "There is a dog sitting on a park bench",
+        "split": "train2017",
+        "uid": 85886
+      },
+      {
+        "caption_id": 199243,
+        "dataset": "COCO",
+        "prompt": "A bathroom with yellow walls and a picture of  man over the toilet",
+        "split": "train2017",
+        "uid": 293716
+      },
+      {
+        "caption_id": 498123,
+        "dataset": "COCO",
+        "prompt": "The person is balancing himself on a skateboard.",
+        "split": "train2017",
+        "uid": 239022
+      },
+      {
+        "caption_id": 464687,
+        "dataset": "COCO",
+        "prompt": "A very cute little bird on a green leaf.",
+        "split": "train2017",
+        "uid": 503069
+      },
+      {
+        "caption_id": 636845,
+        "dataset": "COCO",
+        "prompt": "Commuter train traveling near rocky beach in rural area.",
+        "split": "train2017",
+        "uid": 284670
+      },
+      {
+        "caption_id": 709656,
+        "dataset": "COCO",
+        "prompt": "A group of people stare at a group of elephants.",
+        "split": "train2017",
+        "uid": 419344
+      },
+      {
+        "caption_id": 151818,
+        "dataset": "COCO",
+        "prompt": "group of women play Wii at the local library",
+        "split": "train2017",
+        "uid": 221614
+      },
+      {
+        "caption_id": 137415,
+        "dataset": "COCO",
+        "prompt": "A man riding a skateboard on a cement skate park.",
+        "split": "train2017",
+        "uid": 164543
+      },
+      {
+        "caption_id": 499961,
+        "dataset": "COCO",
+        "prompt": "A row of hedges shaped into large balls",
+        "split": "train2017",
+        "uid": 61052
+      },
+      {
+        "caption_id": 205252,
+        "dataset": "COCO",
+        "prompt": "A little kid kicking a soccer ball in a parking lot.",
+        "split": "train2017",
+        "uid": 120241
+      },
+      {
+        "caption_id": 244573,
+        "dataset": "COCO",
+        "prompt": "A man in an apron cooks food in a pot.",
+        "split": "train2017",
+        "uid": 340659
+      },
+      {
+        "caption_id": 168203,
+        "dataset": "COCO",
+        "prompt": "A giraffe standing on a desert field next to rocks.",
+        "split": "train2017",
+        "uid": 528116
+      },
+      {
+        "caption_id": 695860,
+        "dataset": "COCO",
+        "prompt": "There are very few people watching this baseball game.",
+        "split": "train2017",
+        "uid": 123920
+      },
+      {
+        "caption_id": 620679,
+        "dataset": "COCO",
+        "prompt": "A young woman holding a gun on a stove top oven sitting in a field.",
+        "split": "train2017",
+        "uid": 407260
+      },
+      {
+        "caption_id": 178542,
+        "dataset": "COCO",
+        "prompt": "A street pole with a street sign on it that says B 86 Street, and a lamp post in the distance.",
+        "split": "train2017",
+        "uid": 432370
+      },
+      {
+        "caption_id": 102761,
+        "dataset": "COCO",
+        "prompt": "A tray with two different tools sitting on it.",
+        "split": "train2017",
+        "uid": 524062
+      },
+      {
+        "caption_id": 597013,
+        "dataset": "COCO",
+        "prompt": "The sign on the door says the train is out of service.",
+        "split": "train2017",
+        "uid": 231349
+      },
+      {
+        "caption_id": 448742,
+        "dataset": "COCO",
+        "prompt": "A group of motorcyclists stay in a group in traffic.",
+        "split": "train2017",
+        "uid": 270175
+      },
+      {
+        "caption_id": 563834,
+        "dataset": "COCO",
+        "prompt": "The tables at the beach are being used for protection.",
+        "split": "train2017",
+        "uid": 394546
+      },
+      {
+        "caption_id": 56902,
+        "dataset": "COCO",
+        "prompt": "A snowboarder is getting ready to shred the gnar.",
+        "split": "train2017",
+        "uid": 577275
+      },
+      {
+        "caption_id": 697284,
+        "dataset": "COCO",
+        "prompt": "a man is laughing and talking on the phone",
+        "split": "train2017",
+        "uid": 30094
+      },
+      {
+        "caption_id": 573348,
+        "dataset": "COCO",
+        "prompt": "A very cute black cat laying by a keyboard.",
+        "split": "train2017",
+        "uid": 438628
+      },
+      {
+        "caption_id": 388698,
+        "dataset": "COCO",
+        "prompt": "A picture of a green airplane with propellers.",
+        "split": "train2017",
+        "uid": 304063
+      },
+      {
+        "caption_id": 675555,
+        "dataset": "COCO",
+        "prompt": "A green fire hydrant in the middle of road construction.",
+        "split": "train2017",
+        "uid": 441433
+      },
+      {
+        "caption_id": 749147,
+        "dataset": "COCO",
+        "prompt": "The eight lane street is packed with cars in traffic.",
+        "split": "train2017",
+        "uid": 360374
+      },
+      {
+        "caption_id": 806566,
+        "dataset": "COCO",
+        "prompt": "A man water skiing behind a boat on the water",
+        "split": "train2017",
+        "uid": 537905
+      },
+      {
+        "caption_id": 710239,
+        "dataset": "COCO",
+        "prompt": "A woman carrying a pink bike next to a kid on a skateboard.",
+        "split": "train2017",
+        "uid": 550147
+      },
+      {
+        "caption_id": 254778,
+        "dataset": "COCO",
+        "prompt": "A person standing on top of a snow covered slope.",
+        "split": "train2017",
+        "uid": 33749
+      },
+      {
+        "caption_id": 191076,
+        "dataset": "COCO",
+        "prompt": "People are watching a movie on their laptop.",
+        "split": "train2017",
+        "uid": 290689
+      },
+      {
+        "caption_id": 278956,
+        "dataset": "COCO",
+        "prompt": "A wall of ties with various patterns on them.",
+        "split": "train2017",
+        "uid": 402969
+      },
+      {
+        "caption_id": 755425,
+        "dataset": "COCO",
+        "prompt": "A baseball player swinging at a ball with a catcher and referee behind him.",
+        "split": "train2017",
+        "uid": 447558
+      },
+      {
+        "caption_id": 384212,
+        "dataset": "COCO",
+        "prompt": "A sink and bath in a small room.",
+        "split": "train2017",
+        "uid": 62426
+      },
+      {
+        "caption_id": 543724,
+        "dataset": "COCO",
+        "prompt": "A small dog standing on top of a shoe.",
+        "split": "train2017",
+        "uid": 370904
+      },
+      {
+        "caption_id": 338662,
+        "dataset": "COCO",
+        "prompt": "There is ample dedicated  parking for bicycles in the city",
+        "split": "train2017",
+        "uid": 306866
+      },
+      {
+        "caption_id": 169689,
+        "dataset": "COCO",
+        "prompt": "A man standing on a stage holding up a skateboard.",
+        "split": "train2017",
+        "uid": 17566
+      },
+      {
+        "caption_id": 37401,
+        "dataset": "COCO",
+        "prompt": "A dish of pancakes covered in bananas and strawberries.",
+        "split": "train2017",
+        "uid": 236542
+      },
+      {
+        "caption_id": 510188,
+        "dataset": "COCO",
+        "prompt": "A baseball player pitching a ball towards a hitter.",
+        "split": "train2017",
+        "uid": 492605
+      },
+      {
+        "caption_id": 565190,
+        "dataset": "COCO",
+        "prompt": "A display case with several stuffed animals and dolls.",
+        "split": "train2017",
+        "uid": 259986
+      },
+      {
+        "caption_id": 794326,
+        "dataset": "COCO",
+        "prompt": "orange and black cat lying in grass looking over his shoulder",
+        "split": "train2017",
+        "uid": 509021
+      },
+      {
+        "caption_id": 646957,
+        "dataset": "COCO",
+        "prompt": "A microwave locked inside a cabinet with a clear window.",
+        "split": "train2017",
+        "uid": 389492
+      },
+      {
+        "caption_id": 48334,
+        "dataset": "COCO",
+        "prompt": "A small girl eating food on top of white tissue paper.",
+        "split": "train2017",
+        "uid": 346097
+      },
+      {
+        "caption_id": 526446,
+        "dataset": "COCO",
+        "prompt": "A woman holding a dog with a cigarette in her mouth.",
+        "split": "train2017",
+        "uid": 423267
+      },
+      {
+        "caption_id": 144923,
+        "dataset": "COCO",
+        "prompt": "a close up of a person holding a tiny cat being fed with a bottle",
+        "split": "train2017",
+        "uid": 485613
+      },
+      {
+        "caption_id": 411291,
+        "dataset": "COCO",
+        "prompt": "A train traveling down train tracks next to two buildings.",
+        "split": "train2017",
+        "uid": 409856
+      },
+      {
+        "caption_id": 386676,
+        "dataset": "COCO",
+        "prompt": "an all white bathroom with a sink and toilet",
+        "split": "train2017",
+        "uid": 214204
+      },
+      {
+        "caption_id": 296895,
+        "dataset": "COCO",
+        "prompt": "Two cats approaching an open grill and blue plate.",
+        "split": "train2017",
+        "uid": 498421
+      },
+      {
+        "caption_id": 582213,
+        "dataset": "COCO",
+        "prompt": "A man that is standing in the grass with a kite.",
+        "split": "train2017",
+        "uid": 83023
+      },
+      {
+        "caption_id": 31093,
+        "dataset": "COCO",
+        "prompt": "Sauce in  a pan being putting into baking tins.",
+        "split": "train2017",
+        "uid": 273158
+      },
+      {
+        "caption_id": 591033,
+        "dataset": "COCO",
+        "prompt": "A man with a cowboy hat trying to catch a frisbee being thrown to him.",
+        "split": "train2017",
+        "uid": 413868
+      },
+      {
+        "caption_id": 665272,
+        "dataset": "COCO",
+        "prompt": "The man in the helmet is skateboarding between plastic cones.",
+        "split": "train2017",
+        "uid": 365344
+      },
+      {
+        "caption_id": 379055,
+        "dataset": "COCO",
+        "prompt": "A table is near the large, spaceous kitchen.",
+        "split": "train2017",
+        "uid": 297639
+      },
+      {
+        "caption_id": 42481,
+        "dataset": "COCO",
+        "prompt": "Two men sitting around a laptop looking at the screen.",
+        "split": "train2017",
+        "uid": 467931
+      },
+      {
+        "caption_id": 552693,
+        "dataset": "COCO",
+        "prompt": "A white toilet sitting next to a white tub.",
+        "split": "train2017",
+        "uid": 260503
+      },
+      {
+        "caption_id": 685083,
+        "dataset": "COCO",
+        "prompt": "A large jetliner flying over a grass covered field.",
+        "split": "train2017",
+        "uid": 149053
+      },
+      {
+        "caption_id": 279279,
+        "dataset": "COCO",
+        "prompt": "Man leading cow in a wooded area near a screen tent.",
+        "split": "train2017",
+        "uid": 253674
+      },
+      {
+        "caption_id": 796867,
+        "dataset": "COCO",
+        "prompt": "a room that has a few tables and a chair in it",
+        "split": "train2017",
+        "uid": 152733
+      },
+      {
+        "caption_id": 428267,
+        "dataset": "COCO",
+        "prompt": "a pitcher throwing a ball on a baseball field",
+        "split": "train2017",
+        "uid": 460882
+      },
+      {
+        "caption_id": 41413,
+        "dataset": "COCO",
+        "prompt": "Skateboarder in the process of lifting his board up for a jump.",
+        "split": "train2017",
+        "uid": 551486
+      },
+      {
+        "caption_id": 281146,
+        "dataset": "COCO",
+        "prompt": "An antique black and white photographic portrait of a man",
+        "split": "train2017",
+        "uid": 555227
+      },
+      {
+        "caption_id": 424154,
+        "dataset": "COCO",
+        "prompt": "Four people compete on horseback playing playing polo.",
+        "split": "train2017",
+        "uid": 27871
+      },
+      {
+        "caption_id": 229841,
+        "dataset": "COCO",
+        "prompt": "A living room and kitchen with various furniture.",
+        "split": "train2017",
+        "uid": 283615
+      },
+      {
+        "caption_id": 368965,
+        "dataset": "COCO",
+        "prompt": "A view of a posh hotel room with someones luggage inside.",
+        "split": "train2017",
+        "uid": 265225
+      },
+      {
+        "caption_id": 804404,
+        "dataset": "COCO",
+        "prompt": "A group of cows together in a field.",
+        "split": "train2017",
+        "uid": 574049
+      },
+      {
+        "caption_id": 719254,
+        "dataset": "COCO",
+        "prompt": "A woman riding water skis on top of a lake.",
+        "split": "train2017",
+        "uid": 336426
+      },
+      {
+        "caption_id": 48561,
+        "dataset": "COCO",
+        "prompt": "A woman works the counter at a bakery.",
+        "split": "train2017",
+        "uid": 72105
+      },
+      {
+        "caption_id": 8394,
+        "dataset": "COCO",
+        "prompt": "Men talking on their cell phones in a crowded public space.",
+        "split": "train2017",
+        "uid": 262463
+      },
+      {
+        "caption_id": 414371,
+        "dataset": "COCO",
+        "prompt": "Two cows are head butting each other in the pasture.",
+        "split": "train2017",
+        "uid": 167193
+      },
+      {
+        "caption_id": 337129,
+        "dataset": "COCO",
+        "prompt": "there is a person that is holding a computer mouse",
+        "split": "train2017",
+        "uid": 516248
+      },
+      {
+        "caption_id": 33976,
+        "dataset": "COCO",
+        "prompt": "A clock sitting outside of a New Buffalo Savings Bank.",
+        "split": "train2017",
+        "uid": 44792
+      },
+      {
+        "caption_id": 747205,
+        "dataset": "COCO",
+        "prompt": "A fire hydrant and some debris on the street.",
+        "split": "train2017",
+        "uid": 581262
+      },
+      {
+        "caption_id": 651523,
+        "dataset": "COCO",
+        "prompt": "A small pizza with meat and olives on it.",
+        "split": "train2017",
+        "uid": 221711
+      },
+      {
+        "caption_id": 31206,
+        "dataset": "COCO",
+        "prompt": "A snowboarder is going down a snowy mountain slope.",
+        "split": "train2017",
+        "uid": 550023
+      },
+      {
+        "caption_id": 607088,
+        "dataset": "COCO",
+        "prompt": "A person is doing something that is very interesting.",
+        "split": "train2017",
+        "uid": 19967
+      },
+      {
+        "caption_id": 686319,
+        "dataset": "COCO",
+        "prompt": "One of the two elephants in the water is holding grass with it's trunk.",
+        "split": "train2017",
+        "uid": 408333
+      },
+      {
+        "caption_id": 654202,
+        "dataset": "COCO",
+        "prompt": "A large elephant walks in a dirt field",
+        "split": "train2017",
+        "uid": 25541
+      },
+      {
+        "caption_id": 679340,
+        "dataset": "COCO",
+        "prompt": "A kite flying in the sky next to a house.",
+        "split": "train2017",
+        "uid": 8536
+      },
+      {
+        "caption_id": 350568,
+        "dataset": "COCO",
+        "prompt": "Two large brown cows standing next to each other.",
+        "split": "train2017",
+        "uid": 64588
+      },
+      {
+        "caption_id": 748156,
+        "dataset": "COCO",
+        "prompt": "An adult and baby elephant on top of dirt.",
+        "split": "train2017",
+        "uid": 143245
+      },
+      {
+        "caption_id": 347902,
+        "dataset": "COCO",
+        "prompt": "A tall tower stands in the distance, it has clocks on it.",
+        "split": "train2017",
+        "uid": 458918
+      },
+      {
+        "caption_id": 183624,
+        "dataset": "COCO",
+        "prompt": "an image of a woman in the water on her cellphone",
+        "split": "train2017",
+        "uid": 216810
+      },
+      {
+        "caption_id": 439499,
+        "dataset": "COCO",
+        "prompt": "A fire hydrant on a sidewalk near store fronts.",
+        "split": "train2017",
+        "uid": 247703
+      },
+      {
+        "caption_id": 87022,
+        "dataset": "COCO",
+        "prompt": "A slice of cake on a plate next to a yellow cookie.",
+        "split": "train2017",
+        "uid": 42109
+      },
+      {
+        "caption_id": 267512,
+        "dataset": "COCO",
+        "prompt": "Two individuals riding bicycles on a board walk.",
+        "split": "train2017",
+        "uid": 556205
+      },
+      {
+        "caption_id": 453168,
+        "dataset": "COCO",
+        "prompt": "there is a picture of a man that has a very long beard",
+        "split": "train2017",
+        "uid": 68290
+      },
+      {
+        "caption_id": 178063,
+        "dataset": "COCO",
+        "prompt": "a vase with purple sand and flowers inside",
+        "split": "train2017",
+        "uid": 397388
+      },
+      {
+        "caption_id": 200179,
+        "dataset": "COCO",
+        "prompt": "A couple of men sitting down to have a meal.",
+        "split": "train2017",
+        "uid": 93435
+      },
+      {
+        "caption_id": 151435,
+        "dataset": "COCO",
+        "prompt": "A little girl holding a green umbrella on a sidewalk.",
+        "split": "train2017",
+        "uid": 85852
+      },
+      {
+        "caption_id": 71691,
+        "dataset": "COCO",
+        "prompt": "A woman standing in a kitchen in front of a washing machine.",
+        "split": "train2017",
+        "uid": 170630
+      },
+      {
+        "caption_id": 17463,
+        "dataset": "COCO",
+        "prompt": "A man in swim shorts is riding a surf board.",
+        "split": "train2017",
+        "uid": 1308
+      },
+      {
+        "caption_id": 482131,
+        "dataset": "COCO",
+        "prompt": "Room with just a bed frame and a chair in it.",
+        "split": "train2017",
+        "uid": 421714
+      },
+      {
+        "caption_id": 383155,
+        "dataset": "COCO",
+        "prompt": "A group of people wearing ski equipment in the snow.",
+        "split": "train2017",
+        "uid": 276542
+      },
+      {
+        "caption_id": 207614,
+        "dataset": "COCO",
+        "prompt": "A zebra drinking from a pool of water.",
+        "split": "train2017",
+        "uid": 6599
+      },
+      {
+        "caption_id": 653978,
+        "dataset": "COCO",
+        "prompt": "a living room with some fancy curtains behind a couch",
+        "split": "train2017",
+        "uid": 244754
+      },
+      {
+        "caption_id": 26415,
+        "dataset": "COCO",
+        "prompt": "five younger people getting ready to eat a meal",
+        "split": "train2017",
+        "uid": 441462
+      },
+      {
+        "caption_id": 427578,
+        "dataset": "COCO",
+        "prompt": "a person in a bathing suit and a blue umbrella and other people on a street",
+        "split": "train2017",
+        "uid": 477774
+      },
+      {
+        "caption_id": 637509,
+        "dataset": "COCO",
+        "prompt": "A plate that has some meat and vegetables on it.",
+        "split": "train2017",
+        "uid": 425400
+      },
+      {
+        "caption_id": 782699,
+        "dataset": "COCO",
+        "prompt": "A soccer field has some players on it with a goal net.",
+        "split": "train2017",
+        "uid": 444274
+      },
+      {
+        "caption_id": 572992,
+        "dataset": "COCO",
+        "prompt": "Two double-decker buses at corner of cobblestone street.",
+        "split": "train2017",
+        "uid": 453222
+      },
+      {
+        "caption_id": 109806,
+        "dataset": "COCO",
+        "prompt": "Two cats staring at each other in front of a window.",
+        "split": "train2017",
+        "uid": 549605
+      },
+      {
+        "caption_id": 284280,
+        "dataset": "COCO",
+        "prompt": "A male holding video game accessories in front of his face.",
+        "split": "train2017",
+        "uid": 82150
+      },
+      {
+        "caption_id": 663744,
+        "dataset": "COCO",
+        "prompt": "A hotdog with fries and a red cup of beer.",
+        "split": "train2017",
+        "uid": 555239
+      },
+      {
+        "caption_id": 761197,
+        "dataset": "COCO",
+        "prompt": "a plate filled with some mixed veggies. next to some meat",
+        "split": "train2017",
+        "uid": 277613
+      },
+      {
+        "caption_id": 39109,
+        "dataset": "COCO",
+        "prompt": "A little girl in the back seat of a car on a cell phone.",
+        "split": "train2017",
+        "uid": 268123
+      },
+      {
+        "caption_id": 271348,
+        "dataset": "COCO",
+        "prompt": "A white dog laying in a piece of luggage on a hard wood floor.",
+        "split": "train2017",
+        "uid": 64708
+      },
+      {
+        "caption_id": 16612,
+        "dataset": "COCO",
+        "prompt": "A person riding a bike on a track in the desert.",
+        "split": "train2017",
+        "uid": 322253
+      },
+      {
+        "caption_id": 255549,
+        "dataset": "COCO",
+        "prompt": "A man a young girl playing video games",
+        "split": "train2017",
+        "uid": 490441
+      },
+      {
+        "caption_id": 300475,
+        "dataset": "COCO",
+        "prompt": "Some animals sit in the grass as a zebra and a giraffe stand.",
+        "split": "train2017",
+        "uid": 447456
+      },
+      {
+        "caption_id": 55921,
+        "dataset": "COCO",
+        "prompt": "A dozen cats are lounging around on the futon.",
+        "split": "train2017",
+        "uid": 113762
+      },
+      {
+        "caption_id": 697821,
+        "dataset": "COCO",
+        "prompt": "A TV sitting on top of a wooden TV stand.",
+        "split": "train2017",
+        "uid": 496525
+      },
+      {
+        "caption_id": 374649,
+        "dataset": "COCO",
+        "prompt": "A person on skis rides on the snow.",
+        "split": "train2017",
+        "uid": 384052
+      },
+      {
+        "caption_id": 786082,
+        "dataset": "COCO",
+        "prompt": "a couple of apples that are on some plates",
+        "split": "train2017",
+        "uid": 466207
+      },
+      {
+        "caption_id": 809402,
+        "dataset": "COCO",
+        "prompt": "A series of photos advertising a ski resort.",
+        "split": "train2017",
+        "uid": 36736
+      },
+      {
+        "caption_id": 288131,
+        "dataset": "COCO",
+        "prompt": "A graffitied bathroom is shown in excess amounts.",
+        "split": "train2017",
+        "uid": 206934
+      },
+      {
+        "caption_id": 199996,
+        "dataset": "COCO",
+        "prompt": "A young boy holding a baseball bat in a batting cage.",
+        "split": "train2017",
+        "uid": 245598
+      },
+      {
+        "caption_id": 41382,
+        "dataset": "COCO",
+        "prompt": "Colorful graffiti painted on the side of a shipping container of a train.",
+        "split": "train2017",
+        "uid": 406077
+      },
+      {
+        "caption_id": 564017,
+        "dataset": "COCO",
+        "prompt": "A group of people on a field playing with a Frisbee.",
+        "split": "train2017",
+        "uid": 386112
+      },
+      {
+        "caption_id": 123614,
+        "dataset": "COCO",
+        "prompt": "Two baby gray elephants standing in front of each other.",
+        "split": "train2017",
+        "uid": 394458
+      },
+      {
+        "caption_id": 294517,
+        "dataset": "COCO",
+        "prompt": "A gray truck driving past an ATM machine.",
+        "split": "train2017",
+        "uid": 255975
+      },
+      {
+        "caption_id": 542314,
+        "dataset": "COCO",
+        "prompt": "Close up of a traffic light with three lights, the top illuminated red with a person image, the second down not illuminated, and the bottom on hanging down.",
+        "split": "train2017",
+        "uid": 227125
+      },
+      {
+        "caption_id": 105671,
+        "dataset": "COCO",
+        "prompt": "A young boy flying a kite while standing on a beach.",
+        "split": "train2017",
+        "uid": 353806
+      },
+      {
+        "caption_id": 432084,
+        "dataset": "COCO",
+        "prompt": "Woman interacting with giraffe at fence in zoo.",
+        "split": "train2017",
+        "uid": 173908
+      },
+      {
+        "caption_id": 146084,
+        "dataset": "COCO",
+        "prompt": "A picture of a person wearing a hat.",
+        "split": "train2017",
+        "uid": 364416
+      },
+      {
+        "caption_id": 391,
+        "dataset": "COCO",
+        "prompt": "A long empty, minimal modern skylit home kitchen.",
+        "split": "train2017",
+        "uid": 301837
+      },
+      {
+        "caption_id": 290296,
+        "dataset": "COCO",
+        "prompt": "A silver can filled with meat and vegetables.",
+        "split": "train2017",
+        "uid": 94957
+      },
+      {
+        "caption_id": 364906,
+        "dataset": "COCO",
+        "prompt": "That looks like a dessert made by a gourmet chef.",
+        "split": "train2017",
+        "uid": 458198
+      },
+      {
+        "caption_id": 46576,
+        "dataset": "COCO",
+        "prompt": "A red fire hydrant in the white snow.",
+        "split": "train2017",
+        "uid": 26365
+      },
+      {
+        "caption_id": 654782,
+        "dataset": "COCO",
+        "prompt": "A bunch of signs that are on the sides of buildings.",
+        "split": "train2017",
+        "uid": 168903
+      },
+      {
+        "caption_id": 41620,
+        "dataset": "COCO",
+        "prompt": "A group of people observing two planes at an air show.",
+        "split": "train2017",
+        "uid": 376177
+      },
+      {
+        "caption_id": 783353,
+        "dataset": "COCO",
+        "prompt": "A bus is parked on the side of a lake with a group of people.",
+        "split": "train2017",
+        "uid": 314570
+      },
+      {
+        "caption_id": 345723,
+        "dataset": "COCO",
+        "prompt": "Up close picture of an adult ram with an ear tag.",
+        "split": "train2017",
+        "uid": 521199
+      },
+      {
+        "caption_id": 24910,
+        "dataset": "COCO",
+        "prompt": "A baseball player swinging his bat at a baseball.",
+        "split": "train2017",
+        "uid": 44127
+      },
+      {
+        "caption_id": 40975,
+        "dataset": "COCO",
+        "prompt": "A man cooks food outdoors near his two dogs.",
+        "split": "train2017",
+        "uid": 126613
+      },
+      {
+        "caption_id": 660769,
+        "dataset": "COCO",
+        "prompt": "The Otten Bakery truck is going down the street.",
+        "split": "train2017",
+        "uid": 450526
+      },
+      {
+        "caption_id": 596769,
+        "dataset": "COCO",
+        "prompt": "a black cat is lying on a black shoe and a rug",
+        "split": "train2017",
+        "uid": 149143
+      },
+      {
+        "caption_id": 182327,
+        "dataset": "COCO",
+        "prompt": "Four people on a tennis court holding tennis rackets.",
+        "split": "train2017",
+        "uid": 441240
+      },
+      {
+        "caption_id": 625771,
+        "dataset": "COCO",
+        "prompt": "A man holding a red object below his hands.",
+        "split": "train2017",
+        "uid": 248391
+      },
+      {
+        "caption_id": 438172,
+        "dataset": "COCO",
+        "prompt": "a sexy naked woman on a bed in front of a window",
+        "split": "train2017",
+        "uid": 47627
+      },
+      {
+        "caption_id": 121251,
+        "dataset": "COCO",
+        "prompt": "A dog hanging out of a rear car door window reflecting in a rear view mirror.",
+        "split": "train2017",
+        "uid": 343319
+      },
+      {
+        "caption_id": 794609,
+        "dataset": "COCO",
+        "prompt": "A male tennis player engaged in a match.",
+        "split": "train2017",
+        "uid": 315810
+      },
+      {
+        "caption_id": 421299,
+        "dataset": "COCO",
+        "prompt": "Heavily loaded green truck with passengers on back in roadway in urban area.",
+        "split": "train2017",
+        "uid": 290798
+      },
+      {
+        "caption_id": 336517,
+        "dataset": "COCO",
+        "prompt": "A herd of black cattle standing next to each other.",
+        "split": "train2017",
+        "uid": 471179
+      },
+      {
+        "caption_id": 394637,
+        "dataset": "COCO",
+        "prompt": "Guy jumping onto the railing to do a skateboard trick",
+        "split": "train2017",
+        "uid": 19707
+      },
+      {
+        "caption_id": 286664,
+        "dataset": "COCO",
+        "prompt": "A bunch of bananas are sitting next to several pairs.",
+        "split": "train2017",
+        "uid": 44749
+      },
+      {
+        "caption_id": 317,
+        "dataset": "COCO",
+        "prompt": "Cattle grazing in a field, accompanied by a bird.",
+        "split": "train2017",
+        "uid": 519657
+      },
+      {
+        "caption_id": 149369,
+        "dataset": "COCO",
+        "prompt": "a young make skateboarder does a trick in the street",
+        "split": "train2017",
+        "uid": 181612
+      },
+      {
+        "caption_id": 348156,
+        "dataset": "COCO",
+        "prompt": "a black and white cow beside a feeder looking up",
+        "split": "train2017",
+        "uid": 533862
+      },
+      {
+        "caption_id": 514483,
+        "dataset": "COCO",
+        "prompt": "The healthy food is in a bowl on the table.",
+        "split": "train2017",
+        "uid": 458621
+      },
+      {
+        "caption_id": 101726,
+        "dataset": "COCO",
+        "prompt": "A lone man walking on a train platform.",
+        "split": "train2017",
+        "uid": 233341
+      },
+      {
+        "caption_id": 358889,
+        "dataset": "COCO",
+        "prompt": "Aerial tricks performed on red bike over stacked skateboards with photographer in background.",
+        "split": "train2017",
+        "uid": 20342
+      },
+      {
+        "caption_id": 589677,
+        "dataset": "COCO",
+        "prompt": "A green train traveling down train tracks next to another train.",
+        "split": "train2017",
+        "uid": 232954
+      },
+      {
+        "caption_id": 32332,
+        "dataset": "COCO",
+        "prompt": "A polar bear diving to the bottom of his tank.",
+        "split": "train2017",
+        "uid": 295195
+      },
+      {
+        "caption_id": 123446,
+        "dataset": "COCO",
+        "prompt": "A kitchen filled with wooden cabinets and a white refrigerator.",
+        "split": "train2017",
+        "uid": 306108
+      },
+      {
+        "caption_id": 434658,
+        "dataset": "COCO",
+        "prompt": "A sign with an arrow above a group of umbrellas.",
+        "split": "train2017",
+        "uid": 253261
+      },
+      {
+        "caption_id": 800441,
+        "dataset": "COCO",
+        "prompt": "A man and young boy with tennis rackets on a blue tennis court.",
+        "split": "train2017",
+        "uid": 460676
+      },
+      {
+        "caption_id": 152676,
+        "dataset": "COCO",
+        "prompt": "A man riding a skateboard into the air.",
+        "split": "train2017",
+        "uid": 62761
+      },
+      {
+        "caption_id": 521738,
+        "dataset": "COCO",
+        "prompt": "A trained parked next to a train station near people.",
+        "split": "train2017",
+        "uid": 103890
+      },
+      {
+        "caption_id": 118589,
+        "dataset": "COCO",
+        "prompt": "A statue and other pieces of art are along a wall.",
+        "split": "train2017",
+        "uid": 81000
+      },
+      {
+        "caption_id": 547995,
+        "dataset": "COCO",
+        "prompt": "A group of people standing around an elephant.",
+        "split": "train2017",
+        "uid": 547459
+      },
+      {
+        "caption_id": 90839,
+        "dataset": "COCO",
+        "prompt": "A large green freight boat is seen at sea",
+        "split": "train2017",
+        "uid": 69043
+      },
+      {
+        "caption_id": 102831,
+        "dataset": "COCO",
+        "prompt": "Two pizzas are covered with cheese and cucumber.",
+        "split": "train2017",
+        "uid": 95349
+      },
+      {
+        "caption_id": 270278,
+        "dataset": "COCO",
+        "prompt": "The sparsely-decorated desk holds only a laptop, keyboard, mouse, and a note holder.",
+        "split": "train2017",
+        "uid": 516008
+      },
+      {
+        "caption_id": 512731,
+        "dataset": "COCO",
+        "prompt": "A cactus sits in a pretty green vase.",
+        "split": "train2017",
+        "uid": 365488
+      },
+      {
+        "caption_id": 754572,
+        "dataset": "COCO",
+        "prompt": "An old building with two rusty, very old pick up trucks parked in front.",
+        "split": "train2017",
+        "uid": 87677
+      },
+      {
+        "caption_id": 213805,
+        "dataset": "COCO",
+        "prompt": "Two adorable little girls standing next to a stop sign.",
+        "split": "train2017",
+        "uid": 249936
+      },
+      {
+        "caption_id": 9607,
+        "dataset": "COCO",
+        "prompt": "Bench overlooks small city with snowcapped mountains serving as a backdrop.",
+        "split": "train2017",
+        "uid": 432744
+      },
+      {
+        "caption_id": 648730,
+        "dataset": "COCO",
+        "prompt": "a train is stopped on the train tracks at the station",
+        "split": "train2017",
+        "uid": 278032
+      },
+      {
+        "caption_id": 601508,
+        "dataset": "COCO",
+        "prompt": "The man is posing with his umbrella up.",
+        "split": "train2017",
+        "uid": 230454
+      },
+      {
+        "caption_id": 424135,
+        "dataset": "COCO",
+        "prompt": "A skateboarder zooms down a road at night.",
+        "split": "train2017",
+        "uid": 560660
+      },
+      {
+        "caption_id": 551255,
+        "dataset": "COCO",
+        "prompt": "Police motorcycles parked while police is gather together.",
+        "split": "train2017",
+        "uid": 356263
+      },
+      {
+        "caption_id": 678606,
+        "dataset": "COCO",
+        "prompt": "A couple of air planes flying through a blue sky.",
+        "split": "train2017",
+        "uid": 478880
+      },
+      {
+        "caption_id": 813978,
+        "dataset": "COCO",
+        "prompt": "some old boat that is on the ground with a bird flying in front of it",
+        "split": "train2017",
+        "uid": 467766
+      },
+      {
+        "caption_id": 22192,
+        "dataset": "COCO",
+        "prompt": "A living room with a white couch and an upside down lamp on the ceiling.",
+        "split": "train2017",
+        "uid": 64259
+      },
+      {
+        "caption_id": 506417,
+        "dataset": "COCO",
+        "prompt": "A pizza contains sausage, broccoli and cheese within it.",
+        "split": "train2017",
+        "uid": 575857
+      },
+      {
+        "caption_id": 344680,
+        "dataset": "COCO",
+        "prompt": "a close up of a pizza on a pan on a table",
+        "split": "train2017",
+        "uid": 237003
+      },
+      {
+        "caption_id": 274364,
+        "dataset": "COCO",
+        "prompt": "The food on the plate is served and ready.",
+        "split": "train2017",
+        "uid": 111549
+      },
+      {
+        "caption_id": 635907,
+        "dataset": "COCO",
+        "prompt": "A British Airways plane in the middle of taking off.",
+        "split": "train2017",
+        "uid": 498813
+      },
+      {
+        "caption_id": 215098,
+        "dataset": "COCO",
+        "prompt": "A man holding a silver cell phone on the palm of his hand.",
+        "split": "train2017",
+        "uid": 193051
+      },
+      {
+        "caption_id": 578784,
+        "dataset": "COCO",
+        "prompt": "A man stands on the beach holding a surfboard.",
+        "split": "train2017",
+        "uid": 250381
+      },
+      {
+        "caption_id": 487382,
+        "dataset": "COCO",
+        "prompt": "Two old fashioned black and white buses are parked next to each other.",
+        "split": "train2017",
+        "uid": 455362
+      },
+      {
+        "caption_id": 280472,
+        "dataset": "COCO",
+        "prompt": "A man riding a skateboard performs a trick.",
+        "split": "train2017",
+        "uid": 366665
+      },
+      {
+        "caption_id": 185043,
+        "dataset": "COCO",
+        "prompt": "Man riding a surf board in a breaking wave.",
+        "split": "train2017",
+        "uid": 227550
+      },
+      {
+        "caption_id": 593729,
+        "dataset": "COCO",
+        "prompt": "A kitchen which looks like its been updated recently.",
+        "split": "train2017",
+        "uid": 81315
+      },
+      {
+        "caption_id": 109999,
+        "dataset": "COCO",
+        "prompt": "A red and black two tiered bus traveling down a highway.",
+        "split": "train2017",
+        "uid": 205078
+      },
+      {
+        "caption_id": 204057,
+        "dataset": "COCO",
+        "prompt": "A person drawing back a racquet with the other hand outreached.",
+        "split": "train2017",
+        "uid": 560891
+      },
+      {
+        "caption_id": 310190,
+        "dataset": "COCO",
+        "prompt": "A shiny metal pot filled with some diced veggies.",
+        "split": "train2017",
+        "uid": 89765
+      },
+      {
+        "caption_id": 734044,
+        "dataset": "COCO",
+        "prompt": "Many people are gathered at the bank of the river as a huge ship sails.",
+        "split": "train2017",
+        "uid": 459763
+      },
+      {
+        "caption_id": 402784,
+        "dataset": "COCO",
+        "prompt": "a female in a white top is playing tennis and some fans",
+        "split": "train2017",
+        "uid": 422992
+      },
+      {
+        "caption_id": 213847,
+        "dataset": "COCO",
+        "prompt": "A man standing in a field holding a small parachute.",
+        "split": "train2017",
+        "uid": 104796
+      },
+      {
+        "caption_id": 541084,
+        "dataset": "COCO",
+        "prompt": "A large gray elephant standing on top of a dirt field.",
+        "split": "train2017",
+        "uid": 480893
+      },
+      {
+        "caption_id": 173952,
+        "dataset": "COCO",
+        "prompt": "A man in plaid shirt jumping a gap on a skateboard.",
+        "split": "train2017",
+        "uid": 475055
+      },
+      {
+        "caption_id": 222107,
+        "dataset": "COCO",
+        "prompt": "A large jet liner taking off from an airport runway.",
+        "split": "train2017",
+        "uid": 501329
+      },
+      {
+        "caption_id": 434707,
+        "dataset": "COCO",
+        "prompt": "A white refrigerator and stove in a kitchen.",
+        "split": "train2017",
+        "uid": 223366
+      },
+      {
+        "caption_id": 148971,
+        "dataset": "COCO",
+        "prompt": "A plate of cooked green vegetables and hot chilies.",
+        "split": "train2017",
+        "uid": 100770
+      },
+      {
+        "caption_id": 224951,
+        "dataset": "COCO",
+        "prompt": "A red car sitting on to of a black boat.",
+        "split": "train2017",
+        "uid": 411093
+      },
+      {
+        "caption_id": 675112,
+        "dataset": "COCO",
+        "prompt": "a person para sailing on the ocean waves",
+        "split": "train2017",
+        "uid": 272718
+      },
+      {
+        "caption_id": 87657,
+        "dataset": "COCO",
+        "prompt": "Two kites flying in the sky next to a smoke stack.",
+        "split": "train2017",
+        "uid": 98969
+      },
+      {
+        "caption_id": 348446,
+        "dataset": "COCO",
+        "prompt": "A pizza with vegetables on top sits on the table.",
+        "split": "train2017",
+        "uid": 330621
+      },
+      {
+        "caption_id": 702014,
+        "dataset": "COCO",
+        "prompt": "A young man is eating food while using the computer.",
+        "split": "train2017",
+        "uid": 182362
+      },
+      {
+        "caption_id": 199234,
+        "dataset": "COCO",
+        "prompt": "A table topped with cakes, coffee and desserts.",
+        "split": "train2017",
+        "uid": 370278
+      },
+      {
+        "caption_id": 381168,
+        "dataset": "COCO",
+        "prompt": "A couple of men riding on the backs of surfboards.",
+        "split": "train2017",
+        "uid": 421630
+      },
+      {
+        "caption_id": 96703,
+        "dataset": "COCO",
+        "prompt": "Two guys are playing Frisbee in the park.",
+        "split": "train2017",
+        "uid": 299734
+      },
+      {
+        "caption_id": 379941,
+        "dataset": "COCO",
+        "prompt": "A boy is on a street riding a small skateboard.",
+        "split": "train2017",
+        "uid": 565714
+      },
+      {
+        "caption_id": 357034,
+        "dataset": "COCO",
+        "prompt": "Children sitting on the floor decorating and putting together kites.",
+        "split": "train2017",
+        "uid": 39152
+      },
+      {
+        "caption_id": 167545,
+        "dataset": "COCO",
+        "prompt": "A baseball player swings his bat at a ball.",
+        "split": "train2017",
+        "uid": 254625
+      },
+      {
+        "caption_id": 276071,
+        "dataset": "COCO",
+        "prompt": "An outdoor clock in the front yard with snow on the ground.",
+        "split": "train2017",
+        "uid": 70285
+      },
+      {
+        "caption_id": 216569,
+        "dataset": "COCO",
+        "prompt": "A soldier carrying a black bag of luggage.",
+        "split": "train2017",
+        "uid": 402726
+      },
+      {
+        "caption_id": 813046,
+        "dataset": "COCO",
+        "prompt": "A giraffe and a flock of ostrich standing on a hill.",
+        "split": "train2017",
+        "uid": 548291
+      },
+      {
+        "caption_id": 711126,
+        "dataset": "COCO",
+        "prompt": "A traffic light hanging over a street under a cloudy sky.",
+        "split": "train2017",
+        "uid": 416816
+      },
+      {
+        "caption_id": 460055,
+        "dataset": "COCO",
+        "prompt": "A black and whit picture of someone on a skateboard.",
+        "split": "train2017",
+        "uid": 218041
+      },
+      {
+        "caption_id": 603733,
+        "dataset": "COCO",
+        "prompt": "A person riding a skateboard next to a kid riding a scooter.",
+        "split": "train2017",
+        "uid": 329738
+      },
+      {
+        "caption_id": 9006,
+        "dataset": "COCO",
+        "prompt": "A bicycle store shows two males leaning toward a bike.",
+        "split": "train2017",
+        "uid": 412151
+      },
+      {
+        "caption_id": 53970,
+        "dataset": "COCO",
+        "prompt": "A parrot is eating some food from his own claw",
+        "split": "train2017",
+        "uid": 327401
+      },
+      {
+        "caption_id": 415778,
+        "dataset": "COCO",
+        "prompt": "A computer is on a desk in a blue room.",
+        "split": "train2017",
+        "uid": 264660
+      },
+      {
+        "caption_id": 963,
+        "dataset": "COCO",
+        "prompt": "A modern transportation building with busses lined up for passengers.",
+        "split": "train2017",
+        "uid": 562805
+      },
+      {
+        "caption_id": 343943,
+        "dataset": "COCO",
+        "prompt": "Clock on a pillar at the start of a long hallway.",
+        "split": "train2017",
+        "uid": 525189
+      },
+      {
+        "caption_id": 218773,
+        "dataset": "COCO",
+        "prompt": "Young girl in front of a cake and glass of water.",
+        "split": "train2017",
+        "uid": 55221
+      },
+      {
+        "caption_id": 644308,
+        "dataset": "COCO",
+        "prompt": "These pots and pans are drying out together",
+        "split": "train2017",
+        "uid": 278243
+      },
+      {
+        "caption_id": 716536,
+        "dataset": "COCO",
+        "prompt": "A black and white cow standing on top of a green field.",
+        "split": "train2017",
+        "uid": 461427
+      },
+      {
+        "caption_id": 362183,
+        "dataset": "COCO",
+        "prompt": "A computer desk has a laptop and keyboard on it",
+        "split": "train2017",
+        "uid": 555183
+      },
+      {
+        "caption_id": 588809,
+        "dataset": "COCO",
+        "prompt": "A wooden table topped with plates and bowls of food.",
+        "split": "train2017",
+        "uid": 81944
+      },
+      {
+        "caption_id": 370111,
+        "dataset": "COCO",
+        "prompt": "a few skiers going down a course in the snow",
+        "split": "train2017",
+        "uid": 168145
+      },
+      {
+        "caption_id": 156160,
+        "dataset": "COCO",
+        "prompt": "A retro restaurant sign combines southwestern style with a roman numeral clock.",
+        "split": "train2017",
+        "uid": 183276
+      },
+      {
+        "caption_id": 812820,
+        "dataset": "COCO",
+        "prompt": "A group of three rams going through the grass.",
+        "split": "train2017",
+        "uid": 31993
+      },
+      {
+        "caption_id": 670986,
+        "dataset": "COCO",
+        "prompt": "A group of people sitting on strange looking benches.",
+        "split": "train2017",
+        "uid": 479176
+      },
+      {
+        "caption_id": 582598,
+        "dataset": "COCO",
+        "prompt": "a couple of dogs are standing with each other",
+        "split": "train2017",
+        "uid": 277622
+      },
+      {
+        "caption_id": 528167,
+        "dataset": "COCO",
+        "prompt": "A plate that has a pizza sitting on it with different toppings.",
+        "split": "train2017",
+        "uid": 235795
+      },
+      {
+        "caption_id": 70884,
+        "dataset": "COCO",
+        "prompt": "A piece of pie and a fork sit on a white saucer.",
+        "split": "train2017",
+        "uid": 166805
+      },
+      {
+        "caption_id": 523070,
+        "dataset": "COCO",
+        "prompt": "A young man holding a remote in his right hand.",
+        "split": "train2017",
+        "uid": 316343
+      },
+      {
+        "caption_id": 539268,
+        "dataset": "COCO",
+        "prompt": "A man riding a snowboard on top of a wooden box.",
+        "split": "train2017",
+        "uid": 127393
+      },
+      {
+        "caption_id": 414879,
+        "dataset": "COCO",
+        "prompt": "A man holding his tennis racket up with two hands.",
+        "split": "train2017",
+        "uid": 483796
+      },
+      {
+        "caption_id": 478996,
+        "dataset": "COCO",
+        "prompt": "A couple of shiney teddy bears with penises.",
+        "split": "train2017",
+        "uid": 246077
+      },
+      {
+        "caption_id": 794495,
+        "dataset": "COCO",
+        "prompt": "A cat is walking around in a field with another cat.",
+        "split": "train2017",
+        "uid": 505945
+      },
+      {
+        "caption_id": 563792,
+        "dataset": "COCO",
+        "prompt": "A man on a snowboard that is in the snow.",
+        "split": "train2017",
+        "uid": 310998
+      },
+      {
+        "caption_id": 18346,
+        "dataset": "COCO",
+        "prompt": "Two young men are playing frisbee on the waters edge.",
+        "split": "train2017",
+        "uid": 194531
+      },
+      {
+        "caption_id": 445004,
+        "dataset": "COCO",
+        "prompt": "Two boys playing wii in a living room with an older woman cleaning.",
+        "split": "train2017",
+        "uid": 257928
+      },
+      {
+        "caption_id": 589876,
+        "dataset": "COCO",
+        "prompt": "Man rides a horse down a city street.",
+        "split": "train2017",
+        "uid": 370413
+      },
+      {
+        "caption_id": 161316,
+        "dataset": "COCO",
+        "prompt": "The tennis player is hitting a ball with his racket.",
+        "split": "train2017",
+        "uid": 255550
+      },
+      {
+        "caption_id": 691368,
+        "dataset": "COCO",
+        "prompt": "A large blue jetliner sitting on top of a tarmac.",
+        "split": "train2017",
+        "uid": 502588
+      },
+      {
+        "caption_id": 452737,
+        "dataset": "COCO",
+        "prompt": "A man that is standing on a tiled floor.",
+        "split": "train2017",
+        "uid": 58105
+      },
+      {
+        "caption_id": 480489,
+        "dataset": "COCO",
+        "prompt": "Some yellow umbrellas very close to some pretty water.",
+        "split": "train2017",
+        "uid": 245846
+      },
+      {
+        "caption_id": 96716,
+        "dataset": "COCO",
+        "prompt": "A little girl pitching a baseball on a baseball field.",
+        "split": "train2017",
+        "uid": 60158
+      },
+      {
+        "caption_id": 800732,
+        "dataset": "COCO",
+        "prompt": "A kitchen complete with a stove, refrigerator and countertop.",
+        "split": "train2017",
+        "uid": 507812
+      },
+      {
+        "caption_id": 717054,
+        "dataset": "COCO",
+        "prompt": "A group of men cutting a giant sheet cake.",
+        "split": "train2017",
+        "uid": 141785
+      },
+      {
+        "caption_id": 22002,
+        "dataset": "COCO",
+        "prompt": "A CITY INTERSECTION WITH TALL BUILDINGS IN THE BACKGROUND.",
+        "split": "train2017",
+        "uid": 466536
+      },
+      {
+        "caption_id": 705043,
+        "dataset": "COCO",
+        "prompt": "A hot dog sitting on top of a bun covered in toppings.",
+        "split": "train2017",
+        "uid": 523211
+      },
+      {
+        "caption_id": 590851,
+        "dataset": "COCO",
+        "prompt": "A woman walking a bike in front of her small dog.",
+        "split": "train2017",
+        "uid": 58464
+      },
+      {
+        "caption_id": 292331,
+        "dataset": "COCO",
+        "prompt": "A clock sitting in the middle of a train station next to a window.",
+        "split": "train2017",
+        "uid": 462191
+      },
+      {
+        "caption_id": 166244,
+        "dataset": "COCO",
+        "prompt": "A TV on top of a wooden dresser next to a desk.",
+        "split": "train2017",
+        "uid": 306466
+      },
+      {
+        "caption_id": 569076,
+        "dataset": "COCO",
+        "prompt": "Army woman holding camera above her head in kitchen",
+        "split": "train2017",
+        "uid": 351783
+      },
+      {
+        "caption_id": 487172,
+        "dataset": "COCO",
+        "prompt": "A maroon and white double decker bus is going around the corner.",
+        "split": "train2017",
+        "uid": 545394
+      },
+      {
+        "caption_id": 639915,
+        "dataset": "COCO",
+        "prompt": "Two geese who are standing on some grass.",
+        "split": "train2017",
+        "uid": 9640
+      },
+      {
+        "caption_id": 149684,
+        "dataset": "COCO",
+        "prompt": "a white blue and red jet against a blue sky",
+        "split": "train2017",
+        "uid": 97754
+      },
+      {
+        "caption_id": 62320,
+        "dataset": "COCO",
+        "prompt": "A metallic refrigerator in a kitchen next to brown cupboard space.",
+        "split": "train2017",
+        "uid": 572826
+      },
+      {
+        "caption_id": 627223,
+        "dataset": "COCO",
+        "prompt": "Food on a plate in the shape of a smiling face.",
+        "split": "train2017",
+        "uid": 416215
+      },
+      {
+        "caption_id": 549032,
+        "dataset": "COCO",
+        "prompt": "A man sitting on top of a blue couch.",
+        "split": "train2017",
+        "uid": 24625
+      },
+      {
+        "caption_id": 325917,
+        "dataset": "COCO",
+        "prompt": "A row of vases with weeds in them while sitting on a shelf.",
+        "split": "train2017",
+        "uid": 332853
+      },
+      {
+        "caption_id": 497226,
+        "dataset": "COCO",
+        "prompt": "A display in a store filled with ripe bananas.",
+        "split": "train2017",
+        "uid": 10432
+      },
+      {
+        "caption_id": 711581,
+        "dataset": "COCO",
+        "prompt": "A woman who is holding a doughnut to her mouth.",
+        "split": "train2017",
+        "uid": 134007
+      },
+      {
+        "caption_id": 129916,
+        "dataset": "COCO",
+        "prompt": "A young man in black wearing a white tie",
+        "split": "train2017",
+        "uid": 184806
+      },
+      {
+        "caption_id": 83926,
+        "dataset": "COCO",
+        "prompt": "A photo of a black lap top sitting on a table",
+        "split": "train2017",
+        "uid": 225537
+      },
+      {
+        "caption_id": 197989,
+        "dataset": "COCO",
+        "prompt": "People waiting at a buffet line to grab their food.",
+        "split": "train2017",
+        "uid": 336954
+      },
+      {
+        "caption_id": 441523,
+        "dataset": "COCO",
+        "prompt": "A man and woman are walking and the man is pulling a suitcase.",
+        "split": "train2017",
+        "uid": 147846
+      },
+      {
+        "caption_id": 657186,
+        "dataset": "COCO",
+        "prompt": "a person laying in a bed with a cat",
+        "split": "train2017",
+        "uid": 192824
+      },
+      {
+        "caption_id": 534087,
+        "dataset": "COCO",
+        "prompt": "A black and white dog is sitting in a chair at a desk.",
+        "split": "train2017",
+        "uid": 443460
+      },
+      {
+        "caption_id": 212949,
+        "dataset": "COCO",
+        "prompt": "An apple and a paper weight on top of wooden blocks before a mirrors.",
+        "split": "train2017",
+        "uid": 379055
+      },
+      {
+        "caption_id": 760743,
+        "dataset": "COCO",
+        "prompt": "An old building stretches high into the sky above.",
+        "split": "train2017",
+        "uid": 108217
+      },
+      {
+        "caption_id": 254991,
+        "dataset": "COCO",
+        "prompt": "A couple of clock sitting in the middle of a crowded walkway.",
+        "split": "train2017",
+        "uid": 323558
+      },
+      {
+        "caption_id": 72710,
+        "dataset": "COCO",
+        "prompt": "Guy watches boat drive by on the water.",
+        "split": "train2017",
+        "uid": 564352
+      },
+      {
+        "caption_id": 530788,
+        "dataset": "COCO",
+        "prompt": "An oven that has four trays of cookies baking in it.",
+        "split": "train2017",
+        "uid": 570394
+      },
+      {
+        "caption_id": 6349,
+        "dataset": "COCO",
+        "prompt": "A cat rubbing its head on a laptop.",
+        "split": "train2017",
+        "uid": 283456
+      },
+      {
+        "caption_id": 360999,
+        "dataset": "COCO",
+        "prompt": "A goat standing next to a tree in the open.",
+        "split": "train2017",
+        "uid": 243316
+      },
+      {
+        "caption_id": 62000,
+        "dataset": "COCO",
+        "prompt": "A standing clock on brick pillars in a body of water.",
+        "split": "train2017",
+        "uid": 579188
+      },
+      {
+        "caption_id": 458697,
+        "dataset": "COCO",
+        "prompt": "A man on a field swinging a baseball bat.",
+        "split": "train2017",
+        "uid": 352317
+      },
+      {
+        "caption_id": 574712,
+        "dataset": "COCO",
+        "prompt": "A trash can next to a white toilet in a bathroom.",
+        "split": "train2017",
+        "uid": 131884
+      },
+      {
+        "caption_id": 428856,
+        "dataset": "COCO",
+        "prompt": "a group of cattle standing in the grass",
+        "split": "train2017",
+        "uid": 80363
+      },
+      {
+        "caption_id": 26220,
+        "dataset": "COCO",
+        "prompt": "A bathroom with stone walls and a wooden door.",
+        "split": "train2017",
+        "uid": 367448
+      },
+      {
+        "caption_id": 776180,
+        "dataset": "COCO",
+        "prompt": "a car is parked with a cat sitting under it",
+        "split": "train2017",
+        "uid": 413723
+      },
+      {
+        "caption_id": 523246,
+        "dataset": "COCO",
+        "prompt": "A stuffed teddy bear sitting on the side of a building.",
+        "split": "train2017",
+        "uid": 80789
+      },
+      {
+        "caption_id": 535516,
+        "dataset": "COCO",
+        "prompt": "A child's bed has a cars themed bed spread.",
+        "split": "train2017",
+        "uid": 542202
+      },
+      {
+        "caption_id": 273362,
+        "dataset": "COCO",
+        "prompt": "A group of people walking down a flooded city street.",
+        "split": "train2017",
+        "uid": 4489
+      },
+      {
+        "caption_id": 779281,
+        "dataset": "COCO",
+        "prompt": "A long tour cruise boat with potted plants on the windows",
+        "split": "train2017",
+        "uid": 35726
+      },
+      {
+        "caption_id": 460945,
+        "dataset": "COCO",
+        "prompt": "A person holding a hot dog with ketchup on it.",
+        "split": "train2017",
+        "uid": 541105
+      },
+      {
+        "caption_id": 107671,
+        "dataset": "COCO",
+        "prompt": "A young man playing Frisbee on green grass.",
+        "split": "train2017",
+        "uid": 285013
+      },
+      {
+        "caption_id": 201512,
+        "dataset": "COCO",
+        "prompt": "A black train engine pulling down passengers cars through a lush green field.",
+        "split": "train2017",
+        "uid": 209066
+      },
+      {
+        "caption_id": 698851,
+        "dataset": "COCO",
+        "prompt": "a person holding a cell phone in front of two phones and a remote",
+        "split": "train2017",
+        "uid": 286328
+      },
+      {
+        "caption_id": 165226,
+        "dataset": "COCO",
+        "prompt": "A living room filled with furniture and a chandelier.",
+        "split": "train2017",
+        "uid": 83968
+      },
+      {
+        "caption_id": 580837,
+        "dataset": "COCO",
+        "prompt": "Two trains passing each other on the railroad tracks.",
+        "split": "train2017",
+        "uid": 150114
+      },
+      {
+        "caption_id": 303928,
+        "dataset": "COCO",
+        "prompt": "A kid on a horse riding it behind a fence.",
+        "split": "train2017",
+        "uid": 318225
+      },
+      {
+        "caption_id": 354671,
+        "dataset": "COCO",
+        "prompt": "The back of a persons head sitting in a train cart.",
+        "split": "train2017",
+        "uid": 294426
+      },
+      {
+        "caption_id": 554139,
+        "dataset": "COCO",
+        "prompt": "a black and white dog with a collar looking out a large window",
+        "split": "train2017",
+        "uid": 487741
+      },
+      {
+        "caption_id": 518286,
+        "dataset": "COCO",
+        "prompt": "A kitchen that has a sink and two seats.",
+        "split": "train2017",
+        "uid": 475659
+      },
+      {
+        "caption_id": 453293,
+        "dataset": "COCO",
+        "prompt": "Many people are walking over a bridge near a clock tower.",
+        "split": "train2017",
+        "uid": 342460
+      },
+      {
+        "caption_id": 623422,
+        "dataset": "COCO",
+        "prompt": "A white Cairn terrier pants in the sun whilst dressed in a neon yellow outfit.",
+        "split": "train2017",
+        "uid": 552942
+      },
+      {
+        "caption_id": 497461,
+        "dataset": "COCO",
+        "prompt": "A group of giraffes eating from a food basket which is mounted high up on a pole.",
+        "split": "train2017",
+        "uid": 14686
+      },
+      {
+        "caption_id": 253315,
+        "dataset": "COCO",
+        "prompt": "A man on a horse racing another man on a horse.",
+        "split": "train2017",
+        "uid": 385804
+      },
+      {
+        "caption_id": 214711,
+        "dataset": "COCO",
+        "prompt": "A plate topped with a pizza on a table.",
+        "split": "train2017",
+        "uid": 351380
+      },
+      {
+        "caption_id": 156099,
+        "dataset": "COCO",
+        "prompt": "a dog surrounded by a bunch of papers and books",
+        "split": "train2017",
+        "uid": 109291
+      },
+      {
+        "caption_id": 796866,
+        "dataset": "COCO",
+        "prompt": "a small plate that has a piece of cake with a candle on it",
+        "split": "train2017",
+        "uid": 242549
+      },
+      {
+        "caption_id": 626081,
+        "dataset": "COCO",
+        "prompt": "Woman riding bicycle on country path near wooded area.",
+        "split": "train2017",
+        "uid": 544926
+      },
+      {
+        "caption_id": 730005,
+        "dataset": "COCO",
+        "prompt": "A group of three dogs laying on a kitchen floor.",
+        "split": "train2017",
+        "uid": 37862
+      },
+      {
+        "caption_id": 619633,
+        "dataset": "COCO",
+        "prompt": "A long sandwich is on paper cut in half.",
+        "split": "train2017",
+        "uid": 412815
+      },
+      {
+        "caption_id": 566409,
+        "dataset": "COCO",
+        "prompt": "A pot and some vases on a table in a room.",
+        "split": "train2017",
+        "uid": 139181
+      },
+      {
+        "caption_id": 84647,
+        "dataset": "COCO",
+        "prompt": "A giraffe standing underneath a cover at a zoo.",
+        "split": "train2017",
+        "uid": 94175
+      },
+      {
+        "caption_id": 8138,
+        "dataset": "COCO",
+        "prompt": "People flying kites on a beach next to the ocean.",
+        "split": "train2017",
+        "uid": 360929
+      },
+      {
+        "caption_id": 701905,
+        "dataset": "COCO",
+        "prompt": "a little boy with a suit, tie and glasses",
+        "split": "train2017",
+        "uid": 336341
+      },
+      {
+        "caption_id": 318305,
+        "dataset": "COCO",
+        "prompt": "A white sink under a bathroom mirror with a bottle of beer on it.",
+        "split": "train2017",
+        "uid": 200503
+      },
+      {
+        "caption_id": 344675,
+        "dataset": "COCO",
+        "prompt": "Black and white photo of tennis player returning a shot",
+        "split": "train2017",
+        "uid": 395363
+      },
+      {
+        "caption_id": 814871,
+        "dataset": "COCO",
+        "prompt": "An All Nippon Airways 777 sitting at a gate on the tarmac.",
+        "split": "train2017",
+        "uid": 575198
+      },
+      {
+        "caption_id": 86342,
+        "dataset": "COCO",
+        "prompt": "a big cat laying on a little couch under a painting",
+        "split": "train2017",
+        "uid": 50912
+      },
+      {
+        "caption_id": 791273,
+        "dataset": "COCO",
+        "prompt": "Soccer players contending over a ball here a Colnett on a field",
+        "split": "train2017",
+        "uid": 84013
+      },
+      {
+        "caption_id": 792698,
+        "dataset": "COCO",
+        "prompt": "A room with a table, chairs, oven and pots.",
+        "split": "train2017",
+        "uid": 481710
+      },
+      {
+        "caption_id": 167865,
+        "dataset": "COCO",
+        "prompt": "Young boys on a soccer field chase after a ball.",
+        "split": "train2017",
+        "uid": 549237
+      },
+      {
+        "caption_id": 209504,
+        "dataset": "COCO",
+        "prompt": "A finger pointing to a blemish on a green piece of fruit",
+        "split": "train2017",
+        "uid": 315974
+      },
+      {
+        "caption_id": 697588,
+        "dataset": "COCO",
+        "prompt": "this is a group of books on a shelf",
+        "split": "train2017",
+        "uid": 144812
+      },
+      {
+        "caption_id": 776831,
+        "dataset": "COCO",
+        "prompt": "A plate featuring a fresh cooked pizza in slices.",
+        "split": "train2017",
+        "uid": 361909
+      }
+    ],
+    "pilot": [
+      {
+        "caption_id": 26954,
+        "dataset": "COCO",
+        "prompt": "A group of giraffes eating bark off trees.",
+        "split": "train2017",
+        "uid": 258770
+      },
+      {
+        "caption_id": 479653,
+        "dataset": "COCO",
+        "prompt": "A group of young men standing on top of a tennis court.",
+        "split": "train2017",
+        "uid": 141668
+      },
+      {
+        "caption_id": 695308,
+        "dataset": "COCO",
+        "prompt": "A man standing in front of a giant cake.",
+        "split": "train2017",
+        "uid": 251405
+      },
+      {
+        "caption_id": 289285,
+        "dataset": "COCO",
+        "prompt": "A man is hitting a tennis ball on a clay court.",
+        "split": "train2017",
+        "uid": 48489
+      }
+    ]
+  },
+  "excluded_ids": 5400,
+  "excluded_unique_prompts": 25184,
+  "rule": {
+    "calibration": "target_min",
+    "primary": "two_state",
+    "readouts": {
+      "spectrum": {
+        "coefficients": [
+          29.127740431963844,
+          6.049820467701436,
+          -9.45613304644657,
+          -14.043243505582794,
+          -4.3163651620035886,
+          -1.772415371187547,
+          3.4639751603507762
+        ],
+        "source_min": 0.483125339784646,
+        "target_min": -1.1693046285986357
+      },
+      "terminal": {
+        "coefficients": [
+          1.0
+        ],
+        "source_min": 0.4483970485714286,
+        "target_min": 0.6097446057142857
+      },
+      "trajectory": {
+        "coefficients": [
+          24.6606649854347,
+          8.32558960434043,
+          5.87519110034017,
+          1.645672928085532,
+          -3.9926065372532396,
+          -17.96241608751135,
+          7.365247001246926,
+          14.28568883074086,
+          13.899709267211543,
+          12.901719018330317,
+          17.96243324160629,
+          10.21148162217566,
+          12.064762213264595,
+          -9.805129911400146,
+          -8.653896523858158,
+          -4.719630091420633,
+          -5.630970356387145,
+          11.486678679768278,
+          -4.35718946567425,
+          3.315337983260007,
+          3.2108825587466696,
+          2.0975206327456184,
+          4.773814910546609,
+          13.295275467256339,
+          9.192101337957576,
+          28.32181806804826,
+          23.057794264358982,
+          -5.905590552033015,
+          -33.72664708234559,
+          -1.106888701918851,
+          7.640221622554257,
+          36.47920802524625,
+          32.15443581545139,
+          8.951040997912495,
+          -23.448382479589796,
+          -13.71859337970323,
+          6.237815083493956,
+          13.158621302751813,
+          9.43579320453852,
+          -7.6449299171533,
+          1.711556714920565,
+          -9.422657091013264
+        ],
+        "source_min": 22.077250158751124,
+        "target_min": 27.08647691004752
+      },
+      "trajectory_unkeyed": {
+        "coefficients": [
+          -0.3970265333257432,
+          -2.3334090801552767,
+          -5.381715703383676,
+          -2.867733921368321,
+          27.669849225867157,
+          0.013540079036125339,
+          0.03202282277479093,
+          0.09073156431686269,
+          0.28847924925614143,
+          3.3069350384901126,
+          -1.4804165308975767,
+          8.499054143592499,
+          -2.592380912275436,
+          -12.230877403089112,
+          -1.9349388182860263,
+          324.80970041733167,
+          1.995139675139132,
+          1.5498075673829734,
+          0.22862510216472529,
+          -6.839409090358776,
+          -5.428884888249949,
+          -3.405858108967767,
+          3.206707081173327,
+          -3.8372038094455045,
+          -6.97103251155762,
+          14.201042812212412,
+          -830.5212166788073,
+          3.329690036270386,
+          1.870039181936862,
+          -3.1502046515671736,
+          -18.882128516208162,
+          -13.028908206200478,
+          -13.409925069073875,
+          4.689310321286415,
+          -3.587865544369573,
+          -7.288526426702114,
+          -10.669409132109775,
+          -13486.345305895307,
+          14.816540119538761,
+          3.9872153541835487,
+          -27.37440094988757,
+          -25.12341161593321,
+          -2.100855251981376,
+          -5.695933183856219,
+          9.50692174360044,
+          7.682489440670421,
+          0.3945932475446746,
+          -73.74238064096994,
+          12860.13313661813,
+          20.011062324361916,
+          10.019224802992376,
+          -18.751043093375873,
+          -0.3695385747723601,
+          32.33623643247831,
+          32.75775932690443,
+          17.79667313393413,
+          23.468113362874863,
+          8.818191145620533,
+          208.0292053647868,
+          155412.48351464086,
+          15.254267010076822,
+          6.567888369364352,
+          -24.992264739809265,
+          -20.163268093034723,
+          -5.37816312813536,
+          -13.562387977370227,
+          -4.255097625292522,
+          -5.482502391424845,
+          -42.455798143881324,
+          75.95940816958213,
+          1453609.1252192329,
+          5.818520054296215,
+          -0.0336436386398372,
+          -23.110116562408788,
+          -8.4369837128757,
+          4.151419406838967,
+          1.0527463078306893
+        ],
+        "source_min": 1608015.9624377177,
+        "target_min": 1608016.2848874982
+      },
+      "two_state": {
+        "coefficients": [
+          22.396273023255205,
+          12.39889366720679,
+          11.127138633936836,
+          -8.105301784405725,
+          9.656509800913474,
+          5.302210112812709,
+          4.8616648446654915,
+          -1.6601178428029757,
+          52.520536423236955,
+          -9.604348685074878,
+          7.756501137109203,
+          20.277626420905996,
+          47.02629806375855,
+          15.979012087439111
+        ],
+        "source_min": 20.88464010691284,
+        "target_min": 24.98803359183611
+      }
+    },
+    "source_cal_sha": "a8cd54a83510e63a14530e49812af703ffd26dc27cc8edfb8bedc0f3f170fe33",
+    "target_cal_sha": "a58b3cb61eecf2248f892e6147b7c94f644f3d3d4bf62e5f61a1eb4620769483"
+  },
+  "seed": "GateG-spatial-transfer-train2017-20261212-v1",
+  "train_sha": "4b62086319480e0739ef390d04084515defb9c213ff13605a036061e33314317",
+  "val_sha": "afe3b30e403dd7f228e2373023abbd60042a6e10ec6874d3652df034d289ebb9"
+}

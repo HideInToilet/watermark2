@@ -1,0 +1,51 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "pdf",
+      "kind": "vector-container",
+      "path": "geometry_comparison.pdf",
+      "size_bytes": 27037,
+      "sha256": "747128edc0920ff5ddc446e5fecf23b5e9721ae1ded366e9af810470e7beba06"
+    },
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "geometry_comparison.png",
+      "size_bytes": 316041,
+      "sha256": "ca54be32becec5773a9e522e5c0e009d3c7e661edd047a1437a83a233375fa5d"
+    }
+  ],
+  "provenance": {
+    "code": "41216dab94cdd0884425ba5f711028f54a2021a7225b062cc63390f887cdd72d",
+    "destination": "Research draft, 180 mm, no venue specified",
+    "encoding": "Raw observations. Blue polygon is the genuine convex hull. Panel c offsets by index.",
+    "filter": "22 baseline acceptances with blind templates. 10 other decisions omitted.",
+    "sample": "8 paired prompts and keys, first 8 screening units, 32 inversions",
+    "sha": "e11ee56204924bcb36e2ff5a8bae25310dabe483a9e3b082e4962d5928fc7c57",
+    "source": "geometry8.json"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 600.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      7.086614173228347,
+      2.9921259842519685
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "tiff_rgb": false,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.10.8",
+    "pillow": "12.2.0"
+  },
+  "warnings": []
+}

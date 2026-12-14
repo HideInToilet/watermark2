@@ -1,0 +1,235 @@
+[
+  {
+    "index": 0,
+    "script": "e30eba808311adf1723cc47821735870850dd0ba67524a5161b23cf160efe736",
+    "source_sha": "ac65e0b1b2167c288423d889b4102963c76336623bb8d92f0c01e07f0b0e2dbf",
+    "selected_png": "c2ebc537156d1cd60c8b7ecaea4c1e110c1cb6b5475d1e989b9e21877040f64d",
+    "threshold": 25.30360835826584,
+    "cutoff": 20.88464010691284,
+    "selected_step": 0,
+    "trajectory": [
+      {
+        "step": 0,
+        "different": 1,
+        "score": 76.73229012188501
+      }
+    ],
+    "selection_seconds": 5.183893088251352,
+    "sscd_cosine": 1.0000000727847866,
+    "rows": {
+      "clean": {
+        "before": {
+          "semantic": 76.73229012188501,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 27.948644122238342,
+          "accepted": true
+        },
+        "after": {
+          "semantic": 76.73229012188501,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 27.938678506138267,
+          "accepted": true
+        }
+      },
+      "erasing25": {
+        "before": {
+          "semantic": 66.56398093467152,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 23.533061404015555,
+          "accepted": true
+        },
+        "after": {
+          "semantic": 66.56398093467152,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 23.551199941422894,
+          "accepted": true
+        }
+      }
+    }
+  },
+  {
+    "index": 7,
+    "script": "e30eba808311adf1723cc47821735870850dd0ba67524a5161b23cf160efe736",
+    "source_sha": "8e3aef06d9298de7650e7506f4cf003ecdf6b188adea1c72ecd0137d59fd477a",
+    "selected_png": "0d411ab8e8de8e6bbc03c24c1e421f0d46ef6e68e22cbba79502a009b84120f9",
+    "threshold": 25.30360835826584,
+    "cutoff": 20.88464010691284,
+    "selected_step": 2,
+    "trajectory": [
+      {
+        "step": 0,
+        "different": 43,
+        "score": -33.66743036884394
+      },
+      {
+        "step": 1,
+        "different": 43,
+        "score": -33.75847609132459
+      },
+      {
+        "step": 2,
+        "different": 3,
+        "score": 71.4281401996445
+      }
+    ],
+    "selection_seconds": 20.208520961925387,
+    "sscd_cosine": 0.25529195698760343,
+    "rows": {
+      "clean": {
+        "before": {
+          "semantic": -33.66743036884394,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 35.08955944847745,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 71.4281401996445,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 31.758954536875972,
+          "accepted": true
+        }
+      },
+      "erasing25": {
+        "before": {
+          "semantic": -41.37298252576192,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 32.2544939795262,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 48.71397452215831,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 27.938784252467034,
+          "accepted": true
+        }
+      }
+    }
+  },
+  {
+    "index": 17,
+    "script": "e30eba808311adf1723cc47821735870850dd0ba67524a5161b23cf160efe736",
+    "source_sha": "8673cb6ad8fd58e9867d3226cdf283906f051e93bef0b327a85243774a230020",
+    "selected_png": "ab3b8746aa534ef5adf86d9f34146e862ea20aac6830ad8ed2e2326615ab4b63",
+    "threshold": 25.30360835826584,
+    "cutoff": 20.88464010691284,
+    "selected_step": 2,
+    "trajectory": [
+      {
+        "step": 0,
+        "different": 22,
+        "score": 22.772057723472216
+      },
+      {
+        "step": 1,
+        "different": 22,
+        "score": 23.652493853307732
+      },
+      {
+        "step": 2,
+        "different": 6,
+        "score": 64.30262090411573
+      }
+    ],
+    "selection_seconds": 18.69572097621858,
+    "sscd_cosine": 0.5088636454212718,
+    "rows": {
+      "clean": {
+        "before": {
+          "semantic": 22.772057723472216,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 49.2813608614383,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 64.30262090411573,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 50.66453898482454,
+          "accepted": true
+        }
+      },
+      "erasing25": {
+        "before": {
+          "semantic": 32.84388798920429,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 45.23001164449043,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 71.74750135702115,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 45.58908254740991,
+          "accepted": true
+        }
+      }
+    }
+  },
+  {
+    "index": 23,
+    "script": "e30eba808311adf1723cc47821735870850dd0ba67524a5161b23cf160efe736",
+    "source_sha": "ec1addf61c93a2b8017736efae9a208ddcd46225c8e820bf78f9a1da4d40d7d9",
+    "selected_png": "ced2e5c556c51e0e491e74ae1310bf52190929debdb4209eebb59b33ef8d86e6",
+    "threshold": 25.30360835826584,
+    "cutoff": 20.88464010691284,
+    "selected_step": 1,
+    "trajectory": [
+      {
+        "step": 0,
+        "different": 29,
+        "score": 5.1275898402182865
+      },
+      {
+        "step": 1,
+        "different": 14,
+        "score": 43.193886184598966
+      }
+    ],
+    "selection_seconds": 12.611539592966437,
+    "sscd_cosine": 0.1304220560828392,
+    "rows": {
+      "clean": {
+        "before": {
+          "semantic": 5.1275898402182865,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 37.93811807450719,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 43.193886184598966,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 43.13597972864162,
+          "accepted": true
+        }
+      },
+      "erasing25": {
+        "before": {
+          "semantic": 10.26712841656192,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 31.422269208121055,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 50.40813823320262,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 39.395706715453045,
+          "accepted": true
+        }
+      }
+    }
+  }
+]

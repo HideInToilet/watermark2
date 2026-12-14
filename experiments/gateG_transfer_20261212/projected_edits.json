@@ -1,0 +1,539 @@
+[
+  {
+    "index": 7,
+    "script": "690a5184ea71875f352a9d03d4d4e031c8c2d517d69e489886c97898e5a65bad",
+    "audit": "163e5f12d2838ba9128acf3abb99535ce37840fc3a6f2882bec982b680c93406",
+    "png": "519183f2757b881e3898535f10b6527d7d0492af3baae775d431488131676386",
+    "rows": {
+      "jpeg70": {
+        "before": {
+          "semantic": -33.66743036884394,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 51.89742265884506,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 71.67774240281801,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 36.87931127445018,
+          "accepted": true
+        },
+        "rgb": "1b5eecd75a3ddf3195a767628fd429f4f6553d869fc667c98a560b5e288f6e55",
+        "pc_seed": 1020141,
+        "drift": 0
+      },
+      "blur3": {
+        "before": {
+          "semantic": -31.12378107117849,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 42.76398061624668,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 27.64487827187682,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 26.565223160261162,
+          "accepted": false
+        },
+        "rgb": "c1692f53a412d600ae6db1bda43eaca080f39d6268a52e51d242eb791f9a6619",
+        "pc_seed": 1020142,
+        "drift": 16
+      },
+      "noise001": {
+        "before": {
+          "semantic": -33.66743036884394,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 45.93869959108197,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 76.89032157703629,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 31.619892322690855,
+          "accepted": true
+        },
+        "rgb": "79d6e7147d4621aa95c89bd658a52da535ba4b658dad9d04ba87306426d7c36f",
+        "pc_seed": 1020143,
+        "drift": 2
+      },
+      "median7": {
+        "before": {
+          "semantic": -38.81032875547565,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 48.45015311630497,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 48.67431757234432,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 34.113915807224394,
+          "accepted": true
+        },
+        "rgb": "6b9eb86f36135e895ac2a6a8289393aeb72b25dadac6ec2b8dd8f7f84f75742f",
+        "pc_seed": 1020144,
+        "drift": 2
+      },
+      "resize05": {
+        "before": {
+          "semantic": -33.66743036884394,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 42.774818127293194,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 71.67774240281801,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 31.275938623421844,
+          "accepted": true
+        },
+        "rgb": "8b39d4bdcb91148fb2e01568509ab3ba5525bd2c384cda90b51cd94f49763d11",
+        "pc_seed": 1020145,
+        "drift": 1
+      },
+      "jpeg25": {
+        "before": {
+          "semantic": -26.314890042060313,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 47.20881550996783,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 64.09541879177308,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 36.74582652458386,
+          "accepted": true
+        },
+        "rgb": "c46d901955ee6951566888f0f1c2335b515d6797aac5fdc3fda13af21a4ace59",
+        "pc_seed": 1020146,
+        "drift": 2
+      },
+      "noise005": {
+        "before": {
+          "semantic": -33.66743036884394,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 53.12759335970045,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 74.48587606247719,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 36.44617729084159,
+          "accepted": true
+        },
+        "rgb": "08ea59a21be89a29c9681fe867167825b61e1a7284ebd69bb127bd0fa3a7e777",
+        "pc_seed": 1020147,
+        "drift": 2
+      },
+      "bright2": {
+        "before": {
+          "semantic": -36.43895920757167,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 42.989232711860716,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 74.02658812607628,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 31.9628676165161,
+          "accepted": true
+        },
+        "rgb": "3da3265579d409dff21aa2297fed921ee87b85cbd88f007ddfe73872419deb90",
+        "pc_seed": 1020148,
+        "drift": 2
+      },
+      "erasing25": {
+        "before": {
+          "semantic": -41.37298252576192,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 32.2544939795262,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 63.53353189319725,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 22.369456189295263,
+          "accepted": true
+        },
+        "rgb": "37d78cc95efd61c93dda7dc88881ec9f3fc4b248453e0b4961da1d837b1c1d5c",
+        "pc_seed": 1020149,
+        "drift": 3
+      }
+    }
+  },
+  {
+    "index": 17,
+    "script": "690a5184ea71875f352a9d03d4d4e031c8c2d517d69e489886c97898e5a65bad",
+    "audit": "163e5f12d2838ba9128acf3abb99535ce37840fc3a6f2882bec982b680c93406",
+    "png": "ac43c513bd4f63d0f0fb2ba0fc9dc1430d88fd4e29d58d1cd4776e5ca68662c3",
+    "rows": {
+      "jpeg70": {
+        "before": {
+          "semantic": 44.15000612691239,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 56.50043248690508,
+          "accepted": true
+        },
+        "after": {
+          "semantic": 38.35690832087177,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 43.91012566789278,
+          "accepted": true
+        },
+        "rgb": "acf87abf75777aec345c2a08d900fd04a70464749b6f7b20ce165b0b40e3610d",
+        "pc_seed": 1020341,
+        "drift": 3
+      },
+      "blur3": {
+        "before": {
+          "semantic": 19.9363506318835,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 49.341400567482175,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 43.4300499896691,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 40.67111784976093,
+          "accepted": true
+        },
+        "rgb": "70be9eb7a202ce70f5c88baa3150115eebdb339e7d8618f8b77ccc616cb9d633",
+        "pc_seed": 1020342,
+        "drift": 7
+      },
+      "noise001": {
+        "before": {
+          "semantic": 30.098608751462898,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 49.83979073051501,
+          "accepted": true
+        },
+        "after": {
+          "semantic": 38.35690832087177,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 40.568463425957745,
+          "accepted": true
+        },
+        "rgb": "d2d0029fbab2c736fa83900b59e86ec2631b048f986881e939323209883eaec2",
+        "pc_seed": 1020343,
+        "drift": 3
+      },
+      "median7": {
+        "before": {
+          "semantic": 11.684229402667391,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 54.27971916618294,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 48.94817122938912,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 46.24287642049806,
+          "accepted": false
+        },
+        "rgb": "ba5cbf9fbd04fcafa2e1309ed5a3ea7300b6fb2b5c08652087f2504ac6cf4d0d",
+        "pc_seed": 1020344,
+        "drift": 18
+      },
+      "resize05": {
+        "before": {
+          "semantic": 12.510593158360685,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 55.50668826903125,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 33.40371874116036,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 46.39231594006669,
+          "accepted": false
+        },
+        "rgb": "34f93e6b2dbeee5831bff49f390382c6bd80855ae3e41e049db2c2fdf7fc5d7e",
+        "pc_seed": 1020345,
+        "drift": 10
+      },
+      "jpeg25": {
+        "before": {
+          "semantic": 51.47901321232885,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 58.105500556859575,
+          "accepted": true
+        },
+        "after": {
+          "semantic": 35.78332892063601,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 47.26830161303966,
+          "accepted": true
+        },
+        "rgb": "87b1e929df61bb29196d2f89e4b20560df1e671cb108d579a4b39ddde1140c19",
+        "pc_seed": 1020346,
+        "drift": 2
+      },
+      "noise005": {
+        "before": {
+          "semantic": 40.68852454046629,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 54.64749373984647,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 35.898726938835935,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 44.93454324830363,
+          "accepted": true
+        },
+        "rgb": "6aa6467c82b74e50f7fa8a000281e0fac03bcc9ea1567e73bf654d3a438b8c00",
+        "pc_seed": 1020347,
+        "drift": 3
+      },
+      "bright2": {
+        "before": {
+          "semantic": 28.061620123089106,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 55.86300906028526,
+          "accepted": true
+        },
+        "after": {
+          "semantic": 38.37837892040868,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 41.800655751784284,
+          "accepted": true
+        },
+        "rgb": "e95fffcc387dea39c260c12cc26a6f3fed0b2d76265f9fe5852ab29e7922c0e8",
+        "pc_seed": 1020348,
+        "drift": 4
+      },
+      "erasing25": {
+        "before": {
+          "semantic": 32.84388798920429,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 45.23001164449043,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 38.580008860484625,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 36.75002282524405,
+          "accepted": true
+        },
+        "rgb": "21c6b7d60b68ffea3e52ab5a1a132d549a07eafd19fe605346ef5af5dc12353a",
+        "pc_seed": 1020349,
+        "drift": 7
+      }
+    }
+  },
+  {
+    "index": 23,
+    "script": "690a5184ea71875f352a9d03d4d4e031c8c2d517d69e489886c97898e5a65bad",
+    "audit": "163e5f12d2838ba9128acf3abb99535ce37840fc3a6f2882bec982b680c93406",
+    "png": "4fd1a962b6b03e12e699e86879dbf356975b6cd727d69b46950a3a00b1e81f5f",
+    "rows": {
+      "jpeg70": {
+        "before": {
+          "semantic": 2.0188408750521174,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 42.335723362468016,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 73.77221316946861,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 35.91911549476269,
+          "accepted": true
+        },
+        "rgb": "bf744d8f7ebdafa53764137b849595eb65081cd97b8d393d0df5a16b8ac605dd",
+        "pc_seed": 1020461,
+        "drift": 5
+      },
+      "blur3": {
+        "before": {
+          "semantic": 17.921769032674618,
+          "pc_flag": true,
+          "eligible": true,
+          "geometry": 29.563356023111705,
+          "accepted": false
+        },
+        "after": {
+          "semantic": null,
+          "pc_flag": false,
+          "eligible": false,
+          "geometry": null,
+          "accepted": false
+        },
+        "rgb": "2d21c97acfb3f73f3817fd9a9fcdb3ff8beac35da2dc9241f5170c7b64a57ada",
+        "pc_seed": 1020462,
+        "drift": 0
+      },
+      "noise001": {
+        "before": {
+          "semantic": 4.82697453471131,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 41.59189236320241,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 73.77221316946861,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 35.31655414130026,
+          "accepted": true
+        },
+        "rgb": "bc25f45b8014b18f2c065f37e5bdcf8cf4f828205399968c752f55e8a33efab4",
+        "pc_seed": 1020463,
+        "drift": 4
+      },
+      "median7": {
+        "before": {
+          "semantic": 5.2002368915128026,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 35.13334568096727,
+          "accepted": false
+        },
+        "after": {
+          "semantic": null,
+          "pc_flag": false,
+          "eligible": false,
+          "geometry": null,
+          "accepted": false
+        },
+        "rgb": "83351f3926d8eb6894d137d5f8a9ebb0b51cb0dc2fa018b374895bab9d79e43e",
+        "pc_seed": 1020464,
+        "drift": 8
+      },
+      "resize05": {
+        "before": {
+          "semantic": 7.431273230961393,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 40.9821073055347,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 73.77221316946861,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 33.91668451467075,
+          "accepted": true
+        },
+        "rgb": "981ffa733f26fb68cddde7c4c5b906da4df3b32abebc5f2eb4ffc71f4e5d8ee6",
+        "pc_seed": 1020465,
+        "drift": 4
+      },
+      "jpeg25": {
+        "before": {
+          "semantic": 7.4005539349470615,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 37.90485747903011,
+          "accepted": false
+        },
+        "after": {
+          "semantic": null,
+          "pc_flag": false,
+          "eligible": false,
+          "geometry": null,
+          "accepted": false
+        },
+        "rgb": "cd9358819e0af804afe9059a3cdb740b0dd6f5d9be59f1862cc2de3993c0eef2",
+        "pc_seed": 1020466,
+        "drift": 4
+      },
+      "noise005": {
+        "before": {
+          "semantic": 9.945738682990939,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 38.36333876966746,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 71.29570327066239,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 33.50415805176402,
+          "accepted": true
+        },
+        "rgb": "7c176e93366c3a46c74623eeeea73634951f2361b9bcc7b610f1b26cf1f095fd",
+        "pc_seed": 1020467,
+        "drift": 8
+      },
+      "bright2": {
+        "before": {
+          "semantic": 5.1275898402182865,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 38.53930981305514,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 42.973923319338205,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 34.33613042564421,
+          "accepted": true
+        },
+        "rgb": "bf72a87ab1053af6c25ba9e309b4dfeb978868bda69f6725bcd0f211ccd63be7",
+        "pc_seed": 1020468,
+        "drift": 8
+      },
+      "erasing25": {
+        "before": {
+          "semantic": 10.26712841656192,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 31.422269208121055,
+          "accepted": false
+        },
+        "after": {
+          "semantic": 63.50151924555533,
+          "pc_flag": false,
+          "eligible": true,
+          "geometry": 28.82754780333219,
+          "accepted": true
+        },
+        "rgb": "5c87a63beae2f99b9a949727cea6f10f64f2f1c6ee49e08d44569553ce303304",
+        "pc_seed": 1020469,
+        "drift": 3
+      }
+    }
+  }
+]

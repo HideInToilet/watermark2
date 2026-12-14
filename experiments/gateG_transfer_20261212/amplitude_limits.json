@@ -1,0 +1,59 @@
+{
+  "script": "1998be4295dd7154c35aa5276856aef0627f216d303171d554462319e3ec6f8c",
+  "fixed": "34e73e1ce4b3df9035779084551a6e9394f43508e609ccc8ca31cdaa5102f8b3",
+  "selected": "6f23c6a7561332d4d3e58a09653f105cbe16d908db416a668a84d21fa1251348",
+  "results": {
+    "selected": {
+      "endpoint": {
+        "n_genuine": 21,
+        "n_fake": 8,
+        "min_genuine": 0.029365394041945714,
+        "max_fake": 0.07591393170972482,
+        "leaks_if_keep_all": 6,
+        "losses_if_reject_all": 6
+      },
+      "last": {
+        "n_genuine": 21,
+        "n_fake": 8,
+        "min_genuine": 0.0028783718843611826,
+        "max_fake": 0.003550714965378607,
+        "leaks_if_keep_all": 1,
+        "losses_if_reject_all": 1
+      },
+      "path": {
+        "n_genuine": 21,
+        "n_fake": 8,
+        "min_genuine": 0.001626214456278502,
+        "max_fake": 0.002614078273589261,
+        "leaks_if_keep_all": 3,
+        "losses_if_reject_all": 2
+      }
+    },
+    "fixed": {
+      "endpoint": {
+        "n_genuine": 23,
+        "n_fake": 3,
+        "min_genuine": 0.035828220512434006,
+        "max_fake": 0.10451016025454843,
+        "leaks_if_keep_all": 2,
+        "losses_if_reject_all": 15
+      },
+      "last": {
+        "n_genuine": 23,
+        "n_fake": 3,
+        "min_genuine": 0.004262275064572333,
+        "max_fake": 0.006050253978943522,
+        "leaks_if_keep_all": 1,
+        "losses_if_reject_all": 10
+      },
+      "path": {
+        "n_genuine": 23,
+        "n_fake": 3,
+        "min_genuine": 0.0039580692206848235,
+        "max_fake": 0.006301944870347328,
+        "leaks_if_keep_all": 1,
+        "losses_if_reject_all": 10
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "added": [
+    "block_1/308391/sdxl_dct_tail_128/regen06.json",
+    "block_1/308391/sdxl_dct_tail_128/reprompt.json",
+    "block_1/308391/sdxl_dct_tail_128/scrub_mag_full.json",
+    "block_1/308391/sdxl_dct_tail_128/scrub_mag_shell_r48.json",
+    "block_1/308391/summary.json",
+    "block_3/512985/sdxl_dct_tail_128/reprompt.json",
+    "block_3/512985/sdxl_dct_tail_128/scrub_mag_full.json",
+    "block_3/512985/sdxl_dct_tail_128/scrub_mag_shell_r48.json",
+    "block_3/512985/summary.json"
+  ],
+  "after_sha256": "d97733817874c14ebd22a654dd8c20a6739b791c0aa0d7309e8b3b581b4fb642",
+  "asset_lock_sha256": "68a77c98a429d954c5318276d86e1adae3cd7d338824632ae20f8f4069c5b442",
+  "before_sha256": "7175c51d294469b19f241d37be2568ef2865e12f2cc19699532b34d8c9606683",
+  "calibration_sha256": "bd6951c52753ae33accfa1c82783991c2eda8e63eb74855b7e65b40f2ac7482d",
+  "preserved": 983,
+  "queue_sha256": "c8b7f52f29a1a9c3ab8cc539803b11bcfbe248e6af3e9c3fa93089ac85ff3d92",
+  "run_sha256": "ac240a3efa12205344d6d7b01457f48c2b283a3f457eaf0838b974ba1e56c450",
+  "status": "GATE_E_CORE_DONE",
+  "summary_sha256": "3574998ff6a2dfc84f488be2c59f47374e266527ef36da9e4898adc56df05f19",
+  "wrapper_sha256": "eef18c8ca522b61b0355fbfde63bd63862f1baca6c678dffd7a5f71baa179be5"
+}

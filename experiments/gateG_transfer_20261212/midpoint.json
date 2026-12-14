@@ -1,0 +1,186 @@
+{
+  "code": "dfbe1e89adc7e1ddb002bf0b259dc0f6d065dc292d7f90b51056765ad945ca2b",
+  "manifest": "3f9b9740eb3ce198da1cafd2486ed589fc37d7cfae64ed83b21761f8db509088",
+  "source_scores": [
+    -6.116061392799757,
+    -0.537851183869136,
+    4.267024976390538,
+    2.8259026122244766,
+    0.04009554953617308,
+    -3.2896772243126895,
+    -2.0884923205657104,
+    3.917188588038571,
+    -3.113056003899119,
+    -4.456270111603284,
+    -4.326075902214744,
+    6.984672388796825,
+    5.958504084321321,
+    -7.1617185147786255,
+    3.1658976884857726,
+    null,
+    -5.332461042284159,
+    6.72926214535688,
+    1.2694343279827258,
+    -5.181510708444133,
+    5.857276671864567,
+    -6.483877107163794,
+    8.366433765095929,
+    6.815820291805793,
+    -2.353817143113235,
+    6.379507486731377,
+    6.7278393064886695,
+    1.7011693375159955,
+    -7.795988576438343,
+    -7.412609468169962,
+    -8.18699449126329,
+    3.1889992009086177,
+    -5.170315549256468,
+    -3.0838993959993304,
+    1.5336609938698769,
+    2.969539745870998,
+    1.4234227209067876,
+    -6.311685759825357,
+    -13.036857033199004,
+    2.05610814516218
+  ],
+  "clean_min": 20.88464010691284,
+  "cutoff": 14.625536936004384,
+  "results": {
+    "D": {
+      "clean": {
+        "n": 8,
+        "base": 8,
+        "midpoint": 8,
+        "combined": 8,
+        "discordant": 0
+      },
+      "edits": {
+        "n": 72,
+        "base": 65,
+        "midpoint": 64,
+        "combined": 64,
+        "discordant": 0
+      },
+      "s150": {
+        "n": 8,
+        "base": 7,
+        "midpoint": 0,
+        "combined": 0,
+        "discordant": 0
+      },
+      "cross": {
+        "n": 8,
+        "base": 0,
+        "midpoint": 0,
+        "combined": 0,
+        "discordant": 0
+      }
+    },
+    "G1": {
+      "clean": {
+        "n": 8,
+        "base": 7,
+        "midpoint": 7,
+        "combined": 7,
+        "discordant": 0
+      },
+      "edits": {
+        "n": 72,
+        "base": 52,
+        "midpoint": 52,
+        "combined": 52,
+        "discordant": 0
+      },
+      "s150": {
+        "n": 8,
+        "base": 5,
+        "midpoint": 0,
+        "combined": 0,
+        "discordant": 0
+      },
+      "s151": {
+        "n": 8,
+        "base": 5,
+        "midpoint": 0,
+        "combined": 0,
+        "discordant": 0
+      }
+    },
+    "G2": {
+      "clean": {
+        "n": 8,
+        "base": 8,
+        "midpoint": 8,
+        "combined": 8,
+        "discordant": 0
+      },
+      "edits": {
+        "n": 72,
+        "base": 63,
+        "midpoint": 63,
+        "combined": 63,
+        "discordant": 0
+      },
+      "s150": {
+        "n": 8,
+        "base": 6,
+        "midpoint": 0,
+        "combined": 0,
+        "discordant": 0
+      },
+      "s151": {
+        "n": 8,
+        "base": 7,
+        "midpoint": 0,
+        "combined": 0,
+        "discordant": 0
+      }
+    },
+    "XL1": {
+      "clean": {
+        "n": 4,
+        "base": 4,
+        "midpoint": 4,
+        "combined": 4,
+        "discordant": 0
+      },
+      "jpeg70": {
+        "n": 4,
+        "base": 4,
+        "midpoint": 4,
+        "combined": 4,
+        "discordant": 0
+      },
+      "erasing25": {
+        "n": 4,
+        "base": 3,
+        "midpoint": 3,
+        "combined": 3,
+        "discordant": 0
+      }
+    },
+    "XL2": {
+      "clean": {
+        "n": 4,
+        "base": 4,
+        "midpoint": 4,
+        "combined": 4,
+        "discordant": 0
+      },
+      "jpeg70": {
+        "n": 4,
+        "base": 4,
+        "midpoint": 4,
+        "combined": 4,
+        "discordant": 0
+      },
+      "erasing25": {
+        "n": 4,
+        "base": 4,
+        "midpoint": 4,
+        "combined": 4,
+        "discordant": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,3000 @@
+{
+  "scope": "exploratory",
+  "plan": "f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7",
+  "script": "89fc9b084ca89d99d65e681b61b8f2bb30e5b8756f479317b5190261a20fcbe3",
+  "first16": {
+    "n": 16,
+    "totals": {
+      "clean": {
+        "n": 16,
+        "base": 15,
+        "new": 15,
+        "source_only": 15,
+        "terminal": 15,
+        "spectrum": 15,
+        "trajectory_unkeyed": 15,
+        "trajectory": 15
+      },
+      "jpeg70": {
+        "n": 16,
+        "base": 13,
+        "new": 13,
+        "source_only": 13,
+        "terminal": 11,
+        "spectrum": 13,
+        "trajectory_unkeyed": 13,
+        "trajectory": 13
+      },
+      "blur3": {
+        "n": 16,
+        "base": 12,
+        "new": 12,
+        "source_only": 12,
+        "terminal": 0,
+        "spectrum": 12,
+        "trajectory_unkeyed": 12,
+        "trajectory": 12
+      },
+      "noise001": {
+        "n": 16,
+        "base": 13,
+        "new": 13,
+        "source_only": 13,
+        "terminal": 12,
+        "spectrum": 13,
+        "trajectory_unkeyed": 13,
+        "trajectory": 13
+      },
+      "median7": {
+        "n": 16,
+        "base": 14,
+        "new": 14,
+        "source_only": 14,
+        "terminal": 7,
+        "spectrum": 14,
+        "trajectory_unkeyed": 14,
+        "trajectory": 14
+      },
+      "resize05": {
+        "n": 16,
+        "base": 15,
+        "new": 15,
+        "source_only": 15,
+        "terminal": 12,
+        "spectrum": 15,
+        "trajectory_unkeyed": 15,
+        "trajectory": 15
+      },
+      "jpeg25": {
+        "n": 16,
+        "base": 11,
+        "new": 11,
+        "source_only": 11,
+        "terminal": 5,
+        "spectrum": 11,
+        "trajectory_unkeyed": 11,
+        "trajectory": 11
+      },
+      "noise005": {
+        "n": 16,
+        "base": 11,
+        "new": 11,
+        "source_only": 11,
+        "terminal": 7,
+        "spectrum": 11,
+        "trajectory_unkeyed": 11,
+        "trajectory": 11
+      },
+      "bright2": {
+        "n": 16,
+        "base": 13,
+        "new": 13,
+        "source_only": 13,
+        "terminal": 7,
+        "spectrum": 12,
+        "trajectory_unkeyed": 13,
+        "trajectory": 13
+      },
+      "erasing25": {
+        "n": 16,
+        "base": 13,
+        "new": 11,
+        "source_only": 13,
+        "terminal": 8,
+        "spectrum": 13,
+        "trajectory_unkeyed": 13,
+        "trajectory": 11
+      },
+      "s150": {
+        "n": 16,
+        "base": 11,
+        "new": 0,
+        "source_only": 0,
+        "terminal": 9,
+        "spectrum": 4,
+        "trajectory_unkeyed": 7,
+        "trajectory": 0
+      },
+      "s151": {
+        "n": 16,
+        "base": 12,
+        "new": 0,
+        "source_only": 0,
+        "terminal": 10,
+        "spectrum": 5,
+        "trajectory_unkeyed": 7,
+        "trajectory": 0
+      },
+      "dist9": {
+        "n": 144,
+        "base": 115,
+        "new": 113,
+        "source_only": 115,
+        "terminal": 69,
+        "spectrum": 114,
+        "trajectory_unkeyed": 115,
+        "trajectory": 113
+      }
+    },
+    "lost_any_edit": {
+      "new": 2,
+      "source_only": 0
+    },
+    "descriptive_upper95": {
+      "new": 0.2384041903808527,
+      "source_only": 0.2384041903808527
+    },
+    "mean_lpips": 0.17552163498476148,
+    "mean_psnr": 21.547242872224846
+  },
+  "completed": {
+    "n": 23,
+    "totals": {
+      "clean": {
+        "n": 23,
+        "base": 20,
+        "new": 20,
+        "source_only": 20,
+        "terminal": 20,
+        "spectrum": 20,
+        "trajectory_unkeyed": 20,
+        "trajectory": 20
+      },
+      "jpeg70": {
+        "n": 23,
+        "base": 18,
+        "new": 18,
+        "source_only": 18,
+        "terminal": 15,
+        "spectrum": 18,
+        "trajectory_unkeyed": 18,
+        "trajectory": 18
+      },
+      "blur3": {
+        "n": 23,
+        "base": 17,
+        "new": 17,
+        "source_only": 17,
+        "terminal": 1,
+        "spectrum": 17,
+        "trajectory_unkeyed": 17,
+        "trajectory": 17
+      },
+      "noise001": {
+        "n": 23,
+        "base": 19,
+        "new": 19,
+        "source_only": 19,
+        "terminal": 17,
+        "spectrum": 19,
+        "trajectory_unkeyed": 19,
+        "trajectory": 19
+      },
+      "median7": {
+        "n": 23,
+        "base": 19,
+        "new": 19,
+        "source_only": 19,
+        "terminal": 10,
+        "spectrum": 19,
+        "trajectory_unkeyed": 19,
+        "trajectory": 19
+      },
+      "resize05": {
+        "n": 23,
+        "base": 20,
+        "new": 20,
+        "source_only": 20,
+        "terminal": 16,
+        "spectrum": 20,
+        "trajectory_unkeyed": 20,
+        "trajectory": 20
+      },
+      "jpeg25": {
+        "n": 23,
+        "base": 16,
+        "new": 16,
+        "source_only": 16,
+        "terminal": 7,
+        "spectrum": 16,
+        "trajectory_unkeyed": 16,
+        "trajectory": 16
+      },
+      "noise005": {
+        "n": 23,
+        "base": 15,
+        "new": 15,
+        "source_only": 15,
+        "terminal": 9,
+        "spectrum": 15,
+        "trajectory_unkeyed": 15,
+        "trajectory": 15
+      },
+      "bright2": {
+        "n": 23,
+        "base": 19,
+        "new": 19,
+        "source_only": 19,
+        "terminal": 10,
+        "spectrum": 18,
+        "trajectory_unkeyed": 19,
+        "trajectory": 19
+      },
+      "erasing25": {
+        "n": 23,
+        "base": 18,
+        "new": 16,
+        "source_only": 18,
+        "terminal": 12,
+        "spectrum": 18,
+        "trajectory_unkeyed": 18,
+        "trajectory": 16
+      },
+      "s150": {
+        "n": 23,
+        "base": 18,
+        "new": 0,
+        "source_only": 0,
+        "terminal": 15,
+        "spectrum": 7,
+        "trajectory_unkeyed": 8,
+        "trajectory": 0
+      },
+      "s151": {
+        "n": 23,
+        "base": 19,
+        "new": 0,
+        "source_only": 0,
+        "terminal": 16,
+        "spectrum": 8,
+        "trajectory_unkeyed": 8,
+        "trajectory": 0
+      },
+      "dist9": {
+        "n": 207,
+        "base": 161,
+        "new": 159,
+        "source_only": 161,
+        "terminal": 97,
+        "spectrum": 160,
+        "trajectory_unkeyed": 161,
+        "trajectory": 159
+      }
+    },
+    "lost_any_edit": {
+      "new": 2,
+      "source_only": 0
+    },
+    "descriptive_upper95": {
+      "new": 0.1533175539572782,
+      "source_only": 0.1533175539572782
+    },
+    "mean_lpips": 0.1695373521550842,
+    "mean_psnr": 21.377374854541355
+  },
+  "units": [
+    {
+      "index": 0,
+      "sha": "ac65e0b1b2167c288423d889b4102963c76336623bb8d92f0c01e07f0b0e2dbf",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": false,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [
+        {
+          "condition": "erasing25",
+          "score": 23.533061404015555,
+          "source_only": true
+        }
+      ],
+      "lpips": 0.16669310629367828,
+      "psnr": 23.53951472759222
+    },
+    {
+      "index": 1,
+      "sha": "0fe52f394a3fea32e40b8cb802730e2410ab33f629d37b878b4afd911cf3efa6",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise005": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.1341477483510971,
+      "psnr": 24.048926407212168
+    },
+    {
+      "index": 2,
+      "sha": "b3ddda66e881f6413db6c9a4f0bff2eedd198daece267811560fe9a0620c25c5",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.2029607594013214,
+      "psnr": 21.003131394965237
+    },
+    {
+      "index": 3,
+      "sha": "27972a95452945a1f807ea7418b9f06f7c0718b1e98bcd5d732da19ed2627102",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.07832929491996765,
+      "psnr": 23.12417986328592
+    },
+    {
+      "index": 4,
+      "sha": "1b5071e00484ff5000f7be901e1f55147531647d2b74b514f6fe838c528bd9c1",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise005": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.08537837117910385,
+      "psnr": 25.5854693889955
+    },
+    {
+      "index": 5,
+      "sha": "b648253cc8de56669f2c337469eb4171555b22b60fcf22a1d7225383d33f50d9",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.1999199092388153,
+      "psnr": 16.90125697739392
+    },
+    {
+      "index": 6,
+      "sha": "82a8a3f4a4d0fa7c4e6f89f042284b5fa6f859c6857d2457e88941638ee40719",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise005": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "bright2": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "erasing25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.1276279091835022,
+      "psnr": 24.197162877102475
+    },
+    {
+      "index": 7,
+      "sha": "8e3aef06d9298de7650e7506f4cf003ecdf6b188adea1c72ecd0137d59fd477a",
+      "decisions": {
+        "clean": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "jpeg70": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "blur3": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise001": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "median7": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "resize05": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "jpeg25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise005": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "bright2": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "erasing25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s150": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.25101906061172485,
+      "psnr": 17.572084445762115
+    },
+    {
+      "index": 8,
+      "sha": "a37a05555da18056f364272efd1404b9550d1820e59ac0909d10ee07cbec77d0",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.20900069177150726,
+      "psnr": 19.555515980764714
+    },
+    {
+      "index": 9,
+      "sha": "be826f15029d5f2bc7994a335f7c817c197c24fd243454c0f7adc359605104e2",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.18448637425899506,
+      "psnr": 19.442987880440658
+    },
+    {
+      "index": 10,
+      "sha": "48c071da52c65d49d5fc83c65a76f7841c6b3a3e25e5dbfb9b725bc52976b913",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.1869804561138153,
+      "psnr": 16.12410414041886
+    },
+    {
+      "index": 11,
+      "sha": "b4cf934d9c389cf8ea0c31717fbeb803a49351dbce88b30754593b195bab3b8c",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "blur3": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise001": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "median7": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise005": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "bright2": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.13772787153720856,
+      "psnr": 25.589230351337275
+    },
+    {
+      "index": 12,
+      "sha": "84e981d8209287e29bbab566ba6710a12e033a3bd22bec13c2190f49fcbd116b",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": false,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [
+        {
+          "condition": "erasing25",
+          "score": 24.24335759875893,
+          "source_only": true
+        }
+      ],
+      "lpips": 0.2032739669084549,
+      "psnr": 23.469834915429818
+    },
+    {
+      "index": 13,
+      "sha": "b9fea643f47048e7e78fa9f1c856f7615389cf403047e3391699b8e10607bccb",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.17308610677719116,
+      "psnr": 20.032298180534465
+    },
+    {
+      "index": 14,
+      "sha": "a62ec8cdf9c44f9c101c0eb8314ecf56cef4d166423fc6e5446c76c7a91aeb46",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.11271883547306061,
+      "psnr": 26.191165768484282
+    },
+    {
+      "index": 15,
+      "sha": "22dc4a9693e0a266c3fcbd02736f82238777ad3143ecf79287c5f576d46f18fc",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.3549956977367401,
+      "psnr": 18.37902265587791
+    },
+    {
+      "index": 16,
+      "sha": "58c10a8af5751f9b1fdabd00d88e15a7fcd26cd186909c44fe0233cdd2620161",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise005": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.08376061916351318,
+      "psnr": 25.746058582017888
+    },
+    {
+      "index": 17,
+      "sha": "8673cb6ad8fd58e9867d3226cdf283906f051e93bef0b327a85243774a230020",
+      "decisions": {
+        "clean": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "resize05": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.22158965468406677,
+      "psnr": 15.102418421905705
+    },
+    {
+      "index": 18,
+      "sha": "4c2c5ebd7dc666f920767ddc40abd216fb85e4498e1db97b9fb65c17917b8b5f",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.16584423184394836,
+      "psnr": 20.462330197001982
+    },
+    {
+      "index": 19,
+      "sha": "465818baded6a3d923ca111b1d2f165ba2d2295f4e8a643fccc133c14fdc56c7",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.15206333994865417,
+      "psnr": 22.335137974177602
+    },
+    {
+      "index": 20,
+      "sha": "0ba1a5460d94f5dcd73ce3a540aa22273303d58947ce0218fd0f03d075db37a2",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.19146619737148285,
+      "psnr": 21.24924347484033
+    },
+    {
+      "index": 22,
+      "sha": "5ff3d47749dfbde30e41d0a0b492517442e7012988fba0b20f51b645f101af36",
+      "decisions": {
+        "clean": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg70": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "blur3": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise001": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "median7": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "resize05": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "jpeg25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": false,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "noise005": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "bright2": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "erasing25": {
+          "base": true,
+          "new": true,
+          "source_only": true,
+          "terminal": true,
+          "spectrum": true,
+          "trajectory_unkeyed": true,
+          "trajectory": true
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": true,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.14892244338989258,
+      "psnr": 20.246576218579904
+    },
+    {
+      "index": 23,
+      "sha": "ec1addf61c93a2b8017736efae9a208ddcd46225c8e820bf78f9a1da4d40d7d9",
+      "decisions": {
+        "clean": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "jpeg70": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "blur3": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise001": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "median7": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "resize05": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "jpeg25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "noise005": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "bright2": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "erasing25": {
+          "base": false,
+          "new": false,
+          "source_only": false,
+          "terminal": false,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s150": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        },
+        "s151": {
+          "base": true,
+          "new": false,
+          "source_only": false,
+          "terminal": true,
+          "spectrum": false,
+          "trajectory_unkeyed": false,
+          "trajectory": false
+        }
+      },
+      "extra_rejections": [],
+      "lpips": 0.12736645340919495,
+      "psnr": 21.781970830330202
+    }
+  ]
+}
