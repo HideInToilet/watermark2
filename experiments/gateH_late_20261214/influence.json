@@ -1,0 +1,74 @@
+{
+  "C0": {
+    "remaining": 15,
+    "regeneration_losses": 1,
+    "affine": 3,
+    "combined": 3
+  },
+  "C1": {
+    "remaining": 17,
+    "regeneration_losses": 1,
+    "affine": 2,
+    "combined": 1
+  },
+  "C2": {
+    "remaining": 15,
+    "regeneration_losses": 1,
+    "affine": 4,
+    "combined": 3
+  },
+  "C3": {
+    "remaining": 18,
+    "regeneration_losses": 1,
+    "affine": 4,
+    "combined": 3
+  },
+  "D0": {
+    "remaining": 19,
+    "regeneration_losses": 1,
+    "affine": 4,
+    "combined": 3
+  },
+  "D1": {
+    "remaining": 18,
+    "regeneration_losses": 1,
+    "affine": 4,
+    "combined": 3
+  },
+  "D2": {
+    "remaining": 17,
+    "regeneration_losses": 1,
+    "affine": 4,
+    "combined": 3
+  },
+  "D3": {
+    "remaining": 18,
+    "regeneration_losses": 1,
+    "affine": 3,
+    "combined": 2
+  },
+  "D4": {
+    "remaining": 19,
+    "regeneration_losses": 1,
+    "affine": 4,
+    "combined": 3
+  },
+  "D5": {
+    "remaining": 16,
+    "regeneration_losses": 1,
+    "affine": 3,
+    "combined": 3
+  },
+  "D6": {
+    "remaining": 18,
+    "regeneration_losses": 0,
+    "affine": 4,
+    "combined": 3
+  },
+  "D7": {
+    "remaining": 19,
+    "regeneration_losses": 1,
+    "affine": 4,
+    "combined": 3
+  }
+}

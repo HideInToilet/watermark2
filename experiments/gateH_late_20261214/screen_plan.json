@@ -1,0 +1,28 @@
+{
+  "scope": "archived_transfer",
+  "worker": "bb560b009360d106c071a282116c086541d8c0fe0df574f0748c256e3840d75a",
+  "rule": "a13cc12e28495c2f219da757637f39171002602380d662c41bd9d952879d8297",
+  "replay": "cf408fdf32cbd2140a6bd4477a4f9e4a923775a1179d84e65b07e0690e4dbb1f",
+  "archives": {
+    "draft_four": "7ef31afed3772f505a538ca490d2e7e3488f1664d05b7737c0640ef200311803",
+    "draft_next": "054dc5a186b8834c1672bc382aa3f4020a14fe72932c1bb4c3ee2c6903a7dced"
+  },
+  "conditions": [
+    "clean",
+    "jpeg25",
+    "blur3",
+    "erasing25",
+    "reprompt_sd21",
+    "reprompt_sd15"
+  ],
+  "arm": "full",
+  "keys": 8,
+  "baseline_accepted": 30,
+  "clean": 7,
+  "edits": 21,
+  "reprompt": 2,
+  "minimum_incremental_rejections": 1,
+  "allowed_normal_losses": 0,
+  "allowed_reprompt_survivors": 0,
+  "full_run_scheduled": false
+}
