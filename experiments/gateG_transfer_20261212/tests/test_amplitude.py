@@ -91,12 +91,35 @@ class AmplitudeTests(unittest.TestCase):
         self.assertEqual(len(ids),8)
         self.assertTrue(ids.isdisjoint({r["identity"]["uid"] for r in self.ch["rows"]}))
 
+    def assert_frontiers_equal(self, expected, actual):
+        self.assertEqual(set(expected),set(actual))
+        for mode,reference in expected.items():
+            result = actual[mode]
+            self.assertEqual(set(reference),set(result))
+            for field,value in reference.items():
+                label = f"{mode}.{field}"
+                # Only computed extrema depend on the floating-point reduction order.
+                if field in ("min_genuine","max_fake"):
+                    self.assertAlmostEqual(value,result[field],delta=1.e-15,msg=label)
+                else:
+                    self.assertEqual(value,result[field],msg=label)
+
+    def test_frontier_precision_and_decisions(self):
+        row = limits.frontier([.003,.004],[.0035])
+        adjacent = dict(row, min_genuine=np.nextafter(row["min_genuine"],np.inf),
+                        max_fake=np.nextafter(row["max_fake"],-np.inf))
+        self.assert_frontiers_equal({"last":row},{"last":adjacent})
+        for field,delta in (("min_genuine",1.e-10),("max_fake",-1.e-10),
+                            ("leaks_if_keep_all",1),("losses_if_reject_all",-1)):
+            with self.subTest(field=field),self.assertRaises(AssertionError):
+                self.assert_frontiers_equal({"last":row},{"last":dict(row,**{field:row[field]+delta})})
+
     def test_limits(self):
         d = json.loads((ROOT/"amplitude_limits.json").read_bytes())
         self.assertEqual(d["script"],freeze.digest(ROOT/"amplitude_limits.py"))
-        self.assertEqual(d["results"]["selected"],limits.analyze(self.ch["rows"]))
+        self.assert_frontiers_equal(d["results"]["selected"],limits.analyze(self.ch["rows"]))
         rows = freeze.load(ROOT/"full_panel.json",limits.FIXED)["rows"]
-        self.assertEqual(d["results"]["fixed"],limits.analyze(rows))
+        self.assert_frontiers_equal(d["results"]["fixed"],limits.analyze(rows))
         ties = limits.frontier([1.,2.,3.],[0.,1.])
         self.assertEqual((ties["leaks_if_keep_all"],ties["losses_if_reject_all"]),(1,1))
 
