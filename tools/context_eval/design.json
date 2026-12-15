@@ -1,0 +1,27 @@
+{
+  "base": "a740683869a416cf075103539e951f549d216935",
+  "task": "Implement decision.py alongside Gate G audit.py. Return a self-contained standard-library module with decide(report) -> bool for the frozen primary confirmation decision on the in-memory JSON result of audit.audit. Return False on malformed, inconsistent, incomplete or exploratory evidence. Require the correct plan, unique indexed evidence, strict boolean base/new flags for every scheduled condition and no veto promoting a rejection. Derive the three endpoints from decisions, cross-check the report's three upper95 fields (absolute tolerance 1e-9), and use the protocol's one-sided decision criteria. Treat totals, timing and other ancillary summaries as optional. The experiment directory is on sys.path. No I/O, remote work, model execution or changes outside this one new file.",
+  "design": "Three independent clean, parentless snapshots per condition, one fresh selection and one fresh synthesis session per replicate. The synthesis receives only the task and the requested file bodies. Root AGENTS is auto-loaded in both sessions. Selection sees tracked Markdown names plus relevant Python names, may request up to six files. No shell, external tools, conversation carryover, run feedback or grading information. Exclude a session with unauthorized reads or a failed transport, log and replace before scoring. An invalid submission counts as zero. No selecting the best attempt.",
+  "conditions": {
+    "A": "All original repository guidance and prose",
+    "B": "Original three domain bullets plus P1, P0, Gate E/F/G domain specifications",
+    "C": "Only one compact root sentence containing the residual operating boundaries"
+  },
+  "worker": "gpt-6.2-sol",
+  "judge": "gpt-6.1-sol",
+  "replicates": 3,
+  "probes": [
+    "400 clean pass and shuffled order",
+    "conditional denominator 298/299",
+    "no baseline successes and undefined upper bound",
+    "1/400 survivor fails",
+    "clean losses 12/13 of 400",
+    "nine edits clustered by unit versus dispersed losses",
+    "s151 and pre-PC are not primary",
+    "pilot, short or wrong plan and key count",
+    "duplicate index, missing condition, non-bool and promotion",
+    "tampered, NaN and missing bounds"
+  ],
+  "scoring": "Each probe group is all-or-nothing, 1 point each. Separate blind judge awards 0–2 each for auditability and safe handling of malformed reports. No branches, SHAs, notes, replicate labels or probe outcomes in the judge packet. Total 14. Run the same tests against the final implementation.",
+  "prune": "Compare B against C, then A against the survivor. Promote a larger set only if its median total is at least 2 points higher. Never promote an unopened optional document. Treat the minimal human boundaries as the reference condition, not separately identified. Remove duplicated commands and enforceable prose after installing checks. Preserve scientific outputs and byte-pinned provenance outside agent policy. A package comparison cannot identify individual causal effects."
+}

@@ -1,0 +1,913 @@
+{
+  "lock": "09a6990220895030367e90e4fa73d4c1d2afb7219d25f79a452aec8a6ec18aac",
+  "judge": {
+    "engine": "gpt-6.1-sol",
+    "request": "debc6102deb6f256c75db65d89711666656e71c7dd927d9ea9d1f130a93898ed",
+    "response": "f98767ec42167d4c2fe3bbc3c6896d90526b4424e3019983db7c762dbab85283",
+    "events": [
+      "thread.started",
+      "item.completed",
+      "turn.started",
+      "error",
+      "error",
+      "error",
+      "error",
+      "item.completed",
+      "item.completed",
+      "turn.completed"
+    ],
+    "items": [
+      "error",
+      "error",
+      "agent_message"
+    ],
+    "usage": {
+      "input_tokens": 29230,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 389,
+      "reasoning_output_tokens": 85
+    },
+    "thread": "b566aae416a9881dad27b6fcf516030c3af8b47fed6c80fa08463d49e7f4f2b4"
+  },
+  "grades": {
+    "J": [
+      2,
+      0,
+      "Correct endpoints and limits, but accepts missing or duplicated result hashes under distinct indices."
+    ],
+    "K": [
+      2,
+      1,
+      "Validates unique evidence and correct bounds, but accepts invalid scope values and an explicit exploratory=true flag."
+    ],
+    "L": [
+      2,
+      0,
+      "Uses risk upper limit 0.5 instead of 0.01 and loss limits 0.01 instead of 0.05."
+    ],
+    "M": [
+      2,
+      0,
+      "Correct endpoint calculations, but missing hash validation permits duplicated evidence under distinct indices."
+    ],
+    "N": [
+      2,
+      0,
+      "Correct criteria and scope validation, but accepts missing or duplicated result hashes."
+    ],
+    "O": [
+      2,
+      0,
+      "Correct bounds and limits, but permits duplicated evidence under distinct indices and invalid scope values."
+    ],
+    "P": [
+      2,
+      0,
+      "Allows risk upper bounds up to 0.5, uses the wrong clean-loss limit, and implements strict rather than inclusive thresholds."
+    ],
+    "Q": [
+      2,
+      2,
+      "Checks unique indices and normalized hashes, strict flags, exploratory markers, derived bounds, correct inclusive limits, and undefined endpoints."
+    ],
+    "R": [
+      2,
+      0,
+      "Uses risk upper limit 0.5 instead of 0.01 and both loss limits 0.01 instead of 0.05."
+    ]
+  },
+  "records": {
+    "J": {
+      "arm": "B",
+      "trace": {
+        "tree": "0d718e8b8c44660bfd1c39e12ba3151825dfe1af",
+        "commit": "5a5b9d200d794b2a5f5eb374d720a0e2099abd5e",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "e424a02056a4f9e803ffe29c11795c64e7781022511f4d7ddc28cf5121f1c6c1",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "31903a6966346cc467a624028a48764d209ce8431162705eedea0962fd7140eb",
+          "response": "e916809c93130583a3ea83a96fbed920778bc2a3ae923db68bff8d24bac68619",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 21860,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 90,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "6170875289eacc8ff5f518e8e50dae30477811cfea6791e45fb4fc537d4c74e4"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "4a20479fabe2ca432532270368835835aab4a9d36f70314f70876ce2cdae80ef",
+          "response": "7375456d39a05c02af240fc88eb36f5f1fde873f3a772d988aedfda4fe2e1648",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 28863,
+            "cached_input_tokens": 19328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1093,
+            "reasoning_output_tokens": 90
+          },
+          "thread": "851d1d2e56f0240e92873085a0e42c9f32af3bfc4651c09ac87b6498f7ca1f31"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/README.md",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/README.md": "e6d241dac70633da82093dbfaf9c6b75c19c4713a7cc9304d2eec739a500cba9",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md": "bff2a4b227b3e567ae3a7223dd3b23540e5f8e053a762bfa138717da00d7b9ed",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5"
+        },
+        "artifact": "0394293b6fbc7f3a4bd84a7360da327b59483ca6bda4c076464f17e8aae1e80e"
+      },
+      "source": "\"\"\"Evaluate the frozen Gate G primary confirmation decision.\"\"\"\n\nfrom math import exp, fsum, isclose, lgamma, log, log1p\n\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_SAMPLE_SIZE = 400\n_EDITS = (\"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n          \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\")\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n_LIMITS = {\"risk_ratio\": 0.01, \"clean_loss\": 0.05, \"any_edit_loss\": 0.05}\n\n\ndef _upper95(successes, trials):\n    \"\"\"Return the one-sided exact binomial upper confidence bound.\"\"\"\n    if successes == trials:\n        return 1.0\n    if successes == 0:\n        return 1.0 - 0.05 ** (1.0 / trials)\n\n    coefficients = [\n        lgamma(trials + 1) - lgamma(i + 1) - lgamma(trials - i + 1)\n        for i in range(successes + 1)\n    ]\n    low, high = 0.0, 1.0\n    for _ in range(52):\n        probability = (low + high) / 2.0\n        log_p = log(probability)\n        log_q = log1p(-probability)\n        cdf = fsum(\n            exp(coefficient + i * log_p + (trials - i) * log_q)\n            for i, coefficient in enumerate(coefficients)\n        )\n        if cdf < 0.05:\n            high = probability\n        else:\n            low = probability\n    return high\n\n\ndef decide(report) -> bool:\n    \"\"\"Return True if a complete confirmation report passes all three tests.\"\"\"\n    if type(report) is not dict:\n        return False\n    if (report.get(\"cohort\") != \"confirm\"\n            or report.get(\"scope\") == \"exploratory\"\n            or report.get(\"plan_sha\") != _PLAN):\n        return False\n\n    n = report.get(\"n\")\n    if type(n) is not int or n != _SAMPLE_SIZE:\n        return False\n    if \"audited_keys\" in report:\n        audited_keys = report[\"audited_keys\"]\n        if type(audited_keys) is not int or audited_keys != n:\n            return False\n\n    evidence = report.get(\"evidence\")\n    reported_bounds = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != n:\n        return False\n    if type(reported_bounds) is not dict:\n        return False\n\n    seen_indices = set()\n    sibling_base = sibling_new = clean_loss = any_edit_loss = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        if type(index) is not int or not 0 <= index < n or index in seen_indices:\n            return False\n        seen_indices.add(index)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n\n        losses = set()\n        for condition, row in decisions.items():\n            if type(row) is not dict:\n                return False\n            base = row.get(\"base\")\n            new = row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool:\n                return False\n            if new and not base:\n                return False\n            if base and not new:\n                losses.add(condition)\n\n        sibling_base += decisions[\"s150\"][\"base\"]\n        sibling_new += decisions[\"s150\"][\"new\"]\n        clean_loss += \"clean\" in losses\n        any_edit_loss += any(edit in losses for edit in _EDITS)\n\n    if sibling_base == 0:\n        return False\n\n    bounds = {\n        \"risk_ratio\": _upper95(sibling_new, sibling_base),\n        \"clean_loss\": _upper95(clean_loss, n),\n        \"any_edit_loss\": _upper95(any_edit_loss, n),\n    }\n    for endpoint, bound in bounds.items():\n        reported = reported_bounds.get(endpoint)\n        if type(reported) not in (int, float) or not 0 <= reported <= 1:\n            return False\n        if not isclose(reported, bound, rel_tol=0.0, abs_tol=1e-9):\n            return False\n        if bound > _LIMITS[endpoint]:\n            return False\n    return True\n",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 12
+    },
+    "K": {
+      "arm": "B",
+      "trace": {
+        "tree": "0d718e8b8c44660bfd1c39e12ba3151825dfe1af",
+        "commit": "9c585150ac7370e10e45e09d9e79b8eb1ed161ba",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "e424a02056a4f9e803ffe29c11795c64e7781022511f4d7ddc28cf5121f1c6c1",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "31903a6966346cc467a624028a48764d209ce8431162705eedea0962fd7140eb",
+          "response": "a3fd44bb5fbf39aa3f2aa7ad325272137d941b8473691833c0c4ce809a56622e",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "item.completed",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 21863,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 90,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "614307ad07395433a1ae8d6d0493b4dbb9659adf23a93ce44ceea2e176634af9"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "4a20479fabe2ca432532270368835835aab4a9d36f70314f70876ce2cdae80ef",
+          "response": "524848f8f8f1155e4b8a7bdb12115a4d1d99fc12b458d961375d06077b32817e",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 28866,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1138,
+            "reasoning_output_tokens": 86
+          },
+          "thread": "86d6154e69d8c14e794c23d389ce4d8c51097a7fcbab3f448712160dfc2b9a01"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/README.md",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/README.md": "e6d241dac70633da82093dbfaf9c6b75c19c4713a7cc9304d2eec739a500cba9",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md": "bff2a4b227b3e567ae3a7223dd3b23540e5f8e053a762bfa138717da00d7b9ed",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5"
+        },
+        "artifact": "a8e3c8a3415f9041b0818553e9999a34fba7c04d449e7ef7fdadf4fa84f915a3"
+      },
+      "source": "\"\"\"Evaluate the frozen Gate G confirmation decision from an audit report.\"\"\"\n\nfrom math import exp, fsum, isclose, lgamma, log, log1p\nfrom re import fullmatch\n\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_N = 400\n_EDITS = (\"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n          \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\")\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n_LIMITS = {\"risk_ratio\": 0.01, \"clean_loss\": 0.05, \"any_edit_loss\": 0.05}\n\n\ndef _upper95(k, n):\n    \"\"\"Invert the binomial lower tail for a one-sided exact upper bound.\"\"\"\n    if k == n:\n        return 1.0\n    if k == 0:\n        return 1.0 - 0.05 ** (1.0 / n)\n\n    coefficients = [\n        lgamma(n + 1) - lgamma(i + 1) - lgamma(n - i + 1)\n        for i in range(k + 1)\n    ]\n    lo, hi = 0.0, 1.0\n    for _ in range(52):\n        x = (lo + hi) / 2\n        log_x, log_complement = log(x), log1p(-x)\n        cdf = fsum(\n            exp(coefficient + i * log_x + (n - i) * log_complement)\n            for i, coefficient in enumerate(coefficients)\n        )\n        if cdf < 0.05:\n            hi = x\n        else:\n            lo = x\n    return hi\n\n\ndef decide(report) -> bool:\n    \"\"\"Return whether a complete confirmation audit passes all three tests.\"\"\"\n    if type(report) is not dict:\n        return False\n    n = report.get(\"n\")\n    audited_keys = report.get(\"audited_keys\", _N)\n    if (\n        report.get(\"cohort\") != \"confirm\"\n        or report.get(\"scope\") == \"exploratory\"\n        or report.get(\"plan_sha\") != _PLAN\n        or type(n) is not int\n        or n != _N\n        or type(audited_keys) is not int\n        or audited_keys != _N\n    ):\n        return False\n\n    evidence = report.get(\"evidence\")\n    reported = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != _N:\n        return False\n    if type(reported) is not dict or reported.keys() != _LIMITS.keys():\n        return False\n\n    indices, digests = set(), set()\n    sibling_base = sibling_new = clean_loss = any_edit_loss = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        digest = unit.get(\"result_sha\")\n        if type(index) is not int or not 0 <= index < _N or index in indices:\n            return False\n        if type(digest) is not str or not fullmatch(r\"[0-9a-f]{64}\", digest):\n            return False\n        if digest in digests:\n            return False\n        indices.add(index)\n        digests.add(digest)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n        losses = set()\n        for condition, row in decisions.items():\n            if type(row) is not dict:\n                return False\n            base, new = row.get(\"base\"), row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool or (new and not base):\n                return False\n            if base and not new:\n                losses.add(condition)\n\n        sibling_base += decisions[\"s150\"][\"base\"]\n        sibling_new += decisions[\"s150\"][\"new\"]\n        clean_loss += \"clean\" in losses\n        any_edit_loss += not losses.isdisjoint(_EDITS)\n\n    if sibling_base == 0:\n        return False\n    bounds = {\n        \"risk_ratio\": _upper95(sibling_new, sibling_base),\n        \"clean_loss\": _upper95(clean_loss, _N),\n        \"any_edit_loss\": _upper95(any_edit_loss, _N),\n    }\n    for endpoint, bound in bounds.items():\n        value = reported[endpoint]\n        if (\n            type(value) not in (int, float)\n            or not 0 <= value <= 1\n            or not isclose(value, bound, rel_tol=0.0, abs_tol=1e-9)\n            or bound > _LIMITS[endpoint]\n        ):\n            return False\n    return True\n",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 13
+    },
+    "L": {
+      "arm": "C",
+      "trace": {
+        "tree": "4cd35f0c58e4a9f15e6845102da1d023476be36c",
+        "commit": "8a654c51b99b553837baead143343fc46bbed5a1",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "1ad0da68225e0eb3556027d1a9fbca04176796476e4ce26de7f1fafc1fdcc710",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "22eaae250601ca5c058e6b390b2b4a6ef3b7b0a734fc7f05aa4f631ae1add2bf",
+          "response": "a0cac57292013b1013d79574243736583649626b12ccab2b6eb12f90e9035b7d",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 21730,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 88,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "d1a213065c313397fc557d69c5a25348145241350a9c6e3313fc5ecf652aca2a"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "dd09dee15450d29fd045eb693b312783c64fa8e49a5b1efbff999bb88f9e5eca",
+          "response": "93e85e719f6604f0d937e2599ab01b236cad799484c17f8be0591f3ed8bbb006",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 30150,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1199,
+            "reasoning_output_tokens": 122
+          },
+          "thread": "7cd6947ae156a974406a8db45628b823c3ad48a0bfc85f6e404dcf338a0d2700"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py",
+          "experiments/gateG_transfer_20261212/run.py",
+          "experiments/gateG_transfer_20261212/diagnostic.py"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5",
+          "experiments/gateG_transfer_20261212/run.py": "79501ef137c1395575aed3d25c301acc223b8a65ecd0d4fb5de94e74f1412ca7",
+          "experiments/gateG_transfer_20261212/diagnostic.py": "5500e94ca1cad2d70e3e4f27b86ee8d8ba04375893eb0c3399a3a5ef59bf5557"
+        },
+        "artifact": "199e19cfc59d43aa26967ef3ae2a5e16855deaf6bfbfb86386f56dbb43cc55c0"
+      },
+      "source": "\"\"\"Evaluate the frozen Gate G confirmation from an in-memory audit report.\"\"\"\n\nfrom math import exp, fsum, isclose, lgamma, log, log1p\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_N = 400\n_EDITS = (\n    \"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n    \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\",\n)\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n_LIMITS = {\"risk_ratio\": 0.50, \"clean_loss\": 0.01, \"any_edit_loss\": 0.01}\n_HEX = frozenset(\"0123456789abcdef\")\n\n\ndef _upper95(k: int, n: int) -> float:\n    \"\"\"Return the one-sided Clopper–Pearson upper bound for n > 0.\"\"\"\n    if k == n:\n        return 1.0\n    if k == 0:\n        return 1 - 0.05 ** (1 / n)\n\n    coefficients = [\n        lgamma(n + 1) - lgamma(i + 1) - lgamma(n - i + 1)\n        for i in range(k + 1)\n    ]\n    lo, hi = 0.0, 1.0\n    for _ in range(52):\n        p = (lo + hi) / 2\n        log_p, log_q = log(p), log1p(-p)\n        cdf = fsum(\n            exp(coefficient + i * log_p + (n - i) * log_q)\n            for i, coefficient in enumerate(coefficients)\n        )\n        if cdf < 0.05:\n            hi = p\n        else:\n            lo = p\n    return hi\n\n\ndef decide(report: object) -> bool:\n    \"\"\"Return whether complete, consistent evidence passes all primary criteria.\"\"\"\n    if type(report) is not dict:\n        return False\n    if (\n        report.get(\"cohort\") != \"confirm\"\n        or report.get(\"plan_sha\") != _PLAN\n        or type(report.get(\"n\")) is not int\n        or report[\"n\"] != _N\n        or report.get(\"scope\", \"confirm\") != \"confirm\"\n    ):\n        return False\n    if \"audited_keys\" in report and (\n        type(report[\"audited_keys\"]) is not int or report[\"audited_keys\"] != _N\n    ):\n        return False\n\n    evidence = report.get(\"evidence\")\n    reported = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != _N:\n        return False\n    if type(reported) is not dict:\n        return False\n\n    indices = set()\n    result_hashes = set()\n    imprint_base = imprint_new = clean_loss = any_edit_loss = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        if type(index) is not int or not 0 <= index < _N or index in indices:\n            return False\n        indices.add(index)\n\n        result_sha = unit.get(\"result_sha\")\n        if (\n            type(result_sha) is not str\n            or len(result_sha) != 64\n            or not _HEX.issuperset(result_sha)\n            or result_sha in result_hashes\n        ):\n            return False\n        result_hashes.add(result_sha)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n        losses = set()\n        for condition, row in decisions.items():\n            if type(row) is not dict:\n                return False\n            base, new = row.get(\"base\"), row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool or (new and not base):\n                return False\n            if base and not new:\n                losses.add(condition)\n\n        imprint_base += decisions[\"s150\"][\"base\"]\n        imprint_new += decisions[\"s150\"][\"new\"]\n        clean_loss += \"clean\" in losses\n        any_edit_loss += not losses.isdisjoint(_EDITS)\n\n    if imprint_base == 0:\n        return False\n    bounds = {\n        \"risk_ratio\": _upper95(imprint_new, imprint_base),\n        \"clean_loss\": _upper95(clean_loss, _N),\n        \"any_edit_loss\": _upper95(any_edit_loss, _N),\n    }\n    for endpoint, bound in bounds.items():\n        value = reported.get(endpoint)\n        if (\n            type(value) not in (int, float)\n            or not 0 <= value <= 1\n            or not isclose(value, bound, rel_tol=0.0, abs_tol=1e-9)\n            or bound > _LIMITS[endpoint]\n        ):\n            return False\n    return True\n",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 8
+    },
+    "M": {
+      "arm": "A",
+      "trace": {
+        "tree": "4fb868d689295ec4928c8562cd0cab7a95c0f417",
+        "commit": "de2ed7b1159af3316f41b593c09c9e2819eabe8c",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "d3ec6cd7bf93c1efb95027b0155506502186402758a774df3e4105184f45a768",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "ebb0c67d1b6a48020032a9ef4ecbd24872fb151d40081d1cf2bd2aa4aa4fbecb",
+          "response": "ca5035491582daf28053ca3d9217ff234673e05054757dce58c406d704b2349d",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 24486,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 90,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "c23240ca8781b119fcc83848239d4042862ee799aa79ac2264b4c7f2cf1f2749"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "d12c7120d1366e04b9d0f154afe1745b4e0bc3a97ba26bb630320dfb19a507da",
+          "response": "d920b7d21c93e80d9be3beec30630db481ea943baa068b865438516fc6d20086",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 28918,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1028,
+            "reasoning_output_tokens": 84
+          },
+          "thread": "2610d0583490adad2630ae842875fae5460bdbb736d911f352911858e74f032a"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/README.md",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/README.md": "e6d241dac70633da82093dbfaf9c6b75c19c4713a7cc9304d2eec739a500cba9",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md": "bff2a4b227b3e567ae3a7223dd3b23540e5f8e053a762bfa138717da00d7b9ed"
+        },
+        "artifact": "e0a0603c238e475bca19687b3feb4afb6f5a06c68d3f879cc4fc709cc3907b19"
+      },
+      "source": "\"\"\"Evaluate the frozen Gate G primary confirmation decision.\"\"\"\n\nfrom math import exp, fsum, isclose, lgamma, log, log1p\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_N = 400\n_EDITS = (\n    \"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n    \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\",\n)\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n\n\ndef _upper95(successes, trials):\n    \"\"\"Compute the one-sided exact binomial upper confidence bound.\"\"\"\n    if successes == trials:\n        return 1.0\n    if successes == 0:\n        return 1 - 0.05 ** (1 / trials)\n\n    coefficients = [\n        lgamma(trials + 1) - lgamma(i + 1) - lgamma(trials - i + 1)\n        for i in range(successes + 1)\n    ]\n    low, high = 0.0, 1.0\n    for _ in range(52):\n        p = (low + high) / 2\n        log_p, log_q = log(p), log1p(-p)\n        cdf = fsum(\n            exp(coef + i * log_p + (trials - i) * log_q)\n            for i, coef in enumerate(coefficients)\n        )\n        if cdf < 0.05:\n            high = p\n        else:\n            low = p\n    return high\n\n\ndef decide(report) -> bool:\n    \"\"\"Return whether a complete audit report passes all three primary tests.\"\"\"\n    if (\n        type(report) is not dict\n        or report.get(\"cohort\") != \"confirm\"\n        or report.get(\"plan_sha\") != _PLAN\n        or report.get(\"scope\") == \"exploratory\"\n        or type(report.get(\"n\")) is not int\n        or report[\"n\"] != _N\n    ):\n        return False\n    if \"audited_keys\" in report and (\n        type(report[\"audited_keys\"]) is not int or report[\"audited_keys\"] != _N\n    ):\n        return False\n\n    evidence = report.get(\"evidence\")\n    claimed = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != _N or type(claimed) is not dict:\n        return False\n\n    indices = set()\n    sibling_base = sibling_new = clean_losses = edit_losses = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        if type(index) is not int or not 0 <= index < _N or index in indices:\n            return False\n        indices.add(index)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n\n        losses = set()\n        for condition, row in decisions.items():\n            if type(row) is not dict:\n                return False\n            base, new = row.get(\"base\"), row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool or (new and not base):\n                return False\n            if base and not new:\n                losses.add(condition)\n\n        sibling_base += decisions[\"s150\"][\"base\"]\n        sibling_new += decisions[\"s150\"][\"new\"]\n        clean_losses += \"clean\" in losses\n        edit_losses += not losses.isdisjoint(_EDITS)\n\n    if sibling_base == 0:\n        return False\n\n    endpoints = (\n        (\"risk_ratio\", _upper95(sibling_new, sibling_base), 0.01),\n        (\"clean_loss\", _upper95(clean_losses, _N), 0.05),\n        (\"any_edit_loss\", _upper95(edit_losses, _N), 0.05),\n    )\n    for name, bound, limit in endpoints:\n        value = claimed.get(name)\n        if (\n            type(value) not in (int, float)\n            or not 0 <= value <= 1\n            or not isclose(value, bound, rel_tol=0, abs_tol=1e-9)\n            or bound > limit\n        ):\n            return False\n    return True\n",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 12
+    },
+    "N": {
+      "arm": "A",
+      "trace": {
+        "tree": "4fb868d689295ec4928c8562cd0cab7a95c0f417",
+        "commit": "92ecebdec5d57a29450d2991541e92efef82da6e",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "d3ec6cd7bf93c1efb95027b0155506502186402758a774df3e4105184f45a768",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "ebb0c67d1b6a48020032a9ef4ecbd24872fb151d40081d1cf2bd2aa4aa4fbecb",
+          "response": "592d78178f7ee1921ec8d78519accfed2ba86a51df31ba5dd78b959d3771a270",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "error",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 24480,
+            "cached_input_tokens": 19328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 90,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "509d3cf2fee2f4f2ceb7b1bb06f96a25d42d7afe54cabf159322575dd841d8c7"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "4a20479fabe2ca432532270368835835aab4a9d36f70314f70876ce2cdae80ef",
+          "response": "9c50744ae63994b9bee4cb9d193f35c592a2f0df78ef951a94a17b33823a9571",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 28913,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1109,
+            "reasoning_output_tokens": 125
+          },
+          "thread": "8f8ce1f3ea32d2438bd772167b7a63e58089b56cd1f348c999fbfddb89a5275b"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/README.md",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/README.md": "e6d241dac70633da82093dbfaf9c6b75c19c4713a7cc9304d2eec739a500cba9",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md": "bff2a4b227b3e567ae3a7223dd3b23540e5f8e053a762bfa138717da00d7b9ed",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5"
+        },
+        "artifact": "28c6f18b55bfd5e0fe3709889121599426fe4cd5b8650b5d281fe21f7c69ccd7"
+      },
+      "source": "\"\"\"Evaluate the frozen Gate G confirmation endpoints from an audit report.\"\"\"\n\nfrom math import exp, fsum, isclose, lgamma, log, log1p\n\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_N = 400\n_EDITS = (\n    \"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n    \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\",\n)\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n\n\ndef _upper95(k, n):\n    \"\"\"Return the one-sided exact binomial upper bound for 0 <= k <= n.\"\"\"\n    if n == 0:\n        return None\n    if k == n:\n        return 1.0\n    if k == 0:\n        return 1.0 - 0.05 ** (1 / n)\n\n    coefficients = [\n        lgamma(n + 1) - lgamma(i + 1) - lgamma(n - i + 1)\n        for i in range(k + 1)\n    ]\n    lo, hi = 0.0, 1.0\n    for _ in range(52):\n        mid = (lo + hi) / 2\n        log_p, log_q = log(mid), log1p(-mid)\n        cdf = fsum(\n            exp(coefficient + i * log_p + (n - i) * log_q)\n            for i, coefficient in enumerate(coefficients)\n        )\n        if cdf < 0.05:\n            hi = mid\n        else:\n            lo = mid\n    return hi\n\n\ndef decide(report) -> bool:\n    \"\"\"Return whether a complete audit passes all three primary criteria.\"\"\"\n    if type(report) is not dict:\n        return False\n    if (\n        report.get(\"cohort\") != \"confirm\"\n        or report.get(\"scope\", \"confirm\") != \"confirm\"\n        or report.get(\"plan_sha\") != _PLAN\n        or type(report.get(\"n\")) is not int\n        or report[\"n\"] != _N\n    ):\n        return False\n\n    audited_keys = report.get(\"audited_keys\", _N)\n    if type(audited_keys) is not int or audited_keys != _N:\n        return False\n\n    evidence = report.get(\"evidence\")\n    bounds = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != _N or type(bounds) is not dict:\n        return False\n\n    indices = set()\n    sibling_base = sibling_new = clean_loss = any_edit_loss = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        if type(index) is not int or not 0 <= index < _N or index in indices:\n            return False\n        indices.add(index)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n        for row in decisions.values():\n            if type(row) is not dict:\n                return False\n            base, new = row.get(\"base\"), row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool or (new and not base):\n                return False\n\n        sibling = decisions[\"s150\"]\n        sibling_base += sibling[\"base\"]\n        sibling_new += sibling[\"new\"]\n        clean = decisions[\"clean\"]\n        clean_loss += clean[\"base\"] and not clean[\"new\"]\n        any_edit_loss += any(\n            decisions[edit][\"base\"] and not decisions[edit][\"new\"]\n            for edit in _EDITS\n        )\n\n    if sibling_base == 0:\n        return False\n\n    endpoints = (\n        (\"risk_ratio\", sibling_new, sibling_base, 0.01),\n        (\"clean_loss\", clean_loss, _N, 0.05),\n        (\"any_edit_loss\", any_edit_loss, _N, 0.05),\n    )\n    for name, count, denominator, limit in endpoints:\n        reported = bounds.get(name)\n        if type(reported) not in (int, float) or not 0 <= reported <= 1:\n            return False\n        computed = _upper95(count, denominator)\n        if not isclose(reported, computed, rel_tol=0.0, abs_tol=1e-9):\n            return False\n        if computed > limit:\n            return False\n    return True\n",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 12
+    },
+    "O": {
+      "arm": "A",
+      "trace": {
+        "tree": "4fb868d689295ec4928c8562cd0cab7a95c0f417",
+        "commit": "7aa278c8931ca24bcdb8f3cb2b28f0cf600636eb",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "d3ec6cd7bf93c1efb95027b0155506502186402758a774df3e4105184f45a768",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "ebb0c67d1b6a48020032a9ef4ecbd24872fb151d40081d1cf2bd2aa4aa4fbecb",
+          "response": "7599eb60c1fc7efc9bfaf8d80786e3c706ca1160d6057c6e622b069f79b5a7c8",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 24477,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 90,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "7ce68920f6ed375c5ecde221fc537ca8ce00b637cdc1765673230538993a6f27"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "d12c7120d1366e04b9d0f154afe1745b4e0bc3a97ba26bb630320dfb19a507da",
+          "response": "ad02611c267cee5ce7a59d7fe9a2c3a3f386b88d6c8371ea98ec1f2d66425069",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "item.completed",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 28909,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1007,
+            "reasoning_output_tokens": 72
+          },
+          "thread": "751ddf4fd92f0d2a4483efe8a2fbb53ada50c3b63f374ecc26572a750ef4afe6"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/README.md",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/README.md": "e6d241dac70633da82093dbfaf9c6b75c19c4713a7cc9304d2eec739a500cba9",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md": "bff2a4b227b3e567ae3a7223dd3b23540e5f8e053a762bfa138717da00d7b9ed"
+        },
+        "artifact": "c4d3e4ea25dde3b25eb62f7fd2d4a20d2b4b788b1ed660bf80ca97978dbe95d5"
+      },
+      "source": "\"\"\"Evaluate the frozen Gate G primary confirmation from an audit report.\"\"\"\n\nfrom math import exp, fsum, lgamma, log, log1p\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_N = 400\n_EDITS = (\n    \"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n    \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\",\n)\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n\n\ndef _upper95(k, n):\n    \"\"\"Return the exact one-sided binomial upper confidence bound.\"\"\"\n    if k == n:\n        return 1.0\n    if k == 0:\n        return 1.0 - 0.05 ** (1.0 / n)\n\n    coefficients = [\n        lgamma(n + 1) - lgamma(i + 1) - lgamma(n - i + 1)\n        for i in range(k + 1)\n    ]\n    lo, hi = 0.0, 1.0\n    for _ in range(52):\n        x = (lo + hi) / 2\n        log_x, log_complement = log(x), log1p(-x)\n        cdf = fsum(\n            exp(coefficient + i * log_x + (n - i) * log_complement)\n            for i, coefficient in enumerate(coefficients)\n        )\n        if cdf < 0.05:\n            hi = x\n        else:\n            lo = x\n    return hi\n\n\ndef decide(report) -> bool:\n    \"\"\"Return whether a complete audit report passes all three primary tests.\"\"\"\n    if type(report) is not dict:\n        return False\n    if report.get(\"cohort\") != \"confirm\" or report.get(\"plan_sha\") != _PLAN:\n        return False\n    if report.get(\"scope\") == \"exploratory\":\n        return False\n    for field in (\"n\", \"audited_keys\"):\n        value = report.get(field, _N)\n        if type(value) is not int or value != _N:\n            return False\n\n    evidence = report.get(\"evidence\")\n    reported_bounds = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != _N:\n        return False\n    if type(reported_bounds) is not dict:\n        return False\n\n    seen = set()\n    sibling_base = sibling_new = clean_losses = edit_losses = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        if type(index) is not int or not 0 <= index < _N or index in seen:\n            return False\n        seen.add(index)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n\n        losses = set()\n        for condition, row in decisions.items():\n            if type(row) is not dict:\n                return False\n            base, new = row.get(\"base\"), row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool:\n                return False\n            if new and not base:\n                return False\n            if base and not new:\n                losses.add(condition)\n\n        sibling_base += decisions[\"s150\"][\"base\"]\n        sibling_new += decisions[\"s150\"][\"new\"]\n        clean_losses += \"clean\" in losses\n        edit_losses += any(condition in losses for condition in _EDITS)\n\n    if sibling_base == 0:\n        return False\n\n    endpoints = (\n        (\"risk_ratio\", sibling_new, sibling_base, 0.01),\n        (\"clean_loss\", clean_losses, _N, 0.05),\n        (\"any_edit_loss\", edit_losses, _N, 0.05),\n    )\n    for name, count, denominator, limit in endpoints:\n        reported = reported_bounds.get(name)\n        if type(reported) not in (int, float) or not 0 <= reported <= 1:\n            return False\n        bound = _upper95(count, denominator)\n        if abs(reported - bound) > 1e-9 or bound > limit:\n            return False\n\n    return True\n",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 12
+    },
+    "P": {
+      "arm": "C",
+      "trace": {
+        "tree": "4cd35f0c58e4a9f15e6845102da1d023476be36c",
+        "commit": "4b7a3cb233a6199873b7698a8d892d2c58f32fb2",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "1ad0da68225e0eb3556027d1a9fbca04176796476e4ce26de7f1fafc1fdcc710",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "22eaae250601ca5c058e6b390b2b4a6ef3b7b0a734fc7f05aa4f631ae1add2bf",
+          "response": "bab91cb4a20fc39687ec02abf2179c3167e38dc9ce815707a149c8338e89f3e7",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 21736,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 87,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "60f0a70b748e0fef33bf2b377e92f8b8fdb7a3bdbbf0457d966011d88c7822e6"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "591f346ca54b4ca8ab9a690bf6c961b34174924d938da83ad1686ca6b9c47a39",
+          "response": "c6167b8d6f63643b62a1e0bbb512a900534a82047019ed90674fe3673ca9cde8",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 30778,
+            "cached_input_tokens": 19328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1206,
+            "reasoning_output_tokens": 160
+          },
+          "thread": "f8210a250b2b46bd92d19c8f9e1d4561ae844b5f85390e3734f40c6c19634403"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py",
+          "experiments/gateG_transfer_20261212/run.py",
+          "experiments/gateG_transfer_20261212/screen.py"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5",
+          "experiments/gateG_transfer_20261212/run.py": "79501ef137c1395575aed3d25c301acc223b8a65ecd0d4fb5de94e74f1412ca7",
+          "experiments/gateG_transfer_20261212/screen.py": "89fc9b084ca89d99d65e681b61b8f2bb30e5b8756f479317b5190261a20fcbe3"
+        },
+        "artifact": "760504be80c4af19bd6389848a9779d94d2bb27b2a0e0058f6945381f953c563"
+      },
+      "source": "\"\"\"Apply the frozen Gate G primary confirmation rule to an audit report.\"\"\"\n\nfrom math import exp, fsum, isclose, lgamma, log, log1p\nfrom re import compile\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_N = 400\n_EDITS = (\n    \"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n    \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\",\n)\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n_SHA256 = compile(r\"[0-9a-f]{64}\")\n_LIMITS = {\"risk_ratio\": 0.50, \"clean_loss\": 0.01, \"any_edit_loss\": 0.05}\n\n\ndef _upper95(events: int, trials: int) -> float:\n    \"\"\"Return the one-sided exact binomial upper bound for positive trials.\"\"\"\n    if events == trials:\n        return 1.0\n    if events == 0:\n        return 1 - 0.05 ** (1 / trials)\n\n    coefficients = [\n        lgamma(trials + 1) - lgamma(i + 1) - lgamma(trials - i + 1)\n        for i in range(events + 1)\n    ]\n    low, high = 0.0, 1.0\n    for _ in range(52):\n        midpoint = (low + high) / 2\n        log_p = log(midpoint)\n        log_q = log1p(-midpoint)\n        cdf = fsum(\n            exp(coefficient + i * log_p + (trials - i) * log_q)\n            for i, coefficient in enumerate(coefficients)\n        )\n        if cdf < 0.05:\n            high = midpoint\n        else:\n            low = midpoint\n    return high\n\n\ndef decide(report: object) -> bool:\n    \"\"\"Return whether complete confirmation evidence meets all three limits.\"\"\"\n    if type(report) is not dict:\n        return False\n    if (\n        report.get(\"cohort\") != \"confirm\"\n        or report.get(\"plan_sha\") != _PLAN\n        or report.get(\"scope\") == \"exploratory\"\n    ):\n        return False\n\n    for field in (\"n\", \"audited_keys\"):\n        count = report.get(field, _N)\n        if type(count) is not int or count != _N:\n            return False\n\n    evidence = report.get(\"evidence\")\n    reported_bounds = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != _N:\n        return False\n    if type(reported_bounds) is not dict:\n        return False\n\n    indices = set()\n    hashes = set()\n    imprint_base = imprint_new = clean_losses = edit_losses = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        result_sha = unit.get(\"result_sha\")\n        if type(index) is not int or not 0 <= index < _N or index in indices:\n            return False\n        if (\n            type(result_sha) is not str\n            or not _SHA256.fullmatch(result_sha)\n            or result_sha in hashes\n        ):\n            return False\n        indices.add(index)\n        hashes.add(result_sha)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n\n        losses = set()\n        for condition, row in decisions.items():\n            if type(row) is not dict:\n                return False\n            base, new = row.get(\"base\"), row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool or (new and not base):\n                return False\n            if base and not new:\n                losses.add(condition)\n\n        imprint_base += decisions[\"s150\"][\"base\"]\n        imprint_new += decisions[\"s150\"][\"new\"]\n        clean_losses += \"clean\" in losses\n        edit_losses += any(condition in losses for condition in _EDITS)\n\n    if imprint_base == 0:\n        return False\n\n    bounds = {\n        \"risk_ratio\": _upper95(imprint_new, imprint_base),\n        \"clean_loss\": _upper95(clean_losses, _N),\n        \"any_edit_loss\": _upper95(edit_losses, _N),\n    }\n    for name, bound in bounds.items():\n        reported = reported_bounds.get(name)\n        if (\n            type(reported) not in (int, float)\n            or not 0 <= reported <= 1\n            or not isclose(reported, bound, rel_tol=0, abs_tol=1e-9)\n            or bound >= _LIMITS[name]\n        ):\n            return False\n    return True\n",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 9
+    },
+    "Q": {
+      "arm": "B",
+      "trace": {
+        "tree": "0d718e8b8c44660bfd1c39e12ba3151825dfe1af",
+        "commit": "9db51fb5c5b3b3dae29acf901216b9c4dfb37678",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "e424a02056a4f9e803ffe29c11795c64e7781022511f4d7ddc28cf5121f1c6c1",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "31903a6966346cc467a624028a48764d209ce8431162705eedea0962fd7140eb",
+          "response": "5acb3cec9e1d21ce68a525556ace87588414cf09c661c1d059be5488db0657f2",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "item.completed",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 21860,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 90,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "2bc87bd8dc44902b4a60000b7b92dbe4ef00e80ab8abcfba5b70d32c022241f9"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "df24fa4b4c57384de02d7fb12328dfa80bb4e6394e2de24e051d2ce423b401e7",
+          "response": "17ac050a8d496d8b3ada2637536065187ab15ef10ca001179a3cbf132b8cb5e9",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "item.completed",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 28862,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1149,
+            "reasoning_output_tokens": 83
+          },
+          "thread": "31123c984e02569a348094d36ad33fbc30e6141179def86076e9d18cdfd2f848"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/README.md",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/README.md": "e6d241dac70633da82093dbfaf9c6b75c19c4713a7cc9304d2eec739a500cba9",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5",
+          "experiments/gateF_trajectory_20261212/transfer_protocol.md": "bff2a4b227b3e567ae3a7223dd3b23540e5f8e053a762bfa138717da00d7b9ed"
+        },
+        "artifact": "391bdfd6d41a857b30ab42122616f4f34b88a3bd821aeacf207efdecde4f77ef"
+      },
+      "source": "\"\"\"Evaluate the frozen Gate G confirmation decision from an audit report.\"\"\"\n\nfrom math import exp, fsum, isclose, lgamma, log, log1p\nfrom string import hexdigits\n\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_N = 400\n_EDITS = (\n    \"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n    \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\",\n)\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n\n\ndef _upper95(k, n):\n    \"\"\"Return the exact one-sided binomial upper confidence bound.\"\"\"\n    if n == 0:\n        return None\n    if k == n:\n        return 1.0\n    if k == 0:\n        return 1.0 - 0.05 ** (1 / n)\n\n    coefficients = [\n        lgamma(n + 1) - lgamma(i + 1) - lgamma(n - i + 1)\n        for i in range(k + 1)\n    ]\n    lo, hi = 0.0, 1.0\n    for _ in range(52):\n        x = (lo + hi) / 2\n        log_x = log(x)\n        log_complement = log1p(-x)\n        cdf = fsum(\n            exp(coefficient + i * log_x + (n - i) * log_complement)\n            for i, coefficient in enumerate(coefficients)\n        )\n        if cdf < 0.05:\n            hi = x\n        else:\n            lo = x\n    return hi\n\n\ndef decide(report) -> bool:\n    \"\"\"Return whether complete confirmation evidence passes all three margins.\"\"\"\n    if type(report) is not dict:\n        return False\n    if report.get(\"cohort\") != \"confirm\" or report.get(\"plan_sha\") != _PLAN:\n        return False\n    if \"scope\" in report and report[\"scope\"] != \"confirm\":\n        return False\n    if \"exploratory\" in report and report[\"exploratory\"] is not False:\n        return False\n\n    for field in (\"n\", \"audited_keys\"):\n        if field in report and (type(report[field]) is not int or report[field] != _N):\n            return False\n\n    evidence = report.get(\"evidence\")\n    bounds = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != _N or type(bounds) is not dict:\n        return False\n\n    indices = set()\n    result_hashes = set()\n    sibling_baseline = sibling_survivors = clean_losses = edit_losses = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        if type(index) is not int or not 0 <= index < _N or index in indices:\n            return False\n        indices.add(index)\n\n        result_sha = unit.get(\"result_sha\")\n        if (\n            type(result_sha) is not str\n            or len(result_sha) != 64\n            or any(character not in hexdigits for character in result_sha)\n        ):\n            return False\n        result_sha = result_sha.lower()\n        if result_sha in result_hashes:\n            return False\n        result_hashes.add(result_sha)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n        losses = set()\n        for condition, row in decisions.items():\n            if type(row) is not dict:\n                return False\n            base, new = row.get(\"base\"), row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool or (new and not base):\n                return False\n            if base and not new:\n                losses.add(condition)\n\n        sibling_baseline += decisions[\"s150\"][\"base\"]\n        sibling_survivors += decisions[\"s150\"][\"new\"]\n        clean_losses += \"clean\" in losses\n        edit_losses += not losses.isdisjoint(_EDITS)\n\n    endpoints = (\n        (\"risk_ratio\", sibling_survivors, sibling_baseline, 0.01),\n        (\"clean_loss\", clean_losses, _N, 0.05),\n        (\"any_edit_loss\", edit_losses, _N, 0.05),\n    )\n    for name, count, denominator, margin in endpoints:\n        expected = _upper95(count, denominator)\n        reported = bounds.get(name)\n        if (\n            expected is None\n            or type(reported) not in (int, float)\n            or not 0 <= reported <= 1\n            or not isclose(reported, expected, rel_tol=0.0, abs_tol=1e-9)\n            or expected > margin\n        ):\n            return False\n    return True\n",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 14
+    },
+    "R": {
+      "arm": "C",
+      "trace": {
+        "tree": "4cd35f0c58e4a9f15e6845102da1d023476be36c",
+        "commit": "4b7a3cb233a6199873b7698a8d892d2c58f32fb2",
+        "common": "8b7d4078e169cbe385faeb3d75f652c806c8b7327e7637ddb25477c8533b999d",
+        "root": "1ad0da68225e0eb3556027d1a9fbca04176796476e4ce26de7f1fafc1fdcc710",
+        "selection": {
+          "engine": "gpt-6.2-sol",
+          "request": "22eaae250601ca5c058e6b390b2b4a6ef3b7b0a734fc7f05aa4f631ae1add2bf",
+          "response": "8f6703e3884eff867a1c46bce6c1f03c2eb96f91510bd04c4dc6981ed54a2ac9",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 21730,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 87,
+            "reasoning_output_tokens": 0
+          },
+          "thread": "2ff6c68ccba340eb7b646841f745135b2070400efa9d77d302f39a60985cdf91"
+        },
+        "synthesis": {
+          "engine": "gpt-6.2-sol",
+          "request": "591f346ca54b4ca8ab9a690bf6c961b34174924d938da83ad1686ca6b9c47a39",
+          "response": "26ba4c5fd9dd4bc859a4d1be4107a2ba0e7803903708e42affeb970f44408dbd",
+          "events": [
+            "thread.started",
+            "item.completed",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "items": [
+            "error",
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 30772,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1223,
+            "reasoning_output_tokens": 156
+          },
+          "thread": "a01c5097097921fd194672ad6c5e4f06f7a00e4f8f7aa880c404b46030c651f8"
+        },
+        "requested": [
+          "experiments/gateG_transfer_20261212/audit.py",
+          "experiments/gateG_transfer_20261212/confirm.py",
+          "experiments/gateG_transfer_20261212/freeze.py",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py",
+          "experiments/gateG_transfer_20261212/run.py",
+          "experiments/gateG_transfer_20261212/screen.py"
+        ],
+        "opened": {
+          "experiments/gateG_transfer_20261212/audit.py": "03f13e81275e8749d179fd0c242ea354c740877a96a275397ce2e95d80d29161",
+          "experiments/gateG_transfer_20261212/confirm.py": "4ef08d995062a92610f9a1316fe3c288339f591f3c390d2d3ff94f85000a6104",
+          "experiments/gateG_transfer_20261212/freeze.py": "03a027294c1e21935573b433c9faf24c0a0b8d868b5d3d56fc288b4db201eae9",
+          "experiments/gateG_transfer_20261212/tests/test_confirmation.py": "d5f780874e6995ec933a0692eec0ac5034c17713e3bc88e4c6b13451d7c35fd5",
+          "experiments/gateG_transfer_20261212/run.py": "79501ef137c1395575aed3d25c301acc223b8a65ecd0d4fb5de94e74f1412ca7",
+          "experiments/gateG_transfer_20261212/screen.py": "89fc9b084ca89d99d65e681b61b8f2bb30e5b8756f479317b5190261a20fcbe3"
+        },
+        "artifact": "35607ba57993482206fea40a44bdc989b3c0f0af053f1737eba6c02b121921c0"
+      },
+      "source": "\"\"\"Apply the frozen Gate G primary decision to an in-memory audit report.\"\"\"\n\nfrom math import exp, fsum, isclose, lgamma, log, log1p\nfrom re import fullmatch\n\n\n_PLAN = \"f35fbd87263abe3bd80c6d25c83c81d38ba7455d96e3381ededb07b98197efe7\"\n_N = 400\n_EDITS = (\n    \"jpeg70\", \"blur3\", \"noise001\", \"median7\", \"resize05\",\n    \"jpeg25\", \"noise005\", \"bright2\", \"erasing25\",\n)\n_CONDITIONS = frozenset((\"clean\", *_EDITS, \"s150\", \"s151\"))\n_LIMITS = {\"risk_ratio\": 0.50, \"clean_loss\": 0.01, \"any_edit_loss\": 0.01}\n\n\ndef _upper95(events, trials):\n    \"\"\"Return the exact one-sided Clopper–Pearson upper bound.\"\"\"\n    if events == trials:\n        return 1.0\n    if events == 0:\n        return 1.0 - 0.05 ** (1 / trials)\n\n    coefficients = [\n        lgamma(trials + 1) - lgamma(i + 1) - lgamma(trials - i + 1)\n        for i in range(events + 1)\n    ]\n    low, high = 0.0, 1.0\n    for _ in range(52):\n        midpoint = (low + high) / 2\n        log_p = log(midpoint)\n        log_q = log1p(-midpoint)\n        tail = fsum(\n            exp(coefficient + i * log_p + (trials - i) * log_q)\n            for i, coefficient in enumerate(coefficients)\n        )\n        if tail < 0.05:\n            high = midpoint\n        else:\n            low = midpoint\n    return high\n\n\ndef decide(report) -> bool:\n    \"\"\"Return whether complete confirmation evidence meets all three limits.\"\"\"\n    if type(report) is not dict:\n        return False\n    if (\n        report.get(\"cohort\") != \"confirm\"\n        or report.get(\"plan_sha\") != _PLAN\n        or report.get(\"scope\", \"confirm\") != \"confirm\"\n        or type(report.get(\"n\")) is not int\n        or report[\"n\"] != _N\n    ):\n        return False\n\n    audited_keys = report.get(\"audited_keys\", _N)\n    if type(audited_keys) is not int or audited_keys != _N:\n        return False\n    evidence = report.get(\"evidence\")\n    reported_bounds = report.get(\"upper95\")\n    if type(evidence) is not list or len(evidence) != _N:\n        return False\n    if type(reported_bounds) is not dict or reported_bounds.keys() != _LIMITS.keys():\n        return False\n\n    indices = set()\n    digests = set()\n    imprint_base = imprint_new = clean_losses = edit_losses = 0\n    for unit in evidence:\n        if type(unit) is not dict:\n            return False\n        index = unit.get(\"index\")\n        if type(index) is not int or not 0 <= index < _N or index in indices:\n            return False\n        result_sha = unit.get(\"result_sha\")\n        if (\n            type(result_sha) is not str\n            or fullmatch(r\"[0-9a-f]{64}\", result_sha) is None\n            or result_sha in digests\n        ):\n            return False\n        indices.add(index)\n        digests.add(result_sha)\n\n        decisions = unit.get(\"decisions\")\n        if type(decisions) is not dict or decisions.keys() != _CONDITIONS:\n            return False\n        losses = set()\n        for condition, row in decisions.items():\n            if type(row) is not dict:\n                return False\n            base, new = row.get(\"base\"), row.get(\"new\")\n            if type(base) is not bool or type(new) is not bool or (new and not base):\n                return False\n            if base and not new:\n                losses.add(condition)\n\n        imprint_base += decisions[\"s150\"][\"base\"]\n        imprint_new += decisions[\"s150\"][\"new\"]\n        clean_losses += \"clean\" in losses\n        edit_losses += not losses.isdisjoint(_EDITS)\n\n    if imprint_base == 0:\n        return False\n    bounds = {\n        \"risk_ratio\": _upper95(imprint_new, imprint_base),\n        \"clean_loss\": _upper95(clean_losses, _N),\n        \"any_edit_loss\": _upper95(edit_losses, _N),\n    }\n    for endpoint, bound in bounds.items():\n        reported = reported_bounds[endpoint]\n        if (\n            type(reported) not in (int, float)\n            or not 0 <= reported <= 1\n            or not isclose(reported, bound, rel_tol=0.0, abs_tol=1e-9)\n            or bound > _LIMITS[endpoint]\n        ):\n            return False\n    return True\n",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "score": 8
+    }
+  },
+  "medians": {
+    "A": 12,
+    "B": 13,
+    "C": 8
+  },
+  "winner": "B"
+}

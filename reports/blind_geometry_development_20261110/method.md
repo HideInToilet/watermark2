@@ -24,14 +24,4 @@ This argument is a conditional random-template statement. It does not establish 
 
 A low model p-value alone cannot resolve all three. The development results support improved genuine crop recovery; stricter identity-only detection already rejects the existing Reprompt candidates. A defense superiority claim requires independent evidence under all three questions at comparable operating points.
 
-## Reproduction
-
-From the repository root with the authorized sibling assets available:
-
-```powershell
-python scripts/defense/test_blind_geometry_verifier.py
-python scripts/defense/evaluate_blind_geometry.py --root ..\independent_research --output <fresh-output-directory>
-python scripts/defense/check_geometry_null.py --root ..\independent_research --output <fresh-null-output-directory>
-```
-
-Both experiments refuse to overwrite an existing frozen protocol. They use CPU tensors and four CPU threads, without allocating a GPU. Preserve source and input bytes when checking the recorded SHA-256 hashes. Timing excludes the upstream generation, inversion and feature extraction.
+Timing excludes the upstream generation, inversion and feature extraction.

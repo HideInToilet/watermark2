@@ -1,11 +1,10 @@
-"""Close a redundant worker after fixed shards finish; no progress polling."""
+"""Record fixed shard coverage without signalling an external worker."""
 import ctypes
 import hashlib
 import json
 import os
 from pathlib import Path
 import select
-import signal
 import time
 
 ROOT=Path('/data0/liyanlei/watermark_research/runs')
@@ -47,9 +46,7 @@ def main():
             state.update(expected_rows=len(expected),covered_rows=len(rows))
             if covered==expected and len(rows)==216:
                 for r in rows:assert sha(Path(r['latent']))==r['latent_sha256']
-                assert str(OLD/'evaluate_reprompt_plus.py').encode() in Path('/proc/26006/cmdline').read_bytes()
-                os.kill(26006,signal.SIGTERM);select.select([original],[],[])
-                state['status']='fixed_prefix_completed_redundant_tail_stopped'
+                state['status']='fixed_prefix_completed_original_left_running'
             else:state['status']='prefix_incomplete_original_left_running'
         if original is not None:os.close(original)
     except BaseException as exc:

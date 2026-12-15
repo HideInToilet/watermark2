@@ -1,6 +1,6 @@
 # Gate E SDXL Base 1.0 的验真、误判与参考场检验
 
-[已冻结的 v2.1 设计](../README.md)在 4 个独立密钥块上各确认 8 条提示词。三臂共 32 × 3 × 10 = 960 条结果，全部完成，零运行失败和非有限结果。[审计汇总](gateE_core_summary.json)的状态为 `AUDIT_PASSED`。本轮覆盖 Core，SDXL 上的 Imprint 仍未评估。
+[已冻结的 v2.1 设计](https://github.com/HideInToilet/watermark2/blob/a740683869a416cf075103539e951f549d216935/experiments/gateE_sdxl_dct128/README.md)在 4 个独立密钥块上各确认 8 条提示词。三臂共 32 × 3 × 10 = 960 条结果，全部完成，零运行失败和非有限结果。[审计汇总](gateE_core_summary.json)的状态为 `AUDIT_PASSED`。本轮覆盖 Core，SDXL 上的 Imprint 仍未评估。
 
 **主要发现**是两个方向相反的差异。高频壳层幅值重采样后，DCT 接受 8/32，Tripwire AppD 接受 26/32。对协议列为良性编辑的局部遮挡，DCT 只接受 11/32，AppD 接受 27/32。两种差异在四个密钥块内都同向。原图上 DCT 接受 28/32，AppD 接受 30/32。
 

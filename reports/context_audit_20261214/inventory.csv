@@ -1,0 +1,324 @@
+path,base_bytes,after_bytes,role,disposition,available,root_context,opens_A,opens_B,opens_C,base_blob
+.agents/hooks.json,178,179,machine policy or manifest,updated,ABC,,0,0,0,0fc577b28ff5a24fbf365c5038d55478be90a6bc
+.agents/hooks/verify_on_stop.py,2332,2208,machine policy or manifest,updated,ABC,,0,0,0,193b640433958293c68e7f34e7c64eedf1387e18
+.gitattributes,37,37,machine policy or manifest,preserved,ABC,,0,0,0,88a0d8821110122e832123e4e0ce72901ed34865
+.github/workflows/ci.yml,941,601,machine policy or manifest,updated,ABC,,0,0,0,faa280cf9e113896a5ea603ceb59bb4e96012985
+.gitignore,96,96,machine policy or manifest,preserved,ABC,,0,0,0,81e9289325d9a961e4e31eba9cd275a22d1d88be
+.gitmodules,274,274,machine policy or manifest,preserved,ABC,,0,0,0,b13799ad8b8a5257ba09084016b9f4f84e3c1e7d
+AGENTS.md,444,220,root,root shortened,ABC,automatic variant per arm,0,0,0,b95e1bba96d1011096ee021395d6d9015a3daa9a
+README.md,1540,1807,index,links updated,A,,0,0,0,db14598bf1343f9b89ad0e19eb44a7e9ea856eb0
+experiments/commit_steer_paper_scale_20261123/report.md,21448,21448,research record,preserved,A,,0,0,0,dc46456348b777d323904bf5e0e81cbbb993d288
+experiments/gateAB_blind_gspp_20261202/report.md,13289,13289,research record,preserved,A,,0,0,0,f99c65866dc561e2a48955ceef500bf71bf7d533
+experiments/gateC_confirm_20261203/quality_panel/README.md,4480,0,runbook or specification,removed,AB,,0,0,0,805fbeaf3a4208494058cb5a5f1d3c4b33b18d11
+experiments/gateC_confirm_20261203/quality_panel/results/p1_coco1k_summary.md,2886,2886,research record,preserved,A,,0,0,0,3f95abd3560f18366be8c61e1637cd39b1ca7021
+experiments/gateC_confirm_20261203/stageC_results/tables/figure_c2_eps.pdf,25326,25326,research record,preserved,excluded,,0,0,0,1949ba6ee997eedd2d0117b82a94d4f1a65aafd5
+experiments/gateC_confirm_20261203/stageC_results/tables/figure_notes.md,692,692,research record,preserved,A,,0,0,0,3c39ee942562da83123aa1ac80fad9c2bb83aca3
+experiments/gateC_confirm_20261203/stageC_results/tables/figure_paired_blocks.pdf,20583,20583,research record,preserved,excluded,,0,0,0,04c14340d7f8b2b28b451b1d16e0ff385bbf5855
+experiments/gateC_confirm_20261203/stageC_results/tables/tables.md,44872,44872,research record,preserved,A,,0,0,0,96ab4d7dc362c976da3e501bc366c65e1470500b
+experiments/gateC_confirm_20261203/stageC_results/tables/tables.tex,52891,52891,research record,preserved,A,,0,0,0,a7e66a10c075d349a76912e4afa3802c729552dc
+experiments/gateD_dct128_20261208/results/report.md,5767,5767,research record,preserved,A,,0,0,0,122a542ebcf3f7d5b88b268374e9112e598de108
+experiments/gateE_sdxl_dct128/README.md,9233,0,runbook or specification,removed,AB,,0,0,0,c2a6962968d2279f8b350994fb67a2afd72e913d
+experiments/gateE_sdxl_dct128/recovery_20261212/report.md,4467,4583,research record,links updated,A,,0,0,0,f96ebf914ec9cec815ff00c3eafeb7bd0d03a0a1
+experiments/gateF_trajectory_20261212/README.md,4255,0,runbook or specification,removed,AB,,0,0,0,cb649fe40f84eeb4303a496ea3bc615c3efbc07b
+experiments/gateF_trajectory_20261212/mechanism.md,4446,4446,research record,preserved,A,,0,0,0,957fe569d2b8666e22568fcf00d241a2c1714d94
+experiments/gateF_trajectory_20261212/report.md,9658,9785,research record,links updated,A,,0,0,0,bebc09d82a52f2b9d60ac462f78eae6874b35f56
+experiments/gateF_trajectory_20261212/transfer_protocol.md,4653,4653,pinned specification,preserved,AB,,3,3,0,fb4a4d7c08f0ff6c149d30f99ee00014a47649d9
+experiments/gateG_transfer_20261212/README.md,5499,5499,pinned specification,preserved,AB,,3,3,0,7c3ae0669c559b4399816f7c2150d9f71a6e122b
+experiments/gateG_transfer_20261212/amplitude.md,6725,6725,research record,preserved,A,,0,0,0,0c9a990b3e720011b54a3a99e022503222c50d75
+experiments/gateG_transfer_20261212/audit.py,6571,6571,task source,preserved,ABC,,3,3,3,8294e331d25103933c0aefc21e4b5c5a83c4222b
+experiments/gateG_transfer_20261212/binding.md,7860,7860,research record,preserved,A,,0,0,0,5e26c34568d51f280b90cca7731c258b3522f9fd
+experiments/gateG_transfer_20261212/confirm.py,4220,4220,task source,preserved,ABC,,3,3,3,9e3034417ff66533a4b5950a1987124af5be265f
+experiments/gateG_transfer_20261212/diagnostic.py,2114,2114,task source,preserved,ABC,,0,0,1,d8b284b5d4c32883860f63ec28992f23305f0b63
+experiments/gateG_transfer_20261212/draft_four.md,6809,6809,research record,preserved,A,,0,0,0,55b0acee1555300fc1acf3437c5a7222277fa3bf
+experiments/gateG_transfer_20261212/draft_lock.md,4112,4112,research record,preserved,A,,0,0,0,cf57703faa47b6619935133d01a762565f5a40a6
+experiments/gateG_transfer_20261212/freeze.py,4993,4993,task source,preserved,ABC,,3,3,3,0348e802866bc87b12689bb9d6f0b1f85a7246db
+experiments/gateG_transfer_20261212/geometry.md,5720,5720,research record,preserved,A,,0,0,0,a5adf6a2f945d49e7bd654e80a2c1fbaa82aa8c9
+experiments/gateG_transfer_20261212/geometry_comparison.pdf,27037,27037,research record,preserved,excluded,,0,0,0,f46c05dee3a0c508728ba4d2fd76accb765b12be
+experiments/gateG_transfer_20261212/heldout.md,5607,5607,research record,preserved,A,,0,0,0,2381bda8e97084a99a1c5d883390a6246b037f23
+experiments/gateG_transfer_20261212/issuer.md,5990,6115,research record,links updated,A,,0,0,0,651d9833be41fbc180dd017a30a833ae6ab163b1
+experiments/gateG_transfer_20261212/paired_protocol.md,3484,0,runbook or specification,removed,AB,,0,0,0,945624fd841a63dffc7ab74947ca836153e40fe9
+experiments/gateG_transfer_20261212/ranking.md,4836,4836,research record,preserved,A,,0,0,0,f33199f2e1af3dbed2d0d001c2ae968e74c9b2f0
+experiments/gateG_transfer_20261212/run.py,10293,10293,task source,preserved,ABC,,0,0,3,da881e93134d175a6f017337a5973cb062f0b31a
+experiments/gateG_transfer_20261212/screen.md,5014,5014,research record,preserved,A,,0,0,0,7a27e2e3e511323bcfdcf93a869996f7c968e26a
+experiments/gateG_transfer_20261212/screen.py,4095,4095,task source,preserved,ABC,,0,0,2,377c0fec746b4ddc18f641b629031f224341454e
+experiments/gateG_transfer_20261212/tests/test_confirmation.py,4991,4991,task source,preserved,ABC,,3,3,3,033ab4aa7e0e22270c04e73e1fffea8a9bf48fc7
+experiments/gateG_transfer_20261212/xl_transfer.md,6493,6493,research record,preserved,A,,0,0,0,0ab0845398c6faafc0b194e1087e39a0d5686610
+experiments/gs_payload_guided_stage1_20261122/report.md,5405,5405,research record,preserved,A,,0,0,0,806a519447e87b9492d64d267ca1c3c45b448192
+experiments/local_semantics_phase3_20261120/protocol.md,2224,0,runbook or specification,removed,A,,0,0,0,6f9dd90541a17d200d66b4b20d086ffb531e1d00
+experiments/local_semantics_phase3_20261120/report.md,11412,11545,research record,links updated,A,,0,0,0,85a691158e7532831c350f4b2384b73b165b4d29
+experiments/orthogonal_magnitude_pilot_20261202/exp2_summary.md,4068,4068,research record,preserved,A,,0,0,0,09254b47d5fb8d96c38e10948f7beabfb01020a7
+experiments/orthogonal_magnitude_pilot_20261202/report.md,9372,9372,research record,preserved,A,,0,0,0,05d71a9c93486524eee7855a720a86a6ac547bc4
+experiments/p0_closure_20261210/README.md,7942,0,runbook or specification,removed,AB,,0,0,0,efa63016e8e3044f6db24bd7630690ffa4283b37
+experiments/payload_binding_stage0_20261122/report.md,5133,5133,research record,preserved,A,,0,0,0,9e7912240e5afe170a1664cc2e912ca4a811f047
+experiments/rgb_moments_phase1_20261120/report.md,11137,11266,research record,links updated,A,,0,0,0,b28793374bb5eaf79e98d19c72e226300599e8a8
+experiments/rgb_moments_phase1_20261120/reproduce.md,2470,0,runbook or specification,removed,A,,0,0,0,a918a06b75004ec3a9e17479967fa343869deed1
+experiments/rgb_moments_phase2_20261120/report.md,12469,12469,research record,preserved,A,,0,0,0,598b8b62b4c2c4c057a37c232b96d4e008b660b8
+experiments/small_object_phase4_20261120/protocol.md,3888,0,runbook or specification,removed,A,,0,0,0,e3248e097a564c67b1e24fdbcba56a1baf1519ea
+experiments/small_object_phase4_20261120/report.md,3682,3812,research record,links updated,A,,0,0,0,d4d8a9c46ddc384ff9ce219513dc60325d864c1c
+presentations/defense_briefing_20261113/README.md,1698,1698,research record,preserved,A,,0,0,0,ddd90d2d7b358722c5e1e5eb9bccc270ea2c8337
+presentations/defense_briefing_20261113/output/语义水印防御研究汇报_中山大学_20261113.pptx,4605157,4605157,research record,preserved,excluded,,0,0,0,687d16a324682c7117b3b1628f8676759e95303e
+presentations/defense_briefing_20261113/output/语义水印防御逐页讲稿与问答_20261113.docx,46181,46181,research record,preserved,excluded,,0,0,0,013df225e338135aab02b4b43ff6b03e98177707
+presentations/defense_briefing_20261113/output/语义水印防御逐页讲稿与问答_20261113.md,19699,19783,research record,links updated,A,,0,0,0,5b4d89a5555af26e89597cb7c1d9ec23dcf69114
+presentations/defense_briefing_20261113/paper_comparison.md,4398,4398,research record,preserved,A,,0,0,0,4ea59e1df4f42701339daf628b58750a54a12135
+project_state.json,7324,7326,machine policy or manifest,updated,ABC,,0,0,0,e4338b5918e9bf23e3f82658c4855b368001d52f
+protocols/carrier_content_channel_20261113.json,16477,16477,machine policy or manifest,preserved,ABC,,0,0,0,a343c4108a4533e474e8754d3bbafa690692ae35
+protocols/carrier_content_channel_20261113_analysis.json,326,326,machine policy or manifest,preserved,ABC,,0,0,0,45a5f5f9de93026c828252d86eb711989b6efc9b
+protocols/carrier_spatial_information_20261113.json,1220,1220,machine policy or manifest,preserved,ABC,,0,0,0,86b1148d606129bbecb24adffe6d268f62dbcb3f
+protocols/codeword_binding_pilot_20261109.json,1660,1660,machine policy or manifest,preserved,ABC,,0,0,0,f68fc13583559c59e1523592fe8a62d9d03fe896
+protocols/codeword_degree2_20261109.json,379,379,machine policy or manifest,preserved,ABC,,0,0,0,7e7bd570d65ee8877b9a882d3174cfcf6b6f5e29
+protocols/codeword_hard_reprompt_20261109.json,657,657,machine policy or manifest,preserved,ABC,,0,0,0,bf3ecebb58f4d9fff189278e18b9f9dd232bc8b3
+protocols/color_budget_20261119.json,2249,2249,machine policy or manifest,preserved,ABC,,0,0,0,231a45c0b192b1ab988ca54c6ce11291a6255b83
+protocols/color_identity_20261119.json,2370,2370,machine policy or manifest,preserved,ABC,,0,0,0,c7f2ed524fdd621236dffc39b1448b391af77525
+protocols/color_joint_20261119.json,1659,1659,machine policy or manifest,preserved,ABC,,0,0,0,525c191e6aafbeb811b7c126edf1ce15e9006a27
+protocols/color_richness_20261120.json,1948,1948,machine policy or manifest,preserved,ABC,,0,0,0,75ecee015efbb4e383266003c94fa1a79dbd8d91
+protocols/color_veto_20261119.json,1932,1932,machine policy or manifest,preserved,ABC,,0,0,0,97e1e7104da06ad593af14075522397eef7aa063
+protocols/conditional_anchor_pilot_20261112.json,14005,14005,machine policy or manifest,preserved,ABC,,0,0,0,50fca6fb8a93fe526b3eac000b185daf36627b04
+protocols/conditional_content_likelihood_20261112.json,4101,4101,machine policy or manifest,preserved,ABC,,0,0,0,d16c6a3e9428b2ddaca3debcddf8076f6ee33f16
+protocols/conditional_quantile_pilot_20261112.json,15169,15169,machine policy or manifest,preserved,ABC,,0,0,0,88b56164563b7cc27aebb3f86d7f7446b4c0e765
+protocols/conditional_quantile_pilot_20261112_initial.json,14898,14898,machine policy or manifest,preserved,ABC,,0,0,0,c515e0d25f457790fe25b1213c4b80370d892378
+protocols/confirmation100_assets_v11.json,4565,4565,machine policy or manifest,preserved,ABC,,0,0,0,9dbe0c9ab5be01127a568d6118075e46a6bb27ae
+protocols/confirmation100_assets_v11.sha256,66,66,machine policy or manifest,preserved,ABC,,0,0,0,4cb06e61b60973068eba1043b40e13f1aa6d83f1
+protocols/confirmation100_attacker_v7.json,3922,3922,machine policy or manifest,preserved,ABC,,0,0,0,697e35bd5122f29217a6f4ca4e4bb4e375c865d6
+protocols/confirmation100_attacker_v7.sha256,65,65,machine policy or manifest,preserved,ABC,,0,0,0,981772da4f496518bb2a4bfc052dbf52d46107b7
+protocols/confirmation100_controller_v7.json,4553,4553,machine policy or manifest,preserved,ABC,,0,0,0,6ef86c91eeea55aaadc50aae7e506a4f30034120
+protocols/confirmation100_controller_v7.sha256,65,65,machine policy or manifest,preserved,ABC,,0,0,0,96822452f60493a52561a658ae97eca79d52644d
+protocols/confirmation100_design_v7.json,41161,41161,machine policy or manifest,preserved,ABC,,0,0,0,6d77b328ae749d315f3db2b2b71c762dfff39d4f
+protocols/confirmation100_evaluator_v7.json,4036,4036,machine policy or manifest,preserved,ABC,,0,0,0,bbb32ca7df76ba82733ae5b536b6bcaf5c159bf6
+protocols/confirmation100_evaluator_v7.sha256,65,65,machine policy or manifest,preserved,ABC,,0,0,0,91e634701b9ebc1c3f1320afe79e386be2cc7295
+protocols/confirmation100_v11_completion.json,1007,1007,machine policy or manifest,preserved,ABC,,0,0,0,23ac71892bf983818586dd2ce3cc26e6999b5585
+protocols/content_auth_independent_20261109.json,1017,1017,machine policy or manifest,preserved,ABC,,0,0,0,aa75d1c49bec7be367bba5b3f9d1294285a3ab3e
+protocols/content_verifier_development_20261110.json,1899,1899,machine policy or manifest,preserved,ABC,,0,0,0,86be945da2734e2cd9a88ebae9b81816b8bdc97e
+protocols/continuous_geometry_screen_20261113.json,13056,13056,machine policy or manifest,preserved,ABC,,0,0,0,e58afdf0e2083d6d5c3231e1765af65e4e97d91f
+protocols/continuous_geometry_screen_20261113_v2.json,13249,13249,machine policy or manifest,preserved,ABC,,0,0,0,173563cdec7213285a11a2c2dbf12ecd69c68211
+protocols/copynce_control_20261114.json,16029,16029,machine policy or manifest,preserved,ABC,,0,0,0,de0104c1c3ab658c7152bbe1f940f987d72571c3
+protocols/decision_region_pilot_20261112.json,14068,14068,machine policy or manifest,preserved,ABC,,0,0,0,dd7539dc1ad34c1cf0972a86f7f7008f89ed70c6
+protocols/defense_revalidation_20261111.json,30874,30874,machine policy or manifest,preserved,ABC,,0,0,0,f202984ab9086dfdf45dcce9a22914cd93485166
+protocols/geometry_calibration_20261110.json,68224,68224,machine policy or manifest,preserved,ABC,,0,0,0,ede8d70fd2bd259999801bdccd75560d637d69e2
+protocols/geometry_calibration_20261111.json,68802,68802,machine policy or manifest,preserved,ABC,,0,0,0,9f64a989f14a8cb434ac761a968e3c5a5412ff02
+protocols/geometry_calibration_replay_20261111.json,69702,69702,machine policy or manifest,preserved,ABC,,0,0,0,ca3387a44ce7f048b836b99bb8127e11521855b2
+protocols/geometry_confirmation_20261111.json,136696,136696,machine policy or manifest,preserved,ABC,,0,0,0,b51bd3609f7de3ae5ec6f839a03b11722a3b392f
+protocols/gs_fingerprint_fixedpoint_20261116.json,24727,24727,machine policy or manifest,preserved,ABC,,0,0,0,481f882337a486f63a03202e5ad8d56cfde97c4a
+protocols/gs_fingerprint_fixedpoint_20261116_v2.json,24793,24793,machine policy or manifest,preserved,ABC,,0,0,0,2ac8443e900b4057f505de70425a117c6d850ede
+protocols/gs_fingerprint_fixedpoint_20261116_v3.json,24874,24874,machine policy or manifest,preserved,ABC,,0,0,0,d3c6e891dc3a151d987137a148e2f3399710a5ba
+protocols/gs_published_conditions_20261111.json,331294,331294,machine policy or manifest,preserved,ABC,,0,0,0,92a99c1993c38880dbcbe3ae463a66b735887643
+protocols/imprint_fresh_revalidation_20261112.json,5910,5910,machine policy or manifest,preserved,ABC,,0,0,0,5549e7976dbcd25131e3f8ea187f4609f7bad0ea
+protocols/instance_coset_recovery_20261113.json,93995,93995,machine policy or manifest,preserved,ABC,,0,0,0,58f2d895a29b8b684ffa6964b0689d7800da0bed
+protocols/instance_coset_recovery_20261113_execution.json,712,712,machine policy or manifest,preserved,ABC,,0,0,0,edc430d8b5615340d837137bc4c3e023b0bf48eb
+protocols/instance_edit_code_20261113.json,94591,94591,machine policy or manifest,preserved,ABC,,0,0,0,f214aa720e5226827c5497345f171262a50dfb0d
+protocols/instance_edit_code_20261113_execution.json,769,769,machine policy or manifest,preserved,ABC,,0,0,0,d5a8f0fa34196c0a3210f4bb08d30d432f726716
+protocols/instance_edit_quotient_20261113.json,94539,94539,machine policy or manifest,preserved,ABC,,0,0,0,e4705b1354c346ab86457358691bcd67d5a5262e
+protocols/instance_edit_quotient_20261113_execution.json,712,712,machine policy or manifest,preserved,ABC,,0,0,0,45e24553c3a6908d650b3914bc9778f70817ed74
+protocols/instance_nuisance_geometry_20261113.json,2965,2965,machine policy or manifest,preserved,ABC,,0,0,0,05a771552b02a262c1547c5fd9eec7992a5a8a5e
+protocols/instance_representation_20261113_v2.json,95114,95114,machine policy or manifest,preserved,ABC,,0,0,0,744ee3373aabc559ecd8362dc7128191cd8386b2
+protocols/paired_channel_recovery_20261113.json,1725,1725,machine policy or manifest,preserved,ABC,,0,0,0,7fcd309570629b7ad932f377f4dbcd3d3c242856
+protocols/paired_edit_registration_20261113.json,16494,16494,machine policy or manifest,preserved,ABC,,0,0,0,e7dd41f9570b0595e6caecaee13f7a2fa0033761
+protocols/paper_distortions_development_20261110.json,31092,31092,machine policy or manifest,preserved,ABC,,0,0,0,8ae556b8aa2552a7dfdde45c39b39376392fe309
+protocols/pgid_carrier_coverage_20261113.json,8821,8821,machine policy or manifest,preserved,ABC,,0,0,0,7af7ef07e2d0592c4ba41c04002506882c5cb206
+protocols/pgid_carrier_genuine_20261113.json,5252,5252,machine policy or manifest,preserved,ABC,,0,0,0,5482a830a52b5df117c27c991dbaea6845b76e6d
+protocols/pgid_carrier_genuine_20261113_v3.json,5252,5252,machine policy or manifest,preserved,ABC,,0,0,0,60aae14645e42a6e88c51cbae4173ea3460c262c
+protocols/pgid_native_removal_20261113.json,4323,4323,machine policy or manifest,preserved,ABC,,0,0,0,e86a9c805416736773f76014fba213dbe3108d6d
+protocols/pgid_native_removal_20261113_v2.json,4550,4550,machine policy or manifest,preserved,ABC,,0,0,0,dcc81b48bb4f5708c2c65919efe72c46d29440fb
+protocols/pgid_native_removal_20261113_v3.json,4513,4513,machine policy or manifest,preserved,ABC,,0,0,0,5b7a746a0bfcd68b8cbb185cbcc368da6221cf30
+protocols/pgid_published_revalidation_20261112.json,4271,4271,machine policy or manifest,preserved,ABC,,0,0,0,fc48811bf8e8bd2ad998278dd9c95dcc476a3c64
+protocols/pgid_revalidation_controls_20261111.json,1207,1207,machine policy or manifest,preserved,ABC,,0,0,0,f3cdf54a513a2bb17632861d0fbdc21853716a63
+protocols/phase1_semantic_votes_20261113.json,678,678,machine policy or manifest,preserved,ABC,,0,0,0,775d0444b6d0b99ddc43559afa6901daa78808fd
+protocols/phase1_trajectory_native_gs_20261113.json,46849,46849,machine policy or manifest,preserved,ABC,,0,0,0,fe50c3276a3db3575326060890e0c0f41e4d8971
+protocols/published_imprint_dpm_full_20261110.json,4614,4614,machine policy or manifest,preserved,ABC,,0,0,0,23484a14680a352ec26035ee9bf2d1ba5a916870
+protocols/recovered_carrier_transfer_20261113.json,11167,11167,machine policy or manifest,preserved,ABC,,0,0,0,c6675b6452d019de84735e9d509111b14a1d7cca
+protocols/seal_benign_native_20261113.json,99712,99712,machine policy or manifest,preserved,ABC,,0,0,0,24ad115391decc4810e6d2b2c4789aa90b3c5206
+protocols/seal_native_20261113.json,58784,58784,machine policy or manifest,preserved,ABC,,0,0,0,f1d01578afe6060d3729cebcfa332000b5287681
+protocols/seal_native_20261113_v2.json,58939,58939,machine policy or manifest,preserved,ABC,,0,0,0,0dd1a4db57445788353fba40268c91b314f6df98
+protocols/seal_native_20261113_v3.json,59166,59166,machine policy or manifest,preserved,ABC,,0,0,0,91b1fb34e35a4bdfe70c7b7f4261bce62ade3229
+protocols/seal_paper_native_20261113.json,59484,59484,machine policy or manifest,preserved,ABC,,0,0,0,ffe87479b86b425b4500147acabea966834e041c
+protocols/semantic_feedback_pilot_20261112.json,16833,16833,machine policy or manifest,preserved,ABC,,0,0,0,2851f9e425c29204f43e95d4f6f8aee86629f9de
+protocols/semantic_transport_pilot_20261112.json,14341,14341,machine policy or manifest,preserved,ABC,,0,0,0,af9cfab90422575413b52bca308cc485dbff3763
+protocols/sembind_chain_revalidation_20261111.json,3960,3960,machine policy or manifest,preserved,ABC,,0,0,0,b90e2289932f23b0e60972818ddba8becc11f24f
+protocols/sembind_determinism_20261113.json,4464,4464,machine policy or manifest,preserved,ABC,,0,0,0,02c5dda85fcfebe717a953755d10d1d2574d0f2f
+protocols/sembind_prc_deterministic_20261113.json,8997,8997,machine policy or manifest,preserved,ABC,,0,0,0,3685f8e109015a321c211158f8f10146b5826822
+protocols/sembind_prc_native_20261113.json,8177,8177,machine policy or manifest,preserved,ABC,,0,0,0,7911f48ac408e4fdbcdd04c9546716001be56c7d
+protocols/sembind_prc_native_20261113_v2.json,8404,8404,machine policy or manifest,preserved,ABC,,0,0,0,4ac00c50b63f71ca50afc732679ad2430cc557a0
+protocols/sembind_prc_native_20261113_v3.json,8778,8778,machine policy or manifest,preserved,ABC,,0,0,0,0df20e30f8caed8f00507cccc8df67d74bbd0e21
+protocols/sembind_published_revalidation_20261112.json,26220,26220,machine policy or manifest,preserved,ABC,,0,0,0,68a263a314092959700d6222c38cf7acffcb930e
+protocols/sembind_tr_native_20261113.json,9681,9681,machine policy or manifest,preserved,ABC,,0,0,0,ec08d4fd2b594673e152b0ba2547b38bcecf0d0a
+protocols/sembind_tr_native_20261113_v2.json,10150,10150,machine policy or manifest,preserved,ABC,,0,0,0,3ded762c17c09ece6747fa2a83691c1a6022a9bf
+protocols/shared_channel_binding_20261114.json,396864,396864,machine policy or manifest,preserved,ABC,,0,0,0,6327dfbd14b499972ac94b3fb9b8e34530f865c1
+protocols/shared_channel_binding_20261114_v2.json,397190,397190,machine policy or manifest,preserved,ABC,,0,0,0,3c872572e28ae1bda8bbc5ee9ec77a79c9cd5acb
+protocols/shared_pairing_control_20261114.json,539,539,machine policy or manifest,preserved,ABC,,0,0,0,77893f585ab23deae3d357968d60d62797f32b87
+protocols/shared_pairing_control_20261114_v2.json,539,539,machine policy or manifest,preserved,ABC,,0,0,0,e6cc7c23cccee71f07037c45d6fbd816c964b980
+protocols/shared_semantic_evidence_20261112.json,230526,230526,machine policy or manifest,preserved,ABC,,0,0,0,ee5f743fa3cae2d5c150d8a6f8ebfe2bc2921e4e
+protocols/sscd_binary_fe_20261113.json,2428,2428,machine policy or manifest,preserved,ABC,,0,0,0,c0cb1a1d99047eb78eee6ed10797a9df8a89ac93
+protocols/sscd_pgid_reference_gate_20261113.json,2220,2220,machine policy or manifest,preserved,ABC,,0,0,0,a7504f2489b6a47d6cf0237ba580700c7d32e4e9
+protocols/sscd_public_binary_20261116.json,7110,7110,machine policy or manifest,preserved,ABC,,0,0,0,0fd1213d5276a954991e73016c1516ff305be671
+protocols/unified_null_features_20261116.json,89999,89999,machine policy or manifest,preserved,ABC,,0,0,0,a75a40de692b80bf3de8058fe4c8d3f4358bd77c
+protocols/unified_null_features_20261116_v2.json,90645,90645,machine policy or manifest,preserved,ABC,,0,0,0,2bb6a74543a4805f8fad0475834ae613bd8fadf0
+protocols/unified_runtime_probe_20261115.json,83370,83370,machine policy or manifest,preserved,ABC,,0,0,0,a15f399d3b29879bf37e72047bc44743e1cf7c50
+protocols/unified_seal_clean_20261116.json,250129,250129,machine policy or manifest,preserved,ABC,,0,0,0,6e1212fba2113ce86e279f7407561db8c37675a2
+protocols/unified_seal_nulls_20261115.json,14122,14122,machine policy or manifest,preserved,ABC,,0,0,0,74088214d3649fb9db114cf195aa620eef47ed20
+protocols/unwatermarked_validation_20261111.json,42966,42966,machine policy or manifest,preserved,ABC,,0,0,0,1862185289235d011cafb34f53ae4c22eb885e8e
+reports/22_decoder_contract/report.md,9239,9239,research record,preserved,A,,0,0,0,1a6c319a2f30814306158be6e025b5e7623ae27d
+reports/README.md,28715,28887,index,links updated,A,,0,0,0,ae0eb6c418abb803565e1f47191bbf366bfb11e0
+reports/author_reprompt_control_20261114/implementation_contract.md,2750,2750,research record,preserved,A,,0,0,0,843e5ae2fa79a9fdcd7bf4973473889306801e0f
+reports/author_reprompt_control_20261114/report.md,4708,4708,research record,preserved,A,,0,0,0,65862a71965a874a3d651fdb19364e594b7a6c8c
+reports/author_reprompt_plus_20261115/report.md,3840,3840,research record,preserved,A,,0,0,0,5b33966f2eb56f21c463be97f8da2b8008b7f65e
+reports/blind_geometry_development_20261110/method.md,4360,3756,method and runbook,commands removed,A,,0,0,0,4ae98cce28ebf9844cef0cd77dda21cb12e00835
+reports/blind_geometry_development_20261110/references.bib,2769,2769,research record,preserved,A,,0,0,0,732cc9d0f28fe8a18b4aa190a188feb5fd65f825
+reports/blind_geometry_development_20261110/report.md,7896,7896,research record,preserved,A,,0,0,0,95b8ba2cc032b275f0f8f11fb8a64cacc1b7307c
+reports/capsule_source_transfer_20261115_v3/figure/capsule_comparison.pdf,28531,28531,research record,preserved,excluded,,0,0,0,35cff4594ba2fcb1ea47f4b5d220cee0fba5fa07
+reports/capsule_source_transfer_20261115_v3/report.md,5702,5702,research record,preserved,A,,0,0,0,949f4efded3239b20e782458e6ebb5365c4d5d01
+reports/carrier_content_channel_20261113/report.md,6210,6210,research record,preserved,A,,0,0,0,88a89e0cd1d66c05d0aa5ab9c94b0bec4bff5410
+reports/codeword_binding_20261109/report.md,14396,14396,research record,preserved,A,,0,0,0,23f12ee9de307a849c66d9b97fe225301af63361
+reports/codeword_binding_20261109/reproduce.md,2363,0,runbook or specification,removed,A,,0,0,0,f948e0b287a287cce0aa4c4c938523bf45137324
+reports/codeword_binding_20261109/server_gpu_inventory.txt,187,187,research record,preserved,A,,0,0,0,45a994c62905a6a8278b4312dddc369f42ebad3f
+reports/codeword_binding_20261109/verified_references.bib,6136,6136,research record,preserved,A,,0,0,0,272cccf1adda68c692013737ba74edc4e3d8b144
+reports/color_budget_20261119/report.md,4847,4847,research record,preserved,A,,0,0,0,452cf37516937df119afc69b2271ddab45ee1224
+reports/color_identity_20261119/report.md,5457,5457,research record,preserved,A,,0,0,0,63453912549e8428f6a07e3bdb7122c6f453960e
+reports/color_joint_20261119/report.md,4365,4365,research record,preserved,A,,0,0,0,c30c99bcdb99a2009aaa616c64cd8fa1da338a03
+reports/color_joint_diagnosis_20261119/report.md,7187,7187,research record,preserved,A,,0,0,0,0e919f7415bcd235e96c0264351e8c98b71f73dc
+reports/color_product_cases_20261119/report.md,6153,6153,research record,preserved,A,,0,0,0,bc13232be1228375170022052e5182b873611976
+reports/color_richness_20261120/report.md,5849,5849,research record,preserved,A,,0,0,0,2ee060a1b61c824e64c5edeac9128ac770e1cc09
+reports/color_veto_20261119/report.md,4501,4501,research record,preserved,A,,0,0,0,389d6be7e0c2f6a253a2b175886de071c6a94861
+reports/commit_steer_20261123/report.md,15540,15540,research record,preserved,A,,0,0,0,4aeb127a558da1cd69dffdc47a5b51ccee9940f4
+reports/commit_steer_stage4_20261125/report.md,30720,30720,research record,preserved,A,,0,0,0,5fe254d5ad1f7a380096e94ae710928df3bc96e6
+reports/commit_steer_stage5_20261126/report.md,26016,26016,research record,preserved,A,,0,0,0,84e1d93db26efe01a6d0e3af52484643906f3708
+reports/commit_steer_stage6_20261126/report.md,20244,20244,research record,preserved,A,,0,0,0,f4a3eb2a931782a89722d7690875a52f4ab8722d
+reports/commit_steer_stage7_20261130/report.md,14250,14250,research record,preserved,A,,0,0,0,0e3bb47caa5090642943f7668e068bb8f91958a0
+reports/conditional_anchor_pilot_20261112/plan.md,4702,4702,research record,preserved,A,,0,0,0,13a6b52544fcc36cd141235bce2990f794a7e4cf
+reports/conditional_anchor_pilot_20261112/report.md,2195,2195,research record,preserved,A,,0,0,0,d6cf64795fe5a8cb5bdf903e9b5b11319ca66ee6
+reports/conditional_content_likelihood_20261112/analysis.md,959,959,research record,preserved,A,,0,0,0,c701d38c6bf37732208fd578415363af510ed1a2
+reports/conditional_content_likelihood_20261112/plan.md,3862,3862,research record,preserved,A,,0,0,0,1e01bb269c0652c7dc6f1a16e56dd59e5f163bad
+reports/conditional_content_likelihood_20261112/report.md,1643,1643,research record,preserved,A,,0,0,0,73beb16f455fc05f9796aadae769d689a050b227
+reports/conditional_quantile_pilot_20261112/plan.md,6371,6371,research record,preserved,A,,0,0,0,5471569afd6e259c7a1d61d633762e7ef76d97b3
+reports/conditional_quantile_pilot_20261112/report.md,2748,2748,research record,preserved,A,,0,0,0,06b4467211cc1c07a8e99496d022c60a6b25bc75
+reports/confirmation100_assets_v11_completed/report.md,2126,2126,research record,preserved,A,,0,0,0,daa7db651ad7cb2c523e2b57c40af001d79006ab
+reports/content_auth_independent_20261109/additional_references.bib,2610,2610,research record,preserved,A,,0,0,0,9e7d4162f117ca090200147bbc052937b8229afd
+reports/content_auth_independent_20261109/authentication2009.bib,393,393,research record,preserved,A,,0,0,0,1a310e4393091797ba8b8a953324f83622dfc928
+reports/content_auth_independent_20261109/design.md,4129,4129,research record,preserved,A,,0,0,0,d42f33b9990428ff38ada51f2ec48009c0c52430
+reports/content_auth_independent_20261109/hashaided2004.bib,359,359,research record,preserved,A,,0,0,0,bdfa9b118242b64c1f491a91df000b11acfa5d38
+reports/content_auth_independent_20261109/report.md,3490,3490,research record,preserved,A,,0,0,0,38dfa94c1ec89333aa1c7ac82c13a9abf1da68ef
+reports/content_verifier_20261110/csi_published.bib,420,420,research record,preserved,A,,0,0,0,ced2b1dfe81333dd10b625378621069ad6da227c
+reports/content_verifier_20261110/method.md,6798,6798,research record,preserved,A,,0,0,0,ee08e03646d2e3c235d1fcf41b94aa0e60746037
+reports/content_verifier_20261110/references.bib,7516,7516,research record,preserved,A,,0,0,0,64d6dce81dc79ff35fae2b6fefc6a15a7049d2c9
+reports/content_verifier_20261110/report.md,9278,9278,research record,preserved,A,,0,0,0,013929b833a0625e3182a8d39dca18267b49f1bf
+reports/content_verifier_20261110/slice.bib,405,405,research record,preserved,A,,0,0,0,a92921fe89fe628e903822d9c53b2410a1654520
+reports/continuous_geometry_screen_20261113/figures/ideal_response.pdf,22855,22855,research record,preserved,excluded,,0,0,0,f7260d32441b499c8bfe1db9602d4c27419ee1ed
+reports/continuous_geometry_screen_20261113/plan.md,11204,11204,research record,preserved,A,,0,0,0,13a29266e8d177ae365830b8a3b38a98c691fcd0
+reports/continuous_geometry_screen_20261113/report.md,3295,3295,research record,preserved,A,,0,0,0,10d54d212a63af9c27c237399365bb9975072e8e
+reports/copynce_control_20261114/protocol_note.md,2848,2848,research record,preserved,A,,0,0,0,239992c2824ccc6ffa8e163ac542e662c5cdda29
+reports/copynce_control_20261114/report.md,7207,7207,research record,preserved,A,,0,0,0,5085f911e3b8e2764d8b1e0bf826e3a2993b41b7
+reports/crop_transport_diagnostic_20261110/references.bib,1541,1541,research record,preserved,A,,0,0,0,d591c16a23b7acef6fa69deb2e02e60851e53e70
+reports/crop_transport_diagnostic_20261110/report.md,5367,5367,research record,preserved,A,,0,0,0,872ec3063637c9143eed17a144351c0d0c493c79
+reports/decision_region_pilot_20261112/failure_evidence.md,8391,8391,research record,preserved,A,,0,0,0,e84b3cb42190f50ef9cbc563bbcf916a33a664c5
+reports/decision_region_pilot_20261112/figures/ideal_mechanism.pdf,17646,17646,research record,preserved,excluded,,0,0,0,e9fedfa2908061d5a65ba0d6cd1c8c49a669e86d
+reports/decision_region_pilot_20261112/figures/model_mechanism.pdf,20479,20479,research record,preserved,excluded,,0,0,0,95c5f14d01cedc1d4ed0f27b90566b8a44bab44b
+reports/decision_region_pilot_20261112/figures/registration_diagnostic.pdf,20254,20254,research record,preserved,excluded,,0,0,0,5a608e369b233ebb1968212d7b777e611edbaa09
+reports/decision_region_pilot_20261112/mechanism.md,5580,5580,research record,preserved,A,,0,0,0,186c8b2267e6143c06c671e8047c4adc19b3b06d
+reports/decision_region_pilot_20261112/plan.md,5591,5591,research record,preserved,A,,0,0,0,7e3f0f704cdfbd25741b16a8c5a750c1b9fa3be7
+reports/decision_region_pilot_20261112/related_work.md,4813,4813,research record,preserved,A,,0,0,0,d3bf1348d19e574eaaf54a6102d1be2986b62cc4
+reports/decision_region_pilot_20261112/report.md,4171,4171,research record,preserved,A,,0,0,0,688fb6bf11fd5021931735159e3b36133327ef85
+reports/defense_baselines_20261103/report.md,5780,5780,research record,preserved,A,,0,0,0,651b10528b8af86d64defa5cbbd53a7d6f74577c
+reports/defense_revalidation_20261111/plan.md,4308,4308,research record,preserved,A,,0,0,0,c0dd86e5e32cb71a2669cd99d8e1e8caddb877c6
+reports/defense_revalidation_20261111/report.md,4630,4630,research record,preserved,A,,0,0,0,adf1639a49d1c37b787f102d01b7e4bc0236d2f4
+reports/diag_two_pair_identity_20261103/report.md,3037,3037,research record,preserved,A,,0,0,0,57910e9bd59bf67e31e4c1f44a713ec28e39b699
+reports/full_imprint_20261111/references.bib,3633,3633,research record,preserved,A,,0,0,0,9f3399570d0dc5a461d524b08c22bf3a5c7a3247
+reports/full_imprint_20261111/report.md,5151,5151,research record,preserved,A,,0,0,0,fce72de2035aeed53ae6a26e38abb8c4bd34e734
+reports/full_imprint_20261111/trajectory.pdf,18382,18382,research record,preserved,excluded,,0,0,0,55c1dd3026fe36d94683d5f30ed8e19b63f5f1de
+reports/gateD_block_sensitivity_20261212/report.md,4474,4474,research record,preserved,A,,0,0,0,0c0563e52a479eeb241e8f921939bb1573fc84e9
+reports/geometry_calibration_20261110/analysis_plan.md,4915,4915,research record,preserved,A,,0,0,0,0941b6852a2c5a5e121764fd17e010397dfec283
+reports/geometry_calibration_20261111/completed/calibration.pdf,18964,18964,research record,preserved,excluded,,0,0,0,3b1e4a3f34088aa3c9dc71ce6b7f30ef1f859917
+reports/geometry_calibration_20261111/completed/report.md,4008,4008,research record,preserved,A,,0,0,0,562c789feab0438e851297a7dfc28e2ef1efdbe5
+reports/geometry_calibration_20261111/runtime_audit.md,3315,3315,research record,preserved,A,,0,0,0,186207e05163a987e3ea3ad14895e6eb20767084
+reports/geometry_calibration_20261111/runtime_setup_repair/report.md,2853,2853,research record,preserved,A,,0,0,0,dac536066034c8abe7aed68c839d910ce63e0087
+reports/geometry_confirmation_20261111/confirmation.pdf,18702,18702,research record,preserved,excluded,,0,0,0,89bd8272022a4dfa0ff1ed6ab286ca6d7bb382f3
+reports/geometry_confirmation_20261111/plan.md,1842,1842,research record,preserved,A,,0,0,0,eb62a7f3e303b1a21927ed74b36f574402708f6a
+reports/geometry_confirmation_20261111/references.bib,1917,1917,research record,preserved,A,,0,0,0,179bdf4d19e932af5fd0c83d2b8b5f7e9f877964
+reports/geometry_confirmation_20261111/report.md,5594,5594,research record,preserved,A,,0,0,0,b3a3c670099d7c596f920214418e9e8b2d8c4ac9
+reports/gs_fingerprint_fixedpoint_20261116/figures/feasibility.pdf,15697,15697,research record,preserved,excluded,,0,0,0,3f8f0576218385967ad65f595d378f9906565eaa
+reports/gs_fingerprint_fixedpoint_20261116/generation.md,2463,2463,research record,preserved,A,,0,0,0,bba1dd64d055cbea6e52b936769111e05be6150d
+reports/gs_fingerprint_fixedpoint_20261116/report.md,9237,9237,research record,preserved,A,,0,0,0,c65c2d1ebfd4b81fa33615f5eea8b3b167a7e23a
+reports/gs_fingerprint_fixedpoint_20261116/startup/README.md,939,939,research record,preserved,A,,0,0,0,dcbb145237733e7b588fc3947a3b186121a8578f
+reports/gs_published_conditions_20261111/confirmation.pdf,18936,18936,research record,preserved,excluded,,0,0,0,113a31a6c5c6b5e2376910437182bedb3d6c1fdb
+reports/gs_published_conditions_20261111/plan.md,2452,2452,research record,preserved,A,,0,0,0,5398c9e09820521e3c3293e49511cf3d9d27683b
+reports/gs_published_conditions_20261111/report.md,4243,4243,research record,preserved,A,,0,0,0,9a1ff9e4864b911fa9535a31be88c5d6929c59a1
+reports/historical_sembind_audit_20261110/report.md,1713,1713,research record,preserved,A,,0,0,0,bb8fce4a9c512160d0f9dedca9822e85da6221d2
+reports/imprint_fresh_revalidation_20261112/report.md,1211,1211,research record,preserved,A,,0,0,0,609757ad58167a5fcde9e78cd61cc18efdf9e4fe
+reports/instance_coset_recovery_20261113/report.md,4686,4686,research record,preserved,A,,0,0,0,131f02306e0614f03deff4f70b70a184824fcd19
+reports/instance_edit_code_20261113/report.md,3335,3335,research record,preserved,A,,0,0,0,24af7e9c9e8a88128d3e564c09b179a370ec06d3
+reports/instance_edit_quotient_20261113/report.md,6483,6483,research record,preserved,A,,0,0,0,93459c966616aa67aff5ac8e728ca5a4b2e89082
+reports/instance_nuisance_geometry_20261113/report.md,3486,3486,research record,preserved,A,,0,0,0,234aaedd5fcaba2bfe96363e98616a790ea3270c
+reports/instance_recovery_negative_results_20261115/appendix.md,3859,3859,research record,preserved,A,,0,0,0,e36143bc1c8083a7101e74e7d03f0d224277ac65
+reports/instance_recovery_negative_results_20261115/report.md,3115,3115,research record,preserved,A,,0,0,0,5dbda3df37281dee7fa10aa8ac44fe176d459415
+reports/instance_representation_20261113/report.md,4681,4681,research record,preserved,A,,0,0,0,d51d1468c0cf6e6d86725215269238aa8572026d
+reports/observable_evidence_recovery_20261115/report.md,5854,5854,research record,preserved,A,,0,0,0,fdd1cf5e43291382b42bf84b7fd2cb8a06dee02a
+reports/order_capsule_confirmation_20261115/report.md,10237,10237,research record,preserved,A,,0,0,0,590df36013a717acfef45423a184a3736b631e44
+reports/order_capsule_development_20261115/report.md,4411,4411,research record,preserved,A,,0,0,0,1a70a0016ad1ebc9b1b76e1a0fa2acfed2e22b85
+reports/order_capsule_probe_20261115/report.md,955,955,research record,preserved,A,,0,0,0,7b48e1c8985d6fd8e75e011e0ce5b6d1697bb937
+reports/order_saturation_ablation_20261115/report.md,2025,2025,research record,preserved,A,,0,0,0,7e3929d3f99d764360f294d23697f14887492a59
+reports/paired_channel_recovery_20261113/related_work.md,5783,5783,research record,preserved,A,,0,0,0,190935a52a750b073b676c8c460dcb55de523050
+reports/paired_channel_recovery_20261113/report.md,7184,7184,research record,preserved,A,,0,0,0,9287ccc8a71e070e8019d1be17c750cd3ab952c0
+reports/pgid_carrier_coverage_20261113/report.md,2818,2818,research record,preserved,A,,0,0,0,fca8e080c9682345d06ff7ccdc975202093f2c0e
+reports/pgid_carrier_genuine_20261113/execution.md,2798,2798,research record,preserved,A,,0,0,0,b8b2d3e731571af7cecd36d62948f4fcc988f432
+reports/pgid_published_revalidation_20261112/plan.md,1627,1627,research record,preserved,A,,0,0,0,ab2770d53a799d31485933c70e59fb12a0869507
+reports/pgid_published_revalidation_20261112/report.md,1775,1775,research record,preserved,A,,0,0,0,2ba71119e7bc9116daeddd4142636b5815038a05
+reports/phase1_backend_audit_20261113/report.md,2212,2212,research record,preserved,A,,0,0,0,075356e8247c57844e15e35cc19e18a0c4e61b3d
+reports/phase1_contract_20261113/report.md,3858,3858,research record,preserved,A,,0,0,0,f0fa68ae605a519c306b938e45431fba34904a6d
+reports/phase1_hamming_radius_20261113/report.md,1723,1723,research record,preserved,A,,0,0,0,355c5112c2b614c1b54d385090a7c76d444529e0
+reports/phase1_public_inputs_20261113/report.md,1417,1417,research record,preserved,A,,0,0,0,d5288e4f14cda362b24fc2442c9bee2fcfa22090
+reports/phase1_trajectory_native_gs_20261113/figures/trajectory.pdf,27412,27412,research record,preserved,excluded,,0,0,0,fafebe97677cca89169a29da92b92e1a0dd920da
+reports/phase1_trajectory_native_gs_20261113/report.md,3893,3893,research record,preserved,A,,0,0,0,a135c52f7cd201ac5e60ac865279976c8ef24f06
+reports/phase1_wrong_key_null_20261113/report.md,2128,2128,research record,preserved,A,,0,0,0,dd244a180e11f7ff880fd47291a2b2cae89b51c1
+reports/published_imprint_dpm_full_20261110/status.md,2946,2946,research record,preserved,A,,0,0,0,659d93d06df10dc032b2d9c7b77267e43b279616
+reports/recovered_carrier_transfer_20261113/figures/carrier_comparison.pdf,26097,26097,research record,preserved,excluded,,0,0,0,00511b975ec622184c269f780ec5b09a9647c27d
+reports/recovered_carrier_transfer_20261113/protocol_note.md,3378,3378,research record,preserved,A,,0,0,0,f2790cb91e48acf544b21feeb9caf5f98ee6583c
+reports/recovered_carrier_transfer_20261113/report.md,7637,7637,research record,preserved,A,,0,0,0,d48e14b810e2bacef8065563f54d70d35ac7513f
+reports/replica_moments_development_20261112/report.md,3951,3951,research record,preserved,A,,0,0,0,99626e9dd59908ed7a7107ff5498891e8ed0bd99
+reports/repository_audit_20261111/report.md,5064,5064,research record,preserved,A,,0,0,0,ff95bdd0f173a2acbd6b8d87b1b4520f78f0854a
+reports/repository_sync_20261113/report.md,2972,2972,research record,preserved,A,,0,0,0,ff615e739d055f4b76c454f3f97eca46fbe887b1
+reports/repro_geometry_paper_task_20261103/report.md,4119,4119,research record,preserved,A,,0,0,0,d109722d8ea7bf2f525763a6d660db46925a5517
+reports/repro_pgid_20261103/report.md,2983,2983,research record,preserved,A,,0,0,0,37572b64df64874ddbd440bc929337daafe01ed2
+reports/repro_sembind_masker_20261103/report.md,6056,6056,research record,preserved,A,,0,0,0,93d632acf210acac785575ff201866b97ac6b0f8
+reports/reprompt_plus_recovery_20261115/figure/tr_reprompt_plus.pdf,19986,19986,research record,preserved,excluded,,0,0,0,41904a3e56986cba01a86f996cf091c5bd7a602c
+reports/reprompt_plus_recovery_20261115/report.md,9078,9078,research record,preserved,A,,0,0,0,a267d81327b30108ef52651a742e793f751651d8
+reports/semantic_feedback_pilot_20261112/plan.md,6443,6443,research record,preserved,A,,0,0,0,075b3bbb465323ed8e770c9697c78decf9e6d718
+reports/semantic_feedback_pilot_20261112/report.md,2967,2967,research record,preserved,A,,0,0,0,c6d881d1e4798a9c9d493f46ba35f870e213e032
+reports/semantic_transport_pilot_20261112/figures/model_mechanism.pdf,20513,20513,research record,preserved,excluded,,0,0,0,5ac1b980a69cd9c496d149bf6f23b070e4c6e605
+reports/semantic_transport_pilot_20261112/plan.md,6183,6183,research record,preserved,A,,0,0,0,b089274cde2c28a6ffd586e68212b5236db42bb6
+reports/semantic_transport_pilot_20261112/report.md,4171,4171,research record,preserved,A,,0,0,0,88e7480b001b4f74de2eafc270edfec8db280c76
+reports/sembind_chain_revalidation_20261111/plan.md,2511,2511,research record,preserved,A,,0,0,0,a49916ed6fa52c60e11ab4aa131cc0eb5b6def32
+reports/sembind_chain_revalidation_20261111/report.md,1519,1519,research record,preserved,A,,0,0,0,90518b410834bbd48fafad9b22a2d4b319cb2ea3
+reports/sembind_official_audit_20261110/references.bib,2045,2045,research record,preserved,A,,0,0,0,10a72cbd6be851561a4e0a7aafc57f28ef937339
+reports/sembind_official_audit_20261110/report.md,8238,8238,research record,preserved,A,,0,0,0,60ef764bdf8ac547e181d166d2275b9327f2bbf7
+reports/sembind_published_revalidation_20261112/plan.md,2618,2618,research record,preserved,A,,0,0,0,4efc224edbc6031183f9c6fd3aff3ffe119e9323
+reports/sembind_published_revalidation_20261112/report.md,1388,1388,research record,preserved,A,,0,0,0,789144e6b719e8656a0ca5b3c3c3cc51da3c0aa6
+reports/shared_channel_binding_20261114/information_figure/instance_and_forgery.pdf,22731,22731,research record,preserved,excluded,,0,0,0,6ea9fbdb16f9fdcc62013a071f5d6b57548e40a1
+reports/shared_channel_binding_20261114/protocol_note.md,6101,6101,research record,preserved,A,,0,0,0,2714a300efe8f6b1c13ff4b8d52db05fec9a4a3f
+reports/shared_channel_binding_20261114/related_work.md,7535,7535,research record,preserved,A,,0,0,0,2667878128e76a45a75d3d859739e7fb09492a54
+reports/shared_channel_binding_20261114/report.md,9994,9994,research record,preserved,A,,0,0,0,2e7347b08581fac383096f33d78ed2cde8f03129
+reports/shared_channel_binding_20261114/result_tables.md,21288,21288,research record,preserved,A,,0,0,0,f35bdab343688b3e767bb338fd5fb6676b2a023b
+reports/shared_semantic_evidence_20261112/plan.md,7187,7187,research record,preserved,A,,0,0,0,8184f6afdaf59c89b84f982bcbe359e2629aa9f6
+reports/shared_semantic_evidence_20261112/report.md,3542,3542,research record,preserved,A,,0,0,0,55336456e78ae96e4c9cbe762eb7897f5c483480
+reports/spatial_witness_recovery_20261114/report.md,4918,4918,research record,preserved,A,,0,0,0,560be2fc6101ba1704f9521a5809049989769a3b
+reports/sscd_binary_fe_20261113/report.md,3270,3270,research record,preserved,A,,0,0,0,ca56002c2283002a866879e2c862633801d430f3
+reports/sscd_public_binary_20261116/appendix.md,5759,5759,research record,preserved,A,,0,0,0,791e73d2dbd6d0348b7b89c1ffdf24cc758e2c8e
+reports/sscd_public_binary_20261116/report.md,6888,6888,research record,preserved,A,,0,0,0,730278405b7a32ca08b725fff9ba431881b5f174
+reports/three_baselines_20261113/report.md,10029,10029,research record,preserved,A,,0,0,0,7491c3438492365e88717729b175802bbe9ba8db
+reports/transported_capsule_20261115/report.md,4018,4018,research record,preserved,A,,0,0,0,5b7c08975e2d489f4a4e3e3e6b7d223aa6d7ecd1
+reports/transported_capsule_observability_20261115/report.md,5644,5644,research record,preserved,A,,0,0,0,8e7283b38de6c009433bf1b1421084a8cf024403
+reports/unified_benchmark_preflight_20261115/report.md,4948,4948,research record,preserved,A,,0,0,0,958585bb520d929f0ea0fa7eebed559f654f984a
+reports/unified_calibration_interface_20261115/report.md,1737,1737,research record,preserved,A,,0,0,0,977d5b0eb266e8aba7efc6be4d20ad34788067c9
+reports/unified_extraction_reproducibility_20261116/report.md,5223,5223,research record,preserved,A,,0,0,0,2b3722a284c19acde17bac995c224d078f170d60
+reports/unified_historical_denominators_20261116/report.md,2073,2073,research record,preserved,A,,0,0,0,0a7e4ea8f926053df1be08674765124439d9c5d9
+reports/unified_main_sources_20261116/report.md,3273,3273,research record,preserved,A,,0,0,0,a59cb3cbf5d2095a03fb7402072a96dc5d015797
+reports/unified_natural_cohort_20261115/report.md,5341,5341,research record,preserved,A,,0,0,0,c4e93fcc5f31c5691853fa9a91e53600c866300e
+reports/unified_null_features_20261116/preparation.md,4140,4140,research record,preserved,A,,0,0,0,7685019b86c6a78f73de3c1c5e0bc8e8db96674d
+reports/unified_null_stop_20261116/report.md,1702,1702,research record,preserved,A,,0,0,0,fcb5fbfcc3924799791639eda7ff51605346afb8
+reports/unified_seal_clean_20261116/preparation.md,2388,2388,research record,preserved,A,,0,0,0,86b407c4d1e762d037dd88ecf6d7e8906f1d615e
+reports/unified_seal_progress_20261116/report.md,1548,1548,research record,preserved,A,,0,0,0,6a3b0c7aac3319e6bc8a31f5a2528d33e3f9919b
+reports/unified_seal_results_20261116/main_table_seal.tex,287,287,research record,preserved,A,,0,0,0,a43792461aab64c76b7106586095ed5c15a55aa0
+reports/unified_seal_results_20261116/report.md,4814,4814,research record,preserved,A,,0,0,0,ff6daf1f3591780ebf94c592ab16530c0bebee0d
+reports/unwatermarked_validation_20261111/plan.md,1553,1553,research record,preserved,A,,0,0,0,41d7813ad354ac5acbcfc7ae04be56e72e872ae1
+reports/unwatermarked_validation_20261111/report.md,3608,3608,research record,preserved,A,,0,0,0,869eed4236a28354117775a1f2b049f20f3e36df
+reports/visible_witness_recovery_20261114/report.md,5754,5754,research record,preserved,A,,0,0,0,10e42c25887a0fb5e9dfdea78df0ced1bc228652
+tools/repo_policy/__init__.py,86,86,machine policy or manifest,preserved,ABC,,0,0,0,c2b25171d183fc8561ff008f7d28cbe6866d391a
+tools/repo_policy/check.py,1334,1334,machine policy or manifest,preserved,ABC,,0,0,0,a08232a23749afc5a8cff5e44bec2c03e9f6db35
+tools/repo_policy/lint.py,22960,23310,machine policy or manifest,updated,ABC,,0,0,0,7418a130c13bf9689456bf4bc443f93fbe223907
+tools/repo_policy/policy.py,14977,18003,machine policy or manifest,updated,ABC,,0,0,0,2c5c0c25f1b8df538492630354bd35a758e8d040

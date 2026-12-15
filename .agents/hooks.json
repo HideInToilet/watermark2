@@ -4,7 +4,7 @@
       {
         "type": "command",
         "command": "python ./hooks/verify_on_stop.py",
-        "timeout": 45
+        "timeout": 360
       }
     ]
   }

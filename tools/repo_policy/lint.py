@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
+from .guard import inspect_runner
 from .policy import (
     BASELINE_PINS,
     BLIND_VERIFIER_POLICY,
@@ -61,9 +62,9 @@ class LintFinding:
 
 def _git_ls_files(repo_root: Path) -> list[str]:
     out = subprocess.check_output(
-        ["git", "-C", str(repo_root), "ls-files"], text=True, encoding="utf-8"
+        ["git", "-C", str(repo_root), "ls-files", "-z"], text=True, encoding="utf-8"
     )
-    return [line.strip() for line in out.splitlines() if line.strip()]
+    return [name for name in out.split("\0") if name]
 
 
 def lint_no_weights_or_keys_in_git(
@@ -489,6 +490,12 @@ def run_all_lints(repo_root: Path, *, strict_docs: bool = False) -> list[LintFin
     findings.extend(lint_project_state(repo_root))
     findings.extend(lint_blind_verifier_constants_sync(repo_root))
     findings.extend(lint_no_numeric_cuda_visible_devices(repo_root, tracked))
+    for rel in tracked:
+        if not rel.endswith(".py") or not rel.startswith(("experiments/", "scripts/")) or "/tests/" in rel:
+            continue
+        path = repo_root / rel
+        if path.is_file():
+            findings.extend(LintFinding("LINT-11", rel, error) for error in inspect_runner(rel, path.read_bytes()))
     if strict_docs:
         findings.extend(lint_active_docs(repo_root, tracked))
     return findings

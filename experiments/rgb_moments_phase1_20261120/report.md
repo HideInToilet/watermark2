@@ -76,4 +76,4 @@ MAE 为逐通道绝对误差的平均。均值达标要求 **每个**通道误�
 
 进入密钥绑定前，应用独立校准提示词设定合法编辑通过率，再在更多同提示词种子上比较相同通过率下的误收，同时记录未编辑达标率和配对画质损失。本阶段证明了特定自然目标可由潜变量引导写入，尚无密钥载荷、端到端水印验证或对 SemBind 的同协议比较。
 
-完整运行在 249 的 `/data0/liyanlei/watermark_research/runs/rgb_moments_phase1_20261120`。实际生成使用 GPU 4、7。两轮 Pilot 与独立测试共保存并核对 388 张全分辨率 PNG、88 份样本记录和 1536 条测试编辑记录。Git 目录包含紧凑逐步数据、来源、配置、图表、代码及校验摘要，全分辨率图像和 FID 特征保存在服务器。[复核入口](reproduce.md) · [文件与模型校验摘要](audit.json)
+完整运行在 249 的 `/data0/liyanlei/watermark_research/runs/rgb_moments_phase1_20261120`。实际生成使用 GPU 4、7。两轮 Pilot 与独立测试共保存并核对 388 张全分辨率 PNG、88 份样本记录和 1536 条测试编辑记录。Git 目录包含紧凑逐步数据、来源、配置、图表、代码及校验摘要，全分辨率图像和 FID 特征保存在服务器。[复核入口](https://github.com/HideInToilet/watermark2/blob/a740683869a416cf075103539e951f549d216935/experiments/rgb_moments_phase1_20261120/reproduce.md) · [文件与模型校验摘要](audit.json)

@@ -251,12 +251,15 @@ def validate_env_offline_contract(
         if not isinstance(raw_cvd, str) or not raw_cvd.strip():
             errors.append("env['CUDA_VISIBLE_DEVICES'] must be a non-empty UUID string when specified")
         else:
-            tokens = [tok.strip() for tok in raw_cvd.split(",") if tok.strip()]
-            if not tokens or any(not tok.startswith("GPU-") for tok in tokens):
+            tokens = [tok.strip() for tok in raw_cvd.split(",")]
+            if len(set(tokens)) != len(tokens) or any(not tok.startswith("GPU-") for tok in tokens):
                 errors.append(
                     f"env['CUDA_VISIBLE_DEVICES'] must use pinned NVIDIA UUIDs ('GPU-...'), got {raw_cvd!r}"
                 )
-            elif resolved_uuids and set(tokens) != set(resolved_uuids.values()):
+            elif host_policy and (not set(tokens) <= set(host_policy.authorized_gpu_uuids.values())
+                                  or len(tokens) > host_policy.max_concurrent_gpus):
+                errors.append("CUDA_VISIBLE_DEVICES contains unapproved devices or exceeds host capacity")
+            elif resolved_uuids is not None and set(tokens) != set(resolved_uuids.values()):
                 errors.append(
                     f"env['CUDA_VISIBLE_DEVICES'] UUIDs {tokens!r} do not match resolved_uuids {sorted(resolved_uuids.values())!r}"
                 )
@@ -285,6 +288,17 @@ FORBIDDEN_DUPLICATE_TOP_KEYS = {
     "allowed_gpu_indices",
     "excluded_gpu_indices",
     "max_concurrent_gpus",
+}
+
+
+ARTIFACT_METADATA = {
+    "gate_e_artifacts": {"imprint_measured": bool},
+    "gate_g_artifacts": {
+        "binding_cases": int, "projected_imprint_measured": bool, "issuer_fresh_indices": list,
+        "issuer_fresh_imprint_measured": bool, "draft_imprint_measured": bool, "draft_advance": bool,
+        "xl_imprint_measured": bool, "xl_sources_per_batch": int, "xl_key_blocks": int,
+        "screened_count": int, "default_sample_limit": int, "full_run_scheduled": bool,
+    },
 }
 
 
@@ -333,25 +347,50 @@ def validate_project_state(data: dict[str, Any], repo_root: Path) -> list[str]:
 
     _walk_strings(data)
 
-    # Validate repo-relative file pointers exist.
-    for key in ("evidence_index", "latest_progress_report"):
-        rel = data.get(key)
-        if isinstance(rel, str) and not (repo_root / rel).exists():
-            errors.append(f"Referenced path {key}={rel!r} does not exist")
+    def require_file(name: str, rel: Any) -> None:
+        if isinstance(rel, str) and rel and not Path(rel).is_absolute():
+            try:
+                path = (repo_root / rel).resolve()
+                if path.is_relative_to(repo_root.resolve()) and path.is_file():
+                    return
+            except (OSError, RuntimeError, ValueError):
+                pass
+        errors.append(f"Referenced file {name}={rel!r} does not exist inside the repository")
 
-    gate_c = data.get("gate_c_artifacts")
-    if isinstance(gate_c, dict):
-        for k, rel in gate_c.items():
-            if isinstance(rel, str) and not (repo_root / rel).exists():
-                errors.append(f"Referenced gate_c_artifacts.{k}={rel!r} does not exist")
-    else:
-        errors.append("gate_c_artifacts must be a JSON object")
+    for key in ("evidence_index", "latest_progress_report", "p1_quality_report"):
+        if key in data or key in REQUIRED_STATE_KEYS:
+            require_file(key, data.get(key))
+    for group, entries in data.items():
+        if group.startswith("gate_") and group.endswith("_artifacts"):
+            if not isinstance(entries, dict):
+                errors.append(f"{group} must be a JSON object")
+                continue
+            for key, rel in entries.items():
+                expected_type = ARTIFACT_METADATA.get(group, {}).get(key)
+                if expected_type is None:
+                    require_file(f"{group}.{key}", rel)
+                elif type(rel) is not expected_type:
+                    errors.append(f"{group}.{key} must be {expected_type.__name__}")
+                elif expected_type is list and any(type(i) is not int or i < 0 for i in rel):
+                    errors.append(f"{group}.{key} must contain nonnegative integer indices")
+                elif key == "full_run_scheduled" and rel and data.get("execution_authorized") is not True:
+                    errors.append("A full run requires execution authorization")
+
+    if type(data.get("execution_authorized")) is not bool:
+        errors.append("execution_authorized must be boolean")
+    for key in ("active_runs", "queued_runs"):
+        if not isinstance(data.get(key), list) or (not data.get("execution_authorized") and data.get(key)):
+            errors.append(f"{key} must be a list and empty without authorization")
+    if str(data.get("status")).endswith("_paused") and data.get("execution_authorized") is not False:
+        errors.append("Paused execution cannot be authorized")
 
     # Validate compute_hosts matches COMPUTE_POLICY exactly.
     hosts = data.get("compute_hosts")
     if not isinstance(hosts, dict):
         errors.append("compute_hosts must be a JSON object")
     else:
+        if hosts.keys() != COMPUTE_POLICY.hosts.keys():
+            errors.append("compute_hosts must contain exactly the authorized hosts")
         for host_name, expected in COMPUTE_POLICY.hosts.items():
             entry = hosts.get(host_name)
             if not isinstance(entry, dict):
@@ -359,6 +398,13 @@ def validate_project_state(data: dict[str, Any], repo_root: Path) -> list[str]:
                 continue
             allowed = entry.get("allowed_gpu_indices")
             excluded = entry.get("excluded_gpu_indices")
+            if entry.get("workspace_root") != expected.workspace_root:
+                errors.append(f"compute_hosts.{host_name}.workspace_root differs from policy")
+            if entry.get("primary_python", "") != expected.primary_python:
+                errors.append(f"compute_hosts.{host_name}.primary_python differs from policy")
+            if not all(isinstance(a, list) and all(type(i) is int for i in a) for a in (allowed, excluded)):
+                errors.append(f"compute_hosts.{host_name} requires lists of integer GPU indices")
+                continue
             expected_allowed = sorted(expected.authorized_gpu_uuids.keys())
             if allowed != expected_allowed:
                 errors.append(

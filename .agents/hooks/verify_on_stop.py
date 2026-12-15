@@ -9,6 +9,9 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+from tools.repo_policy.verify import checks
+
 MAX_FORCED_CONTINUATIONS = 2
 
 
@@ -33,10 +36,7 @@ def evaluate_stop_hook(payload: dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         return {"decision": "stop"}
 
     failures: list[str] = []
-    for label, cmd in (
-        ("repo_policy.check --strict-docs", [sys.executable, "-m", "tools.repo_policy.check", "--strict-docs"]),
-        ("unittest tests/", [sys.executable, "-m", "unittest", "discover", "-s", "tests"]),
-    ):
+    for label, cmd in checks():
         rc, out = _run_cmd(cmd, repo_root)
         if rc != 0:
             tail = "\n".join(out.splitlines()[-25:])

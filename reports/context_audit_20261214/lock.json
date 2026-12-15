@@ -1,0 +1,18 @@
+{
+  "design": {
+    "design.json": "73a02961b128ca53fae7e7f5df2a656fac60155449eb1070198b05c58f423a4f",
+    "probes.py": "1efd5bcc28e326df8f4311c285b2130066b548dd4287a30ff71d0b8ac0a3ef7e",
+    "run.py": "fc613a749b8a0a0a902cde12b6966bc60f8af7760d17bf3e0e1d82fe9917edca"
+  },
+  "arms": {
+    "f444f0d774": "C",
+    "9fa5c1addb": "C",
+    "9c62207457": "A",
+    "a9b4f89c51": "B",
+    "a146bb8f74": "C",
+    "93a03f53ce": "B",
+    "be7c402f33": "B",
+    "9bb36fc3c7": "A",
+    "530572feff": "A"
+  }
+}

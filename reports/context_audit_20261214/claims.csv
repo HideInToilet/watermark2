@@ -1,0 +1,143 @@
+path,base_lines,class,claim,implementation_or_record,disposition
+AGENTS.md,"3,6",mechanical,strict validation,tools/repo_policy/verify.py,removed
+AGENTS.md,7,mechanical,repository tests,tools/repo_policy/verify.py,removed
+AGENTS.md,8,mechanical,Gate C tests,tools/repo_policy/verify.py,removed
+AGENTS.md,11,mechanical,offline loaders and tracked weights,tools/repo_policy/guard.py+tools/repo_policy/lint.py,removed
+AGENTS.md,11,judgment,inference location and out-of-tree downloads,AGENTS.md,retained boundary
+AGENTS.md,12,mechanical,direct signals and literal sibling paths,tools/repo_policy/guard.py,removed
+AGENTS.md,12,judgment,live ownership and authorization,AGENTS.md,retained boundary
+AGENTS.md,13,judgment,publication provenance and attack scope,AGENTS.md,retained boundary
+experiments/gateC_confirm_20261203/quality_panel/README.md,3,restatement,arms and cohort,build_manifest.py+p1_generation.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,5-8,mechanical,device allowlist and output roots,run_p1.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,10,mechanical,offline flags and UUID,tools/repo_policy/policy.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,12-20,restatement,CLI argument contract,run_p1.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,22,mechanical,shards and shared output,run_p1.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,24,mechanical,smoke isolation and receipt,run_p1.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,26,restatement,asset paths and layout,run_p1.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,28,restatement,backend selection and metrics,p1_metrics.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,30,mechanical,weight hashes and lock,run_p1.py+p1_metrics.py,removed
+experiments/gateC_confirm_20261203/quality_panel/README.md,32,restatement,standalone feature evaluation,evaluate.py,removed
+experiments/gateE_sdxl_dct128/README.md,3,restatement,three comparison arms,protocol.py,removed
+experiments/gateE_sdxl_dct128/README.md,5-7,restatement,sign layer and payload,carrier.py,removed
+experiments/gateE_sdxl_dct128/README.md,8,restatement,DCT slots and radius,carrier.py,removed
+experiments/gateE_sdxl_dct128/README.md,9,restatement,semantic code and distance,carrier.py,removed
+experiments/gateE_sdxl_dct128/README.md,10,mechanical,reference field cutoff,carrier.py+tests,removed
+experiments/gateE_sdxl_dct128/README.md,11,mechanical,disjoint fitting pairs,cohorts.py,removed
+experiments/gateE_sdxl_dct128/README.md,12,mechanical,PC fit cohort,cohorts.py,removed
+experiments/gateE_sdxl_dct128/README.md,13,mechanical,eligibility and calibration rank,confirmation.py,removed
+experiments/gateE_sdxl_dct128/README.md,14,mechanical,natural null set and keys,cohorts.py+confirmation.py,removed
+experiments/gateE_sdxl_dct128/README.md,15,mechanical,paired block counts,confirmation.py,removed
+experiments/gateE_sdxl_dct128/README.md,17,restatement,verdict precedence,carrier.py,removed
+experiments/gateE_sdxl_dct128/README.md,19,restatement,core schedules,protocol.py,removed
+experiments/gateE_sdxl_dct128/README.md,21,restatement,pinned optional baseline,protocol.py,removed
+experiments/gateE_sdxl_dct128/README.md,25,mechanical,exclusions and frozen cohorts,cohorts.py,removed
+experiments/gateE_sdxl_dct128/README.md,27-31,restatement,CLI subcommands,run.py,removed
+experiments/gateE_sdxl_dct128/README.md,33,mechanical,assets and revisions,assets.py,removed
+experiments/gateE_sdxl_dct128/README.md,"37,39-42",mechanical,idle hardware and folders,assets.py+run.py,removed
+experiments/gateE_sdxl_dct128/README.md,44,judgment,historical hardware allocation,retired,removed
+experiments/gateE_sdxl_dct128/README.md,46,mechanical,smoke key and isolation,run.py,removed
+experiments/gateE_sdxl_dct128/README.md,47,restatement,benchmark switches,run.py,removed
+experiments/gateE_sdxl_dct128/README.md,51,restatement,pipeline arguments,run.py,removed
+experiments/gateE_sdxl_dct128/README.md,53-55,mechanical,auxiliary split and completeness,run.py+checkpoints.py,removed
+experiments/gateE_sdxl_dct128/README.md,56,mechanical,clean calibration pairs,confirmation.py,removed
+experiments/gateE_sdxl_dct128/README.md,57,mechanical,null phase completeness,confirmation.py,removed
+experiments/gateE_sdxl_dct128/README.md,58,mechanical,core phase blocks,confirmation.py,removed
+experiments/gateE_sdxl_dct128/README.md,60,mechanical,immutable receipts and stages,checkpoints.py,removed
+experiments/gateE_sdxl_dct128/README.md,62,restatement,terminal verdicts,run.py,removed
+experiments/gateF_trajectory_20261212/README.md,3,restatement,study references,report.md,removed
+experiments/gateF_trajectory_20261212/README.md,7,judgment,verifier hypothesis,report.md,removed
+experiments/gateF_trajectory_20261212/README.md,11,judgment,selection bias and exploratory scope,report.md,removed
+experiments/gateF_trajectory_20261212/README.md,13,restatement,training split,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,14,restatement,clean calibration,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,15,restatement,evaluation blocks,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,19,restatement,blind inputs and path,probe.py,removed
+experiments/gateF_trajectory_20261212/README.md,21,restatement,common gate and fit,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,23,restatement,semantic reference,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,24,restatement,endpoint reference,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,25,restatement,unkeyed features,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,26,restatement,partial correlations,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,27,restatement,joint and matched variants,evaluate.py,removed
+experiments/gateF_trajectory_20261212/README.md,29,judgment,primary interpretation and confounding,report.md,removed
+experiments/gateF_trajectory_20261212/README.md,33,mechanical,paired utility and acceptance,tests/test_archived_protocols.py,removed
+experiments/gateF_trajectory_20261212/README.md,35,judgment,sampling design and claim scope,report.md,removed
+experiments/gateF_trajectory_20261212/README.md,35,mechanical,risk reduction and coverage bound,experiments/gateG_transfer_20261212/decision.py,removed
+experiments/gateF_trajectory_20261212/transfer_protocol.md,5,judgment,veto purpose and scope,transfer_protocol.md,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,9,restatement,latent reconstruction,probe.py,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,11-16,restatement,residual and slope formula,veto.py,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,18,restatement,equal weight combination,veto.py,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,20,restatement,calibration minimum,veto.py,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,24,restatement,paired Gate D endpoints,transfer.py,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,25,restatement,independent clean replay,panel.py,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,26,judgment,overlap and inferential scope,transfer_protocol.md,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,30,judgment,reporting limits,transfer_protocol.md,pinned provenance
+experiments/gateF_trajectory_20261212/transfer_protocol.md,34-38,mechanical,pinned workers and readouts,tests/test_archived_protocols.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,5,judgment,transfer hypothesis,README.md,pinned provenance
+experiments/gateG_transfer_20261212/README.md,7,mechanical,veto monotonicity,decision.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,11,mechanical,sampling and key separation,freeze.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,13,mechanical,pilot exclusion and fixed confirmation,decision.py+freeze.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,17,restatement,cutoff and PC,run.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,18,restatement,feature transform,audit.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,19,restatement,coefficient fit,audit.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,20,restatement,release and sibling schedule,run.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,24,mechanical,conjunction of one-sided bounds,decision.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,26,mechanical,conditional s150 denominator and risk cap,decision.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,27,mechanical,clean loss per sampled unit,decision.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,28,mechanical,union of edit losses per sampled unit,decision.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,30,restatement,pre and post PC totals,audit.py,pinned provenance
+experiments/gateG_transfer_20261212/README.md,30,judgment,scope and interpretation,README.md,pinned provenance
+experiments/gateG_transfer_20261212/paired_protocol.md,5-9,restatement,nested conditional identity,audit.py,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,11,mechanical,exact 299-event boundary,tests/test_decision.py,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,15,judgment,changed-release estimand,issuer.md,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,17-22,restatement,paired contingency cells,paired_audit.py,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,24,restatement,absolute rates and undefined denominator,paired_audit.py,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,26-30,restatement,union odds bound,paired_audit.py,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,32,mechanical,302-event boundary,tests/test_paired.py,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,36,mechanical,pairing by source and version,paired_audit.py,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,37,restatement,absolute counts and s150 priority,paired_audit.py,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,38,judgment,selection bias and independent confirmation,issuer.md,removed
+experiments/gateG_transfer_20261212/paired_protocol.md,39,judgment,overlap and optional stopping,issuer.md,removed
+experiments/p0_closure_20261210/README.md,3,mechanical,frozen manifests and source pins,bundle.py,removed
+experiments/p0_closure_20261210/README.md,7,restatement,A1 reference shell and FFR,track_a.py,removed
+experiments/p0_closure_20261210/README.md,8,restatement,A2 release controls,track_a.py,removed
+experiments/p0_closure_20261210/README.md,9,restatement,A3 reuse of inversions,track_a.py,removed
+experiments/p0_closure_20261210/README.md,13,restatement,B1 four paired arms,track_b.py,removed
+experiments/p0_closure_20261210/README.md,14,restatement,B2 slot grid,track_b.py,removed
+experiments/p0_closure_20261210/README.md,15,restatement,B3 transformations,robustness.py,removed
+experiments/p0_closure_20261210/README.md,19,judgment,status and evidence limitations,reports/README.md,removed
+experiments/p0_closure_20261210/README.md,23,mechanical,allowed runtime and devices,runtime.py,removed
+experiments/p0_closure_20261210/README.md,25,mechanical,independent clean calibration,calibration.py,removed
+experiments/p0_closure_20261210/README.md,27,mechanical,immutable row ledger,ledger.py,removed
+experiments/p0_closure_20261210/README.md,29-38,mechanical,offline validation suites,tools/repo_policy/verify.py,removed
+experiments/local_semantics_phase3_20261120/protocol.md,3,restatement,nested split and clean quantile,score.py,removed
+experiments/local_semantics_phase3_20261120/protocol.md,5,mechanical,pilot expansion and extension,score.py,removed
+experiments/local_semantics_phase3_20261120/protocol.md,7,restatement,preprocessing views and pooling,score.py,removed
+experiments/local_semantics_phase3_20261120/protocol.md,9,restatement,projection and key controls,score.py,removed
+experiments/small_object_phase4_20261120/protocol.md,3,judgment,prespecified comparison,report.md,removed
+experiments/small_object_phase4_20261120/protocol.md,7,restatement,replacement sampling,prepare.py,removed
+experiments/small_object_phase4_20261120/protocol.md,9,restatement,clean exclusions,prepare.py,removed
+experiments/small_object_phase4_20261120/protocol.md,13,restatement,baseline and multiscale grid,collect.py,removed
+experiments/small_object_phase4_20261120/protocol.md,17,mechanical,calibration and pilot selection,analyze.py,removed
+experiments/small_object_phase4_20261120/protocol.md,19,restatement,confirmation and sensitivity,analyze.py,removed
+experiments/rgb_moments_phase1_20261120/reproduce.md,3,judgment,historical run location and assets,retired,removed
+experiments/rgb_moments_phase1_20261120/reproduce.md,5,judgment,original environment and hardware,retired,removed
+experiments/rgb_moments_phase1_20261120/reproduce.md,7-11,mechanical,offline flags,tools/repo_policy/verify.py,removed
+experiments/rgb_moments_phase1_20261120/reproduce.md,11,judgment,legacy CPU thread settings,retired,removed
+experiments/rgb_moments_phase1_20261120/reproduce.md,12-16,restatement,metrics entry points,quality.py+edits.py+fid.py+analyze.py,removed
+experiments/rgb_moments_phase1_20261120/reproduce.md,18,restatement,generation sequence,prepare.py+generate.py,removed
+experiments/rgb_moments_phase1_20261120/reproduce.md,20,restatement,FID assets,fid.py,removed
+reports/codeword_binding_20261109/reproduce.md,3,judgment,replay limits and hardware variability,archived,removed
+reports/codeword_binding_20261109/reproduce.md,5,mechanical,UUID and host exclusions,tools/repo_policy/policy.py,removed
+reports/codeword_binding_20261109/reproduce.md,5,judgment,live occupancy and fresh destinations,retired,removed
+reports/codeword_binding_20261109/reproduce.md,7-10,restatement,CPU pilot commands,scripts/defense/codeword_channel_pilot.py,removed
+reports/codeword_binding_20261109/reproduce.md,12,mechanical,offline weights,tools/repo_policy/guard.py,removed
+reports/codeword_binding_20261109/reproduce.md,12,restatement,model layout and scheduler,diffusion_pilot.json,removed
+reports/codeword_binding_20261109/reproduce.md,14-18,restatement,pilot entry points,degree2_pilot.json,removed
+reports/codeword_binding_20261109/reproduce.md,20,judgment,exploratory interpretation,archived,removed
+reports/codeword_binding_20261109/reproduce.md,22,judgment,external plotting layout,retired,removed
+reports/blind_geometry_development_20261110/method.md,3-7,restatement,verifier and fit equations,scripts/defense,method evidence
+reports/blind_geometry_development_20261110/method.md,11-17,judgment,ideal-null proof and limits,method.md,method evidence
+reports/blind_geometry_development_20261110/method.md,21-25,judgment,interpretation of distinct questions,method.md,method evidence
+reports/blind_geometry_development_20261110/method.md,29-35,restatement,reproduction CLI,scripts/defense/evaluate_blind_geometry.py,removed
+reports/blind_geometry_development_20261110/method.md,37,mechanical,immutable outputs and source pins,scripts/defense/check_geometry_null.py,removed
+reports/blind_geometry_development_20261110/method.md,37,restatement,CPU worker settings,scripts/defense/evaluate_blind_geometry.py,removed
+reports/blind_geometry_development_20261110/method.md,37,judgment,timing scope,method.md,method evidence

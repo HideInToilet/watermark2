@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 import select
 import shutil
-import signal
 import subprocess
 import time
 
@@ -44,12 +43,14 @@ def wait_fd(fd):
         os.close(fd)
 
 
-def stop_owned(pid, expected):
+def require_exited(pid, expected):
     fd = process_fd(pid, expected)
     if fd is not None:
-        if not select.select([fd], [], [], 0)[0]:
-            os.kill(pid, signal.SIGTERM)
-        wait_fd(fd)
+        try:
+            if not select.select([fd], [], [], 0)[0]:
+                raise RuntimeError(f"Existing coordinator still running: {pid}")
+        finally:
+            os.close(fd)
 
 
 def prepare():
@@ -95,9 +96,9 @@ def execute():
     write(RUN/'state.json', state)
     try:
         # These two project coordinators have no GPU work of their own.
-        stop_owned(33165, str(OLD/'postprocess/waiter.py'))
+        require_exited(33165, str(OLD/'postprocess/waiter.py'))
+        require_exited(16874, str(OLD/'evaluate_reprompt_plus.py'))
         write(OLD/'postprocess/state.json', dict(status='superseded_before_recovery', successor=str(RUN)))
-        stop_owned(16874, str(OLD/'evaluate_reprompt_plus.py'))
         old_state=read(OLD/'state.json')
         old_state.update(status='partial', successor=str(RUN), reason=plan['recovery_reason'])
         write(OLD/'state.json',old_state)
@@ -114,11 +115,7 @@ def execute():
         expected_prefix={(q['trial'],d) for q in queries if q['carrier']=='GS' and q['task']<6 for d in [False,True]}
         prefix=read(OLD/'GS/rows.json')
         covered={(r['trial'],r['defended']) for r in prefix if r['task']<6}
-        if covered==expected_prefix:
-            if original_fd is not None and not select.select([original_fd],[],[],0)[0]:
-                assert str(OLD/'evaluate_reprompt_plus.py').encode() in Path('/proc/26006/cmdline').read_bytes()
-                os.kill(26006,signal.SIGTERM)
-            state['original_stop_reason']='All fixed prefix decisions complete; tail completed by GPU4 shard.'
+        state['prefix_complete_before_wait'] = covered == expected_prefix
         wait_fd(original_fd)
         prefix=read(OLD/'GS/rows.json');tail=read(ASSIST/'GS/rows.json')
         done=read(ASSIST/'GS/complete.json')

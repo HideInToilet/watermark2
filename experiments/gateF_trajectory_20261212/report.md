@@ -9,7 +9,7 @@
 ## 证据的层次
 
 1. [Gate D 原始确认](../gateD_dct128_20261208/results/report.md)保留原有主工作点 4/6 的结论。此处只复用 plain DDIM50 轨道和每个条件对应的 PC 标志。
-2. [最初方案](README.md)比较同一组 DCT 图像上的多种打分方式。用 Gate C 五把密钥下的 40 张图及其九种良性编辑作正样本，40 张同提示词 Imprint 作负样本。另用 50 张干净图把各打分器校准到 PC 前通过 47 张。所有失败计入分母。历史 AppD 和 DCT 行保留各自 Gate D 的 matched92 阈值。两种校准集与阈值不同。
+2. [最初方案](https://github.com/HideInToilet/watermark2/blob/a740683869a416cf075103539e951f549d216935/experiments/gateF_trajectory_20261212/README.md)比较同一组 DCT 图像上的多种打分方式。用 Gate C 五把密钥下的 40 张图及其九种良性编辑作正样本，40 张同提示词 Imprint 作负样本。另用 50 张干净图把各打分器校准到 PC 前通过 47 张。所有失败计入分母。历史 AppD 和 DCT 行保留各自 Gate D 的 matched92 阈值。两种校准集与阈值不同。
 3. [联合否决公式](transfer_protocol.md)在观察部分 DCT 数据后选定，随后按相同规则独立校准空间载体。观察了空间载体原图和 Imprint 结果后，再比较不依赖语义分数的 14 维模型。[参数与独立验证清单](../gateG_transfer_20261212/plan.json)记录此时锁定的候选。
 4. 对照方法是论文 [Tripwire-WM 附录 D 表 7](https://arxiv.org/html/2611.25226v1)的 DINOv2 + SemBind-128 变体在项目内的实现。论文默认哈希网络更强。没有用其他论文不同协议下的数字计算改善倍数。
 

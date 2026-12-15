@@ -17,11 +17,5 @@ jobs:
           python -m pip install --upgrade pip
           pip install --index-url https://download.pytorch.org/whl/cpu torch
           pip install numpy scipy pillow cryptography matplotlib
-      - name: Run repository policy lints
-        run: python -m tools.repo_policy.check --strict-docs
-      - name: Run repository policy tests
-        run: python -m unittest discover -s tests -v
-      - name: Run Gate C offline unit tests
-        run: python -m unittest discover -s experiments/gateC_confirm_20261203/tests -v
-      - name: Run defense unit tests
-        run: python -m unittest discover -s scripts/defense -p "test_*.py" -v
+      - name: Check repository policy and offline suites
+        run: python -m tools.repo_policy.verify

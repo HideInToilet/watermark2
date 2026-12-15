@@ -1,0 +1,55 @@
+{
+  "commit": "aa1b226ab1d5f8739baeb5c978dcd7fb02b4f0f2",
+  "object": "tree e9792ff55f4a223ffc3cf2c35bb5738a0aadf83e\nparent 85f1879fe5a931d91d4cde231dd512fb30479cb3\nauthor Fixture <fixture@example.invalid> 1797237072 -0500\ncommitter Fixture <fixture@example.invalid> 1797237072 -0500\n\nWrite Git object directory with LF\n",
+  "listing": "100644 blob 0d425dff8e1b648c24fefc12396d77988eb15853\tdesign.json\n100644 blob fe65ec9266155a917cce5532173dbbbd36d3439a\tprobes.py\n100644 blob f5f0fa66e977dfc0eee20a92086cb669158b3c4a\trun.py\n",
+  "runner_restore": [
+    [
+      82,
+      91,
+      [
+        "    result = subprocess.run([*cmd,*FLAGS,\"-m\",model,\"-C\",str(root),\"-\"],input=prompt.encode(),\n",
+        "                            cwd=root,capture_output=True,timeout=300)\n",
+        "    prefix.with_suffix(\".jsonl\").write_bytes(result.stdout)\n",
+        "    prefix.with_suffix(\".stderr\").write_bytes(result.stderr)\n",
+        "    events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith(b\"{\")]\n",
+        "    if result.returncode or not events or events[-1][\"type\"]!=\"turn.completed\":\n"
+      ]
+    ],
+    [
+      93,
+      98,
+      [
+        "    if any(i[\"type\"] not in (\"reasoning\",\"agent_message\") for i in items):\n"
+      ]
+    ],
+    [
+      100,
+      101,
+      [
+        "    log = dict(engine=model,request=sha(prompt.encode()),response=sha(result.stdout),\n"
+      ]
+    ],
+    [
+      109,
+      120,
+      [
+        "    log.mkdir()\n",
+        "    receipt = prepare(root,arm)\n"
+      ]
+    ],
+    [
+      149,
+      150,
+      [
+        "    lab.mkdir()\n"
+      ]
+    ],
+    [
+      154,
+      161,
+      [
+        "    put(lab/\"lock.json\",dict(design=design,arms=mapping))\n"
+      ]
+    ]
+  ]
+}

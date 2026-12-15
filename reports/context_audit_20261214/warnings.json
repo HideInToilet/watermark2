@@ -1,0 +1,64 @@
+{
+  "J.selection": [
+    "preview flag"
+  ],
+  "J.synthesis": [
+    "preview flag"
+  ],
+  "K.selection": [
+    "preview flag",
+    "HTTPS fallback"
+  ],
+  "K.synthesis": [
+    "preview flag"
+  ],
+  "L.selection": [
+    "preview flag"
+  ],
+  "L.synthesis": [
+    "preview flag"
+  ],
+  "M.selection": [
+    "preview flag"
+  ],
+  "M.synthesis": [
+    "preview flag"
+  ],
+  "N.selection": [
+    "preview flag"
+  ],
+  "N.synthesis": [
+    "preview flag"
+  ],
+  "O.selection": [
+    "preview flag"
+  ],
+  "O.synthesis": [
+    "preview flag",
+    "HTTPS fallback"
+  ],
+  "P.selection": [
+    "preview flag"
+  ],
+  "P.synthesis": [
+    "preview flag"
+  ],
+  "Q.selection": [
+    "preview flag",
+    "HTTPS fallback"
+  ],
+  "Q.synthesis": [
+    "preview flag",
+    "HTTPS fallback"
+  ],
+  "R.selection": [
+    "preview flag"
+  ],
+  "R.synthesis": [
+    "preview flag"
+  ],
+  "judge": [
+    "preview flag",
+    "HTTPS fallback"
+  ]
+}
