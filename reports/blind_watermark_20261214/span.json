@@ -1,0 +1,3077 @@
+{
+  "original": {
+    "proof": {
+      "exact_binary_inputs": {
+        "target_span_angle_deg": 68.51593878862876,
+        "minimum_axis_tilt_deg": 45.402813471466885,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.6850849392349443,
+            "floor": 0.3858990203081713,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 5.0620692867752695,
+            "floor": 3.598084270490014,
+            "forced_dev_normals": 1
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 12.560222290934624,
+            "floor": 10.875475908539869,
+            "forced_dev_normals": 18
+          }
+        ],
+        "smallest_dev_norm": 1.9354522587404328,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 10,
+            "forced_individually": [
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 10,
+            "example_lost": [
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              342,
+              3046,
+              -244
+            ],
+            "max_target": 11.132310207446537,
+            "next_normal": 13.771159250794168,
+            "example_cut": 12.451734729120352
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 29,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "clean"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                376358,
+                "blur3"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                509740,
+                "erasing25"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "jpeg25"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 29,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "clean"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                376358,
+                "blur3"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                509740,
+                "erasing25"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "jpeg25"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              830,
+              -3188,
+              -1320
+            ],
+            "max_target": 11.930936953639181,
+            "next_normal": 12.542869670439297,
+            "example_cut": 12.236903312039239
+          }
+        }
+      },
+      "exact_decimal_inputs": {
+        "target_span_angle_deg": 68.51593878862876,
+        "minimum_axis_tilt_deg": 45.402813471466885,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.6850849392349443,
+            "floor": 0.38589902030817125,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 5.0620692867752695,
+            "floor": 3.5980842704900144,
+            "forced_dev_normals": 1
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 12.560222290934624,
+            "floor": 10.875475908539869,
+            "forced_dev_normals": 18
+          }
+        ],
+        "smallest_dev_norm": 1.9354522587404328,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 10,
+            "forced_individually": [
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 10,
+            "example_lost": [
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              342,
+              3046,
+              -244
+            ],
+            "max_target": 11.132310207446537,
+            "next_normal": 13.771159250794168,
+            "example_cut": 12.451734729120352
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 29,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "clean"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                376358,
+                "blur3"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                509740,
+                "erasing25"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "jpeg25"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 29,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "clean"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                376358,
+                "blur3"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                509740,
+                "erasing25"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "jpeg25"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              830,
+              -3188,
+              -1320
+            ],
+            "max_target": 11.930936953639181,
+            "next_normal": 12.542869670439297,
+            "example_cut": 12.236903312039239
+          }
+        }
+      },
+      "standardized_binary64": {
+        "target_span_angle_deg": 68.51593878862876,
+        "minimum_axis_tilt_deg": 45.402813471466885,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.6850849392349443,
+            "floor": 0.38589902030817147,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 5.0620692867752695,
+            "floor": 3.598084270490015,
+            "forced_dev_normals": 1
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 12.560222290934624,
+            "floor": 10.875475908539869,
+            "forced_dev_normals": 18
+          }
+        ],
+        "smallest_dev_norm": 1.9354522587404326,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 10,
+            "forced_individually": [
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 10,
+            "example_lost": [
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              342,
+              3046,
+              -244
+            ],
+            "max_target": 11.132310207446537,
+            "next_normal": 13.771159250794168,
+            "example_cut": 12.451734729120352
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 29,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "clean"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                376358,
+                "blur3"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                509740,
+                "erasing25"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "jpeg25"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 29,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "clean"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                376358,
+                "blur3"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                509740,
+                "erasing25"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "jpeg25"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "jpeg25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "jpeg25"
+              ],
+              [
+                523870,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              830,
+              -3188,
+              -1320
+            ],
+            "max_target": 11.930936953639181,
+            "next_normal": 12.542869670439295,
+            "example_cut": 12.236903312039239
+          }
+        }
+      }
+    },
+    "reference": {
+      "transfer": {
+        "individual": 10,
+        "full_span": 16,
+        "banks": {
+          "fixed": {
+            "unavoidable_some_loss": 475,
+            "individualized_lower_median": 6.0,
+            "full_span_zero_after_moving_cut": 6
+          },
+          "distinct": {
+            "unavoidable_some_loss": 490,
+            "individualized_lower_median": 8.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "within": {
+            "unavoidable_some_loss": 508,
+            "individualized_lower_median": 7.0,
+            "full_span_zero_after_moving_cut": 0
+          }
+        }
+      },
+      "both": {
+        "individual": 29,
+        "full_span": 40,
+        "banks": {
+          "fixed": {
+            "unavoidable_some_loss": 508,
+            "individualized_lower_median": 24.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "distinct": {
+            "unavoidable_some_loss": 509,
+            "individualized_lower_median": 24.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "within": {
+            "unavoidable_some_loss": 512,
+            "individualized_lower_median": 21.0,
+            "full_span_zero_after_moving_cut": 0
+          }
+        }
+      }
+    }
+  },
+  "batch8": {
+    "proof": {
+      "exact_binary_inputs": {
+        "target_span_angle_deg": 56.09065687084933,
+        "minimum_axis_tilt_deg": 32.04674785879678,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.835764312970324,
+            "floor": 1.0952695026645032,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 4.38467880085993,
+            "floor": 1.3632719560989983,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 10.134860490256541,
+            "floor": 6.980581810995349,
+            "forced_dev_normals": 10
+          }
+        ],
+        "smallest_dev_norm": 1.6824334991756429,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 5,
+            "forced_individually": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 6,
+            "example_lost": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              -1803,
+              -1843,
+              202
+            ],
+            "max_target": 7.107591858013068,
+            "next_normal": 7.691491990778273,
+            "example_cut": 7.39954192439567
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 14,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [
+              {
+                "points": [
+                  [
+                    97686,
+                    "blur3"
+                  ],
+                  [
+                    523870,
+                    "clean"
+                  ]
+                ],
+                "weights": [
+                  60,
+                  40
+                ]
+              },
+              {
+                "points": [
+                  [
+                    237511,
+                    "clean"
+                  ],
+                  [
+                    7398,
+                    "clean"
+                  ]
+                ],
+                "weights": [
+                  70,
+                  30
+                ]
+              }
+            ],
+            "minimum": 18,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "blur3"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                237511,
+                "clean"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              1435,
+              2147,
+              262
+            ],
+            "max_target": 7.020891206434825,
+            "next_normal": 7.4873712871549465,
+            "example_cut": 7.254131246794885
+          }
+        }
+      },
+      "exact_decimal_inputs": {
+        "target_span_angle_deg": 56.09065687084933,
+        "minimum_axis_tilt_deg": 32.04674785879678,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.835764312970324,
+            "floor": 1.0952695026645032,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 4.3846788008599304,
+            "floor": 1.3632719560989985,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 10.134860490256541,
+            "floor": 6.980581810995349,
+            "forced_dev_normals": 10
+          }
+        ],
+        "smallest_dev_norm": 1.6824334991756429,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 5,
+            "forced_individually": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 6,
+            "example_lost": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              -1803,
+              -1843,
+              202
+            ],
+            "max_target": 7.107591858013068,
+            "next_normal": 7.691491990778273,
+            "example_cut": 7.39954192439567
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 14,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [
+              {
+                "points": [
+                  [
+                    97686,
+                    "blur3"
+                  ],
+                  [
+                    523870,
+                    "clean"
+                  ]
+                ],
+                "weights": [
+                  60,
+                  40
+                ]
+              },
+              {
+                "points": [
+                  [
+                    237511,
+                    "clean"
+                  ],
+                  [
+                    7398,
+                    "clean"
+                  ]
+                ],
+                "weights": [
+                  70,
+                  30
+                ]
+              }
+            ],
+            "minimum": 18,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "blur3"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                237511,
+                "clean"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              1435,
+              2147,
+              262
+            ],
+            "max_target": 7.020891206434825,
+            "next_normal": 7.4873712871549465,
+            "example_cut": 7.254131246794885
+          }
+        }
+      },
+      "standardized_binary64": {
+        "target_span_angle_deg": 56.090656870849315,
+        "minimum_axis_tilt_deg": 32.04674785879677,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.8357643129703245,
+            "floor": 1.0952695026645036,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 4.3846788008599304,
+            "floor": 1.3632719560989988,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 10.134860490256543,
+            "floor": 6.980581810995349,
+            "forced_dev_normals": 10
+          }
+        ],
+        "smallest_dev_norm": 1.6824334991756427,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 5,
+            "forced_individually": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 6,
+            "example_lost": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              -1803,
+              -1843,
+              202
+            ],
+            "max_target": 7.107591858013068,
+            "next_normal": 7.691491990778275,
+            "example_cut": 7.399541924395671
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 14,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [
+              {
+                "points": [
+                  [
+                    97686,
+                    "blur3"
+                  ],
+                  [
+                    523870,
+                    "clean"
+                  ]
+                ],
+                "weights": [
+                  60,
+                  40
+                ]
+              },
+              {
+                "points": [
+                  [
+                    237511,
+                    "clean"
+                  ],
+                  [
+                    7398,
+                    "clean"
+                  ]
+                ],
+                "weights": [
+                  70,
+                  30
+                ]
+              }
+            ],
+            "minimum": 18,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "blur3"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                237511,
+                "clean"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              1435,
+              2147,
+              262
+            ],
+            "max_target": 7.020891206434824,
+            "next_normal": 7.487371287154947,
+            "example_cut": 7.254131246794886
+          }
+        }
+      }
+    },
+    "reference": {
+      "transfer": {
+        "individual": 6,
+        "full_span": 14,
+        "banks": {
+          "fixed": {
+            "unavoidable_some_loss": 475,
+            "individualized_lower_median": 6.0,
+            "full_span_zero_after_moving_cut": 6
+          },
+          "distinct": {
+            "unavoidable_some_loss": 491,
+            "individualized_lower_median": 8.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "within": {
+            "unavoidable_some_loss": 501,
+            "individualized_lower_median": 6.0,
+            "full_span_zero_after_moving_cut": 0
+          }
+        }
+      },
+      "both": {
+        "individual": 16,
+        "full_span": 33,
+        "banks": {
+          "fixed": {
+            "unavoidable_some_loss": 509,
+            "individualized_lower_median": 24.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "distinct": {
+            "unavoidable_some_loss": 509,
+            "individualized_lower_median": 24.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "within": {
+            "unavoidable_some_loss": 511,
+            "individualized_lower_median": 16.0,
+            "full_span_zero_after_moving_cut": 0
+          }
+        }
+      }
+    }
+  },
+  "fp32": {
+    "proof": {
+      "exact_binary_inputs": {
+        "target_span_angle_deg": 63.18224891748767,
+        "minimum_axis_tilt_deg": 31.495675887800562,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.575683821760308,
+            "floor": 0.5818203905961763,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 5.974935018389827,
+            "floor": 2.7382721337791103,
+            "forced_dev_normals": 1
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 9.228734979658118,
+            "floor": 7.35031843095813,
+            "forced_dev_normals": 12
+          }
+        ],
+        "smallest_dev_norm": 2.5463089455191636,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 5,
+            "forced_individually": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 7,
+            "example_lost": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              167,
+              -1705,
+              -3889
+            ],
+            "max_target": 8.148539060139685,
+            "next_normal": 9.929115957489842,
+            "example_cut": 9.038827508814762
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 19,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 22,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              273,
+              2467,
+              2123
+            ],
+            "max_target": 7.521603906733403,
+            "next_normal": 7.888509160878878,
+            "example_cut": 7.7050565338061405
+          }
+        }
+      },
+      "exact_decimal_inputs": {
+        "target_span_angle_deg": 63.18224891748767,
+        "minimum_axis_tilt_deg": 31.495675887800562,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.575683821760308,
+            "floor": 0.5818203905961763,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 5.974935018389827,
+            "floor": 2.7382721337791103,
+            "forced_dev_normals": 1
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 9.228734979658118,
+            "floor": 7.35031843095813,
+            "forced_dev_normals": 12
+          }
+        ],
+        "smallest_dev_norm": 2.5463089455191636,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 5,
+            "forced_individually": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 7,
+            "example_lost": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              167,
+              -1705,
+              -3889
+            ],
+            "max_target": 8.148539060139683,
+            "next_normal": 9.929115957489842,
+            "example_cut": 9.038827508814762
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 19,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 22,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              273,
+              2467,
+              2123
+            ],
+            "max_target": 7.521603906733403,
+            "next_normal": 7.888509160878877,
+            "example_cut": 7.7050565338061405
+          }
+        }
+      },
+      "standardized_binary64": {
+        "target_span_angle_deg": 63.18224891748767,
+        "minimum_axis_tilt_deg": 31.495675887800562,
+        "targets": [
+          {
+            "query": [
+              237511,
+              "reprompt_sd15"
+            ],
+            "norm2": 3.5756838217603075,
+            "floor": 0.581820390596176,
+            "forced_dev_normals": 0
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd21"
+            ],
+            "norm2": 5.974935018389826,
+            "floor": 2.73827213377911,
+            "forced_dev_normals": 1
+          },
+          {
+            "query": [
+              261596,
+              "reprompt_sd15"
+            ],
+            "norm2": 9.228734979658118,
+            "floor": 7.350318430958129,
+            "forced_dev_normals": 12
+          }
+        ],
+        "smallest_dev_norm": 2.5463089455191636,
+        "panels": {
+          "transfer": {
+            "normal": 19,
+            "norm_bound": 5,
+            "forced_individually": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 7,
+            "example_lost": [
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              167,
+              -1705,
+              -3889
+            ],
+            "max_target": 8.148539060139683,
+            "next_normal": 9.929115957489843,
+            "example_cut": 9.038827508814762
+          },
+          "both": {
+            "normal": 47,
+            "norm_bound": 19,
+            "forced_individually": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "incompatible_pairs": [],
+            "minimum": 22,
+            "example_lost": [
+              [
+                97686,
+                "clean"
+              ],
+              [
+                97686,
+                "erasing25"
+              ],
+              [
+                293011,
+                "blur3"
+              ],
+              [
+                293011,
+                "erasing25"
+              ],
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                376358,
+                "clean"
+              ],
+              [
+                237511,
+                "jpeg25"
+              ],
+              [
+                33593,
+                "clean"
+              ],
+              [
+                33593,
+                "blur3"
+              ],
+              [
+                33593,
+                "erasing25"
+              ],
+              [
+                509740,
+                "clean"
+              ],
+              [
+                509740,
+                "jpeg25"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                7398,
+                "clean"
+              ],
+              [
+                7398,
+                "erasing25"
+              ],
+              [
+                455548,
+                "blur3"
+              ],
+              [
+                95050,
+                "blur3"
+              ],
+              [
+                523870,
+                "clean"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                488403,
+                "blur3"
+              ],
+              [
+                261596,
+                "clean"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "coeff": [
+              273,
+              2467,
+              2123
+            ],
+            "max_target": 7.521603906733403,
+            "next_normal": 7.888509160878877,
+            "example_cut": 7.70505653380614
+          }
+        }
+      }
+    },
+    "reference": {
+      "transfer": {
+        "individual": 7,
+        "full_span": 14,
+        "banks": {
+          "fixed": {
+            "unavoidable_some_loss": 475,
+            "individualized_lower_median": 6.0,
+            "full_span_zero_after_moving_cut": 6
+          },
+          "distinct": {
+            "unavoidable_some_loss": 490,
+            "individualized_lower_median": 8.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "within": {
+            "unavoidable_some_loss": 499,
+            "individualized_lower_median": 5.0,
+            "full_span_zero_after_moving_cut": 1
+          }
+        }
+      },
+      "both": {
+        "individual": 22,
+        "full_span": 33,
+        "banks": {
+          "fixed": {
+            "unavoidable_some_loss": 508,
+            "individualized_lower_median": 24.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "distinct": {
+            "unavoidable_some_loss": 509,
+            "individualized_lower_median": 24.0,
+            "full_span_zero_after_moving_cut": 0
+          },
+          "within": {
+            "unavoidable_some_loss": 512,
+            "individualized_lower_median": 14.0,
+            "full_span_zero_after_moving_cut": 0
+          }
+        }
+      }
+    }
+  }
+}

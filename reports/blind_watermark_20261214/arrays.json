@@ -1,0 +1,82 @@
+{
+  "experiments/gateI_blind_20261214/controls.json": {
+    "bytes": 6189264,
+    "parts": [
+      {
+        "file": "controls.json.xz",
+        "sha256": "eca8d4191f705ddc4bec934856e9ef729fcfc92fc0440a800971d548a2ff0018"
+      }
+    ],
+    "sha256": "616a9f5479dfc45b8b05875c88ac4369da29587cc81f4b0e991248aa1ff159de"
+  },
+  "experiments/gateI_blind_20261214/measurements.json": {
+    "bytes": 6339355,
+    "parts": [
+      {
+        "file": "measurements.json.xz",
+        "sha256": "39694335e2c511737c9c3e1f02c160df99ecc55169d85206ed7aa335845f2c22"
+      }
+    ],
+    "sha256": "fea525d5ac88877720afe846259ae14d38e7018444049c3dde555b57706b272b"
+  },
+  "experiments/gateN_local_20261215/dev.json": {
+    "bytes": 9672351,
+    "parts": [
+      {
+        "file": "dev.json.xz",
+        "sha256": "5c16e9d2f7af069dff3d9f3f54f725c5d1587d362d350d1d22d9f0a4d483f012"
+      }
+    ],
+    "sha256": "7fd5160e02747d3f7f20e58a4fae8ea7227ec5522efbc6c87b6e83cdef9eb3e8"
+  },
+  "experiments/gateN_local_20261215/test.json": {
+    "bytes": 11160198,
+    "parts": [
+      {
+        "file": "test.json.xz",
+        "sha256": "49e979dc6cb9582c23f4cddf40e7b7fee5f0d4222163ef284148eee1fd3e9896"
+      }
+    ],
+    "sha256": "19648466e7d4054060f377096715690267882dad9376212f07eb21d0eae5ffac"
+  },
+  "experiments/gateN_local_20261215/transfer.json": {
+    "bytes": 8556398,
+    "parts": [
+      {
+        "file": "transfer.json.xz",
+        "sha256": "86755ed6458d30161fbb6551bed2911a80928a697dd27cd16fac6f191d9869ff"
+      }
+    ],
+    "sha256": "0b1b2ae384fa567ac99407b45f30623a50913ccd8fcd72073ff877c13627e9be"
+  },
+  "experiments/gateP_matched_20261215/dev.json": {
+    "bytes": 13291275,
+    "parts": [
+      {
+        "file": "dev.json.xz",
+        "sha256": "f4aa6da855f003e804667ba03dec50abce017382a14e21c9de968babc2a9d351"
+      }
+    ],
+    "sha256": "e9bb3186de9d31bda15c76e72548f6d0ba537cbb4def94cce738e6c76364b06c"
+  },
+  "experiments/gateP_matched_20261215/test.json": {
+    "bytes": 15335392,
+    "parts": [
+      {
+        "file": "test.json.xz",
+        "sha256": "b0b6c1af36aa2a360f79c1d9c9bf3b93528844995340c99f1337e06c7d35e1db"
+      }
+    ],
+    "sha256": "351f22d6d4ad6638ab31dbc732ad89ff4b234fea70920e621872924c1f4bface"
+  },
+  "experiments/gateP_matched_20261215/transfer.json": {
+    "bytes": 11756863,
+    "parts": [
+      {
+        "file": "transfer.json.xz",
+        "sha256": "d524860e484635c6831a14c6d38a753e09d4717549983ac135cdadc6531c906d"
+      }
+    ],
+    "sha256": "b5eb58083f27de5c3a30951defa593fb8cddb831e3906b57e80c8d77969dd991"
+  }
+}

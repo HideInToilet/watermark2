@@ -1,22 +1,92 @@
 {
   "schema_version": 4,
   "project_name": "watermark2",
-  "updated_at": "2026-12-14",
-  "status": "gateG_draft_independent_screen_paused",
-  "active_experiment": "experiments/gateG_transfer_20261212",
-  "execution_authorized": false,
+  "updated_at": "2026-12-15",
+  "status": "gate_r_regen_screen_complete_no_advance",
+  "active_experiment": "experiments/gateR_regen_20261215",
+  "execution_authorized": true,
   "execution_scope": {"host": "196", "idle_only": true},
   "active_runs": [],
   "queued_runs": [],
   "evidence_index": "reports/README.md",
-  "latest_progress_report": "experiments/gateG_transfer_20261212/draft_four.md",
+  "latest_progress_report": "reports/blind_watermark_20261214/report.md",
+  "blind_watermark_study": {
+    "theory": "reports/blind_watermark_20261214/conditional.md",
+    "queries": "reports/blind_watermark_20261214/queries.csv",
+    "paired": "reports/blind_watermark_20261214/paired192.csv",
+    "dct": "reports/blind_watermark_20261214/dct154.csv",
+    "bounds": "reports/blind_watermark_20261214/bounds.md",
+    "axes": "reports/blind_watermark_20261214/axes.md",
+    "span": "reports/blind_watermark_20261214/span.md",
+    "quadratic": "reports/blind_watermark_20261214/quadratic.md",
+    "verification": "reports/blind_watermark_20261214/verify.py"
+  },
+  "gate_r_artifacts": {
+    "protocol": "experiments/gateR_regen_20261215/protocol.md",
+    "report": "experiments/gateR_regen_20261215/report.md",
+    "results": "experiments/gateR_regen_20261215/results.json",
+    "influence": "experiments/gateR_regen_20261215/sensitivity.json"
+  },
+  "gate_q_artifacts": {
+    "protocol": "experiments/gateQ_coupling_20261215/protocol.md",
+    "theory": "experiments/gateQ_coupling_20261215/theory.md",
+    "report": "experiments/gateQ_coupling_20261215/report.md",
+    "results": "experiments/gateQ_coupling_20261215/results.json"
+  },
+  "gate_p_artifacts": {
+    "protocol": "experiments/gateP_matched_20261215/protocol.md",
+    "report": "experiments/gateP_matched_20261215/report.md",
+    "results": "experiments/gateP_matched_20261215/results.json"
+  },
+  "gate_o_artifacts": {
+    "protocol": "experiments/gateO_precision_20261215/protocol.md",
+    "report": "experiments/gateO_precision_20261215/report.md",
+    "results": "experiments/gateO_precision_20261215/results.json"
+  },
+  "gate_n_artifacts": {
+    "protocol": "experiments/gateN_local_20261215/protocol.md",
+    "report": "experiments/gateN_local_20261215/report.md",
+    "results": "experiments/gateN_local_20261215/results.json"
+  },
+  "gate_m_artifacts": {
+    "protocol": "experiments/gateM_slots_20261214/protocol.md",
+    "report": "experiments/gateM_slots_20261214/report.md",
+    "results": "experiments/gateM_slots_20261214/results.json"
+  },
+  "gate_l_artifacts": {
+    "protocol": "experiments/gateL_field_20261214/protocol.md",
+    "report": "experiments/gateL_field_20261214/report.md",
+    "results": "experiments/gateL_field_20261214/results.json"
+  },
+  "gate_k_artifacts": {
+    "protocol": "experiments/gateK_archive_20261214/protocol.md",
+    "report": "experiments/gateK_archive_20261214/report.md",
+    "results": "experiments/gateK_archive_20261214/results.json"
+  },
+  "gate_j_artifacts": {
+    "protocol": "experiments/gateJ_transfer_20261214/protocol.md",
+    "report": "experiments/gateJ_transfer_20261214/report.md",
+    "results": "experiments/gateJ_transfer_20261214/results.json"
+  },
+  "gate_i_artifacts": {
+    "protocol": "experiments/gateI_blind_20261214/protocol.md",
+    "report": "experiments/gateI_blind_20261214/report.md",
+    "results": "experiments/gateI_blind_20261214/results.json"
+  },
+  "gate_h_artifacts": {
+    "replay": "experiments/gateH_late_20261214/results.json",
+    "key_deletion": "experiments/gateH_late_20261214/influence.json",
+    "screen": "experiments/gateH_late_20261214/screen_plan.json",
+    "screen_result": "experiments/gateH_late_20261214/screen_result.json",
+    "worker": "experiments/gateH_late_20261214/screen196.py"
+  },
   "gate_e_artifacts": {
     "core_summary": "experiments/gateE_sdxl_dct128/recovery_20261212/gateE_core_summary.json",
     "core_report": "experiments/gateE_sdxl_dct128/recovery_20261212/report.md",
     "imprint_measured": false
   },
   "gate_f_artifacts": {
-    "design": "experiments/gateF_trajectory_20261212/README.md",
+    "design": "experiments/gateF_trajectory_20261212/evaluate.py",
     "transfer": "experiments/gateF_trajectory_20261212/transfer_protocol.md",
     "trajectory_results": "experiments/gateF_trajectory_20261212/results.json",
     "p1_utility": "experiments/gateF_trajectory_20261212/panel_summary.json",

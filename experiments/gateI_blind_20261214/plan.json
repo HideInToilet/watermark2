@@ -1,0 +1,17 @@
+{
+  "files": {
+    "collect196.py": "a8a19f4a8163169056d7306005b007a3cb93a261d9b9e67a75cd3c6a6aa93113",
+    "geometry.py": "ce73dbcb4334561ffc20197b730a8a3d8eb5155e341ff0f8421d6b74b04de3c6",
+    "protocol.md": "323dbf3d08e81f05ed7ce8363c2586175bb405e046a446e83de120e6eb9728e5",
+    "theory.md": "60af69d32e2063e216d52935780b4a810e2c75c17241853117b80aa63d7d27ca"
+  },
+  "host": "196",
+  "idle_only": true,
+  "dev": 26,
+  "test": 30,
+  "primary": "full Q on Gate H survivors with 0 <= amplitude <= .003",
+  "max_normal_losses": 0,
+  "max_survivors": 0,
+  "random_replicates": 512,
+  "full_run_scheduled": false
+}

@@ -1,0 +1,91 @@
+(function dctExplorer(){
+ const d=data.dct,m=$('dctMode'),box=$('dctbox'),svg=$('dctPlot');
+ const dev=d.rows.filter(r=>r.s==='dev'),test=d.rows.filter(r=>r.s!=='dev');
+ const kind=r=>r.s==='dev'?'dev':isFake(r)?'fake':r.c==='regen_s06'?'regen':'normal';
+ const color={dev:'#667b88',fake:'#ab411f',regen:'#006b5b',normal:'#0072a1'};
+ const cond={...labels,resize05:'缩放 0.5',median7:'中值 7',noise001:'噪声 0.01',regen_s06:'合法重生成',jpeg70:'JPEG 70'};
+ const name=r=>r.u+' '+cond[r.c],title=r=>(r.s==='dev'?'开发 · ':r.s==='guard'?'外部 · ':'历史 · ')+name(r);
+ const clean=test.filter(r=>!isFake(r)),fixedRules={H:'原后段上限 0.06',sum:'开发标准分之和',quadratic:'只用二阶项',either:'任一项超限即拒',both:'两项同时超限才拒'};
+ let w=d.w;
+ const score=r=>r.l*w+r.q*(1-w),upper=()=> (m.value==='dev'?dev:clean).reduce((a,b)=>score(b)>score(a)?b:a);
+ const hint='浅橙区内的复核点被拒绝。边界上的点通过。选择一个点可查看未取整判定。';
+ const notes=(r,t)=>title(r)+'　L '+fmt(r.l,5)+'　T₂ '+fmt(r.q,5)+'　加权 '+fmt(score(r),6)+'　'+(r.s==='dev'?'仅校准':score(r)>t?'拒绝':'通过');
+ function drawDCT(){
+  const focus=upper(),t=score(focus),devMode=m.value==='dev';
+  const W=Math.max(246,svg.clientWidth),tiny=W<410,H=tiny?313:338;
+  const left=tiny?35:42,right=W-(tiny?17:31),top=11,base=H-42;
+  const xmin=-.09,xmax=.11,ymin=devMode?-2.25:-1.18,ymax=1.61;
+  const X=x=>left+(x-xmin)/(xmax-xmin)*(right-left),Y=y=>base-(y-ymin)/(ymax-ymin)*(base-top);
+  const signed=p=>w*p[0]+(1-w)*p[1]-t;
+  let vertices=[[xmin,ymin],[xmax,ymin],[xmax,ymax],[xmin,ymax]],poly=[],line=[];
+  for(let i=0;i<4;i++){
+    const a=vertices[i],b=vertices[(i+1)%4],v=signed(a),z=signed(b);
+    if(v>0)poly.push(a);
+    if((v>0)!==(z>0)){
+     const q=a.map((x,k)=>x+(b[k]-x)*v/(v-z));
+     poly.push(q);line.push(q)
+    }
+  }
+  const pts=a=>a.map(v=>X(v[0])+','+Y(v[1])).join(' ');
+  const text=(x,y,s,anchor='middle',ink='#415c6c',bold=400)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+(tiny?11:12)+'" fill="'+ink+'" font-weight="'+bold+'">'+s+'</text>';
+  const rule=(x1,y1,x2,y2,ax)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(ax?'#aec2cb':'#dce6e9')+'"/>';
+  let g='<polygon points="'+pts(poly)+'" fill="#fff1e8"/>';
+  const xs=tiny?[-.05,0,.05,.1]:[-.08,-.04,0,.04,.08];
+  const ys=devMode?[-2,-1.5,-1,-.5,0,.5,1,1.5]:[-1,-.5,0,.5,1,1.5];
+  for(const v of xs)g+=rule(X(v),top,X(v),base,v===0)+text(X(v),base+17,v);
+  for(const v of ys)g+=rule(left,Y(v),right,Y(v),v===0)+text(left-7,Y(v)+4,v,'end');
+  g+=text(right,base+37,'后段分 L','end','#123044',600);
+  g+='<polyline points="'+pts(line)+'" fill="none" stroke="#994628" stroke-width="1.7" stroke-dasharray="5 3"/>';
+  const list=devMode?dev.concat(test):test;
+  for(const [i,r] of list.entries()){
+   const x=X(r.l),y=Y(r.q),k=kind(r),c=color[k];
+   const important=k==='fake'||k==='regen'||(r.u===221693&&r.c==='clean')||r===focus;
+   const mark=k==='fake'?'<path d="M0 -6 L6 0 L0 6 L-6 0 Z"/>':k==='regen'?'<rect x="-5" y="-5" width="10" height="10"/>':'<circle r="'+(k==='dev'?3.4:4.2)+'"/>';
+   g+='<g data-idx="'+i+'" style="cursor:pointer" transform="translate('+x+' '+y+')"><title>'+notes(r,t)+'</title>';
+   if(r===focus)g+='<circle r="8" fill="none" stroke="#182f41" stroke-width="1.6"/>';
+   g+='<g fill="'+(k==='dev'?'white':c)+'" stroke="'+(k==='dev'?c:'white')+'" stroke-width="1.2">'+mark+'</g>';
+   if(important){
+    const side=(r.u===296649||r.s==='dev'||x<(left+right)/2-60)&&x<right-65?1:-1;
+    let dy=r.u===500565&&k==='fake'?-7:r.c==='regen_s06'?10:r.u===221693?-7:r.s==='dev'?-9:-5;
+    if(r.u===221693&&r.c==='clean')dy=tiny?16:-7;
+    const dx=side*(r===focus?12:9);
+    const label=tiny?String(r.u):r.s==='dev'?r.u+' 开发':k==='fake'?r.u+' 伪造':k==='regen'?r.u+' 合法':r.u+' 正常';
+    g+='<g stroke="white" stroke-width="3" paint-order="stroke">'+text(dx,dy+3,label,side>0?'start':'end',c,600)+'</g>';
+   }
+   g+='</g>';
+  }
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.innerHTML=g;
+  for(const point of svg.querySelectorAll('g[data-idx]')){
+   point.onclick=point.onpointerenter=()=>$('dctHint').textContent=notes(list[+point.dataset.idx],t);
+  }
+  $('dctHint').textContent=hint;
+  $('dctSupport').textContent='深色圆环标记当前上限，由'+title(focus)+' 决定。'+(devMode?'灰色空心点仅用于校准，不计入复核。':'此时隐藏开发点，直接用复核标签设定上限。');
+ }
+ function refresh(v){
+  w=Number(v);
+  const t=score(upper());
+  $('dctWeight').value=w;$('dctValue').textContent=fmt(w,6);$('dctCut').textContent=fmt(t,6);
+  const errors=test.filter(r=>isFake(r)===(score(r)<=t));
+  const show=(id,k)=>$(id).textContent=errors.filter(r=>kind(r)===k).length+' / '+d.counts[k];
+  show('dctLoss','normal');show('dctLegal','regen');show('dctMiss','fake');
+  const issues=errors.map(r=>(isFake(r)?'漏检 ':'误拒 ')+name(r));
+  $('dctResult').textContent=issues.length?issues.join('，')+'。':'本组可分。权重或上限使用了复核标签，无法据此估计样本外表现。';
+  $('dctAudit').innerHTML=[...test].sort((a,b)=>score(b)-score(a)).map(r=>'<tr><td>'+r.u+'</td><td>'+cond[r.c]+'</td><td>'+fmt(r.l,5)+'</td><td>'+fmt(r.q,5)+'</td><td>'+fmt(score(r),6)+'</td><td class="'+(errors.includes(r)?'bad':'good')+'">'+(score(r)>t?'拒绝':'通过')+'</td></tr>').join('');
+  $('dctExplain').textContent=(m.value==='dev'&&w===d.w?'当前为固定规则。按开发来源等权标准化两项再相加，换回原始分数后，后段权重为 '+fmt(d.w,6)+'。':'当前为探索模式。')+'允许看复核标签时，可分权重约在 '+fmt(d.edges[0],5)+' 到 '+fmt(d.edges[1],5)+' 之间，两端不含。随机投影也有 '+d.linear+'/512 组可分。若上限须覆盖全部 22 次开发分数，真实方向没有可行权重。';
+  if(box.open)drawDCT();
+ }
+ $('dctFixed').innerHTML=Object.keys(fixedRules).map(k=>{
+  const e=d.fixed[k];
+  return '<tr><td>'+fixedRules[k]+'</td><td>'+e.lost+' / 119</td><td>'+e.legal_lost+' / 5</td><td>'+e.survive+' / 8</td><td>'+(k==='H'?'—':e.random_joint+' / 512')+'</td></tr>';
+ }).join('');
+ $('dctWeight').oninput=e=>refresh(e.target.value);
+ m.onchange=()=>refresh(w);
+ $('dctReset').onclick=()=>{m.value='dev';refresh(d.w)};
+ $('dctOracle').onclick=()=>{m.value='protect';refresh(d.example)};
+ $('openDCT').onclick=e=>{e.preventDefault();box.open=true;drawDCT();box.scrollIntoView();box.querySelector('summary').focus({preventScroll:true})};
+ box.addEventListener('toggle',()=>{if(box.open)drawDCT()});
+ window.addEventListener('resize',()=>{if(box.open)drawDCT()});
+ if(location.hash==='#dctbox')box.open=true;
+ refresh(d.w);
+})();

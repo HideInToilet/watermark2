@@ -2,6 +2,18 @@
 
 运行状态见[机器状态](../project_state.json)。本页保存历史实验的实现范围、分母、工作点与逐样本证据。2026-11-18 的[语义读回研究记录](semantic_readback_20261118/receipt.json)列明已完成的评分文件和中止位置。旧统一基准的[部分产物清单](unified_null_stop_20261116/report.md)及[当时项目快照](https://github.com/HideInToilet/watermark2/blob/ac09574711f9ea2b056b5782e683d51e5eb2f87e/project_state.json)可用于回查。
 
+## 反演轨迹与重生成验证（2026-12）
+
+- [盲解模板、多时刻残差与二阶统计](blind_watermark_20261214/report.md)在 8 个新来源上保留 19 次正常通过，未拦住 Gate H 放过的两次同源伪造。[条件推导](blind_watermark_20261214/conditional.md)、[单轴判据的精确损失下界](blind_watermark_20261214/axes.md)、[完整二次判据与岭回归边界](blind_watermark_20261214/quadratic.md)、[数值精度复核](../experiments/gateP_matched_20261215/report.md)和[逐图分数](blind_watermark_20261214/queries.csv)可独立核验。
+
+- [Gate H 跨密钥复核](../experiments/gateH_late_20261214/report.md)在 8 个存档来源上保留原有的 28 次正常通过，拦截 2 次 SD1.5 Reprompt 中的 1 次，未达到零漏检标准。[逐图分数与轨迹摘要](../experiments/gateH_late_20261214/screen_result.json)可重算结果。
+
+- [扩散反演的动力学与零信息反例](trajectory_identifiability_20261214/dynamics.md)推导了提示引导、生成轮次与密钥方向的关系。[相关工作与投稿判断](trajectory_identifiability_20261214/prior_art.md)列出了最接近的已有结论和仍待验证的贡献。
+
+- [反演轨迹和密钥证据的可识别性](trajectory_identifiability_20261214/method.md)推导了旧摘要可确定的几何量、新时间点的模板内积范围和固定正常损失预算下的比较条件。该文为理论设计。
+
+- [Gate H 条件式高频偏相关](../experiments/gateH_late_20261214/report.md)在历史开发数据中将 Reprompt 的剩余通过次数从 8 降至 3。原有 221 次正常通过全部保留，11 次重生成通过中保留 10 次。阈值为事后选取，尚无独立确认。
+
 ## DCT-128 + PC 预注册确认、千图画质面板与 SDXL 跨骨干（2026-12）
 
 - **[Gate G 两批新密钥复核](../experiments/gateG_transfer_20261212/draft_four.md)**。第一批的 Reprompt 优势未复现。第二批锁定语义阈值后，新方案通过 4/4 原图和 7/12 良性编辑，Reprompt 误通过 0/8。DCT-128 与 AppD 分别通过 7/12 和 8/12 良性编辑，Reprompt 均为 0/8。暂不扩样。
@@ -25,9 +37,9 @@
 - **[Gate D Confirm-128 与 Stage D2 解盲对账报告](../experiments/gateD_dct128_20261208/results/report.md)**（[原始对账 JSON](../experiments/gateD_dct128_20261208/results/gateD_reconcile.json)，`AUDIT_PASSED`）：8 独立密钥块 × 16 = 128 图双轨道盲确认。预注册主工作点 `matched92` 为 **`4/6`（`primary_pass = false`）**——同提示词兄弟图 Imprint **`12/128 (9.4%)` vs `AppD 109/128 (85.2%)`**（`-75.78 pp`，8/8 块同向，`p = 0.0078125`）与跨提示词 Imprint **`0/128` vs `1/128`** 双轨道均通过，Clean **`110/128 (85.9%)` vs `113/128 (88.3%)`**（点差 `-2.34 pp`，95% CI `[-10.94, +5.49] pp` 未过 `-5 pp` 下界）；次要工作点 `cal64_94` 为 **`6/6` 全通过**（Clean `118/128` vs `114/128`，`+3.13 pp`；Sibling Imprint `21/128` vs `113/128`，`p = 0.0078125`）。Stage D2 白盒 PGD（2/4/8/12 / 255）经 PC 后四档均 **`DCT-128 0/128` vs `AppD 1/128`**，Clean/JPEG70 PC 误警 **`1/128` 与 `0/128`**（AppD `7/128` 与 `5/128`）。
 - **[Gate D 密钥块敏感性与验真权衡](gateD_block_sensitivity_20261212/report.md)**。逐一剔除任意一块后，主工作点同提示词伪造接受率降幅为 75.00 至 76.79 个百分点。次工作点下，DCT-128 比主工作点多接受 8 张原图和 9 张同提示词伪造图。
 - **[P1 MS-COCO 1K 四臂图像质量面板](../experiments/gateC_confirm_20261203/quality_panel/results/p1_coco1k_summary.md)**。1,000 条未见提示词共生成 4,000 张图，FID 参照 5,000 张 `val2017` 真图。DCT-128 的 FID / CLIP 为 **55.3345 / 0.26442**，无水印 SD 2.1 为 55.9004 / 0.26549，Bare GS++ 为 55.0852 / 0.26465。这些点估计接近，尚未检验画质等效性。Tripwire AppD 与 Bare GS++ 的配对 LPIPS 为 0.6566。
-- **[Gate E SDXL Base 1.0 跨骨干结果](../experiments/gateE_sdxl_dct128/recovery_20261212/report.md)**。4 个密钥块共 32 图、3 臂、10 个条件的 960 条判定通过复核。DCT 与 AppD 经 PC 后原图通过 28 与 30 张，壳层幅值重采样后通过 8 与 26 张，局部遮挡后通过 11 与 27 张。SDXL Imprint 尚未评测。[设计与实验范围](../experiments/gateE_sdxl_dct128/README.md)
+- **[Gate E SDXL Base 1.0 跨骨干结果](../experiments/gateE_sdxl_dct128/recovery_20261212/report.md)**。4 个密钥块共 32 图、3 臂、10 个条件的 960 条判定通过复核。DCT 与 AppD 经 PC 后原图通过 28 与 30 张，壳层幅值重采样后通过 8 与 26 张，局部遮挡后通过 11 与 27 张。SDXL Imprint 尚未评测。[设计与实验范围](https://github.com/HideInToilet/watermark2/blob/a740683869a416cf075103539e951f549d216935/experiments/gateE_sdxl_dct128/README.md)
 - **[Gate C 完整确认表](../experiments/gateC_confirm_20261203/stageC_results/tables/tables.md)**：已归档 `AdjSwap-64`、`DCT-128`、`Tripwire AppD`、`Tripwire Full SSCD`、`FarSwap-64`、`Spatial/DCT GS++` 与 `Null-2000`（`0/2,000` 跨 5 密钥）。
-- **[P0 盲审闭环工程模块 (`p0_closure_20261210`)](../experiments/p0_closure_20261210/README.md)**：已在本地冻结 A1（`Z1_shell` 壳层否决与良性 FFR / 双阈值 `Unverified`）、A2（密钥化 `Q128(K)` + 随机化 PC + Tier 1–3 鲁棒性）、A3（径向方差 `max_bp_iter=20` 纯译码诊断）、B1（通道与特征的配对消融，缺少全 DCT × DINOv2 组合，无法估计交互效应）、B2（`(r_min, M)` 12 格尺度律）与 B3（几何/带限/SD 1.5 跨模型 Regen）自包含框架，并在 249 GPU 5 完成 2 图端到端冒烟（`0 OOM`、`0` 非有限、预计磁盘峰值 `1.55 GiB < 4 GiB`）；共享 PC 校准完成 100/100，A、B 两轨分别在原图校准 22/50、10/50 时停止，已归档至 249 `archive_9324b5a/`（重启前待优化 SD 2.1 Imprint 批处理、移除 A2 中对 AppD 跑 SSCD 的错配项及热启动 Tier 3）。
+- **[P0 盲审闭环工程模块 (`p0_closure_20261210`)](https://github.com/HideInToilet/watermark2/blob/a740683869a416cf075103539e951f549d216935/experiments/p0_closure_20261210/README.md)**：已在本地冻结 A1（`Z1_shell` 壳层否决与良性 FFR / 双阈值 `Unverified`）、A2（密钥化 `Q128(K)` + 随机化 PC + Tier 1–3 鲁棒性）、A3（径向方差 `max_bp_iter=20` 纯译码诊断）、B1（通道与特征的配对消融，缺少全 DCT × DINOv2 组合，无法估计交互效应）、B2（`(r_min, M)` 12 格尺度律）与 B3（几何/带限/SD 1.5 跨模型 Regen）自包含框架，并在 249 GPU 5 完成 2 图端到端冒烟（`0 OOM`、`0` 非有限、预计磁盘峰值 `1.55 GiB < 4 GiB`）；共享 PC 校准完成 100/100，A、B 两轨分别在原图校准 22/50、10/50 时停止，已归档至 249 `archive_9324b5a/`（重启前待优化 SD 2.1 Imprint 批处理、移除 A2 中对 AppD 跑 SSCD 的错配项及热启动 Tier 3）。
 
 ## 前向承诺与中步流形引导（Commit-then-Steer 无库内容绑定）
 

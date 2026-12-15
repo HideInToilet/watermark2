@@ -1,0 +1,41 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "scores_plot.png",
+      "size_bytes": 298759
+    }
+  ],
+  "provenance": {
+    "inputs": [
+      "results.json",
+      "sensitivity.json"
+    ],
+    "scope": "all baseline passes, before windowing",
+    "unit": "8 source-key pairs, 28 normal and 2 Reprompt observations"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 300.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      11.3,
+      6.9
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "tiff_rgb": false,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.10.8",
+    "pillow": "12.2.0"
+  },
+  "warnings": []
+}

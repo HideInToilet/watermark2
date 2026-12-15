@@ -1,0 +1,73 @@
+{
+  "script": "fa4af3fb64c333eac6bf27b52659d47fdde6f01490d5ac249ed9e1775a531aaa",
+  "offset": 412,
+  "sources": [
+    {
+      "uid": 455548,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 400000,
+      "prompt": "A herd of zebra standing on top of a dry grass field."
+    },
+    {
+      "uid": 61698,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 288607,
+      "prompt": "A bedroom with a sleigh bed and hardwood floors."
+    },
+    {
+      "uid": 44953,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 132343,
+      "prompt": "A photo of a clock attached to a side of a building."
+    },
+    {
+      "uid": 387954,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 406925,
+      "prompt": "Two vultures in silhouette on a barren tree."
+    },
+    {
+      "uid": 95050,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 103087,
+      "prompt": "A dog carries a pink and beige ball in the snow."
+    },
+    {
+      "uid": 523870,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 598848,
+      "prompt": "an empty street having a lamp post with  street lights"
+    },
+    {
+      "uid": 488403,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 489351,
+      "prompt": "Bumper to bumper traffic in a city under a blue sky"
+    },
+    {
+      "uid": 261596,
+      "dataset": "COCO",
+      "split": "train2017",
+      "caption_id": 539665,
+      "prompt": "two elephants gently touch heads their heads together"
+    }
+  ],
+  "reprompt_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "protocol": "ac2a2bed4a41479adb92a3d1717d970c04e8c9864dc52e1c4202ff8ea7ce38fb"
+}

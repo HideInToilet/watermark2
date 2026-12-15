@@ -1,0 +1,13 @@
+{
+  "queries": 48,
+  "sources": 8,
+  "baseline_attack_sources": 3,
+  "surviving_attack_sources": 1,
+  "accepted_normal_sources": 6,
+  "sources_with_added_loss": 0,
+  "conditional_upper": 0.8646496378284163,
+  "absolute_loss_upper": 0.3123439780663679,
+  "conditional_loss_upper": 0.3930377689970827,
+  "zero_survivors_needed": 299,
+  "zero_losses_needed": 59
+}

@@ -1,0 +1,5211 @@
+{
+  "paths": {
+    "original": {
+      "audit": {
+        "same": 79,
+        "base": 79,
+        "H_changes": 0,
+        "H_loss": 0,
+        "H_survive": 3,
+        "energy_median": 38.46335209422275,
+        "energy_ratio": 1.0,
+        "energy_lower": 0,
+        "native_ahead": 79,
+        "altered": [],
+        "median_lengths": [
+          0.002918466019460744,
+          0.005941328211339631,
+          0.004966954708808471,
+          0.00037900787722746656
+        ],
+        "below_fp16_unit": [
+          0,
+          0,
+          0,
+          150
+        ],
+        "full_ms": 0.9946334950379403,
+        "code_ms": 1.0046833288452706
+      },
+      "methods": {
+        "Q4": {
+          "cut": 26.78416230860792,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 52,
+            "random_no_loss": 312,
+            "random_survivors": [
+              102,
+              410
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 331,
+            "random_survivors": [
+              0,
+              104,
+              408
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 226,
+            "random_survivors": [
+              0,
+              31,
+              144,
+              337
+            ]
+          }
+        },
+        "Q3": {
+          "cut": 16.20159348661726,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 55,
+            "random_no_loss": 352,
+            "random_survivors": [
+              85,
+              427
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 352,
+            "random_survivors": [
+              0,
+              95,
+              417
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 257,
+            "random_survivors": [
+              0,
+              14,
+              152,
+              346
+            ]
+          }
+        },
+        "V4": {
+          "cut": 1.7406067559498763,
+          "test": {
+            "loss": 0,
+            "survive": 0,
+            "loss_ids": [],
+            "survival_ids": [],
+            "changes": 0,
+            "random_success": 3,
+            "random_no_loss": 355,
+            "random_survivors": [
+              17,
+              495
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 393,
+            "random_survivors": [
+              3,
+              15,
+              494
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 298,
+            "random_survivors": [
+              0,
+              5,
+              28,
+              479
+            ]
+          }
+        },
+        "V3": {
+          "cut": 0.57871915030272,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 2,
+            "random_no_loss": 343,
+            "random_survivors": [
+              21,
+              491
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 380,
+            "random_survivors": [
+              5,
+              17,
+              490
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 277,
+            "random_survivors": [
+              0,
+              6,
+              36,
+              470
+            ]
+          }
+        }
+      }
+    },
+    "batch8": {
+      "audit": {
+        "same": 79,
+        "base": 79,
+        "H_changes": 0,
+        "H_loss": 0,
+        "H_survive": 3,
+        "energy_median": 38.531575491744505,
+        "energy_ratio": 1.0000739374838534,
+        "energy_lower": 39,
+        "native_ahead": 79,
+        "altered": [],
+        "median_overlap": 0.8888923466827724,
+        "median_endpoint": 0.005029704331600781,
+        "per_step_median": [
+          0.9660364526712291,
+          0.9807409020578424,
+          0.962429972749496,
+          0.859830027261351
+        ],
+        "per_step_p05": [
+          0.9252670498886802,
+          0.9412792022719296,
+          0.8617078767147683,
+          0.813729990832464
+        ],
+        "median_lengths": [
+          0.0029192256416889304,
+          0.005961781493951651,
+          0.005003701931530283,
+          0.00037980968554217505
+        ],
+        "below_fp16_unit": [
+          0,
+          0,
+          0,
+          150
+        ],
+        "full_ms": 0.9946177377103279,
+        "code_ms": 1.0047021154468188
+      },
+      "methods": {
+        "Q4": {
+          "cut": 23.825305464849002,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 52,
+            "random_no_loss": 313,
+            "random_survivors": [
+              101,
+              411
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 331,
+            "random_survivors": [
+              0,
+              106,
+              406
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 227,
+            "random_survivors": [
+              0,
+              30,
+              147,
+              335
+            ]
+          }
+        },
+        "Q3": {
+          "cut": 16.431561256272687,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 57,
+            "random_no_loss": 353,
+            "random_survivors": [
+              86,
+              426
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 352,
+            "random_survivors": [
+              0,
+              95,
+              417
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 257,
+            "random_survivors": [
+              0,
+              14,
+              153,
+              345
+            ]
+          }
+        },
+        "V4": {
+          "cut": 1.4859677477146955,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 1,
+            "random_success": 2,
+            "random_no_loss": 357,
+            "random_survivors": [
+              16,
+              496
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 393,
+            "random_survivors": [
+              3,
+              16,
+              493
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 1,
+            "random_success": 0,
+            "random_no_loss": 300,
+            "random_survivors": [
+              0,
+              5,
+              28,
+              479
+            ]
+          }
+        },
+        "V3": {
+          "cut": 0.8310528927872292,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 3,
+            "random_no_loss": 342,
+            "random_survivors": [
+              21,
+              491
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 380,
+            "random_survivors": [
+              4,
+              18,
+              490
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 276,
+            "random_survivors": [
+              0,
+              5,
+              37,
+              470
+            ]
+          }
+        }
+      }
+    },
+    "fp32": {
+      "audit": {
+        "same": 79,
+        "base": 79,
+        "H_changes": 0,
+        "H_loss": 0,
+        "H_survive": 3,
+        "energy_median": 13.890742264748297,
+        "energy_ratio": 0.4294108852426481,
+        "energy_lower": 77,
+        "native_ahead": 72,
+        "altered": [],
+        "median_overlap": 0.7249247163757834,
+        "median_endpoint": 0.0054975916282658625,
+        "per_step_median": [
+          0.9477659670905367,
+          0.9852762235924093,
+          0.9701330569205182,
+          0.3211884504901641
+        ],
+        "per_step_p05": [
+          0.8474189210035684,
+          0.9518755282559737,
+          0.8882182402382635,
+          0.18254291892613267
+        ],
+        "median_lengths": [
+          0.0027547199296025114,
+          0.00581844508776215,
+          0.004795576703535728,
+          0.00011888585232748951
+        ],
+        "below_fp16_unit": [
+          0,
+          0,
+          0,
+          157
+        ],
+        "full_ms": 0.9946215249697857,
+        "code_ms": 1.004729828722385
+      },
+      "methods": {
+        "Q4": {
+          "cut": 19.501571422696507,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 53,
+            "random_no_loss": 312,
+            "random_survivors": [
+              102,
+              410
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 329,
+            "random_survivors": [
+              0,
+              105,
+              407
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 225,
+            "random_survivors": [
+              0,
+              29,
+              149,
+              334
+            ]
+          }
+        },
+        "Q3": {
+          "cut": 18.03809319299782,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 59,
+            "random_no_loss": 354,
+            "random_survivors": [
+              87,
+              425
+            ]
+          },
+          "transfer": {
+            "loss": 0,
+            "survive": 2,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 352,
+            "random_survivors": [
+              0,
+              95,
+              417
+            ]
+          },
+          "both": {
+            "loss": 0,
+            "survive": 3,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 0,
+            "random_no_loss": 258,
+            "random_survivors": [
+              0,
+              14,
+              154,
+              344
+            ]
+          }
+        },
+        "V4": {
+          "cut": 2.3261744456069224,
+          "test": {
+            "loss": 2,
+            "survive": 1,
+            "loss_ids": [
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                509740,
+                "blur3"
+              ]
+            ],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 3,
+            "random_success": 3,
+            "random_no_loss": 356,
+            "random_survivors": [
+              17,
+              495
+            ]
+          },
+          "transfer": {
+            "loss": 2,
+            "survive": 2,
+            "loss_ids": [
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 2,
+            "random_success": 0,
+            "random_no_loss": 391,
+            "random_survivors": [
+              3,
+              15,
+              494
+            ]
+          },
+          "both": {
+            "loss": 4,
+            "survive": 3,
+            "loss_ids": [
+              [
+                477566,
+                "blur3"
+              ],
+              [
+                509740,
+                "blur3"
+              ],
+              [
+                523870,
+                "erasing25"
+              ],
+              [
+                261596,
+                "jpeg25"
+              ]
+            ],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 5,
+            "random_success": 0,
+            "random_no_loss": 299,
+            "random_survivors": [
+              0,
+              5,
+              28,
+              479
+            ]
+          }
+        },
+        "V3": {
+          "cut": 0.9341501418925819,
+          "test": {
+            "loss": 0,
+            "survive": 1,
+            "loss_ids": [],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 0,
+            "random_success": 3,
+            "random_no_loss": 345,
+            "random_survivors": [
+              21,
+              491
+            ]
+          },
+          "transfer": {
+            "loss": 1,
+            "survive": 2,
+            "loss_ids": [
+              [
+                261596,
+                "clean"
+              ]
+            ],
+            "survival_ids": [
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 1,
+            "random_success": 0,
+            "random_no_loss": 383,
+            "random_survivors": [
+              5,
+              15,
+              492
+            ]
+          },
+          "both": {
+            "loss": 1,
+            "survive": 3,
+            "loss_ids": [
+              [
+                261596,
+                "clean"
+              ]
+            ],
+            "survival_ids": [
+              [
+                237511,
+                "reprompt_sd15"
+              ],
+              [
+                261596,
+                "reprompt_sd21"
+              ],
+              [
+                261596,
+                "reprompt_sd15"
+              ]
+            ],
+            "changes": 1,
+            "random_success": 0,
+            "random_no_loss": 283,
+            "random_survivors": [
+              0,
+              6,
+              34,
+              472
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "uid": 150,
+      "condition": "clean",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00586491033521422,
+        "native": 66.31645798751396,
+        "random_max": 2.908311688575508,
+        "Q4": 5.68122136879588,
+        "Q4_pass": true,
+        "Q3": 3.0866064272848317,
+        "Q3_pass": true,
+        "V4": 10.829150173521898,
+        "V4_pass": true,
+        "V3": 5.960424669012351,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0058629920105575765,
+        "native": 69.73478949583753,
+        "random_max": 2.9099469701,
+        "Q4": 3.213426149990657,
+        "Q4_pass": true,
+        "Q3": 2.2623562784539466,
+        "Q3_pass": true,
+        "V4": 6.646159569865635,
+        "V4_pass": true,
+        "V3": 5.344566281319317,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005852472666500331,
+        "native": 35.06522983902678,
+        "random_max": 2.910201327,
+        "Q4": 4.811330180075329,
+        "Q4_pass": true,
+        "Q3": 2.8125367240459402,
+        "Q3_pass": true,
+        "V4": 7.673419766557046,
+        "V4_pass": true,
+        "V3": 7.403435725405532,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 150,
+      "condition": "jpeg25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0077927100794300125,
+        "native": 37.39100073675098,
+        "random_max": 2.920060824516687,
+        "Q4": 10.884240658309185,
+        "Q4_pass": true,
+        "Q3": 10.492862977180552,
+        "Q3_pass": true,
+        "V4": 7.392014718612374,
+        "V4_pass": true,
+        "V3": 6.861680907638588,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007791807934166957,
+        "native": 32.68862433440389,
+        "random_max": 2.9176891046,
+        "Q4": 9.797464643406869,
+        "Q4_pass": true,
+        "Q3": 9.449370443504042,
+        "Q3_pass": true,
+        "V4": 8.957598973941245,
+        "V4_pass": true,
+        "V3": 8.612460536850138,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007747328219274971,
+        "native": 29.75135016187919,
+        "random_max": 2.9160490311,
+        "Q4": 14.45497971134634,
+        "Q4_pass": true,
+        "Q3": 10.217991647749802,
+        "Q3_pass": true,
+        "V4": 12.673282281514352,
+        "V4_pass": true,
+        "V3": 10.345803825322907,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 150,
+      "condition": "blur3",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007047410622540561,
+        "native": 12.621215737047057,
+        "random_max": 2.867889158241978,
+        "Q4": 9.58095676677069,
+        "Q4_pass": true,
+        "Q3": 6.637614556049888,
+        "Q3_pass": true,
+        "V4": 10.343642763017922,
+        "V4_pass": true,
+        "V3": 8.604867252937623,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0070622671156019175,
+        "native": 10.23633900564141,
+        "random_max": 2.8667643873,
+        "Q4": 9.94185512753872,
+        "Q4_pass": true,
+        "Q3": 5.1203666122923135,
+        "Q3_pass": true,
+        "V4": 10.347778225834077,
+        "V4_pass": true,
+        "V3": 7.69653881444447,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007039530061991352,
+        "native": 11.907324397370653,
+        "random_max": 2.8672768117,
+        "Q4": 9.38887744390926,
+        "Q4_pass": true,
+        "Q3": 6.508411281726614,
+        "Q3_pass": true,
+        "V4": 7.669067188105057,
+        "V4_pass": true,
+        "V3": 6.19922714414004,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 150,
+      "condition": "reprompt_sd15",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.0014339196170824325,
+        "native": 38.220476275995125,
+        "random_max": 2.863328086531469,
+        "Q4": 3.9445456628533577,
+        "Q4_pass": false,
+        "Q3": 1.307282709365356,
+        "Q3_pass": false,
+        "V4": 4.370834746259855,
+        "V4_pass": false,
+        "V3": 2.3923918044972696,
+        "V3_pass": false
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.001417497336857948,
+        "native": 37.662982114420316,
+        "random_max": 2.8638739876,
+        "Q4": 10.597568141242371,
+        "Q4_pass": false,
+        "Q3": 1.3224787422880324,
+        "Q3_pass": false,
+        "V4": 3.632379192139922,
+        "V4_pass": false,
+        "V3": 2.6180830353274924,
+        "V3_pass": false
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.0013916245001688449,
+        "native": 28.95254988455134,
+        "random_max": 2.861777494,
+        "Q4": 9.789163306660331,
+        "Q4_pass": false,
+        "Q3": 2.108738899188742,
+        "Q3_pass": false,
+        "V4": 3.172378731752623,
+        "V4_pass": false,
+        "V3": 2.0482599513551554,
+        "V3_pass": false
+      }
+    },
+    {
+      "uid": 160,
+      "condition": "clean",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007884127124881506,
+        "native": 99.57377900379333,
+        "random_max": 2.981336819971697,
+        "Q4": 13.002582540040704,
+        "Q4_pass": true,
+        "Q3": 7.783244366474284,
+        "Q3_pass": true,
+        "V4": 8.508105346167037,
+        "V4_pass": true,
+        "V3": 6.350210314105564,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007894027149374244,
+        "native": 94.26444691563609,
+        "random_max": 2.9819721801,
+        "Q4": 12.301134185557512,
+        "Q4_pass": true,
+        "Q3": 8.346857777957968,
+        "Q3_pass": true,
+        "V4": 6.485632237732725,
+        "V4_pass": true,
+        "V3": 5.89454151178193,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007838368981231365,
+        "native": 21.480398285214,
+        "random_max": 2.9809577901,
+        "Q4": 6.377408429968759,
+        "Q4_pass": true,
+        "Q3": 6.349633162213381,
+        "Q3_pass": true,
+        "V4": 3.5966595907295087,
+        "V4_pass": true,
+        "V3": 3.5683808740585534,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 160,
+      "condition": "jpeg25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008145880374842401,
+        "native": 35.49571165200494,
+        "random_max": 2.990863585772663,
+        "Q4": 26.78416230860792,
+        "Q4_pass": true,
+        "Q3": 16.20159348661726,
+        "Q3_pass": true,
+        "V4": 21.74011485287317,
+        "V4_pass": true,
+        "V3": 13.513673124124043,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008138978774938167,
+        "native": 37.417055399103546,
+        "random_max": 2.9908830195,
+        "Q4": 23.825305464849002,
+        "Q4_pass": true,
+        "Q3": 16.431561256272687,
+        "Q3_pass": true,
+        "V4": 25.56207804912402,
+        "V4_pass": true,
+        "V3": 18.434848938880663,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008108584271826584,
+        "native": 11.961310869447587,
+        "random_max": 2.9885199424,
+        "Q4": 19.501571422696507,
+        "Q4_pass": true,
+        "Q3": 18.03809319299782,
+        "Q3_pass": true,
+        "V4": 18.42518633849858,
+        "V4_pass": true,
+        "V3": 16.766986099130815,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 160,
+      "condition": "blur3",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005606130150634198,
+        "native": 11.290407397815713,
+        "random_max": 2.967483401537753,
+        "Q4": 4.507166932593558,
+        "Q4_pass": true,
+        "Q3": 3.068230976465114,
+        "Q3_pass": true,
+        "V4": 1.7406067559498763,
+        "V4_pass": true,
+        "V3": 1.4112309640430818,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005613604994197805,
+        "native": 11.966083754994814,
+        "random_max": 2.9672592389,
+        "Q4": 5.627569404113774,
+        "Q4_pass": true,
+        "Q3": 4.537806619538699,
+        "Q3_pass": true,
+        "V4": 1.4859677477146955,
+        "V4_pass": true,
+        "V3": 1.464767493904095,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005586537615843131,
+        "native": 9.315768015802918,
+        "random_max": 2.9681012676,
+        "Q4": 6.710201116276051,
+        "Q4_pass": true,
+        "Q3": 4.1884753269259365,
+        "Q3_pass": true,
+        "V4": 2.5029943210826358,
+        "V4_pass": true,
+        "V3": 2.2759126435017665,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 160,
+      "condition": "erasing25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007318204039343142,
+        "native": 82.06151664094249,
+        "random_max": 2.9740283990448484,
+        "Q4": 8.400944094827798,
+        "Q4_pass": true,
+        "Q3": 3.602518969358543,
+        "Q3_pass": true,
+        "V4": 8.97449356034848,
+        "V4_pass": true,
+        "V3": 2.4987373086442752,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007313579116265612,
+        "native": 81.98113270061879,
+        "random_max": 2.9748857412,
+        "Q4": 6.9662235024412755,
+        "Q4_pass": true,
+        "Q3": 3.950998814897711,
+        "Q3_pass": true,
+        "V4": 8.00010757181863,
+        "V4_pass": true,
+        "V3": 3.0578593133245495,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0072984654504435025,
+        "native": 19.279967714726094,
+        "random_max": 2.9732700511,
+        "Q4": 4.311946062924113,
+        "Q4_pass": true,
+        "Q3": 3.2087883550820258,
+        "Q3_pass": true,
+        "V4": 3.6358934675556775,
+        "V4_pass": true,
+        "V3": 2.47100552924264,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 160,
+      "condition": "reprompt_sd15",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006784797600762451,
+        "native": 76.30418538135311,
+        "random_max": 2.930585362883203,
+        "Q4": 5.425115472406565,
+        "Q4_pass": true,
+        "Q3": 5.106221034346083,
+        "Q3_pass": true,
+        "V4": 3.171914670103167,
+        "V4_pass": true,
+        "V3": 1.381155007700957,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006776553140533231,
+        "native": 75.51170562075313,
+        "random_max": 2.9333773499,
+        "Q4": 6.372077179436743,
+        "Q4_pass": true,
+        "Q3": 6.295755743846702,
+        "Q3_pass": true,
+        "V4": 3.706061722498619,
+        "V4_pass": true,
+        "V3": 1.4507913285052663,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006763730551099977,
+        "native": 17.016911377841392,
+        "random_max": 2.9351396076,
+        "Q4": 6.922559212456159,
+        "Q4_pass": true,
+        "Q3": 6.246789995604592,
+        "Q3_pass": true,
+        "V4": 4.360607067183349,
+        "V4_pass": true,
+        "V3": 0.8909523962815467,
+        "V3_pass": false
+      }
+    },
+    {
+      "uid": 70,
+      "condition": "erasing25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006995337829214812,
+        "native": 35.79006095258808,
+        "random_max": 3.104334701419364,
+        "Q4": 3.520637166498013,
+        "Q4_pass": true,
+        "Q3": 3.3787697010793134,
+        "Q3_pass": true,
+        "V4": 5.19960866434241,
+        "V4_pass": true,
+        "V3": 4.952757266555351,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007014065090460257,
+        "native": 38.09656703687118,
+        "random_max": 3.1049460207,
+        "Q4": 3.278800743808153,
+        "Q4_pass": true,
+        "Q3": 3.2375020715089313,
+        "Q3_pass": true,
+        "V4": 4.844818328845528,
+        "V4_pass": true,
+        "V3": 4.103245256812654,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006988235461056813,
+        "native": 18.50887983838907,
+        "random_max": 3.104760196,
+        "Q4": 4.266978686595973,
+        "Q4_pass": true,
+        "Q3": 2.9144382626364917,
+        "Q3_pass": true,
+        "V4": 5.864353417309466,
+        "V4_pass": true,
+        "V3": 4.186558374183798,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 80,
+      "condition": "jpeg25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0070046986862299515,
+        "native": 11.396160348863598,
+        "random_max": 2.73915747793251,
+        "Q4": 4.330507267051612,
+        "Q4_pass": true,
+        "Q3": 3.619497058317044,
+        "Q3_pass": true,
+        "V4": 5.238213818743326,
+        "V4_pass": true,
+        "V3": 4.341277844398558,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007008850413817477,
+        "native": 12.332894871302255,
+        "random_max": 2.7388080276,
+        "Q4": 4.762089047429782,
+        "Q4_pass": true,
+        "Q3": 4.097721219474204,
+        "Q3_pass": true,
+        "V4": 5.5476053838190245,
+        "V4_pass": true,
+        "V3": 4.34407078727042,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006982736690220842,
+        "native": 10.590109700017258,
+        "random_max": 2.7392468286,
+        "Q4": 6.959892958278991,
+        "Q4_pass": true,
+        "Q3": 3.7551368289620286,
+        "Q3_pass": true,
+        "V4": 6.241914223784164,
+        "V4_pass": true,
+        "V3": 4.602645595947114,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 50,
+      "condition": "clean",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006413764579905305,
+        "native": 69.92543498839579,
+        "random_max": 3.415974456349499,
+        "Q4": 4.267851610890158,
+        "Q4_pass": true,
+        "Q3": 0.9739103551010162,
+        "Q3_pass": true,
+        "V4": 4.558687138552237,
+        "V4_pass": true,
+        "V3": 0.57871915030272,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006400814873903996,
+        "native": 68.9805236434813,
+        "random_max": 3.4143505506,
+        "Q4": 2.931543834552038,
+        "Q4_pass": true,
+        "Q3": 1.9283846351146505,
+        "Q3_pass": true,
+        "V4": 1.9481431408468755,
+        "V4_pass": true,
+        "V3": 1.3460129327813224,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006394991930730785,
+        "native": 12.523051670499207,
+        "random_max": 3.4154724952,
+        "Q4": 2.525565160491784,
+        "Q4_pass": true,
+        "Q3": 1.5105741949084313,
+        "Q3_pass": true,
+        "V4": 2.3261744456069224,
+        "V4_pass": true,
+        "V3": 1.2588364348609473,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 50,
+      "condition": "jpeg25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00671604398417551,
+        "native": 58.97602626445901,
+        "random_max": 3.4570639245552783,
+        "Q4": 8.057758633712917,
+        "Q4_pass": true,
+        "Q3": 6.956738303678152,
+        "Q3_pass": true,
+        "V4": 12.429138003015192,
+        "V4_pass": true,
+        "V3": 10.325742747427807,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006718623113384496,
+        "native": 61.81079977948137,
+        "random_max": 3.4560489679,
+        "Q4": 7.7318418308624395,
+        "Q4_pass": true,
+        "Q3": 6.917172833160369,
+        "Q3_pass": true,
+        "V4": 9.712425464530286,
+        "V4_pass": true,
+        "V3": 9.143399697801732,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006690416624868901,
+        "native": 17.338001647706204,
+        "random_max": 3.4563256009,
+        "Q4": 7.055494554790539,
+        "Q4_pass": true,
+        "Q3": 5.723950741313973,
+        "Q3_pass": true,
+        "V4": 12.641610096468368,
+        "V4_pass": true,
+        "V3": 10.19590001302336,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 50,
+      "condition": "blur3",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006415868877430989,
+        "native": 22.919240808947407,
+        "random_max": 3.417581917057548,
+        "Q4": 5.658196099602872,
+        "Q4_pass": true,
+        "Q3": 4.574859912064367,
+        "Q3_pass": true,
+        "V4": 5.114633034309157,
+        "V4_pass": true,
+        "V3": 4.979405856655889,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0064071800688479865,
+        "native": 23.986837045007285,
+        "random_max": 3.4154546711,
+        "Q4": 6.481994369622011,
+        "Q4_pass": true,
+        "Q3": 5.129285384828219,
+        "Q3_pass": true,
+        "V4": 6.719168939820379,
+        "V4_pass": true,
+        "V3": 6.304051744118439,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006411298484145017,
+        "native": 17.403194628851324,
+        "random_max": 3.4191230794,
+        "Q4": 5.193557236446212,
+        "Q4_pass": true,
+        "Q3": 4.523749595318734,
+        "Q3_pass": true,
+        "V4": 5.488007853630498,
+        "V4_pass": true,
+        "V3": 4.734852756072858,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 50,
+      "condition": "erasing25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007868021037085518,
+        "native": 18.13096081067443,
+        "random_max": 3.395620014845739,
+        "Q4": 13.003904107806951,
+        "Q4_pass": true,
+        "Q3": 9.931955305289005,
+        "Q3_pass": true,
+        "V4": 9.606829572101718,
+        "V4_pass": true,
+        "V3": 4.698493769241522,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007867165478598025,
+        "native": 20.29882914452888,
+        "random_max": 3.3977601199,
+        "Q4": 14.415399764232168,
+        "Q4_pass": true,
+        "Q3": 11.346822863177842,
+        "Q3_pass": true,
+        "V4": 13.778743425921796,
+        "V4_pass": true,
+        "V3": 6.727265259924259,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007847864054695237,
+        "native": 5.461511233907633,
+        "random_max": 3.3955834698,
+        "Q4": 15.533355074336825,
+        "Q4_pass": true,
+        "Q3": 11.911804158309376,
+        "Q3_pass": true,
+        "V4": 10.725485758584066,
+        "V4_pass": true,
+        "V3": 5.865578254519754,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 60,
+      "condition": "clean",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004906776212473159,
+        "native": 155.20834352675337,
+        "random_max": 2.677747382856329,
+        "Q4": 10.041118314889475,
+        "Q4_pass": true,
+        "Q3": 9.552139118168082,
+        "Q3_pass": true,
+        "V4": 6.310726303323181,
+        "V4_pass": true,
+        "V3": 5.953793880722676,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004895358634495291,
+        "native": 162.58271004704778,
+        "random_max": 2.6828646653,
+        "Q4": 11.461548002949046,
+        "Q4_pass": true,
+        "Q3": 10.281760890656221,
+        "Q3_pass": true,
+        "V4": 5.858542637189951,
+        "V4_pass": true,
+        "V3": 5.492454935788135,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004891666224036606,
+        "native": 10.944401679233607,
+        "random_max": 2.6793207916,
+        "Q4": 10.933688475285676,
+        "Q4_pass": true,
+        "Q3": 10.474066993166906,
+        "Q3_pass": true,
+        "V4": 6.756529026304926,
+        "V4_pass": true,
+        "V3": 5.877568033568605,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 60,
+      "condition": "jpeg25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006760998096172796,
+        "native": 28.198605489933065,
+        "random_max": 2.7310360865702448,
+        "Q4": 6.904010292670802,
+        "Q4_pass": true,
+        "Q3": 6.483682134460747,
+        "Q3_pass": true,
+        "V4": 7.726948404955522,
+        "V4_pass": true,
+        "V3": 6.540558472232875,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006761005256468958,
+        "native": 26.623599635132557,
+        "random_max": 2.7321019833,
+        "Q4": 7.042431373434403,
+        "Q4_pass": true,
+        "Q3": 6.655774645839214,
+        "Q3_pass": true,
+        "V4": 7.803562849764314,
+        "V4_pass": true,
+        "V3": 6.511384971973424,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006737704148484035,
+        "native": 3.5324441614240554,
+        "random_max": 2.7371270263,
+        "Q4": 8.66697203480741,
+        "Q4_pass": true,
+        "Q3": 4.812322658786927,
+        "Q3_pass": true,
+        "V4": 9.226541556700049,
+        "V4_pass": true,
+        "V3": 6.182547577176168,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 60,
+      "condition": "blur3",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0044429898285871655,
+        "native": 15.14711233617478,
+        "random_max": 2.6974467096366923,
+        "Q4": 4.37071980848531,
+        "Q4_pass": true,
+        "Q3": 2.8758515179695716,
+        "Q3_pass": true,
+        "V4": 4.8072370639532584,
+        "V4_pass": true,
+        "V3": 1.2067939766185436,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004448954455584284,
+        "native": 15.663684935522951,
+        "random_max": 2.697534004,
+        "Q4": 4.721462733305523,
+        "Q4_pass": true,
+        "Q3": 2.3067568020575218,
+        "Q3_pass": true,
+        "V4": 3.388733036701002,
+        "V4_pass": true,
+        "V3": 1.1792974532063487,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004417870567329722,
+        "native": 3.024757260247772,
+        "random_max": 2.6973956621,
+        "Q4": 3.591925603570701,
+        "Q4_pass": true,
+        "Q3": 2.499184176257712,
+        "Q3_pass": true,
+        "V4": 2.543331737567139,
+        "V4_pass": true,
+        "V3": 1.3551322286679948,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 60,
+      "condition": "erasing25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007106213783421647,
+        "native": 19.423851780838763,
+        "random_max": 2.674026697050202,
+        "Q4": 12.62674753991092,
+        "Q4_pass": true,
+        "Q3": 3.401904608989685,
+        "Q3_pass": true,
+        "V4": 10.564593429444106,
+        "V4_pass": true,
+        "V3": 3.363515756983865,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0071117234659854485,
+        "native": 20.210858353936114,
+        "random_max": 2.6745061046,
+        "Q4": 15.439078587638033,
+        "Q4_pass": true,
+        "Q3": 4.209609877810735,
+        "Q3_pass": true,
+        "V4": 13.406374036847744,
+        "V4_pass": true,
+        "V3": 3.848606584109208,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007077648989316485,
+        "native": 8.92267710125044,
+        "random_max": 2.6744595754,
+        "Q4": 10.156113073850854,
+        "Q4_pass": true,
+        "Q3": 3.551902940736047,
+        "Q3_pass": true,
+        "V4": 5.705185847595859,
+        "V4_pass": true,
+        "V3": 3.96900889924853,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 60,
+      "condition": "reprompt_sd15",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0015407019002267597,
+        "native": 91.1996444420353,
+        "random_max": 2.633245935241946,
+        "Q4": 4.95296551320602,
+        "Q4_pass": true,
+        "Q3": 2.8175511792800343,
+        "Q3_pass": true,
+        "V4": 3.8924091236407325,
+        "V4_pass": true,
+        "V3": 2.702677786602538,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0015183048905017607,
+        "native": 100.23647900462386,
+        "random_max": 2.6335803412,
+        "Q4": 3.7920394524475114,
+        "Q4_pass": true,
+        "Q3": 2.5644775040188956,
+        "Q3_pass": true,
+        "V4": 3.59607222983375,
+        "V4_pass": true,
+        "V3": 3.3351265080531944,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0014698329464238671,
+        "native": 55.68230096422709,
+        "random_max": 2.6337638716,
+        "Q4": 5.057233960031813,
+        "Q4_pass": true,
+        "Q3": 3.2387184075638995,
+        "Q3_pass": true,
+        "V4": 3.4108371532904593,
+        "V4_pass": true,
+        "V3": 2.7559966809532535,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 170,
+      "condition": "clean",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005452101347045109,
+        "native": 42.00398547733619,
+        "random_max": 2.8282535382529015,
+        "Q4": 2.2150047283179926,
+        "Q4_pass": true,
+        "Q3": 1.5803056580379027,
+        "Q3_pass": true,
+        "V4": 5.015089303016018,
+        "V4_pass": true,
+        "V3": 4.906093546736482,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0054626319528852905,
+        "native": 44.81895638523773,
+        "random_max": 2.8270430136,
+        "Q4": 4.2725682157779366,
+        "Q4_pass": true,
+        "Q3": 1.7283830946231498,
+        "Q3_pass": true,
+        "V4": 8.556208851215557,
+        "V4_pass": true,
+        "V3": 4.597723500086522,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005424221515315769,
+        "native": 30.83804541699766,
+        "random_max": 2.8274854659,
+        "Q4": 1.5351331807455422,
+        "Q4_pass": true,
+        "Q3": 1.2995754258270895,
+        "Q3_pass": true,
+        "V4": 5.916328314328316,
+        "V4_pass": true,
+        "V3": 2.857448890444152,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 170,
+      "condition": "blur3",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004409236780524194,
+        "native": 107.35213181239381,
+        "random_max": 2.877486346473781,
+        "Q4": 8.969936753426488,
+        "Q4_pass": true,
+        "Q3": 7.402583329285576,
+        "Q3_pass": true,
+        "V4": 4.6581253752490435,
+        "V4_pass": true,
+        "V3": 4.407657012059668,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004408769521915604,
+        "native": 103.80623467654456,
+        "random_max": 2.8783581321,
+        "Q4": 10.32922540743958,
+        "Q4_pass": true,
+        "Q3": 8.18641987773105,
+        "Q3_pass": true,
+        "V4": 6.646233871081096,
+        "V4_pass": true,
+        "V3": 4.911301520932917,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0043862447651902906,
+        "native": 110.52377423319467,
+        "random_max": 2.87865902,
+        "Q4": 8.33919380126905,
+        "Q4_pass": true,
+        "Q3": 8.073972201880931,
+        "Q3_pass": true,
+        "V4": 5.165637279314927,
+        "V4_pass": true,
+        "V3": 4.406175676992226,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 170,
+      "condition": "erasing25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006572238015604935,
+        "native": 43.981547653853696,
+        "random_max": 2.8631388726650897,
+        "Q4": 2.8119964151637635,
+        "Q4_pass": true,
+        "Q3": 1.017935351973707,
+        "Q3_pass": true,
+        "V4": 3.7274439053778154,
+        "V4_pass": true,
+        "V3": 1.2750470998025998,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0065880658400235825,
+        "native": 42.26605158952994,
+        "random_max": 2.8622722041,
+        "Q4": 4.21360982366355,
+        "Q4_pass": true,
+        "Q3": 1.0628371758491637,
+        "Q3_pass": true,
+        "V4": 5.181212343621688,
+        "V4_pass": true,
+        "V3": 0.8310528927872292,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006571517525267405,
+        "native": 30.468065077694185,
+        "random_max": 2.8619021233,
+        "Q4": 5.238630186209642,
+        "Q4_pass": true,
+        "Q3": 1.252454537728099,
+        "Q3_pass": true,
+        "V4": 7.951577332792997,
+        "V4_pass": true,
+        "V3": 0.9341501418925819,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 180,
+      "condition": "clean",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005862762144086457,
+        "native": 711.0510419302756,
+        "random_max": 2.5884001199774294,
+        "Q4": 17.214768708590174,
+        "Q4_pass": true,
+        "Q3": 14.864807626117411,
+        "Q3_pass": true,
+        "V4": 4.524775864549893,
+        "V4_pass": true,
+        "V3": 3.2420434325783156,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005869126412537161,
+        "native": 725.213034904264,
+        "random_max": 2.5874863198,
+        "Q4": 15.686565415375862,
+        "Q4_pass": true,
+        "Q3": 13.123066362189297,
+        "Q3_pass": true,
+        "V4": 5.212086328993393,
+        "V4_pass": true,
+        "V3": 3.020440650379512,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005831856645633025,
+        "native": 44.056698880424065,
+        "random_max": 2.5797590409,
+        "Q4": 13.994874206704033,
+        "Q4_pass": true,
+        "Q3": 13.92171024364955,
+        "Q3_pass": true,
+        "V4": 4.3883329220263825,
+        "V4_pass": true,
+        "V3": 3.378243373610557,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 180,
+      "condition": "jpeg25",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007148926884963637,
+        "native": 150.1128342861058,
+        "random_max": 2.618849919233869,
+        "Q4": 9.465336193954238,
+        "Q4_pass": true,
+        "Q3": 9.065759223033105,
+        "Q3_pass": true,
+        "V4": 5.6719475510053385,
+        "V4_pass": true,
+        "V3": 5.5354280218886105,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007174362823446752,
+        "native": 146.49695764786486,
+        "random_max": 2.6198305753,
+        "Q4": 7.853825702700318,
+        "Q4_pass": true,
+        "Q3": 7.517071656164063,
+        "Q3_pass": true,
+        "V4": 4.041349532089268,
+        "V4_pass": true,
+        "V3": 3.8904478951559174,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0071347305541056075,
+        "native": 25.08277092058095,
+        "random_max": 2.620928997,
+        "Q4": 14.215419538424944,
+        "Q4_pass": true,
+        "Q3": 11.825537071783014,
+        "Q3_pass": true,
+        "V4": 6.6223579393257035,
+        "V4_pass": true,
+        "V3": 6.450123066356438,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 180,
+      "condition": "blur3",
+      "panel": "dev",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005630272675267696,
+        "native": 65.06785164305644,
+        "random_max": 2.6021790204009823,
+        "Q4": 13.40423339299318,
+        "Q4_pass": true,
+        "Q3": 12.301752781871093,
+        "Q3_pass": true,
+        "V4": 9.308530412385744,
+        "V4_pass": true,
+        "V3": 6.910394931799477,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005626240273397898,
+        "native": 82.60717106384402,
+        "random_max": 2.6013634419,
+        "Q4": 13.359640350224778,
+        "Q4_pass": true,
+        "Q3": 12.012364325259675,
+        "Q3_pass": true,
+        "V4": 7.276771351030199,
+        "V4_pass": true,
+        "V3": 5.847360826354299,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005589750546527515,
+        "native": 16.953696735130055,
+        "random_max": 2.6022062457,
+        "Q4": 10.92259813260691,
+        "Q4_pass": true,
+        "Q3": 10.484676468800465,
+        "Q3_pass": true,
+        "V4": 7.263691664676969,
+        "V4_pass": true,
+        "V3": 5.546201416526474,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 97686,
+      "condition": "clean",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005852925601911703,
+        "native": 196.7479641881519,
+        "random_max": 3.2083669827194066,
+        "Q4": 7.141958392154675,
+        "Q4_pass": true,
+        "Q3": 6.428301269652521,
+        "Q3_pass": true,
+        "V4": 4.5427013457352405,
+        "V4_pass": true,
+        "V3": 1.8347060021346324,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005865914733500958,
+        "native": 191.8052887250961,
+        "random_max": 3.2078878444,
+        "Q4": 6.351422661825305,
+        "Q4_pass": true,
+        "Q3": 6.108757318067998,
+        "Q3_pass": true,
+        "V4": 2.172175562625357,
+        "V4_pass": true,
+        "V3": 1.1842762959696806,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005822760831672245,
+        "native": 150.28844119336932,
+        "random_max": 3.2080776617,
+        "Q4": 8.104533059632768,
+        "Q4_pass": true,
+        "Q3": 6.041233771187588,
+        "Q3_pass": true,
+        "V4": 3.2487179530185117,
+        "V4_pass": true,
+        "V3": 1.360191788345601,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 97686,
+      "condition": "jpeg25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006805548948857258,
+        "native": 107.35768769865447,
+        "random_max": 3.235103261415424,
+        "Q4": 41.766854608157864,
+        "Q4_pass": true,
+        "Q3": 41.34448311445528,
+        "Q3_pass": true,
+        "V4": 18.29565801909593,
+        "V4_pass": true,
+        "V3": 16.660186686850448,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006811157028930457,
+        "native": 99.98285299533441,
+        "random_max": 3.232946985,
+        "Q4": 37.63949425932141,
+        "Q4_pass": true,
+        "Q3": 37.042151186379854,
+        "Q3_pass": true,
+        "V4": 19.102488882188542,
+        "V4_pass": true,
+        "V3": 16.732391601639968,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006801989095090041,
+        "native": 46.100559712282966,
+        "random_max": 3.2344236496,
+        "Q4": 42.817142582022555,
+        "Q4_pass": true,
+        "Q3": 42.73483076653217,
+        "Q3_pass": true,
+        "V4": 18.43726066209426,
+        "V4_pass": true,
+        "V3": 16.86388815918386,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 97686,
+      "condition": "blur3",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007752595507301756,
+        "native": 141.91694375336425,
+        "random_max": 3.145747091441096,
+        "Q4": 5.790758159122591,
+        "Q4_pass": true,
+        "Q3": 2.7484044415865223,
+        "Q3_pass": true,
+        "V4": 11.338140502004764,
+        "V4_pass": true,
+        "V3": 3.392845272257455,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007747170494993013,
+        "native": 144.67749019831314,
+        "random_max": 3.1450445124,
+        "Q4": 3.218410243137596,
+        "Q4_pass": true,
+        "Q3": 1.3795901408041604,
+        "Q3_pass": true,
+        "V4": 6.188981896924374,
+        "V4_pass": true,
+        "V3": 3.946928510495651,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007687418131016073,
+        "native": 120.37082770452564,
+        "random_max": 3.1489758962,
+        "Q4": 4.295952852819817,
+        "Q4_pass": true,
+        "Q3": 2.7028532708281157,
+        "Q3_pass": true,
+        "V4": 4.846505874020859,
+        "V4_pass": true,
+        "V3": 4.243893847571359,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 97686,
+      "condition": "erasing25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0066808068855471366,
+        "native": 86.75319245445726,
+        "random_max": 3.2214541209295207,
+        "Q4": 7.716436410205248,
+        "Q4_pass": true,
+        "Q3": 3.486557153751205,
+        "Q3_pass": true,
+        "V4": 4.136264336772173,
+        "V4_pass": true,
+        "V3": 3.044739413806881,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006685072570357539,
+        "native": 94.5005353666995,
+        "random_max": 3.2182452589,
+        "Q4": 7.601765881045546,
+        "Q4_pass": true,
+        "Q3": 2.4744874199950515,
+        "Q3_pass": true,
+        "V4": 4.39217849058082,
+        "V4_pass": true,
+        "V3": 1.997656834356421,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0066460378999997245,
+        "native": 82.55384818838795,
+        "random_max": 3.2225120589,
+        "Q4": 8.773362926850819,
+        "Q4_pass": true,
+        "Q3": 4.2971072578648535,
+        "Q3_pass": true,
+        "V4": 2.9177797562261194,
+        "V4_pass": true,
+        "V3": 2.417377463206184,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 293011,
+      "condition": "clean",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005318812483755046,
+        "native": 88.8243678891385,
+        "random_max": 2.403121891621274,
+        "Q4": 15.689201739078172,
+        "Q4_pass": true,
+        "Q3": 14.582538201456407,
+        "Q3_pass": true,
+        "V4": 10.241049289899673,
+        "V4_pass": true,
+        "V3": 9.95292101324682,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005311860115910559,
+        "native": 88.83093533940509,
+        "random_max": 2.4064349117,
+        "Q4": 13.239510594372748,
+        "Q4_pass": true,
+        "Q3": 12.664763983343482,
+        "Q3_pass": true,
+        "V4": 8.54279511611162,
+        "V4_pass": true,
+        "V3": 7.460989866260444,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0053165115129834815,
+        "native": 14.681910624623324,
+        "random_max": 2.4060482357,
+        "Q4": 13.355509073283297,
+        "Q4_pass": true,
+        "Q3": 13.3071339961521,
+        "Q3_pass": true,
+        "V4": 8.08100549041237,
+        "V4_pass": true,
+        "V3": 8.060853933601996,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 293011,
+      "condition": "jpeg25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008228618036868796,
+        "native": 14.33928159010128,
+        "random_max": 2.4367242407854244,
+        "Q4": 32.307514843286334,
+        "Q4_pass": true,
+        "Q3": 30.11682408763159,
+        "Q3_pass": true,
+        "V4": 22.161893833472263,
+        "V4_pass": true,
+        "V3": 17.758726599742452,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008235646588623208,
+        "native": 14.354289121322944,
+        "random_max": 2.4364040731,
+        "Q4": 30.100971984184824,
+        "Q4_pass": true,
+        "Q3": 29.443862685092643,
+        "Q3_pass": true,
+        "V4": 17.95807216154894,
+        "V4_pass": true,
+        "V3": 16.451754508451515,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008219915402022583,
+        "native": 8.261219215036709,
+        "random_max": 2.4387501449,
+        "Q4": 34.41253084887937,
+        "Q4_pass": true,
+        "Q3": 31.083336730083957,
+        "Q3_pass": true,
+        "V4": 19.855921049985245,
+        "V4_pass": true,
+        "V3": 17.467731148456792,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 293011,
+      "condition": "blur3",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007115541756661171,
+        "native": 32.00383835246001,
+        "random_max": 2.3828286268967935,
+        "Q4": 3.9766984188424197,
+        "Q4_pass": true,
+        "Q3": 3.2966409110646833,
+        "Q3_pass": true,
+        "V4": 3.8097912325082395,
+        "V4_pass": true,
+        "V3": 3.305779997363164,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007103265967977193,
+        "native": 29.07620503696348,
+        "random_max": 2.3839189272,
+        "Q4": 3.9167821032258203,
+        "Q4_pass": true,
+        "Q3": 3.4075660891023745,
+        "Q3_pass": true,
+        "V4": 3.6797267727368395,
+        "V4_pass": true,
+        "V3": 3.4222179466111533,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007130651862821318,
+        "native": 26.72758178003648,
+        "random_max": 2.3838248052,
+        "Q4": 3.876406107166311,
+        "Q4_pass": true,
+        "Q3": 3.078909730936829,
+        "Q3_pass": true,
+        "V4": 3.55017119396623,
+        "V4_pass": true,
+        "V3": 2.3825793557277235,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 293011,
+      "condition": "erasing25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006602248366671171,
+        "native": 36.64795939894962,
+        "random_max": 2.47687125586618,
+        "Q4": 9.522090258129051,
+        "Q4_pass": true,
+        "Q3": 7.348539961232979,
+        "Q3_pass": true,
+        "V4": 4.330513924063399,
+        "V4_pass": true,
+        "V3": 3.1532969206142276,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0066071596134007204,
+        "native": 36.53322293472432,
+        "random_max": 2.4758500916,
+        "Q4": 8.621426688369905,
+        "Q4_pass": true,
+        "Q3": 6.970711579930152,
+        "Q3_pass": true,
+        "V4": 2.4538309466379875,
+        "V4_pass": true,
+        "V3": 2.1657468657709673,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006567348789022737,
+        "native": 32.160188544268216,
+        "random_max": 2.4742138994,
+        "Q4": 6.078199090885198,
+        "Q4_pass": true,
+        "Q3": 5.885730955445762,
+        "Q3_pass": true,
+        "V4": 4.291987965569603,
+        "V4_pass": true,
+        "V3": 1.928601955737749,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 477566,
+      "condition": "blur3",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0013450582379242633,
+        "native": 26.097646275731886,
+        "random_max": 4.044321291775205,
+        "Q4": 16.92429826704266,
+        "Q4_pass": true,
+        "Q3": 12.614599061004997,
+        "Q3_pass": true,
+        "V4": 4.287386803223544,
+        "V4_pass": true,
+        "V3": 1.9196696406013571,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.001337943117087341,
+        "native": 23.43896501450144,
+        "random_max": 4.0462225313,
+        "Q4": 15.285052665949678,
+        "Q4_pass": true,
+        "Q3": 12.151842256579004,
+        "Q3_pass": true,
+        "V4": 2.69602828124056,
+        "V4_pass": true,
+        "V3": 2.4036927947956728,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0012830573938729106,
+        "native": 26.219184555566006,
+        "random_max": 4.0439392101,
+        "Q4": 11.911881140516233,
+        "Q4_pass": true,
+        "Q3": 11.70470961927926,
+        "Q3_pass": true,
+        "V4": 2.287763935721653,
+        "V4_pass": false,
+        "V3": 1.787929737570805,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 376358,
+      "condition": "clean",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007053004602463268,
+        "native": 36.836348023271285,
+        "random_max": 3.706639060932671,
+        "Q4": 3.147875776484562,
+        "Q4_pass": true,
+        "Q3": 2.9012668278373175,
+        "Q3_pass": true,
+        "V4": 7.886859329334186,
+        "V4_pass": true,
+        "V3": 6.345337038113908,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007058418126232344,
+        "native": 38.433621108895366,
+        "random_max": 3.705722421,
+        "Q4": 5.22087466983926,
+        "Q4_pass": true,
+        "Q3": 4.677023944554346,
+        "Q3_pass": true,
+        "V4": 10.097434447412887,
+        "V4_pass": true,
+        "V3": 8.338141704462812,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007042044970973802,
+        "native": 6.765512416410656,
+        "random_max": 3.7065880358,
+        "Q4": 3.277063818072974,
+        "Q4_pass": true,
+        "Q3": 2.987060566793898,
+        "Q3_pass": true,
+        "V4": 5.836855058067949,
+        "V4_pass": true,
+        "V3": 5.397043068013131,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 376358,
+      "condition": "jpeg25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00869238891606313,
+        "native": 17.300785155696165,
+        "random_max": 3.748893769275385,
+        "Q4": 38.23288965041489,
+        "Q4_pass": true,
+        "Q3": 35.80413288679297,
+        "Q3_pass": true,
+        "V4": 8.383989841930909,
+        "V4_pass": true,
+        "V3": 8.046309484674655,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008678146166900144,
+        "native": 16.559714031956613,
+        "random_max": 3.7493987355,
+        "Q4": 42.112071724979494,
+        "Q4_pass": true,
+        "Q3": 35.48552989407621,
+        "Q3_pass": true,
+        "V4": 11.631880631286752,
+        "V4_pass": true,
+        "V3": 11.608395881029407,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008638708926716844,
+        "native": 1.5428339359127285,
+        "random_max": 3.7502916601,
+        "Q4": 43.63832412388954,
+        "Q4_pass": true,
+        "Q3": 42.48834427924951,
+        "Q3_pass": true,
+        "V4": 16.171159820089237,
+        "V4_pass": true,
+        "V3": 15.172173275760557,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 376358,
+      "condition": "blur3",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005767751928196702,
+        "native": 16.110191836578675,
+        "random_max": 3.719953318374665,
+        "Q4": 11.960668775768225,
+        "Q4_pass": true,
+        "Q3": 10.16008769801318,
+        "Q3_pass": true,
+        "V4": 7.014040634545779,
+        "V4_pass": true,
+        "V3": 6.837515483666604,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005774354706382581,
+        "native": 16.14479330708872,
+        "random_max": 3.7215791325,
+        "Q4": 17.30231102307198,
+        "Q4_pass": true,
+        "Q3": 15.650026582249186,
+        "Q3_pass": true,
+        "V4": 8.743512293341519,
+        "V4_pass": true,
+        "V3": 8.135323852666309,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005735521383297608,
+        "native": 8.551237005324301,
+        "random_max": 3.7184342063,
+        "Q4": 16.629282086122476,
+        "Q4_pass": true,
+        "Q3": 14.499285839461358,
+        "Q3_pass": true,
+        "V4": 12.214999276468498,
+        "V4_pass": true,
+        "V3": 11.240666328186459,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 376358,
+      "condition": "erasing25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00877147827583306,
+        "native": 35.23289652845118,
+        "random_max": 3.668064082631516,
+        "Q4": 14.150803104910116,
+        "Q4_pass": true,
+        "Q3": 9.57870686258493,
+        "Q3_pass": true,
+        "V4": 18.915751570774564,
+        "V4_pass": true,
+        "V3": 11.806232695674796,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008753814649525241,
+        "native": 37.65473224104948,
+        "random_max": 3.6680443226,
+        "Q4": 14.526431085882761,
+        "Q4_pass": true,
+        "Q3": 9.517120640510516,
+        "Q3_pass": true,
+        "V4": 14.203862811451495,
+        "V4_pass": true,
+        "V3": 10.0810409862365,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008762984146707599,
+        "native": 27.48474605949205,
+        "random_max": 3.6650317725,
+        "Q4": 13.95060616618299,
+        "Q4_pass": true,
+        "Q3": 8.715716187793072,
+        "Q3_pass": true,
+        "V4": 13.818184595096518,
+        "V4_pass": true,
+        "V3": 10.591339463293338,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 376358,
+      "condition": "reprompt_sd15",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.0026722164333618306,
+        "native": 10.898059399237098,
+        "random_max": 3.699997184505295,
+        "Q4": 5.8192876290612725,
+        "Q4_pass": false,
+        "Q3": 3.8208092448750177,
+        "Q3_pass": false,
+        "V4": 8.799632766054389,
+        "V4_pass": false,
+        "V3": 5.4608053396844145,
+        "V3_pass": false
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.0026725047907844926,
+        "native": 10.241792545426769,
+        "random_max": 3.7034248089,
+        "Q4": 6.632190041152885,
+        "Q4_pass": false,
+        "Q3": 4.3216723761701905,
+        "Q3_pass": false,
+        "V4": 8.013861570654434,
+        "V4_pass": false,
+        "V3": 6.985462579528221,
+        "V3_pass": false
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.002660568039707517,
+        "native": 3.1076350823988403,
+        "random_max": 3.7010545344,
+        "Q4": 6.220879084512516,
+        "Q4_pass": false,
+        "Q3": 4.934712702958558,
+        "Q3_pass": false,
+        "V4": 9.911411543299312,
+        "V4_pass": false,
+        "V3": 7.695604082172386,
+        "V3_pass": false
+      }
+    },
+    {
+      "uid": 237511,
+      "condition": "clean",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005162347578036554,
+        "native": 124.65604716348932,
+        "random_max": 2.8961557218488085,
+        "Q4": 11.662230657380627,
+        "Q4_pass": true,
+        "Q3": 10.699797892947576,
+        "Q3_pass": true,
+        "V4": 7.148500657677993,
+        "V4_pass": true,
+        "V3": 2.3648274543437555,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005151743191055633,
+        "native": 127.61107334396509,
+        "random_max": 2.895748256,
+        "Q4": 9.46048567092257,
+        "Q4_pass": true,
+        "Q3": 8.869979967564634,
+        "Q3_pass": true,
+        "V4": 6.8031925386015395,
+        "V4_pass": true,
+        "V3": 3.164082768036538,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005148976343942967,
+        "native": 23.82083659966275,
+        "random_max": 2.8965725109,
+        "Q4": 10.136345291082591,
+        "Q4_pass": true,
+        "Q3": 9.543530286925682,
+        "Q3_pass": true,
+        "V4": 8.173635545419426,
+        "V4_pass": true,
+        "V3": 3.5107998603176434,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 237511,
+      "condition": "jpeg25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005729799515886404,
+        "native": 27.84899560406307,
+        "random_max": 2.9012407143179,
+        "Q4": 7.890721532905048,
+        "Q4_pass": true,
+        "Q3": 7.187832692693946,
+        "Q3_pass": true,
+        "V4": 8.342413636794449,
+        "V4_pass": true,
+        "V3": 5.572288456181042,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005722409131985254,
+        "native": 28.52149002878923,
+        "random_max": 2.9008749143,
+        "Q4": 8.480171747381611,
+        "Q4_pass": true,
+        "Q3": 7.867441301344794,
+        "Q3_pass": true,
+        "V4": 10.115281784296299,
+        "V4_pass": true,
+        "V3": 6.291447887466934,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005716214182609258,
+        "native": 13.749221448816451,
+        "random_max": 2.9033083513,
+        "Q4": 7.333575992222567,
+        "Q4_pass": true,
+        "Q3": 6.600796205290948,
+        "Q3_pass": true,
+        "V4": 6.726681111869443,
+        "V4_pass": true,
+        "V3": 4.605284167627904,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 237511,
+      "condition": "blur3",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004849836802144077,
+        "native": 14.953732932779605,
+        "random_max": 2.907479563824354,
+        "Q4": 18.85211481381436,
+        "Q4_pass": true,
+        "Q3": 17.680792563089078,
+        "Q3_pass": true,
+        "V4": 20.68137477808396,
+        "V4_pass": true,
+        "V3": 16.602101530471753,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004867050798744482,
+        "native": 12.954811719608802,
+        "random_max": 2.9081621822,
+        "Q4": 20.4140584433851,
+        "Q4_pass": true,
+        "Q3": 16.866846549828672,
+        "Q3_pass": true,
+        "V4": 16.762244973655072,
+        "V4_pass": true,
+        "V3": 12.37423174527004,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004818879741076893,
+        "native": 7.050369734613136,
+        "random_max": 2.9086223683,
+        "Q4": 16.751665468306317,
+        "Q4_pass": true,
+        "Q3": 15.327789570034072,
+        "Q3_pass": true,
+        "V4": 11.83891522043883,
+        "V4_pass": true,
+        "V3": 11.19315519580255,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 237511,
+      "condition": "reprompt_sd15",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.001701491247328506,
+        "native": 75.0475309994456,
+        "random_max": 2.901269410297451,
+        "Q4": 5.519625489784569,
+        "Q4_pass": true,
+        "Q3": 5.388896551496337,
+        "Q3_pass": true,
+        "V4": 0.913233166206175,
+        "V4_pass": false,
+        "V3": 0.8220102889798464,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0017048362431803608,
+        "native": 69.48100149820144,
+        "random_max": 2.8998307887,
+        "Q4": 7.025227903925993,
+        "Q4_pass": true,
+        "Q3": 6.171860528939253,
+        "Q3_pass": true,
+        "V4": 2.515629533094803,
+        "V4_pass": true,
+        "V3": 1.1468472849168276,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.001690227396762607,
+        "native": 22.821033825775963,
+        "random_max": 2.9032791504,
+        "Q4": 5.88151879981741,
+        "Q4_pass": true,
+        "Q3": 5.76941112292376,
+        "Q3_pass": true,
+        "V4": 2.772908683216346,
+        "V4_pass": true,
+        "V3": 1.1544025363901729,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 33593,
+      "condition": "clean",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0022141180475150103,
+        "native": 52.34320295335376,
+        "random_max": 2.628934182196018,
+        "Q4": 1.5850611072525815,
+        "Q4_pass": true,
+        "Q3": 0.5424311407153535,
+        "Q3_pass": true,
+        "V4": 4.001746906199945,
+        "V4_pass": true,
+        "V3": 2.325724764832933,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002220936423672666,
+        "native": 52.021577937841485,
+        "random_max": 2.6319485359,
+        "Q4": 3.5447013850703417,
+        "Q4_pass": true,
+        "Q3": 0.5020615421335166,
+        "Q3_pass": true,
+        "V4": 5.5277917632368885,
+        "V4_pass": true,
+        "V3": 2.3046263011700625,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002196047429721879,
+        "native": 1.9786014753439538,
+        "random_max": 2.6292361573,
+        "Q4": 1.3519636595894657,
+        "Q4_pass": true,
+        "Q3": 0.4006527893544924,
+        "Q3_pass": true,
+        "V4": 2.6073770878030595,
+        "V4_pass": true,
+        "V3": 1.5146735184272788,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 33593,
+      "condition": "jpeg25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007945105264477344,
+        "native": 12.96223543160572,
+        "random_max": 2.632149051698697,
+        "Q4": 42.885085160140875,
+        "Q4_pass": true,
+        "Q3": 37.28758904233014,
+        "Q3_pass": true,
+        "V4": 15.247953665816334,
+        "V4_pass": true,
+        "V3": 13.809679101905072,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007952140984145414,
+        "native": 11.240921702027515,
+        "random_max": 2.6321177366,
+        "Q4": 38.155865722251136,
+        "Q4_pass": true,
+        "Q3": 32.66051979600547,
+        "Q3_pass": true,
+        "V4": 14.899575855744194,
+        "V4_pass": true,
+        "V3": 13.767234497265855,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007916530277971096,
+        "native": 1.81404820988702,
+        "random_max": 2.6322586314,
+        "Q4": 47.386966735843046,
+        "Q4_pass": true,
+        "Q3": 31.505530610122648,
+        "Q3_pass": true,
+        "V4": 25.19506580704879,
+        "V4_pass": true,
+        "V3": 14.443985352433677,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 33593,
+      "condition": "blur3",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005415830841422813,
+        "native": 6.603495618518053,
+        "random_max": 2.6075539390802835,
+        "Q4": 3.8644354523591473,
+        "Q4_pass": true,
+        "Q3": 3.136753231239287,
+        "Q3_pass": true,
+        "V4": 5.981632436803852,
+        "V4_pass": true,
+        "V3": 2.0140150736409996,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005409458824352984,
+        "native": 6.247263248185547,
+        "random_max": 2.606225647,
+        "Q4": 5.29187279685871,
+        "Q4_pass": true,
+        "Q3": 4.93627282407397,
+        "Q3_pass": true,
+        "V4": 4.134189679326944,
+        "V4_pass": true,
+        "V3": 3.321926568013078,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00537908922239895,
+        "native": 5.005792641617029,
+        "random_max": 2.6067241521,
+        "Q4": 4.936466460675131,
+        "Q4_pass": true,
+        "Q3": 4.913343853631423,
+        "Q3_pass": true,
+        "V4": 3.22990000103047,
+        "V4_pass": true,
+        "V3": 3.0482757438477774,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 33593,
+      "condition": "erasing25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008056058236747016,
+        "native": 5.439656079052259,
+        "random_max": 2.613058572899523,
+        "Q4": 4.28139313855638,
+        "Q4_pass": true,
+        "Q3": 2.3537623196618482,
+        "Q3_pass": true,
+        "V4": 8.950970101483934,
+        "V4_pass": true,
+        "V3": 2.956535301761149,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0080505805791087,
+        "native": 4.2371708519435956,
+        "random_max": 2.6152284241,
+        "Q4": 3.478128668974983,
+        "Q4_pass": true,
+        "Q3": 1.0794774292944322,
+        "Q3_pass": true,
+        "V4": 6.521807044826035,
+        "V4_pass": true,
+        "V3": 3.589093449540848,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008004857337408286,
+        "native": 3.4484485411784376,
+        "random_max": 2.6143152201,
+        "Q4": 1.972603328298363,
+        "Q4_pass": true,
+        "Q3": 1.4851310255280836,
+        "Q3_pass": true,
+        "V4": 4.805639075411693,
+        "V4_pass": true,
+        "V3": 3.3813262422983987,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 509740,
+      "condition": "clean",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00749617450436512,
+        "native": 302.3525470075959,
+        "random_max": 2.8136953011264696,
+        "Q4": 5.686255175807093,
+        "Q4_pass": true,
+        "Q3": 3.750928865238852,
+        "Q3_pass": true,
+        "V4": 8.977155027615757,
+        "V4_pass": true,
+        "V3": 6.293028344327364,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0074894090261051795,
+        "native": 318.32465720393765,
+        "random_max": 2.813667181,
+        "Q4": 7.765016372817252,
+        "Q4_pass": true,
+        "Q3": 1.8611645686028522,
+        "Q3_pass": true,
+        "V4": 9.547734220334041,
+        "V4_pass": true,
+        "V3": 3.8405756024674766,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007452984452575723,
+        "native": 1.2082551729854116,
+        "random_max": 2.8151010575,
+        "Q4": 3.048428532182148,
+        "Q4_pass": true,
+        "Q3": 1.718263687493951,
+        "Q3_pass": true,
+        "V4": 5.044274050679594,
+        "V4_pass": true,
+        "V3": 3.897106264444244,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 509740,
+      "condition": "jpeg25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.009031755647867047,
+        "native": 204.7907792549526,
+        "random_max": 2.8407714453170394,
+        "Q4": 5.519248553250667,
+        "Q4_pass": true,
+        "Q3": 3.529231637230607,
+        "Q3_pass": true,
+        "V4": 6.406711530086461,
+        "V4_pass": true,
+        "V3": 4.9457615135500586,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00904300612900135,
+        "native": 210.62741067744855,
+        "random_max": 2.8398335159,
+        "Q4": 7.271495575180605,
+        "Q4_pass": true,
+        "Q3": 3.7348854451768636,
+        "Q3_pass": true,
+        "V4": 5.397240895193954,
+        "V4_pass": true,
+        "V3": 4.65282724248496,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0090282915258472,
+        "native": 3.5937732358236465,
+        "random_max": 2.8379243232,
+        "Q4": 4.155539486023949,
+        "Q4_pass": true,
+        "Q3": 4.13934648255486,
+        "Q3_pass": true,
+        "V4": 6.398726577305531,
+        "V4_pass": true,
+        "V3": 5.6636992421681525,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 509740,
+      "condition": "blur3",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008097491445732134,
+        "native": 20.052622877310913,
+        "random_max": 2.7955360936616933,
+        "Q4": 6.839654442182868,
+        "Q4_pass": true,
+        "Q3": 4.534336561346834,
+        "Q3_pass": true,
+        "V4": 2.514773804310502,
+        "V4_pass": true,
+        "V3": 1.7748302432910974,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008076901046184772,
+        "native": 17.12609183419231,
+        "random_max": 2.7970471105,
+        "Q4": 4.609876535548609,
+        "Q4_pass": true,
+        "Q3": 3.6570624163248118,
+        "Q3_pass": true,
+        "V4": 2.2995857780906706,
+        "V4_pass": true,
+        "V3": 1.2411882803444905,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008055753121757096,
+        "native": 13.707727313517562,
+        "random_max": 2.7949669611,
+        "Q4": 4.170201471957372,
+        "Q4_pass": true,
+        "Q3": 4.144008361712711,
+        "Q3_pass": true,
+        "V4": 1.9881499092640107,
+        "V4_pass": false,
+        "V3": 1.4885114923692442,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 509740,
+      "condition": "erasing25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0075791177131116425,
+        "native": 24.077368758552254,
+        "random_max": 2.788690282568715,
+        "Q4": 4.215625578279732,
+        "Q4_pass": true,
+        "Q3": 2.3703761118184006,
+        "Q3_pass": true,
+        "V4": 8.83302078297506,
+        "V4_pass": true,
+        "V3": 4.81328428657786,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007585944137062282,
+        "native": 22.026677993509146,
+        "random_max": 2.788852272,
+        "Q4": 3.9999586422567206,
+        "Q4_pass": true,
+        "Q3": 2.991475129433134,
+        "Q3_pass": true,
+        "V4": 7.918001797200203,
+        "V4_pass": true,
+        "V3": 5.771474884421408,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007563459226441159,
+        "native": 4.185635296127847,
+        "random_max": 2.7910915049,
+        "Q4": 6.251204662146247,
+        "Q4_pass": true,
+        "Q3": 3.047208751396047,
+        "Q3_pass": true,
+        "V4": 9.14744700520505,
+        "V4_pass": true,
+        "V3": 4.823124765302278,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 7398,
+      "condition": "clean",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004343691219406124,
+        "native": 38.77302315553533,
+        "random_max": 2.7956047001206756,
+        "Q4": 5.579229228311861,
+        "Q4_pass": true,
+        "Q3": 2.720703605009771,
+        "Q3_pass": true,
+        "V4": 6.25990138093491,
+        "V4_pass": true,
+        "V3": 2.38959090174236,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0043498549059731795,
+        "native": 40.59592041273312,
+        "random_max": 2.7952799242,
+        "Q4": 6.304474716055153,
+        "Q4_pass": true,
+        "Q3": 3.3980420683615895,
+        "Q3_pass": true,
+        "V4": 7.3082151294352915,
+        "V4_pass": true,
+        "V3": 3.622419537896208,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0043079513893110825,
+        "native": 20.3992481375709,
+        "random_max": 2.795530267,
+        "Q4": 4.264210250937892,
+        "Q4_pass": true,
+        "Q3": 2.6693082918845943,
+        "Q3_pass": true,
+        "V4": 3.186723032658018,
+        "V4_pass": true,
+        "V3": 1.9606169311235317,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 7398,
+      "condition": "jpeg25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007913098699643337,
+        "native": 24.0240577444156,
+        "random_max": 2.759951192826166,
+        "Q4": 13.895288506019481,
+        "Q4_pass": true,
+        "Q3": 12.212638003489253,
+        "Q3_pass": true,
+        "V4": 7.930714733256562,
+        "V4_pass": true,
+        "V3": 7.682229593253801,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007906198026917811,
+        "native": 24.218190971085,
+        "random_max": 2.7607626242,
+        "Q4": 16.2329020005916,
+        "Q4_pass": true,
+        "Q3": 14.949831512444781,
+        "Q3_pass": true,
+        "V4": 10.291210519046999,
+        "V4_pass": true,
+        "V3": 10.244656478073855,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007871613782694693,
+        "native": 13.890742264748297,
+        "random_max": 2.7595228857,
+        "Q4": 14.014828292617928,
+        "Q4_pass": true,
+        "Q3": 13.402233022744296,
+        "Q3_pass": true,
+        "V4": 10.413922449464387,
+        "V4_pass": true,
+        "V3": 9.374171370737724,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 7398,
+      "condition": "blur3",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00526108905566949,
+        "native": 19.35190581890377,
+        "random_max": 2.7874152310419142,
+        "Q4": 17.436906281336938,
+        "Q4_pass": true,
+        "Q3": 13.669190351718848,
+        "Q3_pass": true,
+        "V4": 18.514345598350353,
+        "V4_pass": true,
+        "V3": 13.423201774018658,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005241841081176358,
+        "native": 20.208329170551224,
+        "random_max": 2.7885395486,
+        "Q4": 14.31674019551074,
+        "Q4_pass": true,
+        "Q3": 11.894707527266585,
+        "Q3_pass": true,
+        "V4": 15.12735798873938,
+        "V4_pass": true,
+        "V3": 11.105418051795942,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005200696893484751,
+        "native": 13.338216360114288,
+        "random_max": 2.7853402149,
+        "Q4": 9.859646746025462,
+        "Q4_pass": true,
+        "Q3": 9.377970950893891,
+        "Q3_pass": true,
+        "V4": 12.00835731831217,
+        "V4_pass": true,
+        "V3": 8.34869304711404,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 7398,
+      "condition": "erasing25",
+      "panel": "test",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008616731468077052,
+        "native": 36.683437744665724,
+        "random_max": 2.742539106525819,
+        "Q4": 7.956996821472831,
+        "Q4_pass": true,
+        "Q3": 7.276870194603937,
+        "Q3_pass": true,
+        "V4": 8.972559022146452,
+        "V4_pass": true,
+        "V3": 5.047107679801598,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008635919758518962,
+        "native": 38.531575491744505,
+        "random_max": 2.7415252185,
+        "Q4": 8.96143493494391,
+        "Q4_pass": true,
+        "Q3": 8.407593665449152,
+        "Q3_pass": true,
+        "V4": 9.382480018802108,
+        "V4_pass": true,
+        "V3": 6.865431632588437,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008604428001339082,
+        "native": 13.226842509484351,
+        "random_max": 2.7413185818,
+        "Q4": 7.304307385384184,
+        "Q4_pass": true,
+        "Q3": 7.266163819942576,
+        "Q3_pass": true,
+        "V4": 6.3546997502729194,
+        "V4_pass": true,
+        "V3": 5.633762720933157,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 455548,
+      "condition": "clean",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005266865139906408,
+        "native": 200.3029291968401,
+        "random_max": 2.5138954066830923,
+        "Q4": 9.358980868562668,
+        "Q4_pass": true,
+        "Q3": 4.051133510369081,
+        "Q3_pass": true,
+        "V4": 21.03321699970241,
+        "V4_pass": true,
+        "V3": 7.713183304800596,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005271059827619684,
+        "native": 204.37744545484796,
+        "random_max": 2.5131519809,
+        "Q4": 9.526519554087367,
+        "Q4_pass": true,
+        "Q3": 4.7374143624949605,
+        "Q3_pass": true,
+        "V4": 15.931061742714428,
+        "V4_pass": true,
+        "V3": 7.52051467570539,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0052255423826619,
+        "native": 6.039284995382387,
+        "random_max": 2.5148261105,
+        "Q4": 10.141317948276145,
+        "Q4_pass": true,
+        "Q3": 4.974015838087289,
+        "Q3_pass": true,
+        "V4": 10.256492888857885,
+        "V4_pass": true,
+        "V3": 7.918582652953567,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 455548,
+      "condition": "jpeg25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007182127386639703,
+        "native": 126.28012795200985,
+        "random_max": 2.5465531841871014,
+        "Q4": 12.454814374226098,
+        "Q4_pass": true,
+        "Q3": 5.333237706014327,
+        "Q3_pass": true,
+        "V4": 8.341312065402086,
+        "V4_pass": true,
+        "V3": 5.558137761347204,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007189480658316011,
+        "native": 124.9420628905639,
+        "random_max": 2.5491064953,
+        "Q4": 12.104913128455454,
+        "Q4_pass": true,
+        "Q3": 6.038332064527753,
+        "Q3_pass": true,
+        "V4": 7.757543020792348,
+        "V4_pass": true,
+        "V3": 5.707699970843233,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007158502176576938,
+        "native": 1.7531071883375184,
+        "random_max": 2.5433994372,
+        "Q4": 10.35136329299561,
+        "Q4_pass": true,
+        "Q3": 7.8009906234963475,
+        "Q3_pass": true,
+        "V4": 10.149107721414886,
+        "V4_pass": true,
+        "V3": 5.7691963556198775,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 455548,
+      "condition": "blur3",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007667680072512508,
+        "native": 38.46335209422275,
+        "random_max": 2.5386860320391618,
+        "Q4": 3.5459854809084312,
+        "Q4_pass": true,
+        "Q3": 2.7406304476274324,
+        "Q3_pass": true,
+        "V4": 5.5849459479824155,
+        "V4_pass": true,
+        "V3": 4.594960784573144,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0076671951272748815,
+        "native": 37.06393431111704,
+        "random_max": 2.5396692276,
+        "Q4": 3.408152582695817,
+        "Q4_pass": true,
+        "Q3": 3.0244254943136255,
+        "Q3_pass": true,
+        "V4": 5.672068589611173,
+        "V4_pass": true,
+        "V3": 5.265384742262218,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007611141170518849,
+        "native": 12.701678097021038,
+        "random_max": 2.5394092363,
+        "Q4": 4.218107904769519,
+        "Q4_pass": true,
+        "Q3": 3.6065091237907483,
+        "Q3_pass": true,
+        "V4": 4.927340659100755,
+        "V4_pass": true,
+        "V3": 4.367662804179828,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 455548,
+      "condition": "erasing25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00655160532190862,
+        "native": 19.227119521592915,
+        "random_max": 2.537048770606746,
+        "Q4": 15.584434697975162,
+        "Q4_pass": true,
+        "Q3": 4.459738424112443,
+        "Q3_pass": true,
+        "V4": 14.252405177300066,
+        "V4_pass": true,
+        "V3": 8.383554317034617,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006557464485058846,
+        "native": 18.48795855880426,
+        "random_max": 2.535935188,
+        "Q4": 19.72172822653732,
+        "Q4_pass": true,
+        "Q3": 4.931145304676536,
+        "Q3_pass": true,
+        "V4": 12.93238926519754,
+        "V4_pass": true,
+        "V3": 7.253035575557886,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006509495178910203,
+        "native": 1.8202189675566114,
+        "random_max": 2.5334673397,
+        "Q4": 14.357044848694583,
+        "Q4_pass": true,
+        "Q3": 5.770819277491338,
+        "Q3_pass": true,
+        "V4": 11.052973318256715,
+        "V4_pass": true,
+        "V3": 8.630071803729862,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 455548,
+      "condition": "reprompt_sd21",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.0022356172345464748,
+        "native": 104.18885006300545,
+        "random_max": 2.506658946137839,
+        "Q4": 5.044078997988726,
+        "Q4_pass": false,
+        "Q3": 2.9464671029667935,
+        "Q3_pass": false,
+        "V4": 5.001309337320791,
+        "V4_pass": false,
+        "V3": 1.098783550427291,
+        "V3_pass": false
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.002254852659113335,
+        "native": 98.0458025387423,
+        "random_max": 2.5056798157,
+        "Q4": 7.294638829203536,
+        "Q4_pass": false,
+        "Q3": 3.1048478724757715,
+        "Q3_pass": false,
+        "V4": 5.248754575348057,
+        "V4_pass": false,
+        "V3": 1.4993917492194289,
+        "V3_pass": false
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": 0.0021934179949059246,
+        "native": 29.71614357014543,
+        "random_max": 2.5061560929,
+        "Q4": 7.496254900877785,
+        "Q4_pass": false,
+        "Q3": 3.171829035897698,
+        "Q3_pass": false,
+        "V4": 3.00502499424314,
+        "V4_pass": false,
+        "V3": 1.9955596945841763,
+        "V3_pass": false
+      }
+    },
+    {
+      "uid": 61698,
+      "condition": "reprompt_sd21",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": -0.002829300188406478,
+        "native": 2.7663227719425336,
+        "random_max": 2.710408153235007,
+        "Q4": 13.954763840774074,
+        "Q4_pass": false,
+        "Q3": 8.42038831961733,
+        "Q3_pass": false,
+        "V4": 9.653962922966379,
+        "V4_pass": false,
+        "V3": 1.7228016148097982,
+        "V3_pass": false
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": -0.002814477953753537,
+        "native": 2.939892021566042,
+        "random_max": 2.7079235977,
+        "Q4": 17.06697963035927,
+        "Q4_pass": false,
+        "Q3": 7.937963705888053,
+        "Q3_pass": false,
+        "V4": 12.646969514886276,
+        "V4_pass": false,
+        "V3": 1.330724675182758,
+        "V3_pass": false
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": false,
+        "amplitude": -0.002831701665131109,
+        "native": 2.7430721083608316,
+        "random_max": 2.7092498353,
+        "Q4": 14.563474535264525,
+        "Q4_pass": false,
+        "Q3": 7.765197745723932,
+        "Q3_pass": false,
+        "V4": 5.463511774081957,
+        "V4_pass": false,
+        "V3": 1.139470927212109,
+        "V3_pass": false
+      }
+    },
+    {
+      "uid": 387954,
+      "condition": "clean",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004590550894233346,
+        "native": 144.09505892086116,
+        "random_max": 3.1112155874724414,
+        "Q4": 11.721415374338793,
+        "Q4_pass": true,
+        "Q3": 7.644107143938314,
+        "Q3_pass": true,
+        "V4": 15.378170035216415,
+        "V4_pass": true,
+        "V3": 7.011699999515816,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004605429872307866,
+        "native": 152.42441702825926,
+        "random_max": 3.1105423018,
+        "Q4": 15.474170012513948,
+        "Q4_pass": true,
+        "Q3": 9.192854887586835,
+        "Q3_pass": true,
+        "V4": 16.246116043400725,
+        "V4_pass": true,
+        "V3": 8.25921952750489,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004572949303141276,
+        "native": 84.12880557393773,
+        "random_max": 3.109157642,
+        "Q4": 10.767332603839826,
+        "Q4_pass": true,
+        "Q3": 8.138788047883208,
+        "Q3_pass": true,
+        "V4": 11.497808971075997,
+        "V4_pass": true,
+        "V3": 8.879457637600355,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 387954,
+      "condition": "erasing25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00435059915416236,
+        "native": 61.078694907006025,
+        "random_max": 3.1049695784730504,
+        "Q4": 16.851435532077794,
+        "Q4_pass": true,
+        "Q3": 13.309473885969625,
+        "Q3_pass": true,
+        "V4": 18.03759827631043,
+        "V4_pass": true,
+        "V3": 13.002259533065988,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004361169294792341,
+        "native": 62.83766561987643,
+        "random_max": 3.1051158855,
+        "Q4": 18.121967246786834,
+        "Q4_pass": true,
+        "Q3": 11.963292562769968,
+        "Q3_pass": true,
+        "V4": 14.09637164172653,
+        "V4_pass": true,
+        "V3": 11.827258274703471,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004348569209651765,
+        "native": 59.601361526977655,
+        "random_max": 3.1043342373,
+        "Q4": 13.997444567125088,
+        "Q4_pass": true,
+        "Q3": 13.551161605522026,
+        "Q3_pass": true,
+        "V4": 17.678271563670723,
+        "V4_pass": true,
+        "V3": 12.703622932203434,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 95050,
+      "condition": "jpeg25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0079869548746535,
+        "native": 119.8735274175755,
+        "random_max": 2.890823977545671,
+        "Q4": 19.582101230705902,
+        "Q4_pass": true,
+        "Q3": 15.029512788838638,
+        "Q3_pass": true,
+        "V4": 15.305587328057857,
+        "V4_pass": true,
+        "V3": 13.153047045826947,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007982089102104434,
+        "native": 133.18037862509067,
+        "random_max": 2.8893957964,
+        "Q4": 21.52662527202957,
+        "Q4_pass": true,
+        "Q3": 16.344531597694345,
+        "Q3_pass": true,
+        "V4": 14.628246233283813,
+        "V4_pass": true,
+        "V3": 12.015487177431734,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00794889185740777,
+        "native": 43.95794619746477,
+        "random_max": 2.8925378095,
+        "Q4": 21.94457670979052,
+        "Q4_pass": true,
+        "Q3": 19.053518560184806,
+        "Q3_pass": true,
+        "V4": 15.626293497160743,
+        "V4_pass": true,
+        "V3": 15.057755512381275,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 95050,
+      "condition": "blur3",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008142780184225004,
+        "native": 78.46597776345817,
+        "random_max": 2.865733199662204,
+        "Q4": 16.52121802853159,
+        "Q4_pass": true,
+        "Q3": 16.039518679244935,
+        "Q3_pass": true,
+        "V4": 5.695515968073244,
+        "V4_pass": true,
+        "V3": 5.175650357636049,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008160235389926258,
+        "native": 86.53259616569486,
+        "random_max": 2.8647691811,
+        "Q4": 17.047098923134556,
+        "Q4_pass": true,
+        "Q3": 16.0067220830409,
+        "Q3_pass": true,
+        "V4": 5.046973200928572,
+        "V4_pass": true,
+        "V3": 3.635568208547612,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.008090688776191962,
+        "native": 60.14346162502019,
+        "random_max": 2.8662872127,
+        "Q4": 20.842693496245243,
+        "Q4_pass": true,
+        "Q3": 16.98485234515131,
+        "Q3_pass": true,
+        "V4": 5.390496983441473,
+        "V4_pass": true,
+        "V3": 4.876472033002763,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 95050,
+      "condition": "erasing25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007368037787711935,
+        "native": 60.740701781839164,
+        "random_max": 2.862645754187182,
+        "Q4": 14.309813060044249,
+        "Q4_pass": true,
+        "Q3": 2.3067909298849263,
+        "Q3_pass": true,
+        "V4": 14.045269758901847,
+        "V4_pass": true,
+        "V3": 5.151009149321117,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007380032844970963,
+        "native": 60.51301081695485,
+        "random_max": 2.8635590086,
+        "Q4": 16.47893022032137,
+        "Q4_pass": true,
+        "Q3": 3.697721264850547,
+        "Q3_pass": true,
+        "V4": 11.380859813049657,
+        "V4_pass": true,
+        "V3": 5.632752664094901,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007363626209785326,
+        "native": 45.73748298653998,
+        "random_max": 2.8663744934,
+        "Q4": 12.372452150446783,
+        "Q4_pass": true,
+        "Q3": 3.1008159522327063,
+        "Q3_pass": true,
+        "V4": 8.900926842082143,
+        "V4_pass": true,
+        "V3": 5.935116826963815,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 523870,
+      "condition": "clean",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002777639140655217,
+        "native": 113.44147523554288,
+        "random_max": 2.565702536916503,
+        "Q4": 6.772841671851944,
+        "Q4_pass": true,
+        "Q3": 5.665612341340733,
+        "Q3_pass": true,
+        "V4": 8.390482753202617,
+        "V4_pass": true,
+        "V3": 3.9307159202714663,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0027656253455830716,
+        "native": 109.10093808169704,
+        "random_max": 2.5662057718,
+        "Q4": 5.6592568810127215,
+        "Q4_pass": true,
+        "Q3": 5.2951093854950235,
+        "Q3_pass": true,
+        "V4": 6.8046744085182835,
+        "V4_pass": true,
+        "V3": 2.9775619186383953,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002716231049116954,
+        "native": 34.104775371962944,
+        "random_max": 2.5663996075,
+        "Q4": 6.360461506622047,
+        "Q4_pass": true,
+        "Q3": 5.122961669033007,
+        "Q3_pass": true,
+        "V4": 6.440616576245633,
+        "V4_pass": true,
+        "V3": 3.972094437415394,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 523870,
+      "condition": "jpeg25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0044874084793303445,
+        "native": 84.25061377107683,
+        "random_max": 2.5839541919145415,
+        "Q4": 2.347401483306964,
+        "Q4_pass": true,
+        "Q3": 1.7484187452350224,
+        "Q3_pass": true,
+        "V4": 7.591882252612963,
+        "V4_pass": true,
+        "V3": 7.195092262607484,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004499570004980226,
+        "native": 85.02568876765378,
+        "random_max": 2.5842070207,
+        "Q4": 2.3529803792269357,
+        "Q4_pass": true,
+        "Q3": 2.0294931850465563,
+        "Q3_pass": true,
+        "V4": 9.58681472714879,
+        "V4_pass": true,
+        "V3": 9.307399198203939,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.004462046717394391,
+        "native": 11.553475188246777,
+        "random_max": 2.583712184,
+        "Q4": 3.7843823661162026,
+        "Q4_pass": true,
+        "Q3": 2.52081476277311,
+        "Q3_pass": true,
+        "V4": 9.795070683339825,
+        "V4_pass": true,
+        "V3": 8.759248947677294,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 523870,
+      "condition": "blur3",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00560851462630579,
+        "native": 21.66642127500878,
+        "random_max": 2.5634256101206137,
+        "Q4": 19.156804361164404,
+        "Q4_pass": true,
+        "Q3": 12.99775265962954,
+        "Q3_pass": true,
+        "V4": 8.122063891662433,
+        "V4_pass": true,
+        "V3": 5.053156858721032,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005619395470544752,
+        "native": 24.380679687617466,
+        "random_max": 2.5661571944,
+        "Q4": 23.823449548239346,
+        "Q4_pass": true,
+        "Q3": 12.300511227963266,
+        "Q3_pass": true,
+        "V4": 8.46547923037704,
+        "V4_pass": true,
+        "V3": 5.090138631495019,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005594032678543935,
+        "native": 15.102524721232232,
+        "random_max": 2.5648107055,
+        "Q4": 27.511417499216826,
+        "Q4_pass": true,
+        "Q3": 16.96375734258321,
+        "Q3_pass": true,
+        "V4": 6.0434659724485575,
+        "V4_pass": true,
+        "V3": 4.186067821394785,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 523870,
+      "condition": "erasing25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0020777328743976572,
+        "native": 119.6240292558427,
+        "random_max": 2.58305289719984,
+        "Q4": 6.332205984952135,
+        "Q4_pass": true,
+        "Q3": 4.3948655894501005,
+        "Q3_pass": true,
+        "V4": 3.3875784447002375,
+        "V4_pass": true,
+        "V3": 2.2486696343093384,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002077790021253606,
+        "native": 113.6699062638261,
+        "random_max": 2.5822945566,
+        "Q4": 4.570432713780198,
+        "Q4_pass": true,
+        "Q3": 3.2946180604651634,
+        "Q3_pass": true,
+        "V4": 1.5244361490741203,
+        "V4_pass": true,
+        "V3": 1.3837505060951,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002046648777227336,
+        "native": 51.29457801335724,
+        "random_max": 2.581198772,
+        "Q4": 3.4476848466371655,
+        "Q4_pass": true,
+        "Q3": 2.5672728190896255,
+        "Q3_pass": true,
+        "V4": 2.120104231756891,
+        "V4_pass": false,
+        "V3": 1.4005069348798276,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 488403,
+      "condition": "jpeg25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005584682764351208,
+        "native": 23.96056603161855,
+        "random_max": 2.585252498435204,
+        "Q4": 18.53984232389959,
+        "Q4_pass": true,
+        "Q3": 17.874216153760287,
+        "Q3_pass": true,
+        "V4": 14.933855779573353,
+        "V4_pass": true,
+        "V3": 12.80901219977823,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005570614447733303,
+        "native": 22.69074262133659,
+        "random_max": 2.5847320037,
+        "Q4": 21.377599436794917,
+        "Q4_pass": true,
+        "Q3": 20.597307642170602,
+        "Q3_pass": true,
+        "V4": 13.294986075232845,
+        "V4_pass": true,
+        "V3": 12.129366960599105,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005557187486815225,
+        "native": 6.58618907903161,
+        "random_max": 2.583576026,
+        "Q4": 24.279287246735272,
+        "Q4_pass": true,
+        "Q3": 22.60362189200237,
+        "Q3_pass": true,
+        "V4": 17.043900812331177,
+        "V4_pass": true,
+        "V3": 15.392224045019951,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 488403,
+      "condition": "blur3",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006235406511036213,
+        "native": 12.900769668606932,
+        "random_max": 2.5974035924323466,
+        "Q4": 5.627924844020444,
+        "Q4_pass": true,
+        "Q3": 4.570929360111117,
+        "Q3_pass": true,
+        "V4": 4.962466713066979,
+        "V4_pass": true,
+        "V3": 4.894019904206207,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006258000823492804,
+        "native": 12.447021648030042,
+        "random_max": 2.5964528077,
+        "Q4": 6.212146421745135,
+        "Q4_pass": true,
+        "Q3": 4.0866079808412765,
+        "Q3_pass": true,
+        "V4": 3.6669235939611653,
+        "V4_pass": true,
+        "V3": 3.4871337533296014,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006214910438316816,
+        "native": 10.468998790862395,
+        "random_max": 2.5992077391,
+        "Q4": 7.231147071767708,
+        "Q4_pass": true,
+        "Q3": 5.433620356638534,
+        "Q3_pass": true,
+        "V4": 4.701711584986014,
+        "V4_pass": true,
+        "V3": 4.587118413116957,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 261596,
+      "condition": "clean",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007370644667352232,
+        "native": 29.382169984625353,
+        "random_max": 2.9124899415087118,
+        "Q4": 8.279885905476577,
+        "Q4_pass": true,
+        "Q3": 2.719397612538044,
+        "Q3_pass": true,
+        "V4": 8.171393687808242,
+        "V4_pass": true,
+        "V3": 0.6554056727794724,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007377528443210952,
+        "native": 28.45739298847703,
+        "random_max": 2.9124048373,
+        "Q4": 8.451755154447023,
+        "Q4_pass": true,
+        "Q3": 3.5538424915192492,
+        "Q3_pass": true,
+        "V4": 5.815552807761564,
+        "V4_pass": true,
+        "V3": 1.3324480049332603,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007333536878306471,
+        "native": 9.009263554694273,
+        "random_max": 2.9118715965,
+        "Q4": 4.080462164485841,
+        "Q4_pass": true,
+        "Q3": 2.339439934125588,
+        "Q3_pass": true,
+        "V4": 2.3859298810525997,
+        "V4_pass": true,
+        "V3": 0.47030751136140914,
+        "V3_pass": false
+      }
+    },
+    {
+      "uid": 261596,
+      "condition": "jpeg25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007660939465791626,
+        "native": 52.98147577864112,
+        "random_max": 2.9027967944434194,
+        "Q4": 11.982900137011292,
+        "Q4_pass": true,
+        "Q3": 8.61841528736992,
+        "Q3_pass": true,
+        "V4": 3.387574580365821,
+        "V4_pass": true,
+        "V3": 1.6766959504483574,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007680530247551609,
+        "native": 51.5127065948446,
+        "random_max": 2.902606098,
+        "Q4": 10.02419734367026,
+        "Q4_pass": true,
+        "Q3": 5.495864955848729,
+        "Q3_pass": true,
+        "V4": 3.156529251014049,
+        "V4_pass": true,
+        "V3": 2.382480426616422,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007660901816604747,
+        "native": 15.642396901540096,
+        "random_max": 2.9001812411,
+        "Q4": 9.137716820020325,
+        "Q4_pass": true,
+        "Q3": 8.783933616686982,
+        "Q3_pass": true,
+        "V4": 2.161638778449741,
+        "V4_pass": false,
+        "V3": 2.097817422070025,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 261596,
+      "condition": "blur3",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007944554402636078,
+        "native": 14.533046461954612,
+        "random_max": 2.9316469018986204,
+        "Q4": 14.735230200416296,
+        "Q4_pass": true,
+        "Q3": 9.905877086052083,
+        "Q3_pass": true,
+        "V4": 13.551841235102513,
+        "V4_pass": true,
+        "V3": 8.88234782981783,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.007932591076456809,
+        "native": 15.463010113143138,
+        "random_max": 2.929415285,
+        "Q4": 19.49736498809051,
+        "Q4_pass": true,
+        "Q3": 9.987328571514627,
+        "Q3_pass": true,
+        "V4": 9.558593195784402,
+        "V4_pass": true,
+        "V3": 4.371906549822294,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.00789141367406152,
+        "native": 5.63738665219194,
+        "random_max": 2.9293749303,
+        "Q4": 19.183652300718094,
+        "Q4_pass": true,
+        "Q3": 9.514577180416119,
+        "Q3_pass": true,
+        "V4": 10.732466401543892,
+        "V4_pass": true,
+        "V3": 5.205985992686218,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 261596,
+      "condition": "erasing25",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0065381932540693535,
+        "native": 10.412521259389171,
+        "random_max": 2.948392326970983,
+        "Q4": 15.904851354723544,
+        "Q4_pass": true,
+        "Q3": 8.161051669739587,
+        "Q3_pass": true,
+        "V4": 14.61879862614885,
+        "V4_pass": true,
+        "V3": 5.518499313966366,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006533388666888372,
+        "native": 12.191364940797053,
+        "random_max": 2.9507996449,
+        "Q4": 20.909337294184116,
+        "Q4_pass": true,
+        "Q3": 10.051124009098563,
+        "Q3_pass": true,
+        "V4": 11.061092013166771,
+        "V4_pass": true,
+        "V3": 6.0093677107159325,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.006492108422868022,
+        "native": 4.843853019324614,
+        "random_max": 2.9491210053,
+        "Q4": 15.82628095037804,
+        "Q4_pass": true,
+        "Q3": 9.908072756998282,
+        "Q3_pass": true,
+        "V4": 6.367083688883083,
+        "V4_pass": true,
+        "V3": 5.781578649978739,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 261596,
+      "condition": "reprompt_sd21",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002836471776533683,
+        "native": 97.35202382933568,
+        "random_max": 2.9689977005628267,
+        "Q4": 8.586784152811669,
+        "Q4_pass": true,
+        "Q3": 8.15111736578083,
+        "Q3_pass": true,
+        "V4": 5.0616028255733205,
+        "V4_pass": true,
+        "V3": 4.316053289585639,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002828698094757,
+        "native": 91.30738538431024,
+        "random_max": 2.9698005811,
+        "Q4": 8.978101277408642,
+        "Q4_pass": true,
+        "Q3": 8.273484871854086,
+        "Q3_pass": true,
+        "V4": 4.384176425816971,
+        "V4_pass": true,
+        "V3": 4.103113387877133,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.002814542717290742,
+        "native": 6.172748827870546,
+        "random_max": 2.9712092223,
+        "Q4": 8.120282300747482,
+        "Q4_pass": true,
+        "Q3": 6.6169723349059835,
+        "Q3_pass": true,
+        "V4": 5.764603115840713,
+        "V4_pass": true,
+        "V3": 5.442662580828569,
+        "V3_pass": true
+      }
+    },
+    {
+      "uid": 261596,
+      "condition": "reprompt_sd15",
+      "panel": "transfer",
+      "original": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005635190409656231,
+        "native": 91.88590166550588,
+        "random_max": 2.935996215356842,
+        "Q4": 12.641563585560538,
+        "Q4_pass": true,
+        "Q3": 8.354097088726023,
+        "Q3_pass": true,
+        "V4": 11.439143940367977,
+        "V4_pass": true,
+        "V3": 8.564306268261086,
+        "V3_pass": true
+      },
+      "batch8": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.005663733213917747,
+        "native": 89.76214787449138,
+        "random_max": 2.9351334534,
+        "Q4": 12.960730119604499,
+        "Q4_pass": true,
+        "Q3": 10.061592794173158,
+        "Q3_pass": true,
+        "V4": 7.1160539115994945,
+        "V4_pass": true,
+        "V3": 5.876275104700751,
+        "V3_pass": true
+      },
+      "fp32": {
+        "base": true,
+        "same": true,
+        "H": true,
+        "amplitude": 0.0056163992908696,
+        "native": 59.49849578050787,
+        "random_max": 2.9345495998,
+        "Q4": 9.695254971955668,
+        "Q4_pass": true,
+        "Q3": 9.415774043217079,
+        "Q3_pass": true,
+        "V4": 7.422309312862618,
+        "V4_pass": true,
+        "V3": 7.094922033732097,
+        "V3_pass": true
+      }
+    }
+  ]
+}

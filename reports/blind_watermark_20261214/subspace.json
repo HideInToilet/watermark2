@@ -1,0 +1,2091 @@
+{
+  "original": {
+    "singular_values": [
+      3.54967525731342,
+      2.5147266259812144,
+      1.8685265724160052
+    ],
+    "pair": {
+      "real": {
+        "cos": 0.0060642886972404695,
+        "normal_pair_median": 0.006858747753815255,
+        "normal_pairs": 23,
+        "lower": 3.588146659886346,
+        "forced": 1,
+        "label_aware_loss": 1
+      },
+      "controls": {
+        "fixed": {
+          "cos": {
+            "median": 0.9054067765670046,
+            "p05": 0.6922373781245444,
+            "p95": 0.9777408471678708
+          },
+          "abs_cos": {
+            "median": 0.9054067765670046,
+            "p05": 0.6922373781245444,
+            "p95": 0.9777408471678708
+          },
+          "normal_pair_median": {
+            "median": 0.88477896060424,
+            "p05": 0.7897422185694847,
+            "p95": 0.9338212277893336
+          },
+          "lower": {
+            "median": 0.5469788009202796,
+            "p05": 0.17957239281487491,
+            "p95": 1.2168488140159777
+          },
+          "impossible_by_pair": 0,
+          "label_aware_success": 398
+        },
+        "distinct": {
+          "cos": {
+            "median": 0.07367514246095062,
+            "p05": -0.546533974733211,
+            "p95": 0.6874067015110179
+          },
+          "abs_cos": {
+            "median": 0.2786319257794049,
+            "p05": 0.029171735861273796,
+            "p95": 0.7248899777345297
+          },
+          "normal_pair_median": {
+            "median": 0.058113772498502934,
+            "p05": -0.11968296792452275,
+            "p95": 0.24391379700455174
+          },
+          "lower": {
+            "median": 2.8245704937476006,
+            "p05": 1.0331576524795911,
+            "p95": 6.111743045502387
+          },
+          "impossible_by_pair": 246,
+          "label_aware_success": 194
+        },
+        "within": {
+          "cos": {
+            "median": 0.07999190855345675,
+            "p05": -0.5596699247624989,
+            "p95": 0.6150113526665151
+          },
+          "abs_cos": {
+            "median": 0.26950549368059407,
+            "p05": 0.031781529227558426,
+            "p95": 0.6648970246813334
+          },
+          "normal_pair_median": {
+            "median": 0.06148294543567074,
+            "p05": -0.1044539156289767,
+            "p95": 0.24730854992234075
+          },
+          "lower": {
+            "median": 2.977223149557218,
+            "p05": 1.4172618414872828,
+            "p95": 4.545744143675272
+          },
+          "impossible_by_pair": 246,
+          "label_aware_success": 162
+        }
+      }
+    },
+    "models": {
+      "mean": {
+        "cut": 1.7406067559498763,
+        "test": {
+          "loss": 0,
+          "survive": 0,
+          "controls": {
+            "fixed": {
+              "joint": 3,
+              "retain_normal": 355,
+              "catch_all": 17,
+              "histogram": [
+                17,
+                495
+              ]
+            },
+            "distinct": {
+              "joint": 6,
+              "retain_normal": 266,
+              "catch_all": 16,
+              "histogram": [
+                16,
+                496
+              ]
+            },
+            "within": {
+              "joint": 6,
+              "retain_normal": 428,
+              "catch_all": 8,
+              "histogram": [
+                8,
+                504
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": []
+        },
+        "transfer": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 393,
+              "catch_all": 3,
+              "histogram": [
+                3,
+                15,
+                494
+              ]
+            },
+            "distinct": {
+              "joint": 1,
+              "retain_normal": 330,
+              "catch_all": 2,
+              "histogram": [
+                2,
+                28,
+                482
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 444,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                4,
+                508
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 298,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                5,
+                28,
+                479
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 196,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                42,
+                467
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 387,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                12,
+                500
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank1": {
+        "cut": 1.8159382567486007,
+        "test": {
+          "loss": 0,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 4,
+              "retain_normal": 435,
+              "catch_all": 5,
+              "histogram": [
+                5,
+                507
+              ]
+            },
+            "distinct": {
+              "joint": 4,
+              "retain_normal": 270,
+              "catch_all": 20,
+              "histogram": [
+                20,
+                492
+              ]
+            },
+            "within": {
+              "joint": 3,
+              "retain_normal": 424,
+              "catch_all": 12,
+              "histogram": [
+                12,
+                500
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 462,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                6,
+                505
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 325,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                20,
+                491
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 442,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                4,
+                508
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 0,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 403,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                1,
+                11,
+                500
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 205,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                36,
+                473
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 385,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                16,
+                496
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank2": {
+        "cut": 0.8467986265920542,
+        "test": {
+          "loss": 0,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 5,
+              "retain_normal": 475,
+              "catch_all": 6,
+              "histogram": [
+                6,
+                506
+              ]
+            },
+            "distinct": {
+              "joint": 6,
+              "retain_normal": 262,
+              "catch_all": 21,
+              "histogram": [
+                21,
+                491
+              ]
+            },
+            "within": {
+              "joint": 6,
+              "retain_normal": 350,
+              "catch_all": 17,
+              "histogram": [
+                17,
+                495
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 492,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                2,
+                509
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 318,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                29,
+                483
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 417,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                6,
+                506
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 0,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 461,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                1,
+                8,
+                503
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 199,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                50,
+                462
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 309,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                23,
+                489
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank3": {
+        "cut": 0.8155094485770387,
+        "test": {
+          "loss": 1,
+          "survive": 0,
+          "controls": {
+            "fixed": {
+              "joint": 1,
+              "retain_normal": 493,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                511
+              ]
+            },
+            "distinct": {
+              "joint": 7,
+              "retain_normal": 272,
+              "catch_all": 20,
+              "histogram": [
+                20,
+                492
+              ]
+            },
+            "within": {
+              "joint": 10,
+              "retain_normal": 304,
+              "catch_all": 24,
+              "histogram": [
+                24,
+                488
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              7398,
+              "clean"
+            ]
+          ],
+          "missed": []
+        },
+        "transfer": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 500,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                2,
+                510
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 309,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                31,
+                480
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 378,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                11,
+                501
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 1,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 484,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                3,
+                509
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 197,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                47,
+                462
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 249,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                2,
+                31,
+                479
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              7398,
+              "clean"
+            ]
+          ],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "batch8": {
+    "singular_values": [
+      3.8961030560220196,
+      2.3539385583511647,
+      2.0842774119631677
+    ],
+    "pair": {
+      "real": {
+        "cos": 0.23034852827112215,
+        "normal_pair_median": 0.039857423373594096,
+        "normal_pairs": 23,
+        "lower": 2.3921935989074443,
+        "forced": 1,
+        "label_aware_loss": 1
+      },
+      "controls": {
+        "fixed": {
+          "cos": {
+            "median": 0.9053751984143994,
+            "p05": 0.6930025590478464,
+            "p95": 0.9771170673692322
+          },
+          "abs_cos": {
+            "median": 0.9053751984143994,
+            "p05": 0.6930025590478464,
+            "p95": 0.9771170673692322
+          },
+          "normal_pair_median": {
+            "median": 0.884810203355213,
+            "p05": 0.7887379533435591,
+            "p95": 0.9349018160350597
+          },
+          "lower": {
+            "median": 0.5475210235171866,
+            "p05": 0.17728277675599985,
+            "p95": 1.2207661528491633
+          },
+          "impossible_by_pair": 0,
+          "label_aware_success": 400
+        },
+        "distinct": {
+          "cos": {
+            "median": 0.07335702737206912,
+            "p05": -0.545318443318868,
+            "p95": 0.6879852537095799
+          },
+          "abs_cos": {
+            "median": 0.2810441397729263,
+            "p05": 0.030980596306607596,
+            "p95": 0.7249527775576198
+          },
+          "normal_pair_median": {
+            "median": 0.05981774938044197,
+            "p05": -0.12152429044581911,
+            "p95": 0.24375173858010113
+          },
+          "lower": {
+            "median": 2.8232483952591614,
+            "p05": 1.0317078381351188,
+            "p95": 6.094883008609111
+          },
+          "impossible_by_pair": 247,
+          "label_aware_success": 194
+        },
+        "within": {
+          "cos": {
+            "median": 0.0895524587883102,
+            "p05": -0.5503945100698926,
+            "p95": 0.6109123557421129
+          },
+          "abs_cos": {
+            "median": 0.2709241807577919,
+            "p05": 0.02490270355360554,
+            "p95": 0.6600145759797208
+          },
+          "normal_pair_median": {
+            "median": 0.06770083884226097,
+            "p05": -0.10849317637220285,
+            "p95": 0.2509215382674066
+          },
+          "lower": {
+            "median": 2.3850521658611923,
+            "p05": 1.1161719067790619,
+            "p95": 3.7278389428553425
+          },
+          "impossible_by_pair": 222,
+          "label_aware_success": 177
+        }
+      }
+    },
+    "models": {
+      "mean": {
+        "cut": 1.4859677477146958,
+        "test": {
+          "loss": 0,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 2,
+              "retain_normal": 357,
+              "catch_all": 16,
+              "histogram": [
+                16,
+                496
+              ]
+            },
+            "distinct": {
+              "joint": 6,
+              "retain_normal": 271,
+              "catch_all": 16,
+              "histogram": [
+                16,
+                496
+              ]
+            },
+            "within": {
+              "joint": 4,
+              "retain_normal": 361,
+              "catch_all": 8,
+              "histogram": [
+                8,
+                504
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 393,
+              "catch_all": 3,
+              "histogram": [
+                3,
+                16,
+                493
+              ]
+            },
+            "distinct": {
+              "joint": 1,
+              "retain_normal": 329,
+              "catch_all": 2,
+              "histogram": [
+                2,
+                27,
+                483
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 385,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                509
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 0,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 300,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                5,
+                28,
+                479
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 199,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                41,
+                468
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 292,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                11,
+                501
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank1": {
+        "cut": 1.4331920257863706,
+        "test": {
+          "loss": 0,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 4,
+              "retain_normal": 435,
+              "catch_all": 5,
+              "histogram": [
+                5,
+                507
+              ]
+            },
+            "distinct": {
+              "joint": 4,
+              "retain_normal": 268,
+              "catch_all": 18,
+              "histogram": [
+                18,
+                494
+              ]
+            },
+            "within": {
+              "joint": 2,
+              "retain_normal": 357,
+              "catch_all": 8,
+              "histogram": [
+                8,
+                504
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 461,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                6,
+                505
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 329,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                19,
+                492
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 385,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                6,
+                506
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 0,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 403,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                1,
+                11,
+                500
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 206,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                33,
+                476
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 293,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                14,
+                498
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank2": {
+        "cut": 1.234545859202813,
+        "test": {
+          "loss": 0,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 5,
+              "retain_normal": 475,
+              "catch_all": 6,
+              "histogram": [
+                6,
+                506
+              ]
+            },
+            "distinct": {
+              "joint": 5,
+              "retain_normal": 262,
+              "catch_all": 20,
+              "histogram": [
+                20,
+                492
+              ]
+            },
+            "within": {
+              "joint": 2,
+              "retain_normal": 322,
+              "catch_all": 12,
+              "histogram": [
+                12,
+                500
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 1,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 491,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                2,
+                509
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 321,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                28,
+                484
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 365,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                12,
+                500
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              523870,
+              "erasing25"
+            ]
+          ],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 1,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 460,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                1,
+                8,
+                503
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 201,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                48,
+                464
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 265,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                24,
+                488
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              523870,
+              "erasing25"
+            ]
+          ],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank3": {
+        "cut": 1.0723310692851529,
+        "test": {
+          "loss": 0,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 1,
+              "retain_normal": 492,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                511
+              ]
+            },
+            "distinct": {
+              "joint": 7,
+              "retain_normal": 271,
+              "catch_all": 20,
+              "histogram": [
+                20,
+                492
+              ]
+            },
+            "within": {
+              "joint": 9,
+              "retain_normal": 282,
+              "catch_all": 19,
+              "histogram": [
+                19,
+                493
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 1,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 499,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                2,
+                510
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 311,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                31,
+                480
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 353,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                17,
+                495
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              523870,
+              "erasing25"
+            ]
+          ],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 1,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 482,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                3,
+                509
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 197,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                47,
+                462
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 231,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                2,
+                32,
+                478
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              523870,
+              "erasing25"
+            ]
+          ],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "fp32": {
+    "singular_values": [
+      4.223724598661741,
+      2.546263859461847,
+      1.9287061628424629
+    ],
+    "pair": {
+      "real": {
+        "cos": 0.25743946341959195,
+        "normal_pair_median": 0.026448139920638106,
+        "normal_pairs": 23,
+        "lower": 2.70597506446959,
+        "forced": 1,
+        "label_aware_loss": 2
+      },
+      "controls": {
+        "fixed": {
+          "cos": {
+            "median": 0.9046165989337502,
+            "p05": 0.6926159020877156,
+            "p95": 0.977576602065561
+          },
+          "abs_cos": {
+            "median": 0.9046165989337502,
+            "p05": 0.6926159020877156,
+            "p95": 0.977576602065561
+          },
+          "normal_pair_median": {
+            "median": 0.8849699159617699,
+            "p05": 0.7876694583993202,
+            "p95": 0.9346425918985897
+          },
+          "lower": {
+            "median": 0.5459471066817714,
+            "p05": 0.17885321864302123,
+            "p95": 1.2238265300406534
+          },
+          "impossible_by_pair": 0,
+          "label_aware_success": 398
+        },
+        "distinct": {
+          "cos": {
+            "median": 0.0738516172008383,
+            "p05": -0.5449982253603829,
+            "p95": 0.6874538715514471
+          },
+          "abs_cos": {
+            "median": 0.2804488385580126,
+            "p05": 0.033010738760427816,
+            "p95": 0.7249441017642936
+          },
+          "normal_pair_median": {
+            "median": 0.059927542304612925,
+            "p05": -0.12273052157666323,
+            "p95": 0.24416730240676982
+          },
+          "lower": {
+            "median": 2.82784179958059,
+            "p05": 1.0340355709986206,
+            "p95": 6.1178722820792215
+          },
+          "impossible_by_pair": 245,
+          "label_aware_success": 193
+        },
+        "within": {
+          "cos": {
+            "median": 0.11886294457913014,
+            "p05": -0.552611718230045,
+            "p95": 0.6897407947958373
+          },
+          "abs_cos": {
+            "median": 0.2896267240549941,
+            "p05": 0.03695231257242924,
+            "p95": 0.7058737844332899
+          },
+          "normal_pair_median": {
+            "median": 0.07241838962627886,
+            "p05": -0.1024019723797716,
+            "p95": 0.2652391681140717
+          },
+          "lower": {
+            "median": 1.796717857063861,
+            "p05": 0.7605381024181563,
+            "p95": 2.9301211068040844
+          },
+          "impossible_by_pair": 218,
+          "label_aware_success": 178
+        }
+      }
+    },
+    "models": {
+      "mean": {
+        "cut": 2.3261744456069224,
+        "test": {
+          "loss": 2,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 3,
+              "retain_normal": 356,
+              "catch_all": 17,
+              "histogram": [
+                17,
+                495
+              ]
+            },
+            "distinct": {
+              "joint": 6,
+              "retain_normal": 270,
+              "catch_all": 16,
+              "histogram": [
+                16,
+                496
+              ]
+            },
+            "within": {
+              "joint": 8,
+              "retain_normal": 242,
+              "catch_all": 41,
+              "histogram": [
+                41,
+                471
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              477566,
+              "blur3"
+            ],
+            [
+              509740,
+              "blur3"
+            ]
+          ],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 2,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 391,
+              "catch_all": 3,
+              "histogram": [
+                3,
+                15,
+                494
+              ]
+            },
+            "distinct": {
+              "joint": 1,
+              "retain_normal": 326,
+              "catch_all": 2,
+              "histogram": [
+                2,
+                28,
+                482
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 225,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                29,
+                483
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              523870,
+              "erasing25"
+            ],
+            [
+              261596,
+              "jpeg25"
+            ]
+          ],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 4,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 299,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                5,
+                28,
+                479
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 196,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                42,
+                467
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 150,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                6,
+                58,
+                448
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              477566,
+              "blur3"
+            ],
+            [
+              509740,
+              "blur3"
+            ],
+            [
+              523870,
+              "erasing25"
+            ],
+            [
+              261596,
+              "jpeg25"
+            ]
+          ],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank1": {
+        "cut": 2.1725639540377792,
+        "test": {
+          "loss": 2,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 3,
+              "retain_normal": 433,
+              "catch_all": 5,
+              "histogram": [
+                5,
+                507
+              ]
+            },
+            "distinct": {
+              "joint": 4,
+              "retain_normal": 272,
+              "catch_all": 19,
+              "histogram": [
+                19,
+                493
+              ]
+            },
+            "within": {
+              "joint": 4,
+              "retain_normal": 256,
+              "catch_all": 42,
+              "histogram": [
+                42,
+                470
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              477566,
+              "blur3"
+            ],
+            [
+              509740,
+              "blur3"
+            ]
+          ],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 2,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 461,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                6,
+                505
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 326,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                19,
+                492
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 242,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                26,
+                485
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              523870,
+              "erasing25"
+            ],
+            [
+              261596,
+              "jpeg25"
+            ]
+          ],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 4,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 401,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                1,
+                11,
+                500
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 207,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                34,
+                475
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 166,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                5,
+                60,
+                447
+              ]
+            }
+          },
+          "false_rejections": [
+            [
+              477566,
+              "blur3"
+            ],
+            [
+              509740,
+              "blur3"
+            ],
+            [
+              523870,
+              "erasing25"
+            ],
+            [
+              261596,
+              "jpeg25"
+            ]
+          ],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank2": {
+        "cut": 0.6213585456278317,
+        "test": {
+          "loss": 0,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 4,
+              "retain_normal": 476,
+              "catch_all": 6,
+              "histogram": [
+                6,
+                506
+              ]
+            },
+            "distinct": {
+              "joint": 6,
+              "retain_normal": 266,
+              "catch_all": 19,
+              "histogram": [
+                19,
+                493
+              ]
+            },
+            "within": {
+              "joint": 8,
+              "retain_normal": 252,
+              "catch_all": 43,
+              "histogram": [
+                43,
+                469
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 491,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                2,
+                509
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 321,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                29,
+                483
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 266,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                29,
+                483
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 0,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 461,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                1,
+                8,
+                503
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 204,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                48,
+                464
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 176,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                6,
+                60,
+                446
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      },
+      "rank3": {
+        "cut": 0.4294998859222763,
+        "test": {
+          "loss": 0,
+          "survive": 1,
+          "controls": {
+            "fixed": {
+              "joint": 1,
+              "retain_normal": 491,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                511
+              ]
+            },
+            "distinct": {
+              "joint": 7,
+              "retain_normal": 271,
+              "catch_all": 20,
+              "histogram": [
+                20,
+                492
+              ]
+            },
+            "within": {
+              "joint": 9,
+              "retain_normal": 244,
+              "catch_all": 43,
+              "histogram": [
+                43,
+                469
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "transfer": {
+          "loss": 0,
+          "survive": 2,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 499,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                2,
+                510
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 308,
+              "catch_all": 1,
+              "histogram": [
+                1,
+                30,
+                481
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 270,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                37,
+                475
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        },
+        "both": {
+          "loss": 0,
+          "survive": 3,
+          "controls": {
+            "fixed": {
+              "joint": 0,
+              "retain_normal": 480,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                0,
+                3,
+                509
+              ]
+            },
+            "distinct": {
+              "joint": 0,
+              "retain_normal": 198,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                3,
+                46,
+                463
+              ]
+            },
+            "within": {
+              "joint": 0,
+              "retain_normal": 167,
+              "catch_all": 0,
+              "histogram": [
+                0,
+                8,
+                64,
+                440
+              ]
+            }
+          },
+          "false_rejections": [],
+          "missed": [
+            [
+              237511,
+              "reprompt_sd15"
+            ],
+            [
+              261596,
+              "reprompt_sd21"
+            ],
+            [
+              261596,
+              "reprompt_sd15"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

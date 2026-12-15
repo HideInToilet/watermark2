@@ -1,0 +1,35 @@
+<details id="dctbox">
+<summary>DCT-128　后段分和二阶项能否兼顾合法重生成？</summary>
+<p>固定起点与幅度检查，只改变余量在 [0, 0.003] 内的判定。复核窗口含 12 次正常、1 次合法重生成和 2 次伪造。窗口外 107 次正常和 4 次合法重生成通过，6 次伪造已被拦截。</p>
+<div class="reading"><div class="graph">
+<div class="caption"><b>二阶项 T₂</b>
+<div class="legend"><span><b>●</b>正常</span><span><b class="legal">■</b>合法重生成</span><span><b class="bad">◆</b>伪造</span><span><b class="dev">○</b>开发</span></div></div>
+<svg id="dctPlot" role="img" aria-label="后段分和二阶项的散点图，浅橙区域内的复核查询会被拒绝"></svg>
+<p id="dctHint"></p>
+<p id="dctSupport"></p>
+</div>
+<aside>
+<label>取哪组分数的最大值作上限<select id="dctMode">
+<option value="dev">22 次正常开发查询</option>
+<option value="protect">13 次需保留的复核查询（事后）</option></select></label>
+<div class="threshold"><h2>后段权重 w</h2><output id="dctValue" for="dctWeight"></output></div>
+<input aria-label="后段分的权重" id="dctWeight" type="range" min="0" max="1" step="0.00001">
+<p class="formula">w L ＋ (1 − w) T₂ &gt; <b id="dctCut"></b> 时拒绝</p>
+<div class="counts dcounts" aria-live="polite">
+<div><span>正常误拒</span><strong id="dctLoss"></strong></div>
+<div><span>合法误拒</span><strong id="dctLegal"></strong></div>
+<div><span>仍漏检</span><strong id="dctMiss"></strong></div></div>
+<p id="dctResult"></p>
+<div class="actions"><button id="dctReset" type="button">恢复固定规则</button>
+<button id="dctOracle" type="button">看事后可分示例</button></div>
+</aside></div>
+<p id="dctExplain"></p>
+<details><summary>对比固定规则与随机对照</summary>
+<p>每组随机投影只替换二阶项的方向，单独拟合并校准。达标需保留全部正常图及合法重生成，并拒绝 8 次伪造。这些固定结果不随滑块改变。</p>
+<div class="scroll"><table><thead><tr><th>窗口内的判据</th><th>正常误拒</th><th>合法误拒</th><th>漏检</th><th>随机达标</th></tr></thead><tbody id="dctFixed"></tbody></table></div></details>
+<details><summary>核对 15 个窗口内的点</summary>
+<p>按当前加权分从高到低排列，判断使用未舍入的分数。</p>
+<div class="scroll"><table><thead><tr><th>来源</th><th>条件</th><th>后段 L</th><th>二阶 T₂</th><th>加权分</th><th>判定</th></tr></thead><tbody id="dctAudit"></tbody></table></div>
+</details>
+<p class="notice">来自历史与外部复核的查询存在来源复用和计算路径差异。只有 1 次正常开发查询落在窗口内。固定规则沿用全部 22 次开发正常分数校准。删除开发来源 33593 或 509740 再拟合，连基于标签的线性可分区间也会消失。</p>
+</details>

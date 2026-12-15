@@ -1,0 +1,138 @@
+{
+  "coded": {
+    "code_37_Q_low": {
+      "stable": 0,
+      "stable_each": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "held_normal_loss": [
+        1
+      ],
+      "held_keys_lost": [
+        1
+      ],
+      "held_forged_rejections": [
+        0
+      ]
+    },
+    "code_37_Q_high": {
+      "stable": 0,
+      "stable_each": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "held_normal_loss": [
+        1
+      ],
+      "held_keys_lost": [
+        1
+      ],
+      "held_forged_rejections": [
+        0
+      ]
+    },
+    "code_perpendicular_low": {
+      "stable": 1,
+      "stable_each": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "held_normal_loss": [
+        1
+      ],
+      "held_keys_lost": [
+        1
+      ],
+      "held_forged_rejections": [
+        0
+      ]
+    },
+    "code_perpendicular_high": {
+      "stable": 0,
+      "stable_each": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "held_normal_loss": [
+        2
+      ],
+      "held_keys_lost": [
+        1
+      ],
+      "held_forged_rejections": [
+        0
+      ]
+    },
+    "either_low_stable": 1,
+    "either_side_stable": 1
+  },
+  "random": {
+    "code_37_Q_low": {
+      "stable": 0,
+      "stable_each": [
+        4,
+        4,
+        3,
+        4,
+        6
+      ],
+      "held_normal_loss": null,
+      "held_keys_lost": null,
+      "held_forged_rejections": null
+    },
+    "code_37_Q_high": {
+      "stable": 0,
+      "stable_each": [
+        2,
+        4,
+        2,
+        2,
+        3
+      ],
+      "held_normal_loss": null,
+      "held_keys_lost": null,
+      "held_forged_rejections": null
+    },
+    "code_perpendicular_low": {
+      "stable": 0,
+      "stable_each": [
+        3,
+        3,
+        0,
+        4,
+        2
+      ],
+      "held_normal_loss": null,
+      "held_keys_lost": null,
+      "held_forged_rejections": null
+    },
+    "code_perpendicular_high": {
+      "stable": 0,
+      "stable_each": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "held_normal_loss": null,
+      "held_keys_lost": null,
+      "held_forged_rejections": null
+    },
+    "either_low_stable": 0,
+    "either_side_stable": 0
+  }
+}

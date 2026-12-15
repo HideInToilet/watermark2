@@ -1,0 +1,830 @@
+{
+  "original": {
+    "exact_binary_inputs": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          5.0620692867752695,
+          12.560222290934624
+        ],
+        "pair_dot": 0.04835513205061875,
+        "pair_cosine": 0.0060642886972404,
+        "universal_pair_bound": 3.588146659886347,
+        "min_loss": 1,
+        "unavoidable": [
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 3.566342427538712,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -5620,
+          5297,
+          -372,
+          478,
+          4705,
+          -7976,
+          -2909,
+          -2389
+        ],
+        "witness_target_max": 3.6805979664362143,
+        "witness_normal_next": 4.3373830473467025,
+        "witness_cut": 4.008990506891458
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          5.0620692867752695,
+          12.560222290934624
+        ],
+        "pair_dot": 0.04835513205061875,
+        "pair_cosine": 0.0060642886972404,
+        "universal_pair_bound": 3.588146659886347,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 2.5149636046253248,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 3.566342427538712,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -4963,
+          5654,
+          1169,
+          -31,
+          4252,
+          -8109,
+          -3111,
+          -2873
+        ],
+        "witness_target_max": 3.64006341836398,
+        "witness_normal_next": 4.03419929219694,
+        "witness_cut": 3.83713135528046
+      }
+    },
+    "exact_decimal_inputs": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          5.0620692867752695,
+          12.560222290934624
+        ],
+        "pair_dot": 0.048355132050618775,
+        "pair_cosine": 0.006064288697240404,
+        "universal_pair_bound": 3.588146659886347,
+        "min_loss": 1,
+        "unavoidable": [
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 3.566342427538712,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -5620,
+          5297,
+          -372,
+          478,
+          4705,
+          -7976,
+          -2909,
+          -2389
+        ],
+        "witness_target_max": 3.6805979664362143,
+        "witness_normal_next": 4.3373830473467025,
+        "witness_cut": 4.008990506891458
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          5.0620692867752695,
+          12.560222290934624
+        ],
+        "pair_dot": 0.048355132050618775,
+        "pair_cosine": 0.006064288697240404,
+        "universal_pair_bound": 3.588146659886347,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 2.514963604625325,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 3.566342427538712,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -4963,
+          5654,
+          1169,
+          -31,
+          4252,
+          -8109,
+          -3111,
+          -2873
+        ],
+        "witness_target_max": 3.64006341836398,
+        "witness_normal_next": 4.03419929219694,
+        "witness_cut": 3.8371313552804596
+      }
+    },
+    "standardized_binary64": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          5.0620692867752695,
+          12.560222290934624
+        ],
+        "pair_dot": 0.04835513205061925,
+        "pair_cosine": 0.0060642886972404626,
+        "universal_pair_bound": 3.5881466598863465,
+        "min_loss": 1,
+        "unavoidable": [
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 3.566342427538712,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -5620,
+          5297,
+          -372,
+          478,
+          4705,
+          -7976,
+          -2909,
+          -2389
+        ],
+        "witness_target_max": 3.6805979664362143,
+        "witness_normal_next": 4.3373830473467025,
+        "witness_cut": 4.008990506891458
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          5.0620692867752695,
+          12.560222290934624
+        ],
+        "pair_dot": 0.04835513205061925,
+        "pair_cosine": 0.0060642886972404626,
+        "universal_pair_bound": 3.5881466598863465,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 2.514963604625325,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 3.566342427538712,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -4963,
+          5654,
+          1169,
+          -31,
+          4252,
+          -8109,
+          -3111,
+          -2873
+        ],
+        "witness_target_max": 3.64006341836398,
+        "witness_normal_next": 4.03419929219694,
+        "witness_cut": 3.83713135528046
+      }
+    }
+  },
+  "batch8": {
+    "exact_binary_inputs": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          4.38467880085993,
+          10.134860490256541
+        ],
+        "pair_dot": 1.5355473809256879,
+        "pair_cosine": 0.23034852827112198,
+        "universal_pair_bound": 2.392193598907444,
+        "min_loss": 1,
+        "unavoidable": [
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 1.5517468039847384,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -6029,
+          6418,
+          120,
+          1265,
+          1672,
+          -7355,
+          -3886,
+          -1787
+        ],
+        "witness_target_max": 2.539764366966442,
+        "witness_normal_next": 3.0731170756667834,
+        "witness_cut": 2.8064407213166125
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          4.38467880085993,
+          10.134860490256541
+        ],
+        "pair_dot": 1.5355473809256879,
+        "pair_cosine": 0.23034852827112198,
+        "universal_pair_bound": 2.392193598907444,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 2.3317712726893847,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 1.5517468039847384,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          5167,
+          -7602,
+          -879,
+          714,
+          -1997,
+          5201,
+          5075,
+          792
+        ],
+        "witness_target_max": 2.901446040742885,
+        "witness_normal_next": 3.1042366526686576,
+        "witness_cut": 3.0028413467057713
+      }
+    },
+    "exact_decimal_inputs": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          4.3846788008599304,
+          10.134860490256541
+        ],
+        "pair_dot": 1.5355473809256879,
+        "pair_cosine": 0.23034852827112198,
+        "universal_pair_bound": 2.3921935989074443,
+        "min_loss": 1,
+        "unavoidable": [
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 1.5517468039847384,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -6029,
+          6418,
+          120,
+          1265,
+          1672,
+          -7355,
+          -3886,
+          -1787
+        ],
+        "witness_target_max": 2.539764366966442,
+        "witness_normal_next": 3.0731170756667834,
+        "witness_cut": 2.8064407213166125
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          4.3846788008599304,
+          10.134860490256541
+        ],
+        "pair_dot": 1.5355473809256879,
+        "pair_cosine": 0.23034852827112198,
+        "universal_pair_bound": 2.3921935989074443,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 2.3317712726893847,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 1.5517468039847384,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          5167,
+          -7602,
+          -879,
+          714,
+          -1997,
+          5201,
+          5075,
+          792
+        ],
+        "witness_target_max": 2.9014460407428855,
+        "witness_normal_next": 3.1042366526686576,
+        "witness_cut": 3.0028413467057717
+      }
+    },
+    "standardized_binary64": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          4.3846788008599304,
+          10.134860490256543
+        ],
+        "pair_dot": 1.535547380925689,
+        "pair_cosine": 0.23034852827112215,
+        "universal_pair_bound": 2.392193598907444,
+        "min_loss": 1,
+        "unavoidable": [
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 1.5517468039847382,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -6029,
+          6418,
+          120,
+          1265,
+          1672,
+          -7355,
+          -3886,
+          -1787
+        ],
+        "witness_target_max": 2.5397643669664416,
+        "witness_normal_next": 3.0731170756667834,
+        "witness_cut": 2.8064407213166125
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          4.3846788008599304,
+          10.134860490256543
+        ],
+        "pair_dot": 1.535547380925689,
+        "pair_cosine": 0.23034852827112215,
+        "universal_pair_bound": 2.392193598907444,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 2.3317712726893847,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 1.5517468039847382,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          5167,
+          -7602,
+          -879,
+          714,
+          -1997,
+          5201,
+          5075,
+          792
+        ],
+        "witness_target_max": 2.9014460407428855,
+        "witness_normal_next": 3.1042366526686562,
+        "witness_cut": 3.002841346705771
+      }
+    }
+  },
+  "fp32": {
+    "exact_binary_inputs": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          5.974935018389827,
+          9.228734979658118
+        ],
+        "pair_dot": 1.9116694597210113,
+        "pair_cosine": 0.25743946341959206,
+        "universal_pair_bound": 2.7059750644695906,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 261596,
+            "condition": "clean",
+            "norm2": 2.7235922289088204,
+            "proof": "positive_definite",
+            "weights": [
+              58,
+              42
+            ]
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 2.1369995133930995,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -7436,
+          6215,
+          529,
+          6657,
+          1833,
+          -6509,
+          -1882,
+          -1350
+        ],
+        "witness_target_max": 2.7573010715896458,
+        "witness_normal_next": 3.028813492493592,
+        "witness_cut": 2.8930572820416187
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          5.974935018389827,
+          9.228734979658118
+        ],
+        "pair_dot": 1.9116694597210113,
+        "pair_cosine": 0.25743946341959206,
+        "universal_pair_bound": 2.7059750644695906,
+        "min_loss": 5,
+        "unavoidable": [
+          {
+            "uid": 33593,
+            "condition": "clean",
+            "norm2": 2.8204350892092225,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 261596,
+            "condition": "clean",
+            "norm2": 2.7235922289088204,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 261596,
+            "condition": "jpeg25",
+            "norm2": 3.1112875301662664,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 1.994585784340738,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 2.1369995133930995,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          6343,
+          -5991,
+          -4149,
+          -3837,
+          -1288,
+          6177,
+          3600,
+          2590
+        ],
+        "witness_target_max": 3.3505712032666413,
+        "witness_normal_next": 3.505684030964444,
+        "witness_cut": 3.4281276171155426
+      }
+    },
+    "exact_decimal_inputs": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          5.974935018389827,
+          9.228734979658118
+        ],
+        "pair_dot": 1.9116694597210115,
+        "pair_cosine": 0.25743946341959206,
+        "universal_pair_bound": 2.7059750644695906,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 261596,
+            "condition": "clean",
+            "norm2": 2.7235922289088204,
+            "proof": "positive_definite",
+            "weights": [
+              58,
+              42
+            ]
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 2.1369995133930995,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -7436,
+          6215,
+          529,
+          6657,
+          1833,
+          -6509,
+          -1882,
+          -1350
+        ],
+        "witness_target_max": 2.7573010715896458,
+        "witness_normal_next": 3.028813492493592,
+        "witness_cut": 2.8930572820416187
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          5.974935018389827,
+          9.228734979658118
+        ],
+        "pair_dot": 1.9116694597210115,
+        "pair_cosine": 0.25743946341959206,
+        "universal_pair_bound": 2.7059750644695906,
+        "min_loss": 5,
+        "unavoidable": [
+          {
+            "uid": 33593,
+            "condition": "clean",
+            "norm2": 2.8204350892092225,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 261596,
+            "condition": "clean",
+            "norm2": 2.7235922289088204,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 261596,
+            "condition": "jpeg25",
+            "norm2": 3.1112875301662664,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 1.9945857843407377,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 2.1369995133930995,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          6343,
+          -5991,
+          -4149,
+          -3837,
+          -1288,
+          6177,
+          3600,
+          2590
+        ],
+        "witness_target_max": 3.3505712032666413,
+        "witness_normal_next": 3.505684030964444,
+        "witness_cut": 3.4281276171155426
+      }
+    },
+    "standardized_binary64": {
+      "transfer": {
+        "normal": 19,
+        "targets": 2,
+        "pair_norms": [
+          5.974935018389826,
+          9.228734979658118
+        ],
+        "pair_dot": 1.9116694597210107,
+        "pair_cosine": 0.257439463419592,
+        "universal_pair_bound": 2.7059750644695906,
+        "min_loss": 2,
+        "unavoidable": [
+          {
+            "uid": 261596,
+            "condition": "clean",
+            "norm2": 2.72359222890882,
+            "proof": "positive_definite",
+            "weights": [
+              58,
+              42
+            ]
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 2.1369995133930995,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          -7436,
+          6215,
+          529,
+          6657,
+          1833,
+          -6509,
+          -1882,
+          -1350
+        ],
+        "witness_target_max": 2.7573010715896458,
+        "witness_normal_next": 3.0288134924935917,
+        "witness_cut": 2.8930572820416187
+      },
+      "both": {
+        "normal": 47,
+        "targets": 3,
+        "pair_norms": [
+          5.974935018389826,
+          9.228734979658118
+        ],
+        "pair_dot": 1.9116694597210107,
+        "pair_cosine": 0.257439463419592,
+        "universal_pair_bound": 2.7059750644695906,
+        "min_loss": 5,
+        "unavoidable": [
+          {
+            "uid": 33593,
+            "condition": "clean",
+            "norm2": 2.820435089209222,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 261596,
+            "condition": "clean",
+            "norm2": 2.72359222890882,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 261596,
+            "condition": "jpeg25",
+            "norm2": 3.111287530166266,
+            "proof": "positive_definite",
+            "weights": [
+              52,
+              26,
+              22
+            ]
+          },
+          {
+            "uid": 509740,
+            "condition": "blur3",
+            "norm2": 1.9945857843407377,
+            "proof": "pair",
+            "weights": null
+          },
+          {
+            "uid": 523870,
+            "condition": "erasing25",
+            "norm2": 2.1369995133930995,
+            "proof": "pair",
+            "weights": null
+          }
+        ],
+        "raw_axis": [
+          6343,
+          -5991,
+          -4149,
+          -3837,
+          -1288,
+          6177,
+          3600,
+          2590
+        ],
+        "witness_target_max": 3.350571203266641,
+        "witness_normal_next": 3.505684030964443,
+        "witness_cut": 3.4281276171155417
+      }
+    }
+  }
+}

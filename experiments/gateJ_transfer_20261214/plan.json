@@ -1,0 +1,69 @@
+{
+  "files": {
+    "fresh.py": "b6ed4b51ae055e1894853dab84434e0705bd060a5895bad3b7ad85570d56ff97",
+    "stream.py": "fa4af3fb64c333eac6bf27b52659d47fdde6f01490d5ac249ed9e1775a531aaa",
+    "sources.json": "ca93098c2eeb9dd4cd108b683bb667d63cd43a64fb39ecae07c37a27fec8c86f",
+    "protocol.md": "266032e8896fdbfa570720ff87de7109511e9d450e5ea21d0024926942b51bbf",
+    "readout.py": "d59988462c0af8a1c3c2c2342298e2276370a277048ba75c2d0c23decbe813a8",
+    "../gateG_transfer_20261212/draft_four.py": "d8b4bd7008116752fceaafcec74f92f1caa03b907f33c5f01a93d2ce8f578885",
+    "../gateG_transfer_20261212/draft_four_audit.py": "3d3cccdb05c6417750d3b92355c9c97a78286be24b904ffc1eba0c85e7634c9a",
+    "../gateG_transfer_20261212/run.py": "79501ef137c1395575aed3d25c301acc223b8a65ecd0d4fb5de94e74f1412ca7",
+    "../gateF_trajectory_20261212/schedule.py": "f1290a1d349dbacad2583714824847f910a0efebb42f9ba28644d8bf423811ab",
+    "../gateF_trajectory_20261212/probe.py": "0185722e0c9deb834f1cfc0645d02dcfabf29007512543f005cc5783c9b9e73f",
+    "../gateH_late_20261214/screen196.py": "bb560b009360d106c071a282116c086541d8c0fe0df574f0748c256e3840d75a",
+    "../gateH_late_20261214/replay.py": "cf408fdf32cbd2140a6bd4477a4f9e4a923775a1179d84e65b07e0690e4dbb1f",
+    "../gateH_late_20261214/late.py": "a13cc12e28495c2f219da757637f39171002602380d662c41bd9d952879d8297",
+    "../gateH_late_20261214/frontier.py": "18111b379512226b555e5cb64e38d0b7e45b34cec8a049efa9c069705cba7f84",
+    "../gateI_blind_20261214/collect196.py": "a8a19f4a8163169056d7306005b007a3cb93a261d9b9e67a75cd3c6a6aa93113",
+    "../gateI_blind_20261214/geometry.py": "ce73dbcb4334561ffc20197b730a8a3d8eb5155e341ff0f8421d6b74b04de3c6",
+    "../gateI_blind_20261214/supplement196.py": "8d79cd8254a184495a2554cb6278cb69ef7747b4f9e513b33540991227138ee1",
+    "../gateI_blind_20261214/analysis.py": "7be60bff6c829af5cf62c9938edd6e14e82fa63150dead7ceec751e38e75e947",
+    "../gateI_blind_20261214/sensitivity.py": "40be6a9523f3ff49eb66cddda341b35b4fb30d3f40266808807075762d4ac7da"
+  },
+  "training": {
+    "measurements.json": "fea525d5ac88877720afe846259ae14d38e7018444049c3dde555b57706b272b",
+    "controls.json": "616a9f5479dfc45b8b05875c88ac4369da29587cc81f4b0e991248aa1ff159de",
+    "results.json": "5f68d4e67aad0fe4c365e63aaf41ef01412a6c8d5286e9940708687852c7c5d6",
+    "sensitivity.json": "478b40b6c6168a73534c5f3101c83171a32e7236036d81fd7132ffe70e4cb249",
+    "ablation.json": "75ac8c7545d69e33432e3380bee4956433be2d51a21773caa3406fb267fda7dc"
+  },
+  "host": "196",
+  "idle_only": true,
+  "primary": "Gate H and V >= cut",
+  "calibration": {
+    "mean": [
+      0.10238242385474902,
+      -0.4383925879810503,
+      0.2412400730293243,
+      -0.9634591918076769,
+      0.2861801709510561,
+      0.48520374740420524,
+      0.12807697245202324,
+      -0.15322499408050605
+    ],
+    "rms": [
+      1.2689941445209694,
+      1.3329119723760399,
+      1.1217538661712294,
+      1.0313444788689354,
+      1.148888799797638,
+      1.3576498057833262,
+      1.007810927481291,
+      1.1086803745916383
+    ],
+    "axis": [
+      -0.18611210125099792,
+      0.3660506621675434,
+      -0.25436704070717603,
+      0.04209512846276306,
+      0.01532019954637052,
+      0.23938808459330654,
+      -0.8407270034544737,
+      -0.023051016448025707
+    ],
+    "cut": 1.7406067559498763
+  },
+  "random_frames": 512,
+  "unit_count": 8,
+  "full_run_scheduled": false
+}

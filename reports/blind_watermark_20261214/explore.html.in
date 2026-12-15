@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>盲解水印的漏检与误拒 · 阈值复算</title>
+<style>
+:root{--ink:#123044;--teal:#006B5B;--blue:#0072A1;--rust:#AB411F;--weak:#476477;--edge:#cddce2;--tint:#f3f7f8;--wash:#fff1e8;--paper:white}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header div,footer{max-width:1220px;margin:auto;padding:0 38px}header{background:var(--ink);color:#e9f8fa}header div{height:48px;display:flex;align-items:center;justify-content:space-between;font-size:13px}header b{font-size:17px;letter-spacing:.15px}h1,h2,p{margin:0}h1{line-height:1.24;font-size:clamp(23px,3.1vw,35px);font-weight:650}h2{font-size:19px;margin-bottom:8px}p,small,.muted{color:var(--weak)}.intro{margin:29px 0 22px}.intro p{margin-top:9px}.filters{display:flex;align-items:end;gap:18px;flex-wrap:wrap;padding:15px 0;border-top:1px solid var(--edge)}label{font-size:13px;display:flex;flex-direction:column;color:var(--weak);gap:4px}select,button,input{color:var(--ink);font:inherit}button,select,input[type="number"]{background:var(--paper);border:1px solid #9eb3bf;border-radius:5px;padding:8px 12px;line-height:1.4;min-height:39px}select{font-size:15px}button{cursor:pointer;font-size:14px}button:hover{background:#e4f3f0;border-color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #eba62f;outline-offset:3px}.filters button{margin-left:auto;color:var(--teal);border-color:var(--teal)}.reading{border-block:1px solid var(--edge);display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:24px;padding:22px 0 17px}.graph{min-width:0}.caption{display:flex;gap:11px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:13px}.legend{display:flex;gap:14px;align-items:center;color:var(--weak)}.legend b{margin-right:4px;color:var(--blue)}.legend b.bad,.bad{color:var(--rust)}.good{color:var(--teal)}#plot{width:100%;display:block;touch-action:pan-y;cursor:crosshair;min-height:0;margin:3px 0}#plot text{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}#hint{min-height:26px;font-size:13px;color:var(--weak);margin-top:1px}aside{background:var(--tint);padding:18px 20px;align-self:start}aside h2{font-size:16px;margin:0 0 4px}.threshold{display:flex;align-items:center;gap:10px;margin-bottom:4px;justify-content:space-between}.threshold input{font-size:16px;width:144px;font-weight:600;text-align:right;color:var(--teal)}#range{width:100%;accent-color:var(--teal);height:18px;cursor:pointer;margin:10px 0}#rule{font-size:13px;min-height:41px}.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-block:1px solid var(--edge);margin:10px 0;padding:10px 0}.counts span{font-size:13px;color:var(--weak)}.counts strong{display:block;font-size:26px;font-weight:600;line-height:1.3}.actions{display:flex;flex-wrap:wrap;gap:6px}.actions button{padding:7px 10px;font-size:13px}#summary{font-size:14px;margin-bottom:12px;color:var(--ink)}.section{margin:23px 0}.section>p{max-width:970px;font-size:14px}.scroll{overflow-x:auto;margin-top:10px}table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;white-space:nowrap}th{font-weight:500;background:var(--tint);color:var(--weak)}th,td{padding:9px 13px;border-bottom:1px solid var(--edge)}td:first-child,th:first-child{text-align:left}tr.active td{color:var(--teal);font-weight:650;background:#ecf8f5}details{margin-top:22px}summary{font-size:17px;font-weight:600;cursor:pointer}details p{font-size:14px;margin:8px 0}#target{margin-top:11px;font-size:14px}#target button{background:#fff;border-radius:4px;display:inline-block;border:1px solid #c3d3db;font-size:13px;padding:5px 8px;margin:3px 7px 0 0;min-height:32px}#target button:hover{background:#e9f6f3}footer{font-size:13px;color:var(--weak);padding-block:24px 36px;margin-top:8px}footer div{border-top:1px solid var(--edge);padding-top:14px}button:disabled{color:var(--weak);opacity:.62;cursor:default}.notice{font-size:13px;padding:7px 0;color:var(--weak)}@media(max-width:900px){main,footer,header div{padding-inline:21px}.reading{grid-template-columns:minmax(0,1fr) 255px;gap:16px}aside{padding:14px}#rule{min-height:0}.filters{gap:12px}.filters button{margin-left:0}.intro{margin:22px 0 18px}select{font-size:14px}}
+@media(max-width:735px){.reading{display:flex;flex-direction:column;padding-top:13px;gap:13px}main,footer,header div{padding-inline:16px}header div{height:42px;font-size:12px}header b{font-size:15px}.intro p{font-size:14px}.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 10px}.filters label,.filters button{min-width:0}.filters select,.filters button{padding:6px;font-size:13px;max-width:100%}.caption{gap:5px}aside{width:100%;padding:14px 17px}.counts strong{font-size:23px}#plot{min-height:0}.legend{gap:9px}th,td{padding:8px 10px}h2{font-size:18px}.section{margin:19px 0}.threshold input{width:140px}.actions button{flex:1}#hint{min-height:22px}#target{margin-top:5px}footer{padding-top:12px}}
+@media print{header{background:white;color:var(--ink)}.filters button,.actions,#range{display:none}body{font-size:11pt}main{padding:0}.reading,.section{break-inside:avoid}.scroll{overflow:visible}aside{background:white}button{border:none}details:not([open]){display:none}}
+__DCT_STYLE__
+</style></head>
+<body><header><div><b>watermark2</b><span>Full-SSCD-128　/　DDIM 50</span></div></header>
+<main><div class="intro"><h1>调高拦截强度，会误拒哪些正常图？</h1>
+<p>每个点代表一次 Gate H 已放行的查询。移动阈值，观察漏检与正常损失如何改变。同源的多个版本彼此相关。　<a id="openDCT" href="#dctbox">查看 DCT 与合法重生成 ↓</a></p></div>
+<div class="filters">
+<label>样本范围<select id="cohort"><option value="transfer">新来源复核</option><option value="test">旧存档复核</option><option value="both">两组合看</option></select></label>
+<label>计算方式<select id="path"><option value="original">半精度 · 单张</option><option value="batch8">半精度 · 批量 8</option><option value="fp32">单精度反演</option></select></label>
+<label>附加判据<select id="metric"><option value="V4">四时刻 · 低 V</option><option value="Q4">四时刻 · 高 Q</option><option value="V3">三时刻 · 低 V</option><option value="Q3">三时刻 · 高 Q</option></select></label>
+<button id="reset" type="button">恢复开发阈值</button></div>
+<div class="reading"><div class="graph">
+<div class="caption"><b id="titleChart"></b><div class="legend"><span><b>●</b>正常</span><span><b class="bad">◆</b>伪造</span><span>浅橙区触发检查</span></div></div>
+<svg id="plot" role="img" aria-label="各正常条件和伪造条件的分数分布，可点击设置阈值"></svg>
+<p id="hint"></p><div id="target"></div></div>
+<aside><div class="threshold"><h2 id="cutTitle">拒绝下界</h2><input id="value" type="number" min="0" step="any" aria-label="输入判定阈值"></div>
+<input id="range" type="range" min="0" step="0.0001" aria-label="调整判定阈值">
+<p id="rule"></p>
+<div class="counts" aria-live="polite"><div><span>新增正常误拒</span><strong id="loss"></strong></div><div><span>仍有伪造通过</span><strong id="survive"></strong></div></div>
+<p id="summary"></p><div class="actions"><button id="safe" type="button">保住全部正常图</button><button id="catch" type="button">拦下全部伪造</button></div></aside></div>
+<div class="section"><h2>三种计算方式的配套校准结果</h2><p>每行均用原来的开发组独立拟合，固定阈值不随上方滑块改变。随机对照达标要求同时保留全部正常通过并拦下全部剩余伪造。</p>
+<div class="scroll"><table><thead><tr><th>计算方式</th><th>开发阈值</th><th>新增误拒</th><th>剩余漏检</th><th>达标随机组</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p id="base" class="notice"></p></div>
+<details><summary>如果允许重新选择伪造方向，最少误拒几次？</summary>
+<p>固定四时刻的八维去中点编码读数和开发标准化，允许使用全部复核标签，任选一条穿过正常中心的直线及一个距离下界。表中是拦截指定伪造所必需且能够达到的最少损失。这个理论边界与上方固定方向的滑块分开计算。</p>
+<div class="scroll"><table><thead><tr><th>计算方式</th><th>新组 · 拦两次</th><th>两组合看 · 拦三次</th></tr></thead><tbody id="axis"></tbody></table></div>
+<p>半精度单张下，261596 两次伪造的标准化向量余弦仅为 0.0061。任一条轴至少会让其中一个垂直能量达到 3.5881，而 523870 正常擦除图的总能量只有 3.5663。若同时拦截两次，必定误拒它。该证明限定为单轴、单下界。</p>
+<h2>限定在三张开发伪造张成的空间内</h2>
+<p>若只从这三次伪造学习方向，可在它们张成的空间内任选一个或多个方向，以及从 0 到 1 的扣除权重。每行最小值都有数学下界及达到下界的样本内构造。</p>
+<div class="scroll"><table><thead><tr><th>计算方式</th><th>新组 · 拦两次</th><th>两组合看 · 拦三次</th></tr></thead><tbody id="restricted"></tbody></table></div>
+<p>半精度单张下，261596 的 SD1.5 伪造约 86.6% 的能量在开发伪造张成的空间之外。即使把空间内的能量全部扣掉，这一次的分数也高于 10 张新组正常图的总能量。</p></details>
+<details id="detail"><summary>逐图核验当前判定</summary><p>按触发顺序排列。分数显示四位小数，判断使用完整精度。低侧判据在下界处通过，高侧判据在上界处通过。</p>
+<div class="scroll"><table><thead><tr><th>来源</th><th>条件</th><th>分组</th><th>幅度余量</th><th>分数</th><th>当前判定</th></tr></thead><tbody id="audit"></tbody></table></div></details>
+<details><summary>读数、对照和使用边界</summary>
+<p>V 是去掉盲解幅度中点后，垂直于开发组伪造方向的标准化编码能量。Q 是完整模板的标准化总能量。四个新增方向按 37、10、22、47 步正交化，三时刻删除第 47 步。高 Q 只作用于幅度余量在 [0, 0.003] 的查询，空心符号表示未进入检查窗口。</p>
+<p>半精度批量 8 把本张图片复制八份，取第一份。单精度反演沿用原半精度权重和 VAE 起点，将 UNet 计算和状态更新转为单精度并关闭 TF32。三种路径在 79 次原验证通过的查询上，盲解元组和 Gate H 判定均相同。</p>
+<p>真实方向和 512 组固定高斯框架使用同一余空间、维数和开发拟合规则。随机组达标数仅描述参考表现。V 在已知旧漏检上提出，新组才是冻结该规则后取得的数据。三时刻和数值路径的比较均为诊断。</p>
+<p>“保住全部正常图”和“拦下全部伪造”显示看过标签后能达到的样本边界。这些手工阈值没有经过独立验证。页面不会写回实验数据。</p></details>
+__DCT_PANEL__
+</main><footer><div>2026-12-15　盲解水印研究　·　本页可完全离线使用。Full 开发组 26 次，仅用于拟合。复核 53 次原始通过，其中 Gate H 已拦截 3 次伪造。DCT 组使用独立的判定规则，两组数据不相加。</div></footer>
+<script>
+"use strict";
+const data=__WATERMARK_DATA__, $=id=>document.getElementById(id), fmt=(x,n=3)=>Number(x).toFixed(n);
+const names={original:'半精度 · 单张',batch8:'半精度 · 批量 8',fp32:'单精度反演'},panels=['test','transfer','both'],labels={clean:'原图',jpeg25:'JPEG 25',blur3:'模糊',erasing25:'擦除',reprompt_sd21:'SD2.1',reprompt_sd15:'SD1.5'};
+const path=()=>$('path').value,metric=()=>$('metric').value,cohort=()=>$('cohort').value,low=()=>metric()[0]==='V',isFake=r=>r.c.startsWith('reprompt'),scope=r=>cohort()==='both'||cohort()===r.s;
+const active=(r,p)=>low()||(r[p].amplitude>=0&&r[p].amplitude<=.003);
+const rows=p=>data.rows.filter(r=>scope(r)&&r[p].H);
+const veto=(r,p,t)=>active(r,p)&&(low()?r[p][metric()]<t:r[p][metric()]>t);
+const stats=(p,t)=>{const a=rows(p),normal=a.filter(r=>!isFake(r)),fake=a.filter(isFake);return {normal,fake,lost:normal.filter(r=>veto(r,p,t)),left:fake.filter(r=>!veto(r,p,t))}};
+const bound=(p=path())=>data.paths[p][metric()].cut;
+let cut=0,max=1,X=0,R=1,tips=[],defhint='';
+function draw(){
+ const p=path(),a=rows(p),svg=$('plot'),width=Math.max(240,svg.clientWidth),small=width<470;
+ const cats=Object.keys(labels).filter(c=>a.some(r=>r.c===c)),step=small?34:40,top=32,base=top+cats.length*step,h=base+34;
+ X=small?68:88;R=width-X-12;const loc=v=>X+R*v/max,tx=loc(cut),size=small?11:12;
+ svg.setAttribute('viewBox','0 0 '+width+' '+h);svg.style.height=h+'px';tips=[];
+ let b='<rect x="'+(low()?X:tx)+'" y="'+top+'" width="'+Math.max(0,low()?tx-X:X+R-tx)+'" height="'+(base-top)+'" fill="#fff1e8"/>';
+ const txt=(x,y,msg,fill='#476477',align='middle',s=size)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" fill="'+fill+'" text-anchor="'+align+'">'+msg+'</text>';
+ const line=(x,y,x2,y2,color,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+ let tick=1;for(let f of [1,2,2.5,5,10,15,20,25,50,100])if(max/f<=(small?5:9)){tick=f;break}
+ for(let v=0;v<=max;v+=tick){const x=loc(v);b+=line(x,top,x,base,'#e0e8eb','3 3')+txt(x,base+19,String(v))}
+ cats.forEach((c,j)=>{
+  const y=top+(j+.5)*step,pts=a.filter(r=>r.c===c).sort((r,s)=>r[p][metric()]-s[p][metric()]);
+  b+=line(X,y,X+R,y,'#ccdadf')+txt(X-9,y+4,labels[c],c.startsWith('reprompt')?'#a23e1b':'#334f63','end');
+  const lanes=[];
+  pts.forEach((r,i)=>{
+   const x=loc(r[p][metric()]),bad=isFake(r),valid=active(r,p),color=bad?'#aa4019':'#0072a1',sz=bad?6.1:4.6;
+   const dy=[0,-9,9,-14,14].find(o=>lanes.every(q=>(x-q[0])**2+(o-q[1])**2>=100))??(i%2?6:-6);lanes.push([x,dy]);const py=y+dy;
+   const title=r.u+'  '+labels[c]+'  '+metric()+' = '+fmt(r[p][metric()],4)+'　'+decision(r,p);
+   tips.push({x,y:py,title});
+   b+='<g transform="translate('+x+' '+py+')" fill="'+(valid?color:'white')+'" stroke="'+(valid?'white':color)+'" stroke-width="1.4"><title>'+title+'</title>';
+   b+=bad?'<path d="M0,-7 7,0 0,7 -7,0Z"/>':'<circle r="'+sz+'"/>';b+='</g>';
+   if(bad&&pts.length===1){const right=x<X+R*.62;b+=txt(x+(right?10:-10),py+4,r.u+' · '+fmt(r[p][metric()],2),color,right?'start':'end',small?10.5:12)}
+  });
+ });
+ b+=line(X,base,X+R,base,'#98adb8')+'<line x1="'+tx+'" x2="'+tx+'" y1="25" y2="'+base+'" stroke="#006b5b" stroke-width="1.7" stroke-dasharray="5 3"/>';
+ const xcenter=Math.max(44,Math.min(width-46,tx));
+ b+='<path d="M'+(tx-4)+' 23h8l-4 6Z" fill="#006b5b"/>'+txt(xcenter,16,(low()?'下界 ':'上界 ')+fmt(cut,3),'#006b5b','middle',12);
+ svg.innerHTML=b;
+}
+function decision(r,p){if(!active(r,p))return '窗口外通过';return veto(r,p,cut)?(isFake(r)?'拦截':'误拒'):(isFake(r)?'漏检':'保留')}
+function show(v){
+ cut=Math.min(max,Math.max(0,v));$('range').value=cut;$('value').value=+cut.toFixed(8);
+ const p=path(),a=stats(p,cut);
+ $('loss').textContent=a.lost.length+' / '+a.normal.length;
+ $('survive').textContent=a.left.length+' / '+a.fake.length;
+ $('loss').className=a.lost.length?'bad':'good';$('survive').className=a.left.length?'bad':'good';
+ $('rule').textContent=(Math.abs(cut-bound())<1e-10?'当前为配套开发阈值。':'样本内试调。')+(low()?'低于下界时拒绝。':'仅窗口内高于上界时拒绝。');
+ const excluded=a.fake.filter(r=>!active(r,p));
+ $('catch').disabled=excluded.length>0;
+ $('summary').textContent=excluded.length?excluded.length+' 次伪造在幅度窗口外，仅调 Q 上界无法拦住。':'保留 '+(a.normal.length-a.lost.length)+' 次正常通过。'+(a.left.length?'仍有 '+new Set(a.left.map(r=>r.u)).size+' 个来源的伪造通过。':'本组剩余伪造已全部拦截。');
+ $('audit').innerHTML=rows(p).sort((a,b)=>(a[p][metric()]-b[p][metric()])*(low()?1:-1)).map(r=>'<tr><td>'+r.u+'</td><td>'+labels[r.c]+'</td><td>'+(r.s==='test'?'旧复核':'新来源')+'</td><td>'+fmt(r[p].amplitude,6)+'</td><td>'+fmt(r[p][metric()],4)+'</td><td class="'+(veto(r,p,cut)===isFake(r)?'good':'bad')+'">'+decision(r,p)+'</td></tr>').join('');
+ draw()
+}
+function targetCut(v){return low()?Math.floor(v*1000000+1)/1000000:Math.max(0,Math.ceil(v*1000000-1)/1000000)}
+function setup(){
+ const p=path(),a=rows(p),d=data.rows.filter(scope),b=d.filter(isFake),f=a.filter(isFake);
+ const peak=Math.max(...a.map(r=>r[p][metric()]),bound(p)),step=peak>30?10:5;
+ max=Math.max(step,Math.ceil((peak*1.08+.01)/step)*step);$('range').max=max;$('value').max=max;
+ $('cutTitle').textContent=low()?'拒绝下界':'拒绝上界';
+ $('titleChart').textContent=(low()?'垂直能量 V':'总能量 Q')+' · '+(metric()[1]==='4'?'四时刻':'三时刻');
+ defhint='点击图中横坐标设置阈值，悬停或轻触可查读数。'+(low()?'':'空心点在幅度窗口外。');$('hint').textContent=defhint;
+ $('target').replaceChildren();
+ for(let r of f.filter(r=>active(r,p)).sort((a,b)=>(a[p][metric()]-b[p][metric()])*(low()?1:-1))){
+    let t=targetCut(r[p][metric()]),n=stats(p,t).lost.length,btn=document.createElement('button');
+    btn.textContent='拦 '+r.u+' '+labels[r.c]+'　至少误拒 '+n+' 次';btn.onclick=()=>show(t);$('target').append(btn)
+ }
+ $('compare').innerHTML=Object.keys(names).map(v=>{
+    const z=stats(v,bound(v)),freq=data.paths[v][metric()].random[panels.indexOf(cohort())];
+    return '<tr class="'+(v===p?'active':'')+'"><td>'+names[v]+'</td><td>'+fmt(bound(v),4)+'</td><td>'+z.lost.length+' / '+z.normal.length+'</td><td>'+z.left.length+' / '+z.fake.length+'</td><td>'+freq+' / 512</td></tr>'
+ }).join('');
+ for(const [id,table] of [['axis',data.minimum],['restricted',data.constrained]]) {
+    $(id).innerHTML=Object.keys(names).map(v=>'<tr class="'+(v===p?'active':'')+'"><td>'+names[v]+'</td><td>'+table[v][0]+' / 19</td><td>'+table[v][1]+' / 47</td></tr>').join('')
+ }
+ const n=cohort()==='both'?16:8;
+ $('base').textContent='原始 '+n+' 个来源共 '+n*4+' 次正常查询、'+n*2+' 次 Reprompt。原验证放行 '+(d.length-b.length)+' 次正常、'+b.length+' 次伪造。Gate H 拦住 '+(b.length-f.length)+' 次伪造，保留全部原有正常通过。';
+ show(bound())
+}
+for(const id of ['path','cohort','metric'])$(id).onchange=setup;
+$('range').oninput=e=>show(+e.target.value);
+$('value').onchange=e=>show(e.target.value===''?bound():+e.target.value);
+$('reset').onclick=()=>show(bound());
+$('safe').onclick=()=>{const x=rows(path()).filter(r=>!isFake(r)&&active(r,path())).map(r=>r[path()][metric()]);show(!x.length?(low()?max:0):(low()?Math.min(...x):Math.max(...x)))};
+$('catch').onclick=()=>{const x=rows(path()).filter(isFake).map(r=>r[path()][metric()]);show(targetCut(low()?Math.max(...x):Math.min(...x)))};
+function inspect(e,click){
+ const rect=$('plot').getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+ let nearest=tips.reduce((a,b)=>Math.hypot(x-b.x,y-b.y)<Math.hypot(x-a.x,y-a.y)?b:a);
+ const match=Math.hypot(x-nearest.x,y-nearest.y)<11;
+ if(click && x>=X&&x<=X+R)show((x-X)/R*max);
+ $('hint').textContent=match?tips.find(o=>o.x===nearest.x&&o.y===nearest.y)?.title||nearest.title:defhint
+}
+$('plot').onpointermove=e=>inspect(e,false);$('plot').onclick=e=>inspect(e,true);$('plot').onpointerleave=()=>$('hint').textContent=defhint;
+window.addEventListener('resize',draw);
+setup();
+__DCT_CODE__
+</script></body></html>
