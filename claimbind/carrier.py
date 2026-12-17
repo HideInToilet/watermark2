@@ -677,6 +677,10 @@ class HybridClaimConfig:
     r_slot_max: float = 64.0
     gamma_l32: float = 0.62    # 48 bits x 130 reps = 6,240 coords
     gamma_global: float = 0.50 # 5,760 coords continuous SSCD + CLIP/Phys anchor
+    # Optional per-band spectral shaping (overrides scalar gamma_l32 / gamma_global when provided)
+    gamma_l32_bands: Optional[Tuple[float, float, float]] = None
+    gamma_global_bands: Optional[Tuple[float, float, float]] = None
+    band_edges: Optional[Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float]]] = None
     nonce_bits: int = 16
     nonce_reps: int = 48
     det_coords: int = 1024
@@ -717,11 +721,24 @@ class HybridClaimCarrier:
         )
 
         # 2. Disjoint magnitude sub-channels A (L32+CRC16) and B (Continuous Global), both stratified across 3 bands!
-        self.band_edges = ((14.0, 28.0), (28.0, 42.0), (42.0, self.cfg.r_slot_max))
+        if self.cfg.band_edges is not None:
+            self.band_edges = tuple(self.cfg.band_edges)
+        else:
+            self.band_edges = ((self.cfg.r_core_freeze, 28.0), (28.0, 42.0), (42.0, self.cfg.r_slot_max))
+        self.gamma_l32_b = (
+            tuple(float(x) for x in self.cfg.gamma_l32_bands)
+            if self.cfg.gamma_l32_bands is not None
+            else (float(self.cfg.gamma_l32),) * 3
+        )
+        self.gamma_glob_b = (
+            tuple(float(x) for x in self.cfg.gamma_global_bands)
+            if self.cfg.gamma_global_bands is not None
+            else (float(self.cfg.gamma_global),) * 3
+        )
         rng_mag = _prf_rng(self.key, "claimbind|hybrid_v3|mag_perm")
         a_parts, b_parts = [], []
-        n_a = self.cfg.cert_bits * self.cfg.slot_reps  # 6,240
-        n_b = self.cfg.global_coords                   # 5,760
+        n_a = self.cfg.cert_bits * self.cfg.slot_reps
+        n_b = self.cfg.global_coords
         total_need = n_a + n_b
         # Split each radial band proportionally (~52% to L32 slots, ~48% to Continuous Global)
         for r0, r1 in self.band_edges:
@@ -741,6 +758,10 @@ class HybridClaimCarrier:
         self.global_mask = np.zeros(self.d, dtype=bool); self.global_mask[self.global_idx] = True
         self.slot_band_masks = [(self.radii >= r0) & (self.radii < r1) & self.slot_mask for r0, r1 in self.band_edges]
         self.glob_band_masks = [(self.radii >= r0) & (self.radii < r1) & self.global_mask for r0, r1 in self.band_edges]
+        self.gamma_vec = np.zeros(self.d, dtype=np.float64)
+        for bi, (sm, gm) in enumerate(zip(self.slot_band_masks, self.glob_band_masks)):
+            self.gamma_vec[sm] = self.gamma_l32_b[bi]
+            self.gamma_vec[gm] = self.gamma_glob_b[bi]
 
     def _derive_pilot_xi(self, nonce_u16: int) -> Tuple[np.ndarray, np.ndarray]:
         g0 = _prf_rng(self.key, f"claimbind|hybrid_v3|g0|{int(nonce_u16):04x}").standard_normal(self.d)
@@ -797,12 +818,12 @@ class HybridClaimCarrier:
         s_bpsk = np.where(cert48 == 1, 1.0, -1.0)[:, None]
 
         g_wm = g0.copy()
-        gl = float(self.cfg.gamma_l32)
-        g_wm[self.slot_idx] = math.sqrt(1.0 - gl * gl) * g0[self.slot_idx] + gl * (s_bpsk * xi)
+        gl_slot = self.gamma_vec[self.slot_idx]
+        g_wm[self.slot_idx] = np.sqrt(1.0 - gl_slot * gl_slot) * g0[self.slot_idx] + gl_slot * (s_bpsk * xi)
 
-        gg = float(self.cfg.gamma_global)
+        gg_glob = self.gamma_vec[self.global_idx]
         h_glob = self._project_global_vec(nonce_u16, global_unit_vec)
-        g_wm[self.global_idx] = math.sqrt(1.0 - gg * gg) * g0[self.global_idx] + gg * h_glob[self.global_idx]
+        g_wm[self.global_idx] = np.sqrt(1.0 - gg_glob * gg_glob) * g0[self.global_idx] + gg_glob * h_glob[self.global_idx]
 
         w_wm = sigma * gauss_to_halfnorm(g_wm)
         diff = w_wm - w_draft
@@ -860,16 +881,20 @@ class HybridClaimCarrier:
 
         g0, xi = self._derive_pilot_xi(best_nonce)
 
-        # (A) Decode exact 48-bit L32 + CRC16 with Bussgang pilot cancellation + List-3 soft flip
+        # (A) Decode exact 48-bit L32 + CRC16 with exact per-band Bussgang pilot cancellation + List-3 soft flip
         w_resid_a = np.zeros(self.d, dtype=np.float64)
-        for bmask in self.slot_band_masks:
+        for bi, bmask in enumerate(self.slot_band_masks):
+            gl_b = self.gamma_l32_b[bi]
+            if gl_b <= 0.0 or not np.any(bmask):
+                continue
             ub = u_signed[bmask]
             yb = (ub - float(np.mean(ub))) / (float(np.std(ub)) + 1e-12)
             g0_b = g0[bmask]
             beta_b = float(np.dot(yb, g0_b) / (float(np.dot(g0_b, g0_b)) + 1e-12))
+            c_b = max(beta_b / math.sqrt(max(1.0 - gl_b * gl_b, 1e-12)), 0.0)
             rb = yb - beta_b * g0_b
             vb = max(float(np.mean(rb * rb)), 1e-4)
-            w_resid_a[bmask] = (max(beta_b, 0.0) / vb) * rb
+            w_resid_a[bmask] = (c_b * gl_b / vb) * rb
 
         llrs = np.sum(w_resid_a[self.slot_idx] * xi, axis=1)  # (48,)
         hard = (llrs >= 0.0).astype(np.uint8)
@@ -896,17 +921,19 @@ class HybridClaimCarrier:
                 flips_used = int(best_c[1])
                 decoded_48 = best_c[2]
 
-        # (B) Continuous Bussgang Wiener estimation of global visual cosine rho_global + analytical SE!
+        # (B) Continuous per-band Bussgang Wiener estimation of global visual cosine rho_global + analytical SE!
         rho_global = float("nan")
         se_global = float("inf")
         if query_global_unit_vec is not None:
             h_glob = self._project_global_vec(best_nonce, query_global_unit_vec)
-            gg = float(self.cfg.gamma_global)
-            p_sc = math.sqrt(1.0 - gg * gg)
             info_g = 0.0
             num_g = 0.0
-            for bmask in self.glob_band_masks:
+            for bi, bmask in enumerate(self.glob_band_masks):
+                gg = self.gamma_glob_b[bi]
                 nb_m = int(np.sum(bmask))
+                if gg <= 0.0 or nb_m < 16:
+                    continue
+                p_sc = math.sqrt(max(1.0 - gg * gg, 1e-12))
                 ub = u_signed[bmask]
                 yb = (ub - float(np.mean(ub))) / (float(np.std(ub)) + 1e-12)
                 g0_b = g0[bmask]
