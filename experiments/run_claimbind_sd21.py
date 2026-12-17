@@ -31,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from claimbind.carrier import GoldilocksMidBandCarrier, MidBandConfig
+from claimbind.carrier import GoldilocksMidBandCarrier, MidBandConfig, PilotSlotCarrier, PilotSlotConfig
 from claimbind.schema import (
     COLORS,
     Claim,
@@ -294,15 +294,16 @@ def main():
     parser.add_argument("--clip", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/clip-vit-large-patch14")
     parser.add_argument("--blip2", type=str, default="/data2/liyanlei/watermark_research/models/seal/blip2-flan-t5-xl")
     parser.add_argument("--sscd", type=str, default="/data2/liyanlei/watermark_research/models/sscd/sscd_disc_mixup.torchscript.pt")
-    parser.add_argument("--null-dir", type=str, default="/data2/liyanlei/watermark_research/datasets/unified_coco_nulls_20261115")
-    parser.add_argument("--out-dir", type=str, default="/data2/liyanlei/watermark2_claimbind/run_v1")
+    parser.add_argument("--null-dir", type=str, default="/data2/liyanlei/watermark_research/datasets/confirmation100_relay_v11/rgb512")
+    parser.add_argument("--out-dir", type=str, default="/data2/liyanlei/watermark2_claimbind/run_v2_pilotslot")
+    parser.add_argument("--carrier", type=str, choices=("pilot_slot", "midband_sign"), default="pilot_slot")
     parser.add_argument("--n-cal", type=int, default=32)
     parser.add_argument("--n-test", type=int, default=64)
     parser.add_argument("--n-imprint", type=int, default=12)
     parser.add_argument("--n-null", type=int, default=64)
-    parser.add_argument("--draft-steps", type=int, default=15)
+    parser.add_argument("--draft-steps", type=int, default=25)
     parser.add_argument("--gen-steps", type=int, default=50)
-    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--batch-size", type=int, default=2)
     args = parser.parse_args()
 
     t0 = time.time()
@@ -321,7 +322,10 @@ def main():
     print(f"[ClaimBind] Loaded {len(cal_fams)} cal + {len(test_fams)} test = {len(fams)} prompt families.", flush=True)
 
     master_key = b"ClaimBind_SD21_MasterKey_20261217"
-    carrier = GoldilocksMidBandCarrier(master_key, MidBandConfig())
+    if args.carrier == "pilot_slot":
+        carrier = PilotSlotCarrier(master_key, PilotSlotConfig())
+    else:
+        carrier = GoldilocksMidBandCarrier(master_key, MidBandConfig())
     simhash = GlobalSimHash32(master_key)
 
     # -----------------------------------------------------------------------
@@ -435,7 +439,10 @@ def main():
                 else:
                     g_b = np.array(rec["open_g32"], dtype=np.uint8)
                     l_b = np.array(rec["open_l32"], dtype=np.uint8)
-                emb = carrier.embed_certificate(d_info["w_draft"], d_info["nonce_u16"], g_b, l_b)
+                if args.carrier == "pilot_slot":
+                    emb = carrier.embed_certificate(d_info, g_b, l_b)
+                else:
+                    emb = carrier.embed_certificate(d_info["w_draft"], d_info["nonce_u16"], g_b, l_b)
                 zs.append(emb["z_wm"])
                 z_wm_store[(arm, fid)] = emb["z_wm"]
                 embed_stats[arm].append({
@@ -634,7 +641,7 @@ def main():
             row.update(g_sc)
 
             try:
-                decoded_claims = unpack_l32(l_dec)
+                decoded_claims = unpack_l32(l_dec, spatial_grounded=(arm == "draft15"))
                 row["l32_syntax_ok"] = True
             except ValueError as exc:
                 decoded_claims = []

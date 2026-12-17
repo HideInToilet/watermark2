@@ -5,7 +5,8 @@ Each 16-bit slot encodes:
   bits 15..11 (5 bits): class_id      (1..30)
   bits 10..9  (2 bits): claim_type    (1=color, 2=presence, 3=count)
   bits  8..5  (4 bits): value         (color 1..11 | size_bin 1..3 | count 2..15)
-  bits  4..1  (4 bits): spatial_cell  (0=global/multi, 1..9 = 3x3 grid cell)
+  bits  4..1  (4 bits): spatial_cell  (0..15 = 4x4 spatial grid cell row*4+col for color/presence;
+                                       0 = scene-wide for count)
   bit   0     (1 bit) : even_parity   (parity over bits 15..1)
 
 Total: 32 bits (exact drop-in replacement for L32 in G32 + L32 = 64-bit certificates).
@@ -18,8 +19,6 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-# First 18 classes match the original lab benchmark order for 100% compatibility;
-# extended up to 30 common COCO/scene classes (fits cleanly in 5 bits: 1..30).
 CLASSES: Tuple[str, ...] = (
     "truck", "dog", "cat", "motorcycle", "car", "chair", "person", "bicycle",
     "bus", "train", "boat", "bird", "horse", "sheep", "cow", "bench", "table", "couch",
@@ -33,11 +32,11 @@ COLORS: Tuple[str, ...] = (
 
 SIZE_BINS: Tuple[str, ...] = ("small", "medium", "large")
 
-CELL_NAMES: Tuple[str, ...] = (
-    "global",
-    "top-left", "top-center", "top-right",
-    "middle-left", "center", "middle-right",
-    "bottom-left", "bottom-center", "bottom-right",
+# 4x4 human-readable spatial coordinates (row 0..3 = top..bottom, col 0..3 = left..right)
+CELL_NAMES: Tuple[str, ...] = tuple(
+    f"{r_lbl}-{c_lbl}"
+    for r_lbl in ("top", "upper-mid", "lower-mid", "bottom")
+    for c_lbl in ("left", "center-left", "center-right", "right")
 )
 
 TYPE_TO_ID: Dict[str, int] = {"color": 1, "presence": 2, "count": 3}
@@ -59,7 +58,7 @@ COLOR_WORDS: Dict[str, str] = {c: c for c in COLORS} | {
     "grey": "gray", "silver": "gray", "violet": "purple", "crimson": "red",
     "scarlet": "red", "maroon": "red", "navy": "blue", "cyan": "blue",
     "turquoise": "blue", "emerald": "green", "olive": "green", "gold": "yellow",
-    "golden": "yellow", "tan": "brown", "beige": "brown", "tan-colored": "brown",
+    "golden": "yellow", "tan": "brown", "beige": "brown",
 }
 
 NUMBERS: Dict[str, int] = {
@@ -75,7 +74,7 @@ class Claim:
     cls: str
     kind: str  # "color" | "presence" | "count"
     value: Any  # color str | size_bin str ("small"/"medium"/"large") | int count
-    spatial_cell: int = 0  # 0=global/multi, 1..9 = 3x3 cell
+    spatial_cell: int = -1  # -1=ungrounded (open-loop/count), 0..15 = 4x4 grid cell
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -91,26 +90,29 @@ class Claim:
             cls=str(d["class"]),
             kind=str(d["type"]),
             value=d["value"],
-            spatial_cell=int(d.get("spatial_cell", 0)),
+            spatial_cell=int(d.get("spatial_cell", -1)),
         )
 
 
-def point_to_cell_3x3(cx_norm: float, cy_norm: float) -> int:
-    """Map normalized box center (cx, cy) in [0, 1]^2 to 3x3 grid cell index in 1..9."""
-    col = min(2, max(0, int(float(cx_norm) * 3.0)))
-    row = min(2, max(0, int(float(cy_norm) * 3.0)))
-    return row * 3 + col + 1
+def point_to_cell_4x4(cx_norm: float, cy_norm: float) -> int:
+    """Map normalized box center (cx, cy) in [0, 1]^2 to 4x4 grid cell index in 0..15."""
+    col = min(3, max(0, int(float(cx_norm) * 4.0)))
+    row = min(3, max(0, int(float(cy_norm) * 4.0)))
+    return row * 4 + col
+
+
+# Keep alias for backwards compatibility
+point_to_cell_3x3 = point_to_cell_4x4
 
 
 def cell_to_rc(cell: int) -> Tuple[int, int]:
-    assert 1 <= cell <= 9
-    idx = cell - 1
-    return idx // 3, idx % 3
+    assert 0 <= cell <= 15
+    return cell // 4, cell % 4
 
 
 def cell_distance_linf(cell_a: int, cell_b: int) -> int:
-    """Chebyshev (L_inf) grid distance between two 3x3 cells (0=same, 1=adjacent, 2=opposite)."""
-    if cell_a == 0 or cell_b == 0:
+    """Chebyshev (L_inf) grid distance between two 4x4 cells (0=same, 1=3x3 neighborhood, 2..3=far)."""
+    if cell_a < 0 or cell_b < 0:
         return 0
     ra, ca = cell_to_rc(cell_a)
     rb, cb = cell_to_rc(cell_b)
@@ -147,7 +149,7 @@ def pack_claim16(claim: Claim) -> int:
         elif claim.value in SIZE_BINS:
             val_id = SIZE_BINS.index(claim.value) + 1
         else:
-            val_id = 2  # default medium
+            val_id = 2
     elif claim.kind == "count":
         c = int(claim.value)
         if not (2 <= c <= 15):
@@ -156,16 +158,16 @@ def pack_claim16(claim: Claim) -> int:
     else:
         raise ValueError(f"Unsupported kind: {claim.kind}")
 
-    cell = int(claim.spatial_cell)
-    if not (0 <= cell <= 9):
-        raise ValueError(f"spatial_cell must be in 0..9, got {cell}")
+    cell_bits = 0 if claim.spatial_cell < 0 else int(claim.spatial_cell)
+    if not (0 <= cell_bits <= 15):
+        raise ValueError(f"spatial_cell must be in -1..15, got {claim.spatial_cell}")
 
-    top15 = (cls_id << 10) | (kind_id << 8) | (val_id << 4) | cell
+    top15 = (cls_id << 10) | (kind_id << 8) | (val_id << 4) | cell_bits
     parity = _even_parity15(top15)
     return (top15 << 1) | parity
 
 
-def unpack_claim16(word: int) -> Optional[Claim]:
+def unpack_claim16(word: int, spatial_grounded: bool = True) -> Optional[Claim]:
     if word == 0:
         return None
     if not (0 <= word <= 0xFFFF):
@@ -183,8 +185,6 @@ def unpack_claim16(word: int) -> Optional[Claim]:
         raise ValueError(f"Invalid class_id: {cls_id}")
     if kind_id not in ID_TO_TYPE:
         raise ValueError(f"Invalid kind_id: {kind_id}")
-    if not (0 <= cell <= 9):
-        raise ValueError(f"Invalid spatial_cell: {cell}")
 
     cls_name = CLASSES[cls_id - 1]
     kind = ID_TO_TYPE[kind_id]
@@ -201,7 +201,8 @@ def unpack_claim16(word: int) -> Optional[Claim]:
             raise ValueError(f"Invalid count: {val_id}")
         val = int(val_id)
 
-    return Claim(cls=cls_name, kind=kind, value=val, spatial_cell=cell)
+    sc = -1 if (kind == "count" or not spatial_grounded) else int(cell)
+    return Claim(cls=cls_name, kind=kind, value=val, spatial_cell=sc)
 
 
 def pack_l32(claims: List[Claim]) -> np.ndarray:
@@ -215,7 +216,7 @@ def pack_l32(claims: List[Claim]) -> np.ndarray:
     return np.unpackbits(np.frombuffer(raw, dtype=np.uint8)).astype(np.uint8)
 
 
-def unpack_l32(bits: np.ndarray) -> List[Claim]:
+def unpack_l32(bits: np.ndarray, spatial_grounded: bool = True) -> List[Claim]:
     """Decode a 32-bit binary array into 0..2 validated Claims (raises ValueError on corruption)."""
     arr = np.asarray(bits, dtype=np.uint8).reshape(-1)
     if arr.size != 32 or not np.all((arr == 0) | (arr == 1)):
@@ -230,7 +231,7 @@ def unpack_l32(bits: np.ndarray) -> List[Claim]:
             continue
         if saw_empty:
             raise ValueError("Non-empty claim after empty slot")
-        c = unpack_claim16(word)
+        c = unpack_claim16(word, spatial_grounded=spatial_grounded)
         assert c is not None
         if c in claims:
             raise ValueError("Duplicate claim in L32")
@@ -240,7 +241,11 @@ def unpack_l32(bits: np.ndarray) -> List[Claim]:
 
 def format_claim_human(claim: Claim) -> str:
     """Render a decoded claim into a crisp plain-English forensic statement."""
-    loc = f" @ {CELL_NAMES[claim.spatial_cell]} (cell {claim.spatial_cell})" if claim.spatial_cell > 0 else " (scene-wide)"
+    if claim.spatial_cell >= 0 and claim.kind != "count":
+        r, c = cell_to_rc(claim.spatial_cell)
+        loc = f" @ {CELL_NAMES[claim.spatial_cell]} (grid {r},{c})"
+    else:
+        loc = " (scene-wide)"
     if claim.kind == "color":
         return f"{claim.value} {claim.cls}{loc}"
     if claim.kind == "count":
@@ -249,11 +254,6 @@ def format_claim_human(claim: Claim) -> str:
 
 
 def parse_prompt_candidates(caption: str) -> List[Claim]:
-    """
-    Parse candidate semantic claims from a text prompt (upgraded A-adapt parser).
-    Returns prioritized candidate Claims (color > count > presence) with spatial_cell=0
-    so that closed-loop draft verification can ground each claim's actual spatial cell & attribute.
-    """
     tokens = re.findall(r"[a-z]+|\d+|[,.;]", caption.lower())
     mentions = [
         (i, WORDS[t])
@@ -304,11 +304,11 @@ def parse_prompt_candidates(caption: str) -> List[Claim]:
             " ".join(tokens),
         ))
         if len(colors) == 1 and not subset:
-            claim = Claim(cls=cls, kind="color", value=next(iter(colors)), spatial_cell=0)
+            claim = Claim(cls=cls, kind="color", value=next(iter(colors)), spatial_cell=-1)
         elif count is not None and 2 <= count <= 15:
-            claim = Claim(cls=cls, kind="count", value=int(count), spatial_cell=0)
+            claim = Claim(cls=cls, kind="count", value=int(count), spatial_cell=-1)
         else:
-            claim = Claim(cls=cls, kind="presence", value="medium", spatial_cell=0)
+            claim = Claim(cls=cls, kind="presence", value="medium", spatial_cell=-1)
         if claim not in claims:
             claims.append(claim)
 

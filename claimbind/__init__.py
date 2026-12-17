@@ -1,5 +1,5 @@
 """ClaimBind: Closed-Loop Spatially-Grounded Interpretable Claim Watermarking."""
-from .carrier import GoldilocksMidBandCarrier, MidBandConfig, SpreadSignXORCarrier
+from .carrier import GoldilocksMidBandCarrier, MidBandConfig, PilotSlotCarrier, PilotSlotConfig, SpreadSignXORCarrier
 from .schema import (
     CLASSES,
     COLORS,
@@ -9,13 +9,15 @@ from .schema import (
     format_claim_human,
     pack_l32,
     parse_prompt_candidates,
-    point_to_cell_3x3,
+    point_to_cell_4x4,
     unpack_l32,
 )
 
 __all__ = [
     "GoldilocksMidBandCarrier",
     "MidBandConfig",
+    "PilotSlotCarrier",
+    "PilotSlotConfig",
     "SpreadSignXORCarrier",
     "CLASSES",
     "COLORS",
@@ -25,6 +27,6 @@ __all__ = [
     "format_claim_human",
     "pack_l32",
     "parse_prompt_candidates",
-    "point_to_cell_3x3",
+    "point_to_cell_4x4",
     "unpack_l32",
 ]

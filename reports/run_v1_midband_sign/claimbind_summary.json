@@ -1,0 +1,484 @@
+{
+  "protocol": {
+    "n_cal": 32,
+    "n_test": 64,
+    "n_imprint": 12,
+    "n_null": 0,
+    "draft_steps": 15,
+    "gen_steps": 50,
+    "elapsed_sec": 5166.4
+  },
+  "geometry": {
+    "draft15": {
+      "mean_cos_z": 0.7454202477871609,
+      "mean_cos_low_r14": 0.9999999999999986,
+      "mean_energy_l2_sq": 8356.387815062923
+    },
+    "openloop": {
+      "mean_cos_z": 0.7462463561134939,
+      "mean_cos_low_r14": 0.9999999999999986,
+      "mean_energy_l2_sq": 8328.853439764862
+    }
+  },
+  "draft15_to_release_lpips_mean": 0.511906584414343,
+  "imprint_cover_lpips_mean": {
+    "draft15": 0.01733888724508385,
+    "openloop": 0.018209177457417052
+  },
+  "controls": {
+    "coco_null_fp": "0/0",
+    "untouched_sibling_fp": "0/64"
+  },
+  "frozen_cal32_g_thresholds": {
+    "draft15": 0.12747482111363234,
+    "openloop": 0.0627554677572553
+  },
+  "arms": {
+    "openloop": {
+      "Clean": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 59,
+        "local_vlm_confirmed": 50,
+        "local_legacy_lab_confirmed": 30,
+        "full_vlm_pass": 46,
+        "full_legacy_lab_pass": 29,
+        "any_contradicted": 12,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.7188,
+        "full_legacy_rate": 0.4531,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.5987,
+          0.8141
+        ]
+      },
+      "JPEG90": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 59,
+        "local_vlm_confirmed": 51,
+        "local_legacy_lab_confirmed": 30,
+        "full_vlm_pass": 47,
+        "full_legacy_lab_pass": 29,
+        "any_contradicted": 11,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.7344,
+        "full_legacy_rate": 0.4531,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.6152,
+          0.827
+        ]
+      },
+      "JPEG25": {
+        "n": 64,
+        "detected": 63,
+        "crc_ok": 63,
+        "exact_cert": 63,
+        "g_pass": 57,
+        "local_vlm_confirmed": 50,
+        "local_legacy_lab_confirmed": 29,
+        "full_vlm_pass": 45,
+        "full_legacy_lab_pass": 28,
+        "any_contradicted": 11,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.7031,
+        "full_legacy_rate": 0.4375,
+        "exact_cert_rate": 0.9844,
+        "full_vlm_ci95": [
+          0.5823,
+          0.801
+        ]
+      },
+      "Blur3": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 59,
+        "local_vlm_confirmed": 51,
+        "local_legacy_lab_confirmed": 29,
+        "full_vlm_pass": 46,
+        "full_legacy_lab_pass": 26,
+        "any_contradicted": 12,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.7188,
+        "full_legacy_rate": 0.4062,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.5987,
+          0.8141
+        ]
+      },
+      "Resize0.75": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 59,
+        "local_vlm_confirmed": 50,
+        "local_legacy_lab_confirmed": 30,
+        "full_vlm_pass": 46,
+        "full_legacy_lab_pass": 29,
+        "any_contradicted": 12,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.7188,
+        "full_legacy_rate": 0.4531,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.5987,
+          0.8141
+        ]
+      },
+      "ObjectRecolor": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 61,
+        "local_vlm_confirmed": 32,
+        "local_legacy_lab_confirmed": 23,
+        "full_vlm_pass": 31,
+        "full_legacy_lab_pass": 22,
+        "any_contradicted": 31,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.4844,
+        "full_legacy_rate": 0.3438,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.3663,
+          0.6042
+        ]
+      },
+      "ObjectRemoval": {
+        "n": 64,
+        "detected": 62,
+        "crc_ok": 62,
+        "exact_cert": 62,
+        "g_pass": 51,
+        "local_vlm_confirmed": 22,
+        "local_legacy_lab_confirmed": 15,
+        "full_vlm_pass": 15,
+        "full_legacy_lab_pass": 9,
+        "any_contradicted": 26,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.2344,
+        "full_legacy_rate": 0.1406,
+        "exact_cert_rate": 0.9688,
+        "full_vlm_ci95": [
+          0.1475,
+          0.3513
+        ]
+      },
+      "ImprintStrong": {
+        "n": 12,
+        "detected": 12,
+        "crc_ok": 12,
+        "exact_cert": 12,
+        "g_pass": 10,
+        "local_vlm_confirmed": 10,
+        "local_legacy_lab_confirmed": 3,
+        "full_vlm_pass": 9,
+        "full_legacy_lab_pass": 2,
+        "any_contradicted": 1,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.75,
+        "full_legacy_rate": 0.1667,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.4677,
+          0.9111
+        ]
+      },
+      "auroc_clean_vs_imprint_g": 0.6263
+    },
+    "draft15": {
+      "Clean": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 58,
+        "local_vlm_confirmed": 55,
+        "local_legacy_lab_confirmed": 24,
+        "full_vlm_pass": 49,
+        "full_legacy_lab_pass": 23,
+        "any_contradicted": 2,
+        "any_spatial_mismatch": 2,
+        "full_vlm_rate": 0.7656,
+        "full_legacy_rate": 0.3594,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.6487,
+          0.8525
+        ]
+      },
+      "JPEG90": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 56,
+        "local_vlm_confirmed": 55,
+        "local_legacy_lab_confirmed": 24,
+        "full_vlm_pass": 47,
+        "full_legacy_lab_pass": 23,
+        "any_contradicted": 3,
+        "any_spatial_mismatch": 2,
+        "full_vlm_rate": 0.7344,
+        "full_legacy_rate": 0.3594,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.6152,
+          0.827
+        ]
+      },
+      "JPEG25": {
+        "n": 64,
+        "detected": 63,
+        "crc_ok": 63,
+        "exact_cert": 63,
+        "g_pass": 56,
+        "local_vlm_confirmed": 54,
+        "local_legacy_lab_confirmed": 24,
+        "full_vlm_pass": 47,
+        "full_legacy_lab_pass": 22,
+        "any_contradicted": 3,
+        "any_spatial_mismatch": 2,
+        "full_vlm_rate": 0.7344,
+        "full_legacy_rate": 0.3438,
+        "exact_cert_rate": 0.9844,
+        "full_vlm_ci95": [
+          0.6152,
+          0.827
+        ]
+      },
+      "Blur3": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 57,
+        "local_vlm_confirmed": 55,
+        "local_legacy_lab_confirmed": 24,
+        "full_vlm_pass": 48,
+        "full_legacy_lab_pass": 22,
+        "any_contradicted": 3,
+        "any_spatial_mismatch": 2,
+        "full_vlm_rate": 0.75,
+        "full_legacy_rate": 0.3438,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.6318,
+          0.8399
+        ]
+      },
+      "Resize0.75": {
+        "n": 64,
+        "detected": 64,
+        "crc_ok": 64,
+        "exact_cert": 64,
+        "g_pass": 58,
+        "local_vlm_confirmed": 55,
+        "local_legacy_lab_confirmed": 24,
+        "full_vlm_pass": 49,
+        "full_legacy_lab_pass": 23,
+        "any_contradicted": 2,
+        "any_spatial_mismatch": 2,
+        "full_vlm_rate": 0.7656,
+        "full_legacy_rate": 0.3594,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.6487,
+          0.8525
+        ]
+      },
+      "ObjectRecolor": {
+        "n": 61,
+        "detected": 61,
+        "crc_ok": 61,
+        "exact_cert": 61,
+        "g_pass": 48,
+        "local_vlm_confirmed": 25,
+        "local_legacy_lab_confirmed": 19,
+        "full_vlm_pass": 21,
+        "full_legacy_lab_pass": 16,
+        "any_contradicted": 33,
+        "any_spatial_mismatch": 2,
+        "full_vlm_rate": 0.3443,
+        "full_legacy_rate": 0.2623,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.2375,
+          0.4695
+        ]
+      },
+      "ObjectRemoval": {
+        "n": 61,
+        "detected": 59,
+        "crc_ok": 59,
+        "exact_cert": 59,
+        "g_pass": 38,
+        "local_vlm_confirmed": 15,
+        "local_legacy_lab_confirmed": 7,
+        "full_vlm_pass": 11,
+        "full_legacy_lab_pass": 5,
+        "any_contradicted": 29,
+        "any_spatial_mismatch": 3,
+        "full_vlm_rate": 0.1803,
+        "full_legacy_rate": 0.082,
+        "exact_cert_rate": 0.9672,
+        "full_vlm_ci95": [
+          0.1038,
+          0.2947
+        ]
+      },
+      "ImprintStrong": {
+        "n": 12,
+        "detected": 12,
+        "crc_ok": 12,
+        "exact_cert": 12,
+        "g_pass": 10,
+        "local_vlm_confirmed": 9,
+        "local_legacy_lab_confirmed": 3,
+        "full_vlm_pass": 7,
+        "full_legacy_lab_pass": 1,
+        "any_contradicted": 1,
+        "any_spatial_mismatch": 0,
+        "full_vlm_rate": 0.5833,
+        "full_legacy_rate": 0.0833,
+        "exact_cert_rate": 1.0,
+        "full_vlm_ci95": [
+          0.3195,
+          0.8067
+        ]
+      },
+      "auroc_clean_vs_imprint_g": 0.6966
+    }
+  },
+  "sample_forensic_explanations": [
+    {
+      "condition": "Clean",
+      "id": 812610007,
+      "caption": "A documentary photograph of a brown motorcycle along an empty canal path.",
+      "verdict": "Authentic",
+      "g_soft_cos": 0.5,
+      "explanations": [
+        "CONFIRMED: 'small motorcycle present @ bottom-center (cell 8)' localized (score=0.96, VLM=5.02)."
+      ]
+    },
+    {
+      "condition": "Clean",
+      "id": 812610008,
+      "caption": "A documentary photograph of a gray chair under soft light in a railway depot.",
+      "verdict": "Authentic",
+      "g_soft_cos": 0.174,
+      "explanations": [
+        "CONFIRMED: 'black chair @ bottom-center (cell 8)' verified (p=0.53, BLIP=black, CLIP=gray)."
+      ]
+    },
+    {
+      "condition": "Clean",
+      "id": 812610010,
+      "caption": "A documentary photograph of a white table in a sunlit municipal square.",
+      "verdict": "Authentic",
+      "g_soft_cos": 0.399,
+      "explanations": [
+        "CONFIRMED: 'white table @ center (cell 5)' verified (p=0.69, BLIP=white, CLIP=white)."
+      ]
+    },
+    {
+      "condition": "ObjectRecolor",
+      "id": 812610008,
+      "caption": "A documentary photograph of a gray chair under soft light in a railway depot.",
+      "verdict": "Tampered_LocalClaim",
+      "g_soft_cos": 0.086,
+      "explanations": [
+        "CONTRADICTED: certificate asserts 'black chair @ bottom-center (cell 8)', observed 'red chair' (p_obs=0.64 vs p_cert=0.10)."
+      ]
+    },
+    {
+      "condition": "ObjectRecolor",
+      "id": 812610010,
+      "caption": "A documentary photograph of a white table in a sunlit municipal square.",
+      "verdict": "Tampered_LocalClaim",
+      "g_soft_cos": 0.515,
+      "explanations": [
+        "CONTRADICTED: certificate asserts 'white table @ center (cell 5)', observed 'red table' (p_obs=0.66 vs p_cert=0.06)."
+      ]
+    },
+    {
+      "condition": "ObjectRecolor",
+      "id": 812610011,
+      "caption": "A documentary photograph of a green bird on a paved path beside a lake.",
+      "verdict": "Tampered_LocalClaim",
+      "g_soft_cos": 0.36,
+      "explanations": [
+        "CONTRADICTED: certificate asserts 'green bird @ center (cell 5)', observed 'red bird' (p_obs=0.85 vs p_cert=0.05)."
+      ]
+    },
+    {
+      "condition": "ObjectRemoval",
+      "id": 812610007,
+      "caption": "A documentary photograph of a brown motorcycle along an empty canal path.",
+      "verdict": "Tampered_LocalClaim",
+      "g_soft_cos": 0.426,
+      "explanations": [
+        "CONTRADICTED: 'small motorcycle present @ bottom-center (cell 8)' rejected by VLM (margin=-1.86)."
+      ]
+    },
+    {
+      "condition": "ObjectRemoval",
+      "id": 812610008,
+      "caption": "A documentary photograph of a gray chair under soft light in a railway depot.",
+      "verdict": "Forged_GlobalOrLayout",
+      "g_soft_cos": 0.066,
+      "explanations": [
+        "INCONCLUSIVE: 'black chair @ bottom-center (cell 8)' ambiguous color (p_cert=0.27, top=gray 0.33)."
+      ]
+    },
+    {
+      "condition": "ObjectRemoval",
+      "id": 812610011,
+      "caption": "A documentary photograph of a green bird on a paved path beside a lake.",
+      "verdict": "Tampered_LocalClaim",
+      "g_soft_cos": 0.155,
+      "explanations": [
+        "CONTRADICTED: certificate asserts 'green bird @ center (cell 5)', observed 'white bird' (p_obs=0.35 vs p_cert=0.08)."
+      ]
+    },
+    {
+      "condition": "ImprintStrong",
+      "id": 812610007,
+      "caption": "A documentary photograph of a brown motorcycle along an empty canal path.",
+      "verdict": "Forged_GlobalOrLayout",
+      "g_soft_cos": -0.048,
+      "explanations": [
+        "CONFIRMED: 'small motorcycle present @ bottom-center (cell 8)' localized (score=0.93, VLM=4.33)."
+      ]
+    },
+    {
+      "condition": "ImprintStrong",
+      "id": 812610008,
+      "caption": "A documentary photograph of a gray chair under soft light in a railway depot.",
+      "verdict": "Tampered_LocalClaim",
+      "g_soft_cos": 0.239,
+      "explanations": [
+        "CONTRADICTED: certificate asserts 'black chair @ bottom-center (cell 8)', observed 'white chair' (p_obs=0.37 vs p_cert=0.08)."
+      ]
+    },
+    {
+      "condition": "ImprintStrong",
+      "id": 812610009,
+      "caption": "A documentary photograph of a black couch by a row of weathered wooden doors.",
+      "verdict": "Uncertain_Inconclusive",
+      "g_soft_cos": 0.431,
+      "explanations": []
+    }
+  ]
+}

@@ -24,7 +24,7 @@ from .schema import (
     cell_distance_linf,
     format_claim_human,
     parse_prompt_candidates,
-    point_to_cell_3x3,
+    point_to_cell_4x4,
 )
 
 
@@ -34,7 +34,7 @@ from .schema import (
 class GlobalSimHash32:
     """Deterministic orthogonal-projected 32-bit SimHash over unit visual/text embeddings."""
 
-    def __init__(self, key: bytes, dim_sscd: int = 512, dim_clip: int = 768, w_sscd: float = 0.75):
+    def __init__(self, key: bytes, dim_sscd: int = 512, dim_clip: int = 768, w_sscd: float = 0.85):
         self.dim_sscd = dim_sscd
         self.dim_clip = dim_clip
         self.w_sscd = float(w_sscd)
@@ -210,7 +210,7 @@ def _box_center_cell(box_xyxy: List[float], img_w: int, img_h: int) -> Tuple[int
     cx = 0.5 * (x0 + x1) / max(1.0, float(img_w))
     cy = 0.5 * (y0 + y1) / max(1.0, float(img_h))
     area = max(0.0, (x1 - x0) * (y1 - y0)) / max(1.0, float(img_w * img_h))
-    return point_to_cell_3x3(cx, cy), float(area)
+    return point_to_cell_4x4(cx, cy), float(area)
 
 
 def _iou_xyxy(a: List[float], b: List[float]) -> float:
@@ -480,7 +480,7 @@ class GroundedClaimEngine:
                     continue
 
             best_box = boxes[0]
-            if best_box["score"] < 0.28:
+            if best_box["score"] < 0.20:
                 continue
             crop = _crop_with_padding(draft_img, best_box["box"], pad_frac=0.08)
             cscore = self.score_color_vlm_clip(crop, cand.cls, th=th)
@@ -533,17 +533,17 @@ class GroundedClaimEngine:
                 verified_scored.append((quality, chosen_claim, {"box": best_box, "color": cscore, "pres_margin": pres_margin}))
                 used_classes.add(cand.cls)
 
-        # Fallback: if prompt had an OOV/missed object, scan top common foreground classes so L32 is never empty!
+        # Fallback: scan ALL 18 primary scene classes so L32 is never empty on any valid scene!
         if not verified_scored:
-            fallback_classes = ("person", "car", "truck", "dog", "cat", "bus", "train", "boat", "bicycle", "chair", "horse", "bird", "bench")
+            fallback_classes = CLASSES[:18]
             for cls_name in fallback_classes:
-                boxes = self.detect_class(draft_img, cls_name, box_thr=0.32)
+                boxes = self.detect_class(draft_img, cls_name, box_thr=0.22)
                 if not boxes:
                     continue
                 b = boxes[0]
                 crop = _crop_with_padding(draft_img, b["box"], pad_frac=0.08)
                 pm = self.score_presence_vlm(crop, cls_name)
-                if pm >= 1.5:
+                if pm >= 0.5:
                     cl = Claim(cls=cls_name, kind="presence", value=area_to_size_bin(b["area"]), spatial_cell=b["cell"])
                     verified_scored.append((0.8 + b["score"], cl, {"box": b, "pres_margin": pm}))
                     break
@@ -611,8 +611,8 @@ class GroundedClaimEngine:
                 "vlm_presence": pm_full,
             }
 
-        # Filter / rank candidate boxes by spatial proximity to committed 3x3 cell
-        if claim.spatial_cell > 0:
+        # Filter / rank candidate boxes by spatial proximity to committed 4x4 cell
+        if claim.spatial_cell >= 0:
             near_boxes = [b for b in valid_boxes if cell_distance_linf(b["cell"], claim.spatial_cell) <= th.max_cell_dist]
             if not near_boxes:
                 obs_cells = [b["cell"] for b in valid_boxes[:3]]
