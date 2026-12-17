@@ -1,8 +1,0 @@
-{
-  "status": "complete",
-  "shard": 1,
-  "gpu": 1,
-  "uuid": "GPU-af8ecfa2-a36f-798c-9762-0a3cfb8a1fcd",
-  "elapsed": 1113.028864957003,
-  "n_records": 500
-}

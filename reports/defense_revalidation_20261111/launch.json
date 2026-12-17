@@ -1,9 +1,0 @@
-{
-  "protocol_commit": "c2f928a",
-  "supervisors": {
-    "masker": 37791,
-    "pgid0": 37792,
-    "pgid5": 37793
-  },
-  "completion_mode": "child.wait then automatic summary; no periodic polling"
-}

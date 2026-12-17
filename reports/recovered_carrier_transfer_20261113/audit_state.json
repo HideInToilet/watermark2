@@ -1,7 +1,0 @@
-{
-  "status": "failed",
-  "pid": 39092,
-  "parents_sha256": "8d6a86c7d1553ec283db047cb7e5411a6c29b825ecdc61d65c29e2a7bcbbdaed",
-  "source_sha256": "b85deb767dd90cd6f01740e75ec4e1621519e1b02dfb2f35af05b6a67a17b85d",
-  "error": "FileNotFoundError(2, 'No such file or directory')"
-}

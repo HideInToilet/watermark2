@@ -1,8 +1,0 @@
-{
-  "protocol_commit": "e5e2da1",
-  "supervisors": {
-    "pgid0": 6472,
-    "pgid5": 6473
-  },
-  "gpu_slots": "Reuse parent GPU after its exit; no added concurrent GPU"
-}

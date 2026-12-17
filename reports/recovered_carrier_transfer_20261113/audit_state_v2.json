@@ -1,8 +1,0 @@
-{
-  "status": "superseded",
-  "pid": 4155,
-  "parents_sha256": "09fa20b3edcc545123b6deb3710f9db84685bcb78772fcbda5ce194be13e6c13",
-  "source_sha256": "63b7a761a7e86cb574c477850cb258c308be068390eba2399263d115d0d41734",
-  "genuine_run": "/data0/liyanlei/watermark_research/runs/pgid_carrier_genuine_20261113_v2",
-  "reason": "TR payload CSV lookup corrected in versioned genuine run; replacement audit joins TRv3 and PRCv2"
-}

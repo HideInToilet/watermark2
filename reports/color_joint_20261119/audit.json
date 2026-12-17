@@ -1,9 +1,0 @@
-{
-  "images": 120,
-  "calibration_queries": 1360,
-  "confirmation_queries": 2040,
-  "same_prompt_pairs": 60,
-  "identity_decisions_recomputed": true,
-  "complete_file_hashes_verified": true,
-  "joint_score_matches_binary_search_product": true
-}

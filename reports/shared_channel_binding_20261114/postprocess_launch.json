@@ -1,8 +1,0 @@
-{
-  "pid": 39302,
-  "parent_pid": 42703,
-  "source_sha256": "7848e497cdf76077f6a5dfc16c2ff79d4a412ecc598101d8b28a17ada43a578d",
-  "pairing_protocol_sha256": "bdf4a55ea4ff731e065c719799f96ec32d77687b2bdfe98d2131ed374669ffec",
-  "audit_source_sha256": "d232a691ae9bb68e382f12474658941530948bad7491e4d931bb86e5ac5ca54d",
-  "polling": false
-}

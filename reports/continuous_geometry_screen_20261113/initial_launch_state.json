@@ -1,6 +1,0 @@
-{
-  "status": "failed",
-  "pid": 37733,
-  "time_utc": "2026-11-12T16:17:36.651171+00:00",
-  "error": "AttributeError(\"module 'os' has no attribute 'pidfd_open'\")"
-}

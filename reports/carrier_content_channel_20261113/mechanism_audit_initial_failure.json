@@ -1,9 +1,0 @@
-{
-  "status": "failed",
-  "stage": "posthoc_mechanism_audit",
-  "source_sha256": "856397010446b080ef8c06046ccff06a3da0d051584b9be46e4596b62582141f",
-  "source": "/data0/liyanlei/watermark_research/runs/carrier_content_channel_20261113/audit_carrier_content_channel.py",
-  "error": "AssertionError: condition dictionaries compared to row condition names before output creation",
-  "outputs_created": false,
-  "primary_measurement_and_scores_modified": false
-}

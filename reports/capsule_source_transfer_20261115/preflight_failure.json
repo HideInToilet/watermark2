@@ -1,7 +1,0 @@
-{
-  "status": "failed",
-  "pid": 38799,
-  "started_at": 1794723249.1199846,
-  "protocol_sha256": "2599e5434a712801781e65a993c8de62559a59d916e0e369a74a086148ae49af",
-  "error": "KeyError('sha256')"
-}

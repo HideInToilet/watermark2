@@ -1,6 +1,0 @@
-{
-  "pid": 47963,
-  "started_at": 1794740428.9191482,
-  "source_sha256": "a0ca03303861b01aa65d074a3e9bd28283304e627f0cceafb87b5386295dacd8",
-  "completion": "pidfd/select; process exit event"
-}

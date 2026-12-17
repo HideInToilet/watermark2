@@ -1,9 +1,0 @@
-{
-  "python": "3.10.18 (main, Jun  5 2025, 13:14:17) [GCC 11.2.0]",
-  "numpy": "2.2.6",
-  "scipy": "1.13.1",
-  "execution_host": "249",
-  "model_inference": false,
-  "cpu_only": true,
-  "scoring_threads": 4
-}

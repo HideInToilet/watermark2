@@ -1,8 +1,0 @@
-{
-  "status": "complete",
-  "pid": 45097,
-  "time_utc": "2026-11-12T15:28:40.708674+00:00",
-  "stage": "genuine_audited_gate_failed",
-  "genuine_records": 240,
-  "forgery_jobs": 0
-}

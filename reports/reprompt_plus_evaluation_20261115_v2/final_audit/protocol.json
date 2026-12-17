@@ -1,8 +1,0 @@
-{
-  "predecessor_pid": 545,
-  "scripts": {
-    "audit_reprompt_plus_native.py": "912fec47e7b19973cfcaff7b6f916ce8aa2603642dcf468e6b43a10ff19aac1d",
-    "plot_reprompt_plus_comparison.py": "5ddb87ed76a50b0e4d676c714f4429b90b2dcdcdcd27a0722613b612cff4ce13"
-  },
-  "scope": "480original detector replays; figure from completed counts. CPU249, no new GPU or attacks."
-}

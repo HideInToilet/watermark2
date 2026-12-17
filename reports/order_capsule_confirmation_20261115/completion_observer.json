@@ -1,4 +1,0 @@
-{
-  "mechanism": "inotify close-write/moved-to event; no periodic checks",
-  "source_sha256": "169d40fd5cee85d3438b4e6fe7cc10fb3f775948bad9dbec8c8a3ed326a98e4a"
-}

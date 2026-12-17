@@ -1,9 +1,0 @@
-{
-  "completed": true,
-  "n": 36,
-  "seconds": 79.3279999999977,
-  "script_sha256": "73c550143a934d1babc127318e65a48cf1565e6aead89591d441d00e49335e35",
-  "dtype": "fp16 model, fp32 inversion state",
-  "steps": 50,
-  "batch": 2
-}

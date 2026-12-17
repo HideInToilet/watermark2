@@ -1,8 +1,0 @@
-{
-  "status": "complete",
-  "cpu_seconds": 33.48273698508274,
-  "gpu_jobs": 0,
-  "quality_pairs": 150,
-  "script_sha256": "c508d64bc663e5d8de7fb7d896289822794d952f26b70d5db469457babc597dd",
-  "passed": false
-}

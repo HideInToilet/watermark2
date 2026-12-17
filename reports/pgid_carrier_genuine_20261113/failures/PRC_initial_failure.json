@@ -1,8 +1,0 @@
-{
-  "status": "failed",
-  "pid": 7671,
-  "parent_pid": 42519,
-  "carrier": "PRC",
-  "protocol_sha256": "412d4d296bf4ea7dc6429ec82daa7b1864a3ab5e3c2fadabf692690bb8a918eb",
-  "error": "BrokenPipeError(32, 'Broken pipe')"
-}

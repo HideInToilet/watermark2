@@ -1,6 +1,0 @@
-{
-  "pid": 25076,
-  "protocol_commit": "1ba8fda",
-  "gpu": 4,
-  "completion_mode": "subprocess exit then next stage; no periodic polling"
-}

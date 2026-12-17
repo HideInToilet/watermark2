@@ -1,6 +1,0 @@
-{
-  "status": "failed",
-  "pid": 39342,
-  "protocol_sha256": "7ca44fab376945b2310a5c70dc95c444915abe5ac23124e5736445bf50831ba5",
-  "error": "BrokenPipeError(32, 'Broken pipe')"
-}

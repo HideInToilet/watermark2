@@ -1,8 +1,0 @@
-{
-  "completed": true,
-  "calibration_sources": 32,
-  "calibration_queries": 192,
-  "calibration_identity_decisions": 6144,
-  "full_baseline_queries": 144,
-  "confirmation_scored": false
-}

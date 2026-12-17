@@ -1,1 +1,0 @@
-2026-11-09 resource check: server GPU indices 0-5 and 7 were occupied; index 6 was excluded. GPU experiments used the authorized local RTX4070 Laptop. No other user process was modified.

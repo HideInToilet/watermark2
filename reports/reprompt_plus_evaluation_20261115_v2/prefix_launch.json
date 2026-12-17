@@ -1,6 +1,0 @@
-{
-  "pid": 13732,
-  "started_at": 1794706495.4099357,
-  "source_sha256": "a340f96292b7dd5d2e64205d75aead42c0d7cb6e89904b52ad833b33fdad3a20",
-  "policy": "After shard exits: one180second exit-event grace, one fixed-prefix coverage check. No polling; never stop incomplete prefix."
-}

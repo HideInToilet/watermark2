@@ -1,8 +1,0 @@
-{
-  "exit_code": 1,
-  "budget_expired": false,
-  "allocated_gpu_seconds_upper_bound": 8.3392819740111,
-  "cumulative_gpu_hours_upper_bound": 0.00376966328418348,
-  "complete": false,
-  "protocol_sha256": "f09701ea25ac374f10d55b50271bfad85551fd4243c4605395ac33f1d38f42ce"
-}

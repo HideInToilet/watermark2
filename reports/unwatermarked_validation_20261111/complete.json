@@ -1,8 +1,0 @@
-{
-  "completed": true,
-  "queries": 100,
-  "identity_decisions": 6400,
-  "protocol_sha256": "0eaa15e1ac972795bce4dc5f302d5d2ed43032bee3ae47dc0a09622621fbeb58",
-  "results_sha256": "efa80a0a8da2b0c76587d67400087b2f3f8369a78b910230dcfe1892c55cb413",
-  "new_attacks_run": false
-}

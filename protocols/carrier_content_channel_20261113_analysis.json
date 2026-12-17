@@ -1,8 +1,0 @@
-{
-  "created_at": "2026-11-13T04:03:51.893591+00:00",
-  "pid": 25450,
-  "parent_pid": 30080,
-  "source_sha256": "bc151ad1a928cb7cf6ae008dc1efead4003c4647a93c6639d898706da774d4a8",
-  "protocol_sha256": "ff8268c3b9d8f63abf7e267ab95963f38d2b51f94256b0dc7efea93c436cd378",
-  "mechanism": "Kernel process-exit event, no polling"
-}

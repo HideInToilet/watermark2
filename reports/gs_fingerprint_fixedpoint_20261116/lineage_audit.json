@@ -1,9 +1,0 @@
-{
-  "device": "CPU249",
-  "same_pixel_pairs": 200,
-  "bitwise_identical_feature_pairs": 200,
-  "max_feature_absolute_difference": 0.0,
-  "final_round_link_checks": 150,
-  "mismatches": 0,
-  "script_sha256": "70f71e100a211e97219baace5c7c048c877c48853451a1b30a00ca731479ce00"
-}

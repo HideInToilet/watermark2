@@ -1,6 +1,0 @@
-{
-  "n": 120,
-  "max_hamming": 0,
-  "mean_hamming": 0.0,
-  "cpu_run_status": "stopped_after_overlap_validation; not a complete dataset"
-}

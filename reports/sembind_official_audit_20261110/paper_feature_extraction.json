@@ -1,9 +1,0 @@
-{
-  "shard": 0,
-  "shards": 1,
-  "completed": true,
-  "computed": 80,
-  "seconds": 1102.1870435500168,
-  "manifest_sha256": "33c1c00c883c36f7a598cc8a1783903a41a1fc7200eec56c5aadca601925c2e7",
-  "script_sha256": "cc231f1c33cb00f35b67b82d6c6113aff91cd6db689ff14656e9b25e1ce62ef1"
-}

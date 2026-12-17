@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "existing_records_recomputed": 240,
-  "reference_gates_recomputed": 24,
-  "original_outputs_modified": false,
-  "scope": "Backward-compatibility audit on previous completed genuine pilot; not new model evidence",
-  "pipeline_sha256": "559809a1a216033287952d96731b441d56104dd2af2b8964530fa064e379aa9f"
-}

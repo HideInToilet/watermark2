@@ -1,9 +1,0 @@
-{
-  "status": "failed",
-  "pid": 41771,
-  "started_at": 1794723363.4775946,
-  "protocol_sha256": "7a1693bb0d447c3cbba357063a38ed92a0eddb67a03b54106caa9406c6cb2af4",
-  "gpu": 7,
-  "gpu_uuid": "GPU-9644fb82-cb6f-7311-8017-eaee41409bb7",
-  "error": "AssertionError()"
-}

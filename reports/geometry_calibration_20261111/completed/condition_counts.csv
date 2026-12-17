@@ -1,7 +1,0 @@
-group,n,default_accepted,identity_accepted,identity_penalty_accepted,all_fit_accepted,split_fit_accepted
-clean,32,32,32,32,32,32
-jpeg50,32,32,32,32,32,32
-jpeg75,32,32,32,32,32,32
-blur1_resize80,32,32,32,32,32,32
-crop90,32,0,0,0,32,32
-noise0.01,32,32,32,32,32,32

@@ -1,9 +1,0 @@
-{
-  "status": "failed",
-  "pid": 17058,
-  "gpu": 7,
-  "gpu_uuid": "GPU-9644fb82-cb6f-7311-8017-eaee41409bb7",
-  "protocol_sha256": "f06cc685892b87a6c9b80627ddbe239438f06d66963d34cdd7860760615b70c7",
-  "started_at": 1794539081.4776468,
-  "error": "ValueError('Seed must be between 0 and 2**32 - 1')"
-}

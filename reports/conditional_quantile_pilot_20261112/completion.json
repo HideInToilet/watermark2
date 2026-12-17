@@ -1,6 +1,0 @@
-{
-  "status": "complete",
-  "pid": 7040,
-  "stage": "pilot_failed_feasibility_gate",
-  "decision": "Do not expand this embedding candidate; preserve all negative results."
-}

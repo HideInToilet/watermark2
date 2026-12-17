@@ -1,7 +1,0 @@
-{
-  "entry_import_returncode": 0,
-  "model_config_returncode": 0,
-  "model_config_output": "1000\n",
-  "syntax_check": "passed",
-  "real_dependencies": true
-}
