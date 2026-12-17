@@ -1,5 +1,13 @@
 """ClaimBind: Closed-Loop Spatially-Grounded Interpretable Claim Watermarking."""
-from .carrier import GoldilocksMidBandCarrier, MidBandConfig, PilotSlotCarrier, PilotSlotConfig, SpreadSignXORCarrier
+from .carrier import (
+    GoldilocksMidBandCarrier,
+    HybridClaimCarrier,
+    HybridClaimConfig,
+    MidBandConfig,
+    PilotSlotCarrier,
+    PilotSlotConfig,
+    SpreadSignXORCarrier,
+)
 from .schema import (
     CLASSES,
     COLORS,

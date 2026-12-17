@@ -512,15 +512,16 @@ class GroundedClaimEngine:
                     )
                     quality = 1.0 + min(pres_margin, 5.0) * 0.1
             else:
-                # Candidate was presence (or fell through from count): upgrade to color if crystal clear!
+                # Candidate was presence (or fell through from count): upgrade to color whenever clearly colored!
+                # This turns bare-object scenes into explicit color-tamper verifiable claims!
                 if (
-                    cscore["blip_top1"] == cscore["clip_top1"]
-                    and cscore["top1_prob"] >= 0.55
-                    and cscore["margin"] >= 0.25
+                    cscore["top1_prob"] >= 0.44
+                    and cscore["margin"] >= 0.14
+                    and (cscore["blip_top1"] == cscore["clip_top1"] or cscore["top1_prob"] >= 0.58)
                 ):
                     chosen_claim = Claim(cls=cand.cls, kind="color", value=cscore["pred_color"], spatial_cell=best_box["cell"])
                     quality = 1.7 + cscore["top1_prob"]
-                elif pres_margin >= 1.0:
+                elif pres_margin >= 0.2:
                     chosen_claim = Claim(
                         cls=cand.cls,
                         kind="presence",
@@ -533,20 +534,34 @@ class GroundedClaimEngine:
                 verified_scored.append((quality, chosen_claim, {"box": best_box, "color": cscore, "pres_margin": pres_margin}))
                 used_classes.add(cand.cls)
 
-        # Fallback: scan ALL 18 primary scene classes so L32 is never empty on any valid scene!
+        # Fallback: scan ALL 18 primary scene classes + prompt classes with relaxed floor so L32 is NEVER empty!
         if not verified_scored:
-            fallback_classes = CLASSES[:18]
+            fallback_classes = list(dict.fromkeys([c.cls for c in cands] + list(CLASSES[:18])))
+            best_any = None
             for cls_name in fallback_classes:
-                boxes = self.detect_class(draft_img, cls_name, box_thr=0.22)
+                boxes = self.detect_class(draft_img, cls_name, box_thr=0.14)
                 if not boxes:
                     continue
                 b = boxes[0]
+                if best_any is None or b["score"] > best_any[0]:
+                    best_any = (b["score"], cls_name, b)
+                if b["score"] < 0.20:
+                    continue
                 crop = _crop_with_padding(draft_img, b["box"], pad_frac=0.08)
+                cscore = self.score_color_vlm_clip(crop, cls_name, th=th)
                 pm = self.score_presence_vlm(crop, cls_name)
-                if pm >= 0.5:
+                if cscore["top1_prob"] >= 0.45 and cscore["margin"] >= 0.15:
+                    cl = Claim(cls=cls_name, kind="color", value=cscore["pred_color"], spatial_cell=b["cell"])
+                    verified_scored.append((1.2 + cscore["top1_prob"], cl, {"box": b, "color": cscore, "pres_margin": pm}))
+                    break
+                if pm >= -0.3:
                     cl = Claim(cls=cls_name, kind="presence", value=area_to_size_bin(b["area"]), spatial_cell=b["cell"])
                     verified_scored.append((0.8 + b["score"], cl, {"box": b, "pres_margin": pm}))
                     break
+            if not verified_scored and best_any is not None:
+                sc, cls_name, b = best_any
+                cl = Claim(cls=cls_name, kind="presence", value=area_to_size_bin(b["area"]), spatial_cell=b["cell"])
+                verified_scored.append((0.5 + sc, cl, {"box": b}))
 
         verified_scored.sort(key=lambda x: x[0], reverse=True)
         selected = [item[1] for item in verified_scored[:2]]

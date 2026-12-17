@@ -7,7 +7,14 @@ import unittest
 import numpy as np
 from scipy.stats import kstest
 
-from claimbind.carrier import GoldilocksMidBandCarrier, PilotSlotCarrier, PilotSlotConfig, SpreadSignXORCarrier
+from claimbind.carrier import (
+    GoldilocksMidBandCarrier,
+    HybridClaimCarrier,
+    HybridClaimConfig,
+    PilotSlotCarrier,
+    PilotSlotConfig,
+    SpreadSignXORCarrier,
+)
 from claimbind.schema import (
     Claim,
     cell_distance_linf,
@@ -116,6 +123,37 @@ class TestClaimBind(unittest.TestCase):
         g = sh.encode_visual(s, c)
         same = sh.score_visual(g, s + 0.05 * rng.standard_normal(512), c + 0.05 * rng.standard_normal(768))
         self.assertGreater(same["g_match"], 0.90)
+
+    def test_hybrid_v3_carrier_exact_gaussian_l32_and_continuous_global(self):
+        key = b"claimbind_hybrid_v3_master_key32"
+        hc = HybridClaimCarrier(key, HybridClaimConfig())
+        rng = np.random.default_rng(999)
+        all_coords, cos_zs, energies = [], [], []
+        for i in range(12):
+            draft = hc.prepare_draft_latent(seed=4000 + i)
+            v_glob = rng.standard_normal(1280); v_glob /= np.linalg.norm(v_glob)
+            l32 = pack_l32([Claim("truck", "color", "red", spatial_cell=i % 16)])
+            emb = hc.embed_hybrid(draft, v_glob, l32)
+            self.assertTrue(np.array_equal(np.sign(emb["w_wm"]), np.sign(draft["w_draft"])))
+            all_coords.append(emb["z_wm"].reshape(-1))
+            cos_zs.append(emb["cos_z"]); energies.append(emb["energy_l2_sq"])
+
+            # Harsh noise c=0.55 check: exact L32 recovery AND unbiased continuous rho_global!
+            c = 0.55
+            z_noisy = c * emb["z_wm"] + math.sqrt(1.0 - c * c) * rng.standard_normal(emb["z_wm"].shape).astype(np.float32)
+            dec_same = hc.decode_and_score_blind(z_noisy, v_glob)
+            self.assertTrue(dec_same["detected"] and dec_same["crc_ok"])
+            self.assertTrue(np.array_equal(dec_same["l32_bits"], l32))
+            self.assertGreater(dec_same["rho_global"], 0.70)
+
+            v_diff = rng.standard_normal(1280); v_diff /= np.linalg.norm(v_diff)
+            dec_diff = hc.decode_and_score_blind(z_noisy, v_diff)
+            self.assertLess(dec_diff["rho_global"], 0.25)
+
+        ks_stat, ks_p = kstest(np.concatenate(all_coords), "norm")
+        self.assertGreater(ks_p, 0.01)
+        self.assertGreater(float(np.mean(cos_zs)), 0.945)
+        self.assertLess(float(np.mean(energies)), 1800.0)
 
 
 if __name__ == "__main__":
