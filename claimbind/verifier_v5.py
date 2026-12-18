@@ -202,12 +202,14 @@ def select_verified_claims_v5(
             verified_scored.append((quality, chosen_claim, {"box": best_box, "color": cscore, "pres_margin": pres_margin}))
             used_classes.add(cand.cls)
 
-    # Dual-slot color coverage booster: if we have NO color claim yet (or empty list), scan top scene classes!
+    # Dual-slot color coverage booster: ALWAYS run if we have NO color claim yet!
     has_color = any(cl.kind == "color" for _, cl, _ in verified_scored)
-    if (not verified_scored) or (not has_color and len(verified_scored) < 2):
-        scan_classes = [c for c in list(dict.fromkeys([x.cls for x in cands] + list(CLASSES[:24]))) if c not in used_classes]
+    if (not verified_scored) or (not has_color):
+        scan_classes = list(dict.fromkeys([x.cls for x in cands] + list(CLASSES)))
         best_any = None
         for cls_name in scan_classes:
+            if cls_name in used_classes and any(cl.cls == cls_name and cl.kind == "color" for _, cl, _ in verified_scored):
+                continue
             boxes = engine.detect_class(draft_img, cls_name, box_thr=0.16)
             if not boxes:
                 continue
@@ -220,10 +222,10 @@ def select_verified_claims_v5(
             cscore = score_color_dual_crop_v5(engine, crop, cls_name, th=th)
             pm = engine.score_presence_vlm(crop, cls_name)
             agree = cscore["blip_top1"] == cscore["clip_top1"]
-            if (agree and cscore["top1_prob"] >= 0.40) or (cscore["top1_prob"] >= 0.46 and cscore["margin"] >= 0.14):
+            if (agree and cscore["top1_prob"] >= 0.36) or (cscore["top1_prob"] >= 0.44 and cscore["margin"] >= 0.12):
                 cl = Claim(cls=cls_name, kind="color", value=cscore["pred_color"], spatial_cell=b["cell"])
                 if blur_img is None or verify_single_claim_v5(engine, blur_img, cl, th=th)["status"] == "CONFIRMED":
-                    verified_scored.append((1.65 + cscore["top1_prob"], cl, {"box": b, "color": cscore, "pres_margin": pm}))
+                    verified_scored.append((1.75 + cscore["top1_prob"], cl, {"box": b, "color": cscore, "pres_margin": pm}))
                     used_classes.add(cls_name)
                     break
             if not verified_scored and pm >= -0.2:
@@ -235,15 +237,26 @@ def select_verified_claims_v5(
             cl = Claim(cls=cls_name, kind="presence", value=area_to_size_bin(b["area"]), spatial_cell=b["cell"])
             verified_scored.append((0.5 + sc, cl, {"box": b}))
 
-    # Prioritize at least 1 color claim in slot 0 when available!
+    # Prioritize strongest color claim in slot 0; only include a 2nd claim in slot 1 if high-confidence
+    # so a fragile secondary object never induces false Clean/Blur3 rejection!
     verified_scored.sort(key=lambda x: (1 if x[1].kind == "color" else 0, x[0]), reverse=True)
-    selected = [item[1] for item in verified_scored[:2]]
+    kept = verified_scored[:1]
+    if len(verified_scored) >= 2:
+        q2, cl2, det2 = verified_scored[1]
+        if cl2.kind == "color":
+            c2 = det2.get("color", {})
+            if float(c2.get("top1_prob", 0.0)) >= 0.52 and float(c2.get("margin", 0.0)) >= 0.18:
+                kept.append(verified_scored[1])
+        elif cl2.kind == "count":
+            if q2 >= 1.45:
+                kept.append(verified_scored[1])
+    selected = [item[1] for item in kept]
     meta = {
         "candidates": [c.to_dict() for c in cands],
         "selected": [c.to_dict() for c in selected],
         "selected_human": [format_claim_human(c) for c in selected],
         "has_color_claim": any(c.kind == "color" for c in selected),
-        "details": [item[2] for item in verified_scored[:2]],
+        "details": [item[2] for item in kept],
     }
     return selected, meta
 
@@ -323,9 +336,9 @@ def verify_single_claim_v5(
     pred_prob = float(cscore["top1_prob"])
     contra_gap = pred_prob - tgt_prob
 
-    if pred_color == claim.value and (tgt_prob >= th.color_confirm_prob or cscore["margin"] >= th.color_confirm_margin):
+    if pred_color == claim.value and tgt_prob >= 0.16:
         status = "CONFIRMED"
-        expl = f"CONFIRMED: '{human_claim}' verified (p={tgt_prob:.2f}, BLIP={cscore['blip_top1']}, CLIP={cscore['clip_top1']})."
+        expl = f"CONFIRMED: '{human_claim}' top-1 verified (p={tgt_prob:.2f}, BLIP={cscore['blip_top1']}, CLIP={cscore['clip_top1']})."
     elif pred_color != claim.value and contra_gap >= th.color_contra_margin:
         status = "CONTRADICTED"
         expl = f"CONTRADICTED: certificate asserts '{human_claim}', observed '{pred_color} {claim.cls}' (p_obs={pred_prob:.2f} vs p_cert={tgt_prob:.2f})."

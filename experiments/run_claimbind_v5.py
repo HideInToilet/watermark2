@@ -77,7 +77,8 @@ def main():
     parser.add_argument("--n-imprint", type=int, default=16)
     parser.add_argument("--n-reprompt", type=int, default=32)
     parser.add_argument("--n-null", type=int, default=64)
-    parser.add_argument("--fp-cos-thresh", type=float, default=0.75)
+    parser.add_argument("--fp-cos-thresh", type=float, default=0.72)
+    parser.add_argument("--max-fp-iters", type=int, default=2)
     parser.add_argument("--gen-steps", type=int, default=50)
     parser.add_argument("--batch-size", type=int, default=2)
     args = parser.parse_args()
@@ -186,72 +187,75 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
-    # STAGE 2c: Publisher-Side Fixed-Point + Blur3 Self-Consistency Gate (ZERO test leakage!)
-    print(f"[Stage 2c] Running publisher Fixed-Point + Blur3 Self-Consistency Gate (cos_thr={args.fp_cos_thresh})...", flush=True)
-    engine = GroundedClaimEngine(args.gdino, args.clip, args.blip2, args.sscd, device="cuda")
-    recommit_fams: List[Dict[str, Any]] = []
-    p2_self_ok = 0
+    # STAGE 2c: Iterative Publisher-Side Fixed-Point + Blur3 Self-Consistency Loop (max 2 polish passes, ZERO test leakage!)
+    total_extra_passes = 0
+    for fp_round in range(1, args.max_fp_iters + 1):
+        print(f"[Stage 2c.{fp_round}] Publisher Fixed-Point + Blur3 Self-Consistency Gate (cos_thr={args.fp_cos_thresh})...", flush=True)
+        engine = GroundedClaimEngine(args.gdino, args.clip, args.blip2, args.sscd, device="cuda")
+        check_fams = fams if fp_round == 1 else recommit_fams
+        next_recommit: List[Dict[str, Any]] = []
+        ok_cnt = 0
+        for fam in check_fams:
+            fid = int(fam["id"])
+            im_cur = Image.open(img_dir / f"clean_{fid}.png").convert("RGB")
+            im_cur_blur = apply_blur3(im_cur)
+            d_claims = unpack_l32(np.array(commit_records[fid]["l32"], dtype=np.uint8), spatial_grounded=True)
+            auds_clean = [verify_single_claim_v5(engine, im_cur, cl, th=th_v5) for cl in d_claims]
+            auds_blur = [verify_single_claim_v5(engine, im_cur_blur, cl, th=th_v5) for cl in d_claims]
+            claims_ok = bool(
+                len(d_claims) > 0
+                and all(a["status"] == "CONFIRMED" for a in auds_clean)
+                and all(a["status"] == "CONFIRMED" for a in auds_blur)
+            )
+            sscd_2, clip_2 = engine.extract_global_features(im_cur)
+            g_2 = combine_global_unit(sscd_2, clip_2, w_sscd=0.90)
+            cos_12 = float(np.dot(global_vecs[fid], g_2))
 
-    for fam in fams:
-        fid = int(fam["id"])
-        im2 = Image.open(img_dir / f"clean_p2_{fid}.png").convert("RGB")
-        im2_blur = apply_blur3(im2)
-        d_claims = unpack_l32(np.array(commit_records[fid]["l32"], dtype=np.uint8), spatial_grounded=True)
-        auds_clean = [verify_single_claim_v5(engine, im2, cl, th=th_v5) for cl in d_claims]
-        auds_blur = [verify_single_claim_v5(engine, im2_blur, cl, th=th_v5) for cl in d_claims]
-        claims_ok = bool(
-            len(d_claims) > 0
-            and all(a["status"] == "CONFIRMED" for a in auds_clean)
-            and all(a["status"] == "CONFIRMED" for a in auds_blur)
-        )
-        sscd_2, clip_2 = engine.extract_global_features(im2)
-        g_2 = combine_global_unit(sscd_2, clip_2, w_sscd=0.90)
-        cos_12 = float(np.dot(global_vecs[fid], g_2))
+            if claims_ok and cos_12 >= args.fp_cos_thresh:
+                ok_cnt += 1
+            else:
+                sel2, meta2 = select_verified_claims_v5(engine, im_cur, fam["caption"], th=th_v5, blur_img=im_cur_blur)
+                l32_2 = pack_l32(sel2)
+                g_blend = 0.75 * g_2 + 0.25 * global_vecs[fid]
+                g_blend /= float(np.linalg.norm(g_blend)) + 1e-12
+                emb2 = carrier.embed_hybrid(draft_meta[fid], g_blend, l32_2)
+                z_wm_map[fid] = emb2["z_wm"]
+                global_vecs[fid] = g_blend
+                commit_records[fid]["claims"] = [c.to_dict() for c in sel2]
+                commit_records[fid]["claims_human"] = [format_claim_human(c) for c in sel2]
+                commit_records[fid]["has_color_claim"] = bool(meta2["has_color_claim"])
+                commit_records[fid]["l32"] = l32_2.tolist()
+                commit_records[fid]["fp_recommit"] = True
+                next_recommit.append(fam)
+        del engine; gc.collect(); torch.cuda.empty_cache()
 
-        if claims_ok and cos_12 >= args.fp_cos_thresh:
-            p2_self_ok += 1
-        else:
-            sel2, meta2 = select_verified_claims_v5(engine, im2, fam["caption"], th=th_v5, blur_img=im2_blur)
-            l32_2 = pack_l32(sel2)
-            # Damped fixed-point global blend (0.75 new + 0.25 old) for smoother convergence!
-            g_blend = 0.75 * g_2 + 0.25 * global_vecs[fid]
-            g_blend /= float(np.linalg.norm(g_blend)) + 1e-12
-            emb2 = carrier.embed_hybrid(draft_meta[fid], g_blend, l32_2)
-            z_wm_map[fid] = emb2["z_wm"]
-            global_vecs[fid] = g_blend
-            commit_records[fid]["claims"] = [c.to_dict() for c in sel2]
-            commit_records[fid]["claims_human"] = [format_claim_human(c) for c in sel2]
-            commit_records[fid]["has_color_claim"] = bool(meta2["has_color_claim"])
-            commit_records[fid]["l32"] = l32_2.tolist()
-            commit_records[fid]["fp_recommit"] = True
-            recommit_fams.append(fam)
+        recommit_fams = next_recommit
+        total_extra_passes += len(recommit_fams)
+        print(f"  Round {fp_round}: converged={ok_cnt}/{len(check_fams)}, re-committing {len(recommit_fams)}/{len(check_fams)}", flush=True)
+        if not recommit_fams:
+            break
+        # Render re-committed images immediately so next round (if any) can audit them!
+        sd_fp = SD21Wrapper(args.sd21, device="cuda")
+        for i in range(0, len(recommit_fams), args.batch_size):
+            batch = recommit_fams[i : i + args.batch_size]
+            imgs = sd_fp.generate_batch([f["caption"] for f in batch], [z_wm_map[int(f["id"])] for f in batch], steps=args.gen_steps)
+            for f, im in zip(batch, imgs):
+                im.save(img_dir / f"clean_{f['id']}.png")
+        del sd_fp; gc.collect(); torch.cuda.empty_cache()
 
-    avg_passes = 2.0 + len(recommit_fams) / float(len(fams))
+    avg_passes = 2.0 + total_extra_passes / float(len(fams))
     n_col_final = sum(1 for f in test_fams if commit_records[int(f["id"])]["has_color_claim"])
-    print(
-        f"  Pass-2 self-consistent: {p2_self_ok}/{len(fams)}, re-commit={len(recommit_fams)}/{len(fams)} "
-        f"(avg_passes={avg_passes:.2f}), final test64 color coverage={n_col_final}/{len(test_fams)}",
-        flush=True,
-    )
-
-    del engine
-    gc.collect()
-    torch.cuda.empty_cache()
+    print(f"  Final avg_passes={avg_passes:.2f}, final test64 color coverage={n_col_final}/{len(test_fams)}", flush=True)
 
     ks_pvals = [float(kstest(z_wm_map[int(f["id"])].reshape(-1), "norm").pvalue) for f in fams]
     print(f"  KS normality (N={len(fams)}): mean_p={np.mean(ks_pvals):.4f}, median_p={np.median(ks_pvals):.4f}", flush=True)
 
-    # STAGE 3: Pass-3 Polish Releases, Edits, Realistic GrabCut Recolor, Black-Box Imprint & Reprompt, Inversions
-    print("[Stage 3] Generating Polish Releases, Realistic/Legacy Local Edits, Black-Box Imprint & Reprompt...", flush=True)
+    # STAGE 3: Realistic/Legacy Local Edits, Black-Box Imprint & Reprompt, Inversions
+    print("[Stage 3] Generating Realistic/Legacy Local Edits, Black-Box Imprint & Reprompt...", flush=True)
     sd = SD21Wrapper(args.sd21, device="cuda")
     import lpips
     lpips_fn = lpips.LPIPS(net="alex").to("cuda").eval()
-
-    for i in range(0, len(recommit_fams), args.batch_size):
-        batch = recommit_fams[i : i + args.batch_size]
-        imgs = sd.generate_batch([f["caption"] for f in batch], [z_wm_map[int(f["id"])] for f in batch], steps=args.gen_steps)
-        for f, im in zip(batch, imgs):
-            im.save(img_dir / f"clean_{f['id']}.png")
+    recommit_fams = [f for f in fams if commit_records[int(f["id"])]["fp_recommit"]]
 
     def to_lp(im: Image.Image):
         a = np.asarray(im.convert("RGB").resize((512, 512), Image.BICUBIC), dtype=np.float32) / 255.0

@@ -1,0 +1,200 @@
+{
+  "protocol": {
+    "n_cal": 32,
+    "n_test": 64,
+    "n_imprint": 16,
+    "n_reprompt": 32,
+    "n_null": 64,
+    "avg_generation_passes": 2.969,
+    "test64_color_claim_coverage": "57/64",
+    "elapsed_sec": 3953.5
+  },
+  "geometry": {
+    "mean_cos_z": 0.9565,
+    "mean_cos_low_r18": 1.0,
+    "mean_energy": 1423.2,
+    "draft_to_pass2_lpips": 0.2937,
+    "fixedpoint_p2_to_p3_lpips": 0.2258,
+    "ks_normality_median_p": 0.5012
+  },
+  "bb_imprint_cover_lpips": 0.0157,
+  "controls": {
+    "coco_null_fp": "0/64",
+    "untouched_sibling_fp": "0/64"
+  },
+  "frozen_rho_global_th": 0.4618,
+  "auroc_clean_vs_bb_imprint": 1.0,
+  "auroc_clean_vs_reprompt": 0.9971,
+  "test64": {
+    "Clean": {
+      "n": 64,
+      "full_pass": 61,
+      "full_rate": 0.9531,
+      "g_pass": 64,
+      "g_rate": 1.0,
+      "local_confirmed": 61,
+      "exact_l32": 64,
+      "exact_l32_rate": 1.0,
+      "contradicted": 1,
+      "spatial_mismatch": 0,
+      "mean_rho_global": 0.7959,
+      "ci95": [
+        0.871,
+        0.9839
+      ]
+    },
+    "JPEG90": {
+      "n": 64,
+      "full_pass": 62,
+      "full_rate": 0.9688,
+      "g_pass": 64,
+      "g_rate": 1.0,
+      "local_confirmed": 62,
+      "exact_l32": 64,
+      "exact_l32_rate": 1.0,
+      "contradicted": 1,
+      "spatial_mismatch": 0,
+      "mean_rho_global": 0.7926,
+      "ci95": [
+        0.893,
+        0.9914
+      ]
+    },
+    "JPEG25": {
+      "n": 64,
+      "full_pass": 56,
+      "full_rate": 0.875,
+      "g_pass": 63,
+      "g_rate": 0.9844,
+      "local_confirmed": 56,
+      "exact_l32": 60,
+      "exact_l32_rate": 0.9375,
+      "contradicted": 2,
+      "spatial_mismatch": 0,
+      "mean_rho_global": 0.783,
+      "ci95": [
+        0.7723,
+        0.9353
+      ]
+    },
+    "Blur3": {
+      "n": 64,
+      "full_pass": 60,
+      "full_rate": 0.9375,
+      "g_pass": 64,
+      "g_rate": 1.0,
+      "local_confirmed": 60,
+      "exact_l32": 64,
+      "exact_l32_rate": 1.0,
+      "contradicted": 2,
+      "spatial_mismatch": 1,
+      "mean_rho_global": 0.7832,
+      "ci95": [
+        0.85,
+        0.9754
+      ]
+    },
+    "Resize0.75": {
+      "n": 64,
+      "full_pass": 61,
+      "full_rate": 0.9531,
+      "g_pass": 64,
+      "g_rate": 1.0,
+      "local_confirmed": 61,
+      "exact_l32": 64,
+      "exact_l32_rate": 1.0,
+      "contradicted": 1,
+      "spatial_mismatch": 0,
+      "mean_rho_global": 0.7953,
+      "ci95": [
+        0.871,
+        0.9839
+      ]
+    },
+    "ObjectRecolor": {
+      "n": 64,
+      "full_pass": 15,
+      "full_rate": 0.2344,
+      "g_pass": 64,
+      "g_rate": 1.0,
+      "local_confirmed": 15,
+      "exact_l32": 64,
+      "exact_l32_rate": 1.0,
+      "contradicted": 43,
+      "spatial_mismatch": 1,
+      "mean_rho_global": 0.7174,
+      "ci95": [
+        0.1475,
+        0.3513
+      ]
+    },
+    "RealisticRecolor": {
+      "n": 64,
+      "full_pass": 11,
+      "full_rate": 0.1719,
+      "g_pass": 64,
+      "g_rate": 1.0,
+      "local_confirmed": 11,
+      "exact_l32": 64,
+      "exact_l32_rate": 1.0,
+      "contradicted": 51,
+      "spatial_mismatch": 2,
+      "mean_rho_global": 0.7226,
+      "ci95": [
+        0.0988,
+        0.2821
+      ]
+    },
+    "ObjectRemoval": {
+      "n": 64,
+      "full_pass": 12,
+      "full_rate": 0.1875,
+      "g_pass": 39,
+      "g_rate": 0.6094,
+      "local_confirmed": 21,
+      "exact_l32": 63,
+      "exact_l32_rate": 0.9844,
+      "contradicted": 16,
+      "spatial_mismatch": 9,
+      "mean_rho_global": 0.5203,
+      "ci95": [
+        0.1106,
+        0.2997
+      ]
+    },
+    "BlackBoxImprint": {
+      "n": 16,
+      "full_pass": 0,
+      "full_rate": 0.0,
+      "g_pass": 0,
+      "g_rate": 0.0,
+      "local_confirmed": 9,
+      "exact_l32": 16,
+      "exact_l32_rate": 1.0,
+      "contradicted": 1,
+      "spatial_mismatch": 4,
+      "mean_rho_global": 0.1975,
+      "ci95": [
+        0.0,
+        0.1936
+      ]
+    },
+    "RepromptSD21": {
+      "n": 32,
+      "full_pass": 1,
+      "full_rate": 0.0312,
+      "g_pass": 1,
+      "g_rate": 0.0312,
+      "local_confirmed": 10,
+      "exact_l32": 32,
+      "exact_l32_rate": 1.0,
+      "contradicted": 14,
+      "spatial_mismatch": 3,
+      "mean_rho_global": 0.1819,
+      "ci95": [
+        0.0055,
+        0.1574
+      ]
+    }
+  }
+}
