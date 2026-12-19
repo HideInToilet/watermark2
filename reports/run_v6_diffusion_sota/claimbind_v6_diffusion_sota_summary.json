@@ -1,0 +1,380 @@
+{
+  "elapsed_sec": 1390.3,
+  "frozen_rho_th": 0.4618,
+  "diffusion_edit_stats_test64": {
+    "DiffusionRecolor": {
+      "mean_lpips": 0.104,
+      "mean_mask_frac": 0.1906
+    },
+    "DiffusionObjectSwap": {
+      "mean_lpips": 0.1613,
+      "mean_mask_frac": 0.2255
+    }
+  },
+  "claimbind_test64": {
+    "Clean": {
+      "n": 64,
+      "full_pass": 61,
+      "full_rate": 0.9531,
+      "g_pass": 64,
+      "g_rate": 1.0,
+      "local_confirmed": 61,
+      "exact_l32": 64,
+      "exact_l32_rate": 1.0,
+      "contradicted": 1,
+      "spatial_mismatch": 0,
+      "mean_rho_global": 0.7959,
+      "ci95": [
+        0.871,
+        0.9839
+      ]
+    },
+    "JPEG25": {
+      "n": 64,
+      "full_pass": 56,
+      "full_rate": 0.875,
+      "g_pass": 63,
+      "g_rate": 0.9844,
+      "local_confirmed": 56,
+      "exact_l32": 60,
+      "exact_l32_rate": 0.9375,
+      "contradicted": 2,
+      "spatial_mismatch": 0,
+      "mean_rho_global": 0.783,
+      "ci95": [
+        0.7723,
+        0.9353
+      ]
+    },
+    "RealisticRecolor": {
+      "n": 64,
+      "full_pass": 11,
+      "full_rate": 0.1719,
+      "g_pass": 64,
+      "g_rate": 1.0,
+      "local_confirmed": 11,
+      "exact_l32": 64,
+      "exact_l32_rate": 1.0,
+      "contradicted": 51,
+      "spatial_mismatch": 2,
+      "mean_rho_global": 0.7226,
+      "ci95": [
+        0.0988,
+        0.2821
+      ]
+    },
+    "DiffusionRecolor": {
+      "n": 64,
+      "full_pass": 41,
+      "full_rate": 0.6406,
+      "g_pass": 61,
+      "g_rate": 0.9531,
+      "contradicted": 18,
+      "spatial_mismatch": 1,
+      "caught_rate": 0.3594,
+      "mean_rho_global": 0.6843,
+      "ci95": [
+        0.5182,
+        0.7471
+      ]
+    },
+    "DiffusionObjectSwap": {
+      "n": 64,
+      "full_pass": 22,
+      "full_rate": 0.3438,
+      "g_pass": 57,
+      "g_rate": 0.8906,
+      "contradicted": 23,
+      "spatial_mismatch": 2,
+      "caught_rate": 0.6562,
+      "mean_rho_global": 0.5943,
+      "ci95": [
+        0.2392,
+        0.466
+      ]
+    },
+    "ObjectRemoval": {
+      "n": 64,
+      "full_pass": 12,
+      "full_rate": 0.1875,
+      "g_pass": 39,
+      "g_rate": 0.6094,
+      "local_confirmed": 21,
+      "exact_l32": 63,
+      "exact_l32_rate": 0.9844,
+      "contradicted": 16,
+      "spatial_mismatch": 9,
+      "mean_rho_global": 0.5203,
+      "ci95": [
+        0.1106,
+        0.2997
+      ]
+    }
+  },
+  "head_to_head_test32": {
+    "ClaimBind_v51": {
+      "Clean": {
+        "n": 32,
+        "full_pass": 30,
+        "full_rate": 0.9375,
+        "g_pass": 32,
+        "g_rate": 1.0
+      },
+      "JPEG25": {
+        "n": 32,
+        "full_pass": 29,
+        "full_rate": 0.9062,
+        "g_pass": 31,
+        "g_rate": 0.9688
+      },
+      "RealisticRecolor": {
+        "n": 32,
+        "full_pass": 2,
+        "full_rate": 0.0625,
+        "g_pass": 32,
+        "g_rate": 1.0
+      },
+      "DiffusionRecolor": {
+        "n": 32,
+        "full_pass": 21,
+        "full_rate": 0.6562,
+        "g_pass": 30,
+        "g_rate": 0.9375,
+        "contradicted": 9,
+        "spatial_mismatch": 0,
+        "caught_rate": 0.3438,
+        "mean_rho_global": 0.6829,
+        "ci95": [
+          0.4831,
+          0.7959
+        ]
+      },
+      "DiffusionObjectSwap": {
+        "n": 32,
+        "full_pass": 10,
+        "full_rate": 0.3125,
+        "g_pass": 27,
+        "g_rate": 0.8438,
+        "contradicted": 13,
+        "spatial_mismatch": 0,
+        "caught_rate": 0.6875,
+        "mean_rho_global": 0.5714,
+        "ci95": [
+          0.1795,
+          0.4857
+        ]
+      },
+      "ObjectRemoval": {
+        "n": 32,
+        "full_pass": 3,
+        "full_rate": 0.0938,
+        "g_pass": 18,
+        "g_rate": 0.5625
+      }
+    },
+    "SemBind_FullMask_ICML26": {
+      "Clean": {
+        "n": 32,
+        "pass": 28,
+        "rate": 0.875
+      },
+      "RealisticRecolor": {
+        "n": 32,
+        "pass": 26,
+        "rate": 0.8125
+      },
+      "DiffusionRecolor": {
+        "n": 32,
+        "pass": 25,
+        "rate": 0.7812
+      },
+      "DiffusionObjectSwap": {
+        "n": 32,
+        "pass": 7,
+        "rate": 0.2188
+      },
+      "ObjectRemoval": {
+        "n": 32,
+        "pass": 7,
+        "rate": 0.2188
+      }
+    },
+    "SEAL_ICCV25": {
+      "Clean": {
+        "n": 32,
+        "pass": 32,
+        "rate": 1.0
+      },
+      "RealisticRecolor": {
+        "n": 32,
+        "pass": 30,
+        "rate": 0.9375
+      },
+      "DiffusionRecolor": {
+        "n": 32,
+        "pass": 31,
+        "rate": 0.9688
+      },
+      "DiffusionObjectSwap": {
+        "n": 32,
+        "pass": 19,
+        "rate": 0.5938
+      },
+      "ObjectRemoval": {
+        "n": 32,
+        "pass": 15,
+        "rate": 0.4688
+      }
+    }
+  },
+  "sample_forensic_certificates": {
+    "DiffusionRecolor": [
+      {
+        "id": 812610007,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.553,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'brown motorcycle @ lower-mid-center-left (grid 2,1)', observed 'blue motorcycle' (p_obs=0.70 vs p_cert=0.02)."
+        ]
+      },
+      {
+        "id": 812610009,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.722,
+        "explanations": [
+          "INCONCLUSIVE: 'small handbag present @ bottom-right (grid 3,3)' borderline (-0.98)."
+        ]
+      },
+      {
+        "id": 812610011,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.719,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'green bird @ upper-mid-center-right (grid 1,2)', observed 'red bird' (p_obs=0.74 vs p_cert=0.04)."
+        ]
+      },
+      {
+        "id": 812610013,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.681,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'gray dog @ lower-mid-center-right (grid 2,2)', observed 'red dog' (p_obs=0.48 vs p_cert=0.01)."
+        ]
+      },
+      {
+        "id": 812610107,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.566,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'white motorcycle @ lower-mid-center-right (grid 2,2)', observed 'red motorcycle' (p_obs=0.69 vs p_cert=0.04)."
+        ]
+      },
+      {
+        "id": 812610115,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.672,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'yellow sheep @ lower-mid-center-left (grid 2,1)', observed 'white sheep' (p_obs=0.59 vs p_cert=0.06)."
+        ]
+      },
+      {
+        "id": 812610206,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.778,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'black bench @ bottom-center-right (grid 3,2)', observed 'red bench' (p_obs=0.66 vs p_cert=0.10)."
+        ]
+      },
+      {
+        "id": 812610209,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.727,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'purple couch @ bottom-center-left (grid 3,1)', observed 'pink couch' (p_obs=0.52 vs p_cert=0.27)."
+        ]
+      }
+    ],
+    "DiffusionObjectSwap": [
+      {
+        "id": 812610007,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.475,
+        "explanations": [
+          "INCONCLUSIVE: 'brown motorcycle @ lower-mid-center-left (grid 2,1)' ambiguous color (p_cert=0.17, top=white 0.27)."
+        ]
+      },
+      {
+        "id": 812610008,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.724,
+        "explanations": [
+          "INCONCLUSIVE: 'white chair @ lower-mid-center-right (grid 2,2)' ambiguous color (p_cert=0.20, top=black 0.24)."
+        ]
+      },
+      {
+        "id": 812610009,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.696,
+        "explanations": [
+          "INCONCLUSIVE: 'small handbag present @ bottom-right (grid 3,3)' borderline (-1.04)."
+        ]
+      },
+      {
+        "id": 812610011,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.656,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'green bird @ upper-mid-center-right (grid 1,2)', observed 'white bird' (p_obs=0.69 vs p_cert=0.03)."
+        ]
+      },
+      {
+        "id": 812610012,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.494,
+        "explanations": [
+          "INCONCLUSIVE: 'orange cat @ lower-mid-center-left (grid 2,1)' ambiguous color (p_cert=0.14, top=white 0.21)."
+        ]
+      },
+      {
+        "id": 812610013,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.621,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'gray dog @ lower-mid-center-right (grid 2,2)', observed 'orange dog' (p_obs=0.70 vs p_cert=0.02)."
+        ]
+      },
+      {
+        "id": 812610014,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.618,
+        "explanations": [
+          "CONTRADICTED: certificate asserts 'brown horse @ lower-mid-right (grid 2,3)', observed 'black horse' (p_obs=0.43 vs p_cert=0.04)."
+        ]
+      },
+      {
+        "id": 812610109,
+        "g_pass": true,
+        "full_pass": false,
+        "rho_global": 0.687,
+        "explanations": [
+          "INCONCLUSIVE: 'orange couch @ upper-mid-center-right (grid 1,2)' ambiguous color (p_cert=0.06, top=brown 0.16)."
+        ]
+      }
+    ]
+  }
+}

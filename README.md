@@ -39,6 +39,26 @@
 - `claimbind/carrier.py`：`HybridClaimCarrier`（v3–v5 频谱塑形混合载体）、`PilotSlotCarrier`（v2）、`GoldilocksMidBandCarrier`（v1）
 - `claimbind/schema.py`：`4×4` 空间锚定 `L32` 声明编码/解码、Prompt 解析器与自然语言格式化
 - `claimbind/verifier.py` & `claimbind/verifier_v5.py`：双槽颜色优先声明选择器 + 抗模糊双裁剪 VLM/CLIP 裁决器 + GrabCut 真实前景改色评测器
-- `tests/test_claimbind.py` & `tests/test_claimbind_v5.py`：纯 CPU 数学、分布、信道与双槽声明回归测试（`8/8` 全通过）
+- `claimbind/diffusion_edits.py`：SD 2.1 Blended-Latent 真实生成式扩散局部篡改引擎（`DiffusionRecolor` 与 30 类 `DiffusionObjectSwap`，掩码外像素 100% 逐比特无损保留）
+- `tests/test_claimbind.py`、`tests/test_claimbind_v5.py` & `tests/test_diffusion_edits.py`：纯 CPU 数学、分布、信道、双槽声明与扩散编辑回归测试（`10/10` 全通过）
 - `experiments/run_claimbind_v5.py`：`ClaimBind v5.1` 全套 SD 2.1 `cal32 → test64` 真实局部篡改与黑盒伪造评测脚本
-- `reports/`：`v1 / v2 / v3 / v4 / v5.1` 全套实测报告与机器可读 JSON
+- `experiments/run_claimbind_v6_diffusion_sota.py`：`ClaimBind v6` 真实扩散局部篡改（`test64`）与官方 `SemBind (ICML 26)` / `SEAL (ICCV 25)` 同台评测（`test32`）脚本
+- `reports/`：`v1 / v2 / v3 / v4 / v5.1 / v6` 全套实测报告与机器可读 JSON
+
+## 真实生成式扩散局部篡改与官方 SOTA 同台评测（`ClaimBind v6`）
+
+完整报告见 [reports/run_v6_diffusion_sota/claimbind_v6_diffusion_sota_report.md](reports/run_v6_diffusion_sota/claimbind_v6_diffusion_sota_report.md)（真实 SD 2.1 Blended-Latent Diffusion 局部编辑，掩码外像素 100% 逐比特保留；`DiffusionRecolor`: 平均掩码 `19.1%`, `LPIPS = 0.104`；`DiffusionObjectSwap`: 平均掩码 `22.6%`, `LPIPS = 0.1613`；冻结 `cal32` 阈值 `rho_global_th = 0.4618`）：
+
+| 条件（同 SD 2.1 提示词 `test32`） | **`ClaimBind` (Ours)** | Global-Only 消融 | Official `SemBind (ICML 26, Full)` | Official `SEAL (ICCV 25)` |
+| :--- | :---: | :---: | :---: | :---: |
+| **Clean** ↑ | **`30/32 (93.8%)`** | `32/32 (100.0%)` | `28/32 (87.5%)` | `32/32 (100.0%)` |
+| **RealisticRecolor (GrabCut)** ↓ | **`2/32 (6.2%)`** *(拦阻 `93.8%`)* | `32/32 (100.0%)` | `26/32 (81.2%)` | `30/32 (93.8%)` |
+| **DiffusionRecolor (真实扩散重绘)** ↓ | **`21/32 (65.6%)`** *(test64: `41/64` vs Global `61/64`)* | `30/32 (93.8%)` | `25/32 (78.1%)` | `31/32 (96.9%)` |
+| **DiffusionObjectSwap (真实扩散替换)** ↓ | **`10/32 (31.2%)`** *(test64: `22/64` vs Global `57/64`)* | `27/32 (84.4%)` | `7/32 (21.9%)` | `19/32 (59.4%)` |
+| **ObjectRemoval (移除修复)** ↓ | **`3/32 (9.4%)`** *(拦阻 `90.6%`)* | `18/32 (56.2%)` | `7/32 (21.9%)` | `15/32 (46.9%)` |
+
+- **人类可读自然语言取证证书示例（全局锚点漏放但局部证书精准捕获）**：
+  - `DiffusionRecolor #812610007`（`rho_global = 0.553` 漏放）：`CONTRADICTED: certificate asserts 'brown motorcycle @ lower-mid-center-left (grid 2,1)', observed 'blue motorcycle' (p_obs=0.70 vs p_cert=0.02).`
+  - `DiffusionRecolor #812610011`（`rho_global = 0.719` 漏放）：`CONTRADICTED: certificate asserts 'green bird @ upper-mid-center-right (grid 1,2)', observed 'red bird' (p_obs=0.74 vs p_cert=0.04).`
+  - `DiffusionObjectSwap #812610013`（`rho_global = 0.621` 漏放）：`CONTRADICTED: certificate asserts 'gray dog @ lower-mid-center-right (grid 2,2)', observed 'orange dog' (p_obs=0.70 vs p_cert=0.02).`
+- **诚实边界**：`DiffusionRecolor` 仍放行 `41/64 (64.1%)`，主因 SD 2.1 Blended-Latent Diffusion 在 `strength=0.78` 下部分样本未真正完成目标颜色转换（无后验颜色 oracle 筛选）；一旦发生实际色变，局部证书即可输出明确的人类可读冲突依据，而 `SEAL` / `SemBind` 在 `RealisticRecolor` 与 `DiffusionRecolor` 上漏放 `78.1%–96.9%`。
