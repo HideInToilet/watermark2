@@ -1,0 +1,42 @@
+{
+  "batch": 8,
+  "confirmation": "ClaimBind v5 image check. Counts or color never substituted for presence.",
+  "files": {
+    "adversarial": "420b3407db1fa9f1187a805dca41cb7b97fd91504e6c2179706188c107fb8ef8",
+    "popular": "72c1a8ad45d0c13514f5f22598261df41d3b533854d29682e924db50ed8aa753",
+    "random": "ac25245170b975a5bdf9080b23fd431dfe6be458bc038259c1f4f09a6bef7994",
+    "vsr": "8ade82a0b93ac9dc1e53f6cf1f11e9d5536776a3715102b6b4d27d4f81d551cc"
+  },
+  "labels": "1085943069e0709e5240ccfdd0fa79b82272f770c09bed517f90bf5f5a7fdae2",
+  "observations": 9374,
+  "others": "random and popular POPE, VSR side phrasing, whole-image BLIP-2, ranked spatial check",
+  "photos": 860,
+  "pope_revision": "08d957b917e5a378a2f99d35b6293c536a66298b",
+  "positive": "CONFIRMED only. Inconclusive or missing evidence counts as no.",
+  "primary_pope": "adversarial split: paired balanced accuracy, top three versus original",
+  "primary_vsr": "four exact directions: paired balanced accuracy, geometry versus objects alone",
+  "protocol": "Full RGB at original resolution, public test questions, no image changes or carrier.",
+  "rank_limit": 3,
+  "scripts": {
+    "object_rank.py": "f8bb9be82440ddb5ffb212ffccfe7ba5530d05ce88aa0f696ae5259666a4aa83",
+    "pope_data.py": "fd2f32dfd28b5d889c49eef083f568a0aa374c63adf2e81184024acb9c861528",
+    "relation32.py": "659c42953aba052fc67c08490e58d943ece52141dbe2a8badab4b0b61122c708",
+    "relation_verify.py": "9744157004871ab3e4662527bed88a7ece9abe8e08603d21cbe8e9d2666044c3",
+    "run_public_checks.py": "14fd36410265be66a63831e60c099ba8dceb8eb4ecf0862377f752554aa789b6",
+    "verifier.py": "67cc9b332ba172266227dd22c9d3da01b27c4385b76c8a76d4fa05a7c33ad5a6",
+    "verifier_v5.py": "280610ef4c663c76c8507fc16750645a3fe7c6067ecad4ac85e839b7771f2b86",
+    "vsr_data.py": "e843de26971047d2ebc4a8b913528b002fc5261376234ff077216410ac8b7ab8"
+  },
+  "splits": [
+    "random",
+    "popular",
+    "adversarial",
+    "direct",
+    "side"
+  ],
+  "stats": "Resample photos within each split 20000 times for percentile intervals. Seed 20261221.",
+  "tests": "Two-sided exact paired sign randomization by image. Holm correction across two primary contrasts.",
+  "unique": 5496,
+  "universe": "06605d12994e24c0c3e6f25186783cde5be8b286df6000d2b7dece92ec68aabd",
+  "vsr_revision": "b27a0af0ee1462d2b6b92c8c83e869d9254a241a"
+}
