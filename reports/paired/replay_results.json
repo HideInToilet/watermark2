@@ -1,0 +1,518 @@
+{
+  "diagnostic": {
+    "claims": 949,
+    "counts": 106,
+    "crops": 815,
+    "scale_recoveries": 2
+  },
+  "matches": {
+    "crc": {
+      "cells": {
+        "00": 5,
+        "01": 1,
+        "11": 810
+      },
+      "changed": [
+        [
+          "S50",
+          "JPEG25",
+          3
+        ]
+      ],
+      "n": 816
+    },
+    "detected": {
+      "cells": {
+        "00": 1,
+        "11": 815
+      },
+      "changed": [],
+      "n": 816
+    },
+    "global_pass": {
+      "cells": {
+        "00": 86,
+        "11": 730
+      },
+      "changed": [],
+      "n": 816
+    },
+    "replay": {
+      "cells": {
+        "00": 302,
+        "01": 1,
+        "11": 513
+      },
+      "changed": [
+        [
+          "S50",
+          "JPEG25",
+          3
+        ]
+      ],
+      "n": 816
+    }
+  },
+  "test": {
+    "BlackBoxImprint": {
+      "global_pass": 0,
+      "multi_scale": 0,
+      "n": 16,
+      "old_full": 0,
+      "replay": 0,
+      "top3": 0,
+      "top3_exact": 0
+    },
+    "Blur3": {
+      "global_pass": 64,
+      "multi_scale": 60,
+      "n": 64,
+      "old_full": 60,
+      "replay": 60,
+      "top3": 53,
+      "top3_exact": 52
+    },
+    "Clean": {
+      "global_pass": 64,
+      "multi_scale": 61,
+      "n": 64,
+      "old_full": 61,
+      "replay": 61,
+      "top3": 55,
+      "top3_exact": 53
+    },
+    "DiffusionObjectSwap": {
+      "global_pass": 57,
+      "multi_scale": 22,
+      "n": 64,
+      "old_full": 22,
+      "replay": 22,
+      "top3": 15,
+      "top3_exact": 10
+    },
+    "DiffusionRecolor": {
+      "global_pass": 61,
+      "multi_scale": 41,
+      "n": 64,
+      "old_full": 41,
+      "replay": 41,
+      "top3": 35,
+      "top3_exact": 34
+    },
+    "JPEG25": {
+      "global_pass": 63,
+      "multi_scale": 57,
+      "n": 64,
+      "old_full": 56,
+      "replay": 57,
+      "top3": 48,
+      "top3_exact": 47
+    },
+    "JPEG90": {
+      "global_pass": 64,
+      "multi_scale": 62,
+      "n": 64,
+      "old_full": 62,
+      "replay": 62,
+      "top3": 55,
+      "top3_exact": 53
+    },
+    "ObjectRecolor": {
+      "global_pass": 64,
+      "multi_scale": 15,
+      "n": 64,
+      "old_full": 15,
+      "replay": 15,
+      "top3": 12,
+      "top3_exact": 10
+    },
+    "ObjectRemoval": {
+      "global_pass": 39,
+      "multi_scale": 12,
+      "n": 64,
+      "old_full": 12,
+      "replay": 12,
+      "top3": 4,
+      "top3_exact": 2
+    },
+    "RealisticRecolor": {
+      "global_pass": 64,
+      "multi_scale": 11,
+      "n": 64,
+      "old_full": 11,
+      "replay": 11,
+      "top3": 8,
+      "top3_exact": 6
+    },
+    "RepromptSD21": {
+      "global_pass": 1,
+      "multi_scale": 1,
+      "n": 32,
+      "old_full": 1,
+      "replay": 1,
+      "top3": 1,
+      "top3_exact": 1
+    },
+    "Resize0.75": {
+      "global_pass": 64,
+      "multi_scale": 61,
+      "n": 64,
+      "old_full": 61,
+      "replay": 61,
+      "top3": 55,
+      "top3_exact": 53
+    }
+  },
+  "visual": {
+    "multi_scale": {
+      "DiffusionObjectSwap": {
+        "joint": {
+          "flips_to_nonpositive": 6,
+          "known_net": 24,
+          "lower": 12,
+          "upper": 30
+        },
+        "strict": {
+          "P": {
+            "full": 1,
+            "global_pass": 1,
+            "n": 1
+          },
+          "U": {
+            "full": 10,
+            "global_pass": 19,
+            "n": 20
+          },
+          "V": {
+            "full": 11,
+            "global_pass": 37,
+            "n": 43
+          }
+        }
+      },
+      "DiffusionRecolor": {
+        "joint": {
+          "flips_to_nonpositive": 0,
+          "known_net": 7,
+          "lower": -6,
+          "upper": 14
+        },
+        "strict": {
+          "P": {
+            "full": 29,
+            "global_pass": 29,
+            "n": 29
+          },
+          "U": {
+            "full": 11,
+            "global_pass": 22,
+            "n": 23
+          },
+          "V": {
+            "full": 1,
+            "global_pass": 10,
+            "n": 12
+          }
+        }
+      },
+      "five": 55,
+      "original": {
+        "N": {
+          "clean": 9,
+          "five": 7,
+          "n": 10
+        },
+        "U": {
+          "clean": 6,
+          "five": 5,
+          "n": 8
+        },
+        "Y": {
+          "clean": 46,
+          "five": 43,
+          "n": 46
+        }
+      }
+    },
+    "old_full": {
+      "DiffusionObjectSwap": {
+        "joint": {
+          "flips_to_nonpositive": 6,
+          "known_net": 24,
+          "lower": 12,
+          "upper": 29
+        },
+        "strict": {
+          "P": {
+            "full": 1,
+            "global_pass": 1,
+            "n": 1
+          },
+          "U": {
+            "full": 10,
+            "global_pass": 19,
+            "n": 20
+          },
+          "V": {
+            "full": 11,
+            "global_pass": 37,
+            "n": 43
+          }
+        }
+      },
+      "DiffusionRecolor": {
+        "joint": {
+          "flips_to_nonpositive": 0,
+          "known_net": 7,
+          "lower": -7,
+          "upper": 14
+        },
+        "strict": {
+          "P": {
+            "full": 29,
+            "global_pass": 29,
+            "n": 29
+          },
+          "U": {
+            "full": 11,
+            "global_pass": 22,
+            "n": 23
+          },
+          "V": {
+            "full": 1,
+            "global_pass": 10,
+            "n": 12
+          }
+        }
+      },
+      "five": 54,
+      "original": {
+        "N": {
+          "clean": 9,
+          "five": 7,
+          "n": 10
+        },
+        "U": {
+          "clean": 6,
+          "five": 4,
+          "n": 8
+        },
+        "Y": {
+          "clean": 46,
+          "five": 43,
+          "n": 46
+        }
+      }
+    },
+    "replay": {
+      "DiffusionObjectSwap": {
+        "joint": {
+          "flips_to_nonpositive": 6,
+          "known_net": 24,
+          "lower": 12,
+          "upper": 30
+        },
+        "strict": {
+          "P": {
+            "full": 1,
+            "global_pass": 1,
+            "n": 1
+          },
+          "U": {
+            "full": 10,
+            "global_pass": 19,
+            "n": 20
+          },
+          "V": {
+            "full": 11,
+            "global_pass": 37,
+            "n": 43
+          }
+        }
+      },
+      "DiffusionRecolor": {
+        "joint": {
+          "flips_to_nonpositive": 0,
+          "known_net": 7,
+          "lower": -6,
+          "upper": 14
+        },
+        "strict": {
+          "P": {
+            "full": 29,
+            "global_pass": 29,
+            "n": 29
+          },
+          "U": {
+            "full": 11,
+            "global_pass": 22,
+            "n": 23
+          },
+          "V": {
+            "full": 1,
+            "global_pass": 10,
+            "n": 12
+          }
+        }
+      },
+      "five": 55,
+      "original": {
+        "N": {
+          "clean": 9,
+          "five": 7,
+          "n": 10
+        },
+        "U": {
+          "clean": 6,
+          "five": 5,
+          "n": 8
+        },
+        "Y": {
+          "clean": 46,
+          "five": 43,
+          "n": 46
+        }
+      }
+    },
+    "top3": {
+      "DiffusionObjectSwap": {
+        "joint": {
+          "flips_to_nonpositive": 5,
+          "known_net": 26,
+          "lower": 10,
+          "upper": 29
+        },
+        "strict": {
+          "P": {
+            "full": 1,
+            "global_pass": 1,
+            "n": 1
+          },
+          "U": {
+            "full": 7,
+            "global_pass": 19,
+            "n": 20
+          },
+          "V": {
+            "full": 7,
+            "global_pass": 37,
+            "n": 43
+          }
+        }
+      },
+      "DiffusionRecolor": {
+        "joint": {
+          "flips_to_nonpositive": 0,
+          "known_net": 6,
+          "lower": -12,
+          "upper": 11
+        },
+        "strict": {
+          "P": {
+            "full": 28,
+            "global_pass": 29,
+            "n": 29
+          },
+          "U": {
+            "full": 6,
+            "global_pass": 22,
+            "n": 23
+          },
+          "V": {
+            "full": 1,
+            "global_pass": 10,
+            "n": 12
+          }
+        }
+      },
+      "five": 47,
+      "original": {
+        "N": {
+          "clean": 3,
+          "five": 1,
+          "n": 10
+        },
+        "U": {
+          "clean": 6,
+          "five": 4,
+          "n": 8
+        },
+        "Y": {
+          "clean": 46,
+          "five": 42,
+          "n": 46
+        }
+      }
+    },
+    "top3_exact": {
+      "DiffusionObjectSwap": {
+        "joint": {
+          "flips_to_nonpositive": 6,
+          "known_net": 28,
+          "lower": 11,
+          "upper": 31
+        },
+        "strict": {
+          "P": {
+            "full": 1,
+            "global_pass": 1,
+            "n": 1
+          },
+          "U": {
+            "full": 4,
+            "global_pass": 19,
+            "n": 20
+          },
+          "V": {
+            "full": 5,
+            "global_pass": 37,
+            "n": 43
+          }
+        }
+      },
+      "DiffusionRecolor": {
+        "joint": {
+          "flips_to_nonpositive": 0,
+          "known_net": 6,
+          "lower": -13,
+          "upper": 11
+        },
+        "strict": {
+          "P": {
+            "full": 28,
+            "global_pass": 29,
+            "n": 29
+          },
+          "U": {
+            "full": 5,
+            "global_pass": 22,
+            "n": 23
+          },
+          "V": {
+            "full": 1,
+            "global_pass": 10,
+            "n": 12
+          }
+        }
+      },
+      "five": 46,
+      "original": {
+        "N": {
+          "clean": 2,
+          "five": 1,
+          "n": 10
+        },
+        "U": {
+          "clean": 5,
+          "five": 3,
+          "n": 8
+        },
+        "Y": {
+          "clean": 46,
+          "five": 42,
+          "n": 46
+        }
+      }
+    }
+  }
+}

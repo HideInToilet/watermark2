@@ -1,0 +1,30 @@
+{
+  "archive_threshold": 0.4617745459567135,
+  "backend": "2.3.1+cu121",
+  "batch": 2,
+  "export": "78ef3380bcccb84e975bc80bf56c27c96d82c3fe6f2c43d2eca31702a3ae13c2",
+  "input_sha256": "48fd956e9bf617e90ac4fcf2785a661fa3461e024dfb51aafd9eed76db10d06a",
+  "inputs": {
+    "cal": 128,
+    "test": 688
+  },
+  "observations": "fd2e4c84533f3b361b4d4646d3e70a39e83c086439e4eb44277b21f9c122b8a8",
+  "ranks": {
+    "assets": {
+      "config.json": "8a09b467700c58138c29d53c605b34ebc69beaadd13274a8a2af8ad2c2f4032a",
+      "model.safetensors": "a2bf730a0c7debf160f7a6b50b3aaf3703e7e88ac73de7a314903141db026dcb",
+      "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+      "tokenizer.json": "a83e0809aa4c3af7208b2df632a7a69668c6d48775b3c3fe4e1b1199d1f8b8f4"
+    },
+    "check": "f8bb9be82440ddb5ffb212ffccfe7ba5530d05ce88aa0f696ae5259666a4aa83",
+    "comparison": "unchanged replay, plus rank <=3, with exact counts separately",
+    "limit": 3,
+    "protocol": "a6f07d39cd974898a1aac8139ecabe3707baf3075aa498c78b4c0b45f9bb4c52",
+    "reader": "2537d9c80224c1dec0da1766fe705ce4cbd461b01a73732eab070aedba12eb86",
+    "repeats": "archived diagnostic only; no threshold selection from the trial",
+    "rows": 816
+  },
+  "replay_threshold": 0.461806342391141,
+  "rows": 816,
+  "steps": 50
+}
