@@ -1,0 +1,72 @@
+{
+  "ordinary": {
+    "n": 320,
+    "g_pass": 319,
+    "full_pass": 300,
+    "exact_l32": 316,
+    "extra": 19,
+    "exact_among_extra_at_least": 15,
+    "conflicts_among_extra": [
+      6,
+      7
+    ]
+  },
+  "five_ordinary_and_refuse": {
+    "RealisticRecolor": {
+      "full": [
+        33,
+        52
+      ],
+      "global_only": [
+        0,
+        0
+      ],
+      "gain": [
+        33,
+        52
+      ]
+    },
+    "DiffusionRecolor": {
+      "full": [
+        3,
+        23
+      ],
+      "global_only": [
+        2,
+        3
+      ],
+      "gain": [
+        0,
+        20
+      ]
+    },
+    "DiffusionObjectSwap": {
+      "full": [
+        22,
+        42
+      ],
+      "global_only": [
+        6,
+        7
+      ],
+      "gain": [
+        15,
+        35
+      ]
+    },
+    "ObjectRemoval": {
+      "full": [
+        32,
+        52
+      ],
+      "global_only": [
+        24,
+        25
+      ],
+      "gain": [
+        7,
+        27
+      ]
+    }
+  }
+}
