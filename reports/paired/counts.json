@@ -1,0 +1,195 @@
+{
+  "two": {
+    "normal": {
+      "global_pass": 63,
+      "valid": 60,
+      "full": 54,
+      "gain": -9,
+      "wins": 0,
+      "losses": 9,
+      "tied_success": 54
+    },
+    "extra_refusals": {
+      "n": 10,
+      "sources": 9,
+      "exact": 7,
+      "reasons": {
+        "crc": 3,
+        "unresolved": 4,
+        "conflict": 3
+      }
+    },
+    "attempts": {
+      "RealisticRecolor": {
+        "global_pass": 0,
+        "valid": 0,
+        "full": 45,
+        "gain": 45,
+        "wins": 45,
+        "losses": 0,
+        "tied_success": 0,
+        "extra": 53,
+        "crc_loss": 0,
+        "explicit": 51,
+        "explicit_retained": 44,
+        "unknown_min": -54,
+        "unknown_max": 45,
+        "informative": 54
+      },
+      "DiffusionRecolor": {
+        "global_pass": 3,
+        "valid": 3,
+        "full": 18,
+        "gain": 15,
+        "wins": 16,
+        "losses": 1,
+        "tied_success": 2,
+        "extra": 20,
+        "crc_loss": 0,
+        "explicit": 17,
+        "explicit_retained": 14,
+        "unknown_min": -25,
+        "unknown_max": 16,
+        "informative": 25
+      },
+      "DiffusionObjectSwap": {
+        "global_pass": 7,
+        "valid": 8,
+        "full": 35,
+        "gain": 28,
+        "wins": 29,
+        "losses": 1,
+        "tied_success": 6,
+        "extra": 35,
+        "crc_loss": 1,
+        "explicit": 20,
+        "explicit_retained": 16,
+        "unknown_min": -38,
+        "unknown_max": 29,
+        "informative": 38
+      },
+      "ObjectRemoval": {
+        "global_pass": 25,
+        "valid": 23,
+        "full": 44,
+        "gain": 19,
+        "wins": 23,
+        "losses": 4,
+        "tied_success": 21,
+        "extra": 27,
+        "crc_loss": 0,
+        "explicit": 12,
+        "explicit_retained": 10,
+        "unknown_min": -32,
+        "unknown_max": 23,
+        "informative": 32
+      }
+    },
+    "all_four": {
+      "global_pass": 0,
+      "valid": 0,
+      "full": 11,
+      "gain": 11,
+      "wins": 11,
+      "losses": 0,
+      "tied_success": 0
+    }
+  },
+  "five": {
+    "normal": {
+      "global_pass": 63,
+      "valid": 60,
+      "full": 54,
+      "gain": -9,
+      "wins": 0,
+      "losses": 9,
+      "tied_success": 54
+    },
+    "extra_refusals": {
+      "n": 19,
+      "sources": 9,
+      "exact": 16,
+      "reasons": {
+        "crc": 3,
+        "unresolved": 8,
+        "spatial": 1,
+        "conflict": 7
+      }
+    },
+    "attempts": {
+      "RealisticRecolor": {
+        "global_pass": 0,
+        "valid": 0,
+        "full": 45,
+        "gain": 45,
+        "wins": 45,
+        "losses": 0,
+        "tied_success": 0,
+        "extra": 53,
+        "crc_loss": 0,
+        "explicit": 51,
+        "explicit_retained": 44,
+        "unknown_min": -54,
+        "unknown_max": 45,
+        "informative": 54
+      },
+      "DiffusionRecolor": {
+        "global_pass": 3,
+        "valid": 3,
+        "full": 18,
+        "gain": 15,
+        "wins": 16,
+        "losses": 1,
+        "tied_success": 2,
+        "extra": 20,
+        "crc_loss": 0,
+        "explicit": 17,
+        "explicit_retained": 14,
+        "unknown_min": -25,
+        "unknown_max": 16,
+        "informative": 25
+      },
+      "DiffusionObjectSwap": {
+        "global_pass": 7,
+        "valid": 8,
+        "full": 35,
+        "gain": 28,
+        "wins": 29,
+        "losses": 1,
+        "tied_success": 6,
+        "extra": 35,
+        "crc_loss": 1,
+        "explicit": 20,
+        "explicit_retained": 16,
+        "unknown_min": -38,
+        "unknown_max": 29,
+        "informative": 38
+      },
+      "ObjectRemoval": {
+        "global_pass": 25,
+        "valid": 23,
+        "full": 44,
+        "gain": 19,
+        "wins": 23,
+        "losses": 4,
+        "tied_success": 21,
+        "extra": 27,
+        "crc_loss": 0,
+        "explicit": 12,
+        "explicit_retained": 10,
+        "unknown_min": -32,
+        "unknown_max": 23,
+        "informative": 32
+      }
+    },
+    "all_four": {
+      "global_pass": 0,
+      "valid": 0,
+      "full": 11,
+      "gain": 11,
+      "wins": 11,
+      "losses": 0,
+      "tied_success": 0
+    }
+  }
+}
