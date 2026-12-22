@@ -1,0 +1,395 @@
+{
+  "adversarial": {
+    "checks": {
+      "objects": {
+        "accuracy": 0.8206666666666667,
+        "balanced": 0.8206666666666667,
+        "f1": 0.810296191819464,
+        "false_positive": 0.12466666666666666,
+        "fn": 351,
+        "fp": 187,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.8600299401197605,
+        "sensitivity": 0.766,
+        "tn": 1313,
+        "tp": 1149
+      },
+      "top3": {
+        "accuracy": 0.761,
+        "balanced": 0.7609999999999999,
+        "f1": 0.7081807081807082,
+        "false_positive": 0.058,
+        "fn": 630,
+        "fp": 87,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.9090909090909091,
+        "sensitivity": 0.58,
+        "tn": 1413,
+        "tp": 870
+      },
+      "whole": {
+        "accuracy": 0.7783333333333333,
+        "balanced": 0.7783333333333333,
+        "f1": 0.740538431525556,
+        "false_positive": 0.076,
+        "fn": 551,
+        "fp": 114,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.8927563499529633,
+        "sensitivity": 0.6326666666666667,
+        "tn": 1386,
+        "tp": 949
+      }
+    },
+    "paired": {
+      "top3": {
+        "change": -0.059666666666666666,
+        "ci95": [
+          -0.07166666666666666,
+          -0.04833333333333333
+        ],
+        "false_positive_change": -100,
+        "holm": 1.1672323654445423e-21,
+        "p": 5.836161827222712e-22,
+        "photos": 500,
+        "true_positive_change": -279
+      }
+    }
+  },
+  "direct": {
+    "checks": {
+      "combined": {
+        "accuracy": 0.5909090909090909,
+        "balanced": 0.6372201978136387,
+        "f1": 0.46357615894039733,
+        "false_positive": 0.03529411764705882,
+        "fn": 78,
+        "fp": 3,
+        "negatives": 85,
+        "positives": 113,
+        "precision": 0.9210526315789473,
+        "sensitivity": 0.30973451327433627,
+        "tn": 82,
+        "tp": 35
+      },
+      "geometry": {
+        "accuracy": 0.6212121212121212,
+        "balanced": 0.6637688703800104,
+        "f1": 0.5222929936305732,
+        "false_positive": 0.03529411764705882,
+        "fn": 72,
+        "fp": 3,
+        "negatives": 85,
+        "positives": 113,
+        "precision": 0.9318181818181818,
+        "sensitivity": 0.36283185840707965,
+        "tn": 82,
+        "tp": 41
+      },
+      "objects": {
+        "accuracy": 0.5303030303030303,
+        "balanced": 0.505413846954711,
+        "f1": 0.6234817813765182,
+        "false_positive": 0.6705882352941176,
+        "fn": 36,
+        "fp": 57,
+        "negatives": 85,
+        "positives": 113,
+        "precision": 0.5746268656716418,
+        "sensitivity": 0.6814159292035398,
+        "tn": 28,
+        "tp": 77
+      },
+      "top3": {
+        "accuracy": 0.5202020202020202,
+        "balanced": 0.518427902134305,
+        "f1": 0.5581395348837209,
+        "false_positive": 0.49411764705882355,
+        "fn": 53,
+        "fp": 42,
+        "negatives": 85,
+        "positives": 113,
+        "precision": 0.5882352941176471,
+        "sensitivity": 0.5309734513274337,
+        "tn": 43,
+        "tp": 60
+      }
+    },
+    "directions_when_objects_confirmed": {
+      "0": {
+        "CONFIRMED": 3,
+        "CONTRADICTED": 14,
+        "INCONCLUSIVE": 40
+      },
+      "1": {
+        "CONFIRMED": 41,
+        "CONTRADICTED": 2,
+        "INCONCLUSIVE": 34
+      }
+    },
+    "paired": {
+      "combined": {
+        "change": -0.02654867256637168,
+        "ci95": [
+          -0.04878048780487805,
+          -0.00847457627118644
+        ],
+        "false_positive_change": 0,
+        "p": 0.03125,
+        "photos": 194,
+        "true_positive_change": -6
+      },
+      "geometry": {
+        "change": 0.1583550234252993,
+        "ci95": [
+          0.08951367564880662,
+          0.2265888181340736
+        ],
+        "false_positive_change": -54,
+        "holm": 0.0017721747392767475,
+        "p": 0.0017721747392767475,
+        "photos": 194,
+        "true_positive_change": -36
+      },
+      "top3": {
+        "change": 0.013014055179593961,
+        "ci95": [
+          -0.03847073678042289,
+          0.06600860550560755
+        ],
+        "false_positive_change": -15,
+        "p": 0.6865155305713415,
+        "photos": 194,
+        "true_positive_change": -17
+      }
+    }
+  },
+  "popular": {
+    "checks": {
+      "objects": {
+        "accuracy": 0.843,
+        "balanced": 0.843,
+        "f1": 0.8299024918743229,
+        "false_positive": 0.08,
+        "fn": 351,
+        "fp": 120,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.9054373522458629,
+        "sensitivity": 0.766,
+        "tn": 1380,
+        "tp": 1149
+      },
+      "top3": {
+        "accuracy": 0.7763333333333333,
+        "balanced": 0.7763333333333333,
+        "f1": 0.7216922438822065,
+        "false_positive": 0.027333333333333334,
+        "fn": 630,
+        "fp": 41,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.9549945115257958,
+        "sensitivity": 0.58,
+        "tn": 1459,
+        "tp": 870
+      },
+      "whole": {
+        "accuracy": 0.7893333333333333,
+        "balanced": 0.7893333333333333,
+        "f1": 0.750197628458498,
+        "false_positive": 0.054,
+        "fn": 551,
+        "fp": 81,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.9213592233009709,
+        "sensitivity": 0.6326666666666667,
+        "tn": 1419,
+        "tp": 949
+      }
+    },
+    "paired": {
+      "top3": {
+        "change": -0.06666666666666667,
+        "ci95": [
+          -0.07866666666666666,
+          -0.05533333333333333
+        ],
+        "false_positive_change": -79,
+        "p": 7.798576494136129e-28,
+        "photos": 500,
+        "true_positive_change": -279
+      }
+    }
+  },
+  "random": {
+    "checks": {
+      "objects": {
+        "accuracy": 0.8696666666666667,
+        "balanced": 0.8696666666666667,
+        "f1": 0.85459278542209,
+        "false_positive": 0.02666666666666667,
+        "fn": 351,
+        "fp": 40,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.9663582842724979,
+        "sensitivity": 0.766,
+        "tn": 1460,
+        "tp": 1149
+      },
+      "top3": {
+        "accuracy": 0.7846666666666666,
+        "balanced": 0.7846666666666666,
+        "f1": 0.7292539815590947,
+        "false_positive": 0.010666666666666666,
+        "fn": 630,
+        "fp": 16,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.981941309255079,
+        "sensitivity": 0.58,
+        "tn": 1484,
+        "tp": 870
+      },
+      "whole": {
+        "accuracy": 0.813,
+        "balanced": 0.813,
+        "f1": 0.771858479056527,
+        "false_positive": 0.006666666666666667,
+        "fn": 551,
+        "fp": 10,
+        "negatives": 1500,
+        "positives": 1500,
+        "precision": 0.9895724713242962,
+        "sensitivity": 0.6326666666666667,
+        "tn": 1490,
+        "tp": 949
+      }
+    },
+    "paired": {
+      "top3": {
+        "change": -0.08499999999999999,
+        "ci95": [
+          -0.096,
+          -0.07466666666666666
+        ],
+        "false_positive_change": -24,
+        "p": 4.4884639117207285e-49,
+        "photos": 500,
+        "true_positive_change": -279
+      }
+    }
+  },
+  "side": {
+    "checks": {
+      "combined": {
+        "accuracy": 0.6818181818181818,
+        "balanced": 0.6709760827407887,
+        "f1": 0.5172413793103449,
+        "false_positive": 0.01098901098901099,
+        "fn": 55,
+        "fp": 1,
+        "negatives": 91,
+        "positives": 85,
+        "precision": 0.967741935483871,
+        "sensitivity": 0.35294117647058826,
+        "tn": 90,
+        "tp": 30
+      },
+      "geometry": {
+        "accuracy": 0.7386363636363636,
+        "balanced": 0.7301874595992243,
+        "f1": 0.640625,
+        "false_positive": 0.02197802197802198,
+        "fn": 44,
+        "fp": 2,
+        "negatives": 91,
+        "positives": 85,
+        "precision": 0.9534883720930233,
+        "sensitivity": 0.4823529411764706,
+        "tn": 89,
+        "tp": 41
+      },
+      "objects": {
+        "accuracy": 0.5454545454545454,
+        "balanced": 0.5553975436328378,
+        "f1": 0.6428571428571429,
+        "false_positive": 0.7362637362637363,
+        "fn": 13,
+        "fp": 67,
+        "negatives": 91,
+        "positives": 85,
+        "precision": 0.5179856115107914,
+        "sensitivity": 0.8470588235294118,
+        "tn": 24,
+        "tp": 72
+      },
+      "top3": {
+        "accuracy": 0.6136363636363636,
+        "balanced": 0.6139625080801552,
+        "f1": 0.6091954022988506,
+        "false_positive": 0.3956043956043956,
+        "fn": 32,
+        "fp": 36,
+        "negatives": 91,
+        "positives": 85,
+        "precision": 0.5955056179775281,
+        "sensitivity": 0.6235294117647059,
+        "tn": 55,
+        "tp": 53
+      }
+    },
+    "directions_when_objects_confirmed": {
+      "0": {
+        "CONFIRMED": 2,
+        "CONTRADICTED": 15,
+        "INCONCLUSIVE": 50
+      },
+      "1": {
+        "CONFIRMED": 41,
+        "CONTRADICTED": 5,
+        "INCONCLUSIVE": 26
+      }
+    },
+    "paired": {
+      "combined": {
+        "change": -0.05921137685843569,
+        "ci95": [
+          -0.097893855907098,
+          -0.023917259211376857
+        ],
+        "false_positive_change": -1,
+        "p": 0.0009765625,
+        "photos": 175,
+        "true_positive_change": -11
+      },
+      "geometry": {
+        "change": 0.17478991596638657,
+        "ci95": [
+          0.10523201714464962,
+          0.24263119229313784
+        ],
+        "false_positive_change": -65,
+        "p": 0.0014227649242373277,
+        "photos": 175,
+        "true_positive_change": -31
+      },
+      "top3": {
+        "change": 0.05856496444731739,
+        "ci95": [
+          -0.007667095345264882,
+          0.12519620791390934
+        ],
+        "false_positive_change": -31,
+        "p": 0.12151373974560187,
+        "photos": 175,
+        "true_positive_change": -19
+      }
+    }
+  }
+}
