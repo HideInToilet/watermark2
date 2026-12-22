@@ -1,0 +1,2242 @@
+{
+  "bootstrap": {
+    "samples": 20000,
+    "seed": 20261222
+  },
+  "checks": [
+    {
+      "global_pass": 1,
+      "i": 38,
+      "method": "original",
+      "possible": true,
+      "task": "JPEG90"
+    },
+    {
+      "global_pass": 1,
+      "i": 247,
+      "method": "conditional",
+      "possible": true,
+      "task": "JPEG25"
+    }
+  ],
+  "counts": {
+    "Blur3": {
+      "conditional_crc": 551,
+      "conditional_exact": 551,
+      "conditional_readable": 551,
+      "conditional_wrong_readable": 0,
+      "detected": 552,
+      "global_pass": 479,
+      "original_crc": 550,
+      "original_exact": 550,
+      "original_readable": 550,
+      "original_wrong_readable": 0,
+      "pooled_crc": 551,
+      "pooled_exact": 551,
+      "pooled_readable": 551,
+      "pooled_wrong_readable": 0
+    },
+    "Clean": {
+      "conditional_crc": 553,
+      "conditional_exact": 553,
+      "conditional_readable": 553,
+      "conditional_wrong_readable": 0,
+      "detected": 553,
+      "global_pass": 489,
+      "original_crc": 553,
+      "original_exact": 553,
+      "original_readable": 553,
+      "original_wrong_readable": 0,
+      "pooled_crc": 553,
+      "pooled_exact": 553,
+      "pooled_readable": 553,
+      "pooled_wrong_readable": 0
+    },
+    "JPEG25": {
+      "conditional_crc": 392,
+      "conditional_exact": 391,
+      "conditional_readable": 392,
+      "conditional_wrong_readable": 1,
+      "detected": 484,
+      "global_pass": 407,
+      "original_crc": 368,
+      "original_exact": 368,
+      "original_readable": 368,
+      "original_wrong_readable": 0,
+      "pooled_crc": 386,
+      "pooled_exact": 386,
+      "pooled_readable": 386,
+      "pooled_wrong_readable": 0
+    },
+    "JPEG90": {
+      "conditional_crc": 553,
+      "conditional_exact": 553,
+      "conditional_readable": 553,
+      "conditional_wrong_readable": 0,
+      "detected": 553,
+      "global_pass": 490,
+      "original_crc": 551,
+      "original_exact": 550,
+      "original_readable": 551,
+      "original_wrong_readable": 1,
+      "pooled_crc": 552,
+      "pooled_exact": 552,
+      "pooled_readable": 552,
+      "pooled_wrong_readable": 0
+    },
+    "Natural": {
+      "conditional_crc": 0,
+      "conditional_exact": 0,
+      "conditional_readable": 0,
+      "conditional_wrong_readable": 0,
+      "detected": 0,
+      "global_pass": 0,
+      "original_crc": 0,
+      "original_exact": 0,
+      "original_readable": 0,
+      "original_wrong_readable": 0,
+      "pooled_crc": 0,
+      "pooled_exact": 0,
+      "pooled_readable": 0,
+      "pooled_wrong_readable": 0
+    },
+    "RepromptSD21": {
+      "conditional_crc": 534,
+      "conditional_exact": 534,
+      "conditional_readable": 534,
+      "conditional_wrong_readable": 0,
+      "detected": 545,
+      "global_pass": 11,
+      "original_crc": 535,
+      "original_exact": 534,
+      "original_readable": 534,
+      "original_wrong_readable": 0,
+      "pooled_crc": 534,
+      "pooled_exact": 534,
+      "pooled_readable": 534,
+      "pooled_wrong_readable": 0
+    },
+    "Resize0.75": {
+      "conditional_crc": 552,
+      "conditional_exact": 552,
+      "conditional_readable": 552,
+      "conditional_wrong_readable": 0,
+      "detected": 553,
+      "global_pass": 484,
+      "original_crc": 552,
+      "original_exact": 552,
+      "original_readable": 552,
+      "original_wrong_readable": 0,
+      "pooled_crc": 552,
+      "pooled_exact": 552,
+      "pooled_readable": 552,
+      "pooled_wrong_readable": 0
+    },
+    "Unsigned": {
+      "conditional_crc": 0,
+      "conditional_exact": 0,
+      "conditional_readable": 0,
+      "conditional_wrong_readable": 0,
+      "detected": 0,
+      "global_pass": 0,
+      "original_crc": 0,
+      "original_exact": 0,
+      "original_readable": 0,
+      "original_wrong_readable": 0,
+      "pooled_crc": 0,
+      "pooled_exact": 0,
+      "pooled_readable": 0,
+      "pooled_wrong_readable": 0
+    },
+    "WrongKey": {
+      "conditional_crc": 0,
+      "conditional_exact": 0,
+      "conditional_readable": 0,
+      "conditional_wrong_readable": 0,
+      "detected": 0,
+      "global_pass": 0,
+      "original_crc": 0,
+      "original_exact": 0,
+      "original_readable": 0,
+      "original_wrong_readable": 0,
+      "pooled_crc": 0,
+      "pooled_exact": 0,
+      "pooled_readable": 0,
+      "pooled_wrong_readable": 0
+    }
+  },
+  "final": {
+    "conditional": {
+      "accepted": {
+        "Blur3": 201,
+        "Clean": 218,
+        "JPEG25": 142,
+        "JPEG90": 215,
+        "Natural": 0,
+        "RepromptSD21": 1,
+        "Resize0.75": 214,
+        "Unsigned": 0,
+        "WrongKey": 0
+      },
+      "five_complete": 120,
+      "joint": 119,
+      "wrong_accepted": {
+        "Blur3": 0,
+        "Clean": 0,
+        "JPEG25": 0,
+        "JPEG90": 0,
+        "Natural": 0,
+        "RepromptSD21": 0,
+        "Resize0.75": 0,
+        "Unsigned": 0,
+        "WrongKey": 0
+      }
+    },
+    "original": {
+      "accepted": {
+        "Blur3": 200,
+        "Clean": 218,
+        "JPEG25": 131,
+        "JPEG90": 212,
+        "Natural": 0,
+        "RepromptSD21": 1,
+        "Resize0.75": 214,
+        "Unsigned": 0,
+        "WrongKey": 0
+      },
+      "five_complete": 111,
+      "joint": 111,
+      "wrong_accepted": {
+        "Blur3": 0,
+        "Clean": 0,
+        "JPEG25": 0,
+        "JPEG90": 0,
+        "Natural": 0,
+        "RepromptSD21": 0,
+        "Resize0.75": 0,
+        "Unsigned": 0,
+        "WrongKey": 0
+      }
+    },
+    "pooled": {
+      "accepted": {
+        "Blur3": 201,
+        "Clean": 218,
+        "JPEG25": 137,
+        "JPEG90": 214,
+        "Natural": 0,
+        "RepromptSD21": 1,
+        "Resize0.75": 214,
+        "Unsigned": 0,
+        "WrongKey": 0
+      },
+      "five_complete": 115,
+      "joint": 115,
+      "wrong_accepted": {
+        "Blur3": 0,
+        "Clean": 0,
+        "JPEG25": 0,
+        "JPEG90": 0,
+        "Natural": 0,
+        "RepromptSD21": 0,
+        "Resize0.75": 0,
+        "Unsigned": 0,
+        "WrongKey": 0
+      }
+    }
+  },
+  "n": 553,
+  "paired": {
+    "conditional": {
+      "all_complete": {
+        "both": 108,
+        "candidate": 120,
+        "delta": 0.0162748643761302,
+        "gained": 12,
+        "groups": 28,
+        "lost": 3,
+        "n": 553,
+        "reference": 111,
+        "sizes_and_deltas": [
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            13,
+            0
+          ]
+        ]
+      },
+      "all_correct": {
+        "both": 360,
+        "candidate": 391,
+        "delta": 0.04159132007233273,
+        "gained": 31,
+        "groups": 28,
+        "lost": 8,
+        "n": 553,
+        "reference": 368,
+        "sizes_and_deltas": [
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            -2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ]
+      },
+      "jpeg25": {
+        "both": 360,
+        "candidate": 391,
+        "delta": 0.04159132007233273,
+        "gained": 31,
+        "groups": 28,
+        "lost": 8,
+        "n": 553,
+        "percentile_95": [
+          0.019891500904159132,
+          0.06329113924050633
+        ],
+        "reference": 368,
+        "sizes_and_deltas": [
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            -2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "two_sided_group_sign": 0.0015411376953125
+      }
+    },
+    "pooled": {
+      "all_complete": {
+        "both": 106,
+        "candidate": 115,
+        "delta": 0.007233273056057866,
+        "gained": 9,
+        "groups": 28,
+        "lost": 5,
+        "n": 553,
+        "reference": 111,
+        "sizes_and_deltas": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            -2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            13,
+            0
+          ]
+        ]
+      },
+      "all_correct": {
+        "both": 362,
+        "candidate": 386,
+        "delta": 0.0325497287522604,
+        "gained": 24,
+        "groups": 28,
+        "lost": 6,
+        "n": 553,
+        "reference": 368,
+        "sizes_and_deltas": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            -2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            13,
+            1
+          ]
+        ]
+      },
+      "jpeg25": {
+        "both": 362,
+        "candidate": 386,
+        "delta": 0.0325497287522604,
+        "gained": 24,
+        "groups": 28,
+        "lost": 6,
+        "n": 553,
+        "reference": 368,
+        "sizes_and_deltas": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            -2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            -1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            13,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "tags": {
+    "color_attr": {
+      "conditional": {
+        "all_complete": {
+          "both": 4,
+          "candidate": 4,
+          "delta": 0.0,
+          "gained": 0,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 4,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 59,
+          "candidate": 63,
+          "delta": 0.04,
+          "gained": 4,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 59,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 59,
+          "candidate": 63,
+          "delta": 0.04,
+          "gained": 4,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 59,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ]
+        }
+      },
+      "pooled": {
+        "all_complete": {
+          "both": 4,
+          "candidate": 4,
+          "delta": 0.0,
+          "gained": 0,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 4,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 59,
+          "candidate": 62,
+          "delta": 0.03,
+          "gained": 3,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 59,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              13,
+              1
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 59,
+          "candidate": 62,
+          "delta": 0.03,
+          "gained": 3,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 59,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              13,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "colors": {
+      "conditional": {
+        "all_complete": {
+          "both": 36,
+          "candidate": 40,
+          "delta": 0.02127659574468085,
+          "gained": 4,
+          "groups": 6,
+          "lost": 2,
+          "n": 94,
+          "reference": 38,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              -1
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 57,
+          "candidate": 65,
+          "delta": 0.05319148936170213,
+          "gained": 8,
+          "groups": 6,
+          "lost": 3,
+          "n": 94,
+          "reference": 60,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              -1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 57,
+          "candidate": 65,
+          "delta": 0.05319148936170213,
+          "gained": 8,
+          "groups": 6,
+          "lost": 3,
+          "n": 94,
+          "reference": 60,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              -1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        }
+      },
+      "pooled": {
+        "all_complete": {
+          "both": 36,
+          "candidate": 38,
+          "delta": 0.0,
+          "gained": 2,
+          "groups": 6,
+          "lost": 2,
+          "n": 94,
+          "reference": 38,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              -1
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 58,
+          "candidate": 64,
+          "delta": 0.0425531914893617,
+          "gained": 6,
+          "groups": 6,
+          "lost": 2,
+          "n": 94,
+          "reference": 60,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              -1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 58,
+          "candidate": 64,
+          "delta": 0.0425531914893617,
+          "gained": 6,
+          "groups": 6,
+          "lost": 2,
+          "n": 94,
+          "reference": 60,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              -1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "counting": {
+      "conditional": {
+        "all_complete": {
+          "both": 8,
+          "candidate": 9,
+          "delta": 0.0125,
+          "gained": 1,
+          "groups": 5,
+          "lost": 0,
+          "n": 80,
+          "reference": 8,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              19,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 53,
+          "candidate": 56,
+          "delta": 0.0375,
+          "gained": 3,
+          "groups": 5,
+          "lost": 0,
+          "n": 80,
+          "reference": 53,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              19,
+              0
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 53,
+          "candidate": 56,
+          "delta": 0.0375,
+          "gained": 3,
+          "groups": 5,
+          "lost": 0,
+          "n": 80,
+          "reference": 53,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              19,
+              0
+            ]
+          ]
+        }
+      },
+      "pooled": {
+        "all_complete": {
+          "both": 6,
+          "candidate": 7,
+          "delta": -0.0125,
+          "gained": 1,
+          "groups": 5,
+          "lost": 2,
+          "n": 80,
+          "reference": 8,
+          "sizes_and_deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              19,
+              -2
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 50,
+          "candidate": 53,
+          "delta": 0.0,
+          "gained": 3,
+          "groups": 5,
+          "lost": 3,
+          "n": 80,
+          "reference": 53,
+          "sizes_and_deltas": [
+            [
+              1,
+              -1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              19,
+              -2
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 50,
+          "candidate": 53,
+          "delta": 0.0,
+          "gained": 3,
+          "groups": 5,
+          "lost": 3,
+          "n": 80,
+          "reference": 53,
+          "sizes_and_deltas": [
+            [
+              1,
+              -1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              19,
+              -2
+            ]
+          ]
+        }
+      }
+    },
+    "position": {
+      "conditional": {
+        "all_complete": {
+          "both": 0,
+          "candidate": 1,
+          "delta": 0.01,
+          "gained": 1,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 0,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 71,
+          "candidate": 74,
+          "delta": -0.01,
+          "gained": 3,
+          "groups": 6,
+          "lost": 4,
+          "n": 100,
+          "reference": 75,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              -2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 71,
+          "candidate": 74,
+          "delta": -0.01,
+          "gained": 3,
+          "groups": 6,
+          "lost": 4,
+          "n": 100,
+          "reference": 75,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              -2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        }
+      },
+      "pooled": {
+        "all_complete": {
+          "both": 0,
+          "candidate": 1,
+          "delta": 0.01,
+          "gained": 1,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 0,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 75,
+          "candidate": 77,
+          "delta": 0.02,
+          "gained": 2,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 75,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 75,
+          "candidate": 77,
+          "delta": 0.02,
+          "gained": 2,
+          "groups": 6,
+          "lost": 0,
+          "n": 100,
+          "reference": 75,
+          "sizes_and_deltas": [
+            [
+              7,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "single_object": {
+      "conditional": {
+        "all_complete": {
+          "both": 39,
+          "candidate": 44,
+          "delta": 0.0625,
+          "gained": 5,
+          "groups": 4,
+          "lost": 0,
+          "n": 80,
+          "reference": 39,
+          "sizes_and_deltas": [
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 55,
+          "candidate": 61,
+          "delta": 0.075,
+          "gained": 6,
+          "groups": 4,
+          "lost": 0,
+          "n": 80,
+          "reference": 55,
+          "sizes_and_deltas": [
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 55,
+          "candidate": 61,
+          "delta": 0.075,
+          "gained": 6,
+          "groups": 4,
+          "lost": 0,
+          "n": 80,
+          "reference": 55,
+          "sizes_and_deltas": [
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        }
+      },
+      "pooled": {
+        "all_complete": {
+          "both": 38,
+          "candidate": 41,
+          "delta": 0.025,
+          "gained": 3,
+          "groups": 4,
+          "lost": 1,
+          "n": 80,
+          "reference": 39,
+          "sizes_and_deltas": [
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 54,
+          "candidate": 58,
+          "delta": 0.0375,
+          "gained": 4,
+          "groups": 4,
+          "lost": 1,
+          "n": 80,
+          "reference": 55,
+          "sizes_and_deltas": [
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 54,
+          "candidate": 58,
+          "delta": 0.0375,
+          "gained": 4,
+          "groups": 4,
+          "lost": 1,
+          "n": 80,
+          "reference": 55,
+          "sizes_and_deltas": [
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "two_object": {
+      "conditional": {
+        "all_complete": {
+          "both": 21,
+          "candidate": 22,
+          "delta": 0.0,
+          "gained": 1,
+          "groups": 5,
+          "lost": 1,
+          "n": 99,
+          "reference": 22,
+          "sizes_and_deltas": [
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              -1
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              19,
+              1
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 65,
+          "candidate": 72,
+          "delta": 0.06060606060606061,
+          "gained": 7,
+          "groups": 5,
+          "lost": 1,
+          "n": 99,
+          "reference": 66,
+          "sizes_and_deltas": [
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              19,
+              2
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 65,
+          "candidate": 72,
+          "delta": 0.06060606060606061,
+          "gained": 7,
+          "groups": 5,
+          "lost": 1,
+          "n": 99,
+          "reference": 66,
+          "sizes_and_deltas": [
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              19,
+              2
+            ]
+          ]
+        }
+      },
+      "pooled": {
+        "all_complete": {
+          "both": 22,
+          "candidate": 24,
+          "delta": 0.020202020202020204,
+          "gained": 2,
+          "groups": 5,
+          "lost": 0,
+          "n": 99,
+          "reference": 22,
+          "sizes_and_deltas": [
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              19,
+              1
+            ]
+          ]
+        },
+        "all_correct": {
+          "both": 66,
+          "candidate": 72,
+          "delta": 0.06060606060606061,
+          "gained": 6,
+          "groups": 5,
+          "lost": 0,
+          "n": 99,
+          "reference": 66,
+          "sizes_and_deltas": [
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              19,
+              2
+            ]
+          ]
+        },
+        "jpeg25": {
+          "both": 66,
+          "candidate": 72,
+          "delta": 0.06060606060606061,
+          "gained": 6,
+          "groups": 5,
+          "lost": 0,
+          "n": 99,
+          "reference": 66,
+          "sizes_and_deltas": [
+            [
+              20,
+              2
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              19,
+              2
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
