@@ -49,7 +49,7 @@ python -B -m unittest discover -s tests -q
 | 条件幅值读出 | 依赖原实验保留的反演结果。按[读出说明](conditional.md)执行读出、错读定位和额外视觉复核。 |
 | 外部视觉题 | 按[数据说明](public_checks.md)获取固定版本的题目和照片，单独运行视觉检查。 |
 
-工作目录和模型路径由实验机环境提供。部分归档脚本会校验实验机的 `CARD=7` 标记和单卡 UUID，运行前请核对实际设备授权。旧版 `run_claimbind_*.py` 的输入、权重和输出路径需通过命令行明确指定，可用 `python -B -m experiments.run_claimbind_v5 --help` 查看参数。
+工作目录和模型路径由实验机环境提供。部分归档脚本会校验实验机的 `CARD=7` 标记和单卡 UUID，运行前请核对实际设备授权。签发脚本的输入、权重和输出路径需通过命令行明确指定，可用 `python -B -m experiments.run_claimbind_v5 --help` 查看参数。早期 v3、v4 的独立入口见[版本归档](https://github.com/HideInToilet/watermark2/tree/6735422de08d294f36a7948beeb62b148087a01e/experiments)。
 
 ### 版本与旧缓存
 

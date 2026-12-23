@@ -32,6 +32,26 @@ class EvidenceTests(unittest.TestCase):
         cls.v5 = json.loads(base.read_bytes())
         cls.v6 = json.loads(extra.read_bytes())
 
+    def test_payload_table(self):
+        root = ROOT / "reports" / "legacy"
+        table = (root / "README.md").read_text(encoding="utf-8").splitlines()
+        for version in ("1", "2", "3", "4", "5.1"):
+            with self.subTest(version=version):
+                path, = root.glob(f"run_v{version.replace('.', '_')}_*/*_summary.json")
+                record = json.loads(path.read_bytes())
+                if version in ("1", "2"):
+                    self.assertEqual(record["protocol"]["draft_steps"], 15 if version == "1" else 25)
+                    stats, label = record["arms"]["draft15"], "全局 32 位＋局部 32 位"
+                    fields = ("exact_cert", "full_vlm_pass")
+                else:
+                    stats, label = record["test64"], "局部 32 位"
+                    fields = ("exact_l32", "full_pass")
+                pair = [stats[k] for k in ("Clean", "JPEG25")]
+                self.assertEqual([r["n"] for r in pair], [64, 64])
+                values = " | ".join(str(r[k]) for k in fields for r in pair)
+                row = f"| [v{version}]({path.relative_to(root).as_posix()}) | {label} | {values} |"
+                self.assertEqual(table.count(row), 1)
+
     def test_reuse(self):
         self.assertEqual(self.v5["frozen_rho_global_th"], self.v6["frozen_rho_th"])
         for name in ("Clean", "JPEG25", "RealisticRecolor", "ObjectRemoval"):

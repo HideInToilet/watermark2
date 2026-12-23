@@ -18,3 +18,8 @@ private_eval/
 /outputs/
 /inputs/
 /models/
+*.key
+*.pem
+*.seed
+.pytest_cache/
+.ruff_cache/

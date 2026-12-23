@@ -18,4 +18,4 @@
 - `WrongKey` 使用另一签发方的密钥，`Unsigned` 是同提示的未签发图，`Natural` 是真实照片。三类对照各自计数。
 - `paired/` 中的 `source` 是早期实验的匿名编号。v6 复用 v5.1 的签发图，外部方法比较又复用了前 32 条提示，不能把各版本样本相加。
 
-[历次实验报告与原始汇总](legacy/) · [按记录复算](../docs/reproduce.md) · [项目首页](../README.md)
+[载荷对照与原始汇总](legacy/README.md) · [按记录复算](../docs/reproduce.md) · [项目首页](../README.md)
