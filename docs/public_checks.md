@@ -1,6 +1,8 @@
-# 用公开标注检查物体与方向
+# 物体与方向判断在真实照片上可靠吗？
 
-这项实验只测局部视觉核验。输入为原始照片和按原题编码、解码的结构化声明。确认才算通过，证据不足计为未通过。既没有给照片写水印，也没有改变图像内容。问题来自两个公开测试集，标签只用于校验输入和汇总评分。
+**方向核验提高了 VSR 直接方向题的平衡准确率，额外的类别排序降低了 POPE 存在题的平衡准确率。**
+
+照片保持原样，不写入水印。核验器按题目给出的结构化声明查找物体，证据不足计为未通过。公开标签只用于校验输入和汇总评分。
 
 | 来源 | 题目 | 正例 | 照片 | 主要比较 |
 |---|---:|---:|---:|---|
@@ -50,3 +52,5 @@ python -B -m experiments.public_analysis
 ```
 
 最后一步读取 `reports/public_checks/observations.csv`。重新评测后将实验目录下的 `outputs/public_checks/observations.csv` 传入 `experiments.public_analysis.load` 即可直接调用 `study`。
+
+[返回项目首页](../README.md) · [复算指南](reproduce.md) · [实验记录](../reports/README.md)

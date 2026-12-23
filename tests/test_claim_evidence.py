@@ -1,7 +1,10 @@
-"""Check the counts, reuse and denominators in the ClaimBind overview."""
+"""Check the counts, reuse and denominators in the archived 64-source comparison."""
+import csv
 import json
 import unittest
 from pathlib import Path
+
+from experiments import claim_ordinary, claim_pairs
 
 ROOT = Path(__file__).resolve().parents[1]
 COLUMNS = {
@@ -24,8 +27,8 @@ def row(name, point):
 class EvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        base = ROOT / "reports" / "run_v5_1_forensic" / "claimbind_v5_summary.json"
-        extra = ROOT / "reports" / "run_v6_diffusion_sota" / "claimbind_v6_diffusion_sota_summary.json"
+        base = ROOT / "reports" / "legacy" / "run_v5_1_forensic" / "claimbind_v5_summary.json"
+        extra = ROOT / "reports" / "legacy" / "run_v6_diffusion_sota" / "claimbind_v6_diffusion_sota_summary.json"
         cls.v5 = json.loads(base.read_bytes())
         cls.v6 = json.loads(extra.read_bytes())
 
@@ -35,7 +38,7 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(self.v5["test64"][name], self.v6["claimbind_test64"][name])
 
     def test_effects(self):
-        lines = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        lines = (ROOT / "docs" / "paired.md").read_text(encoding="utf-8").splitlines()
         for condition, cname in COLUMNS.items():
             data = self.v6["claimbind_test64"][condition]
             self.assertEqual(lines.count(row(cname, data)), 1)
@@ -45,6 +48,22 @@ class EvidenceTests(unittest.TestCase):
         for name, expected in (("BlackBoxImprint", (0, 0, 16)), ("RepromptSD21", (1, 1, 32))):
             p = self.v5["test64"][name]
             self.assertEqual((p["g_pass"], p["full_pass"], p["n"]), expected)
+
+    def test_archived_tables(self):
+        paired = ROOT / "reports" / "paired"
+        self.assertEqual(json.loads((paired / "ordinary.json").read_bytes()), json.loads(json.dumps(claim_ordinary.study())))
+        self.assertEqual(claim_pairs.read(), claim_pairs.read(reports=paired.parent / "legacy"))
+        labels = {**COLUMNS, "JPEG90": "JPEG 90", "Blur3": "高斯模糊", "Resize0.75": "缩放至 75%"}
+        with (paired / "conditions.csv").open(encoding="utf-8-sig", newline="") as source:
+            table = list(csv.DictReader(source))
+        self.assertCountEqual([r["条件"] for r in table], labels.values())
+        for key, label in labels.items():
+            item = next(r for r in table if r["条件"] == label)
+            source = self.v6["claimbind_test64"].get(key) or self.v5["test64"][key]
+            for name, field in (("来源数", "n"), ("全局通过", "g_pass"), ("完整通过", "full_pass"),
+                                ("明确冲突", "contradicted"), ("局部32位完整读回", "exact_l32")):
+                self.assertEqual(item[name], str(source.get(field, "")), (key, field))
+            self.assertEqual(int(item["额外拒绝"]), source["g_pass"] - source["full_pass"])
 
     def test_invalid_aggregation(self):
         for n, g, f in ((32, 28, 25), (64, 41, 44), (64, 65, 56)):

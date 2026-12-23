@@ -86,6 +86,9 @@ def read(path=DEFAULT, reports=DIR):
             if r[k] in ("0", "1"):
                 r[k] = int(r[k])
     validate(rows)
+    # External archives supplied via --reports may still use the original flat layout.
+    if (reports / "legacy").is_dir():
+        reports = reports / "legacy"
     prior = json.loads((reports / "run_v5_1_forensic/claimbind_v5_summary.json").read_bytes())["test64"]
     later = json.loads((reports / "run_v6_diffusion_sota/claimbind_v6_diffusion_sota_summary.json").read_bytes())["claimbind_test64"]
     names = dict(global_pass="g_pass", full="full_pass", exact="exact_l32",

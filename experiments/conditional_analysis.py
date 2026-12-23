@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from collections import Counter
@@ -266,5 +267,40 @@ def analyze():
     return result
 
 
+def summary(result):
+    """Render the paired headline counts. A full acceptance can still contain a wrong payload."""
+    def column(method):
+        scores = result["counts"]
+        outcomes = result["final"][method]
+        clean = outcomes["accepted"]["Clean"] - outcomes["wrong_accepted"]["Clean"]
+        return (
+            scores["Clean"][method + "_exact"],
+            clean,
+            scores["JPEG25"][method + "_exact"],
+            outcomes["five_complete"],
+            outcomes["joint"],
+        )
+
+    labels = (
+        "原图读回正确",
+        "原图读回正确且完整通过",
+        "JPEG 质量 25 时读回正确",
+        "五种正常条件下均读回正确且完整通过",
+        "再要求同一来源的提示词改写图未通过",
+    )
+    lines = ["| 评价条件 | 原读出 | 条件幅值读出 |", "|---|---:|---:|"]
+    for label, original, conditional in zip(labels, column("original"), column("conditional"), strict=True):
+        lines.append(f"| {label} | {original} | {conditional} |")
+    return "\n".join(lines)
+
+
 if __name__ == "__main__":
-    print(json.dumps(analyze(), sort_keys=True, allow_nan=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--summary", action="store_true", help="Show the five paired counts in the README.")
+    args = parser.parse_args()
+    result = analyze()
+    if args.summary:
+        print(f"GenEval · 每行 {result['n']} 个来源")
+        print(summary(result))
+    else:
+        print(json.dumps(result, sort_keys=True, allow_nan=False, indent=2))

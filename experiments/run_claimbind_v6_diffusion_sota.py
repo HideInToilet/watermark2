@@ -1,17 +1,7 @@
-"""
-ClaimBind v6 (`watermark2`) Generative Diffusion Local-Forensics & Official SOTA Head-to-Head Suite:
-  Part 1 (`ClaimBind`, locked `test64`, frozen `cal32` threshold `rho_th`):
-    - Evaluates ClaimBind vs Global-Only on REAL photorealistic SD 2.1 Blended-Latent Diffusion
-      local edits (`DiffusionRecolor` & `DiffusionObjectSwap`, N=64 each, bit-identical exterior!),
-      logging edit LPIPS, mask area, and human-readable forensic contradiction certificates!
-  Part 2 (Identical-Cohort `test32` Head-to-Head vs Official `SemBind ICML 2026 Full-Mask 100%`
-          & Official `SEAL ICCV 2025` on Local Object-Level Tampering):
-    - Applies the EXACT SAME 4 local object-level edits (`RealisticRecolor`, `DiffusionRecolor`,
-      `DiffusionObjectSwap`, `ObjectRemoval`) to Official `SemBind` and Official `SEAL` release images
-      on the identical `test64[:32]` prompts, proving that global semantic SOTA watermarks are
-      structurally bypassed by localized generative object tampering while ClaimBind catches them
-      with explicit human-interpretable contradiction certificates!
-"""
+"""Measure verification outcomes after local editing attempts.
+The 64-source study reuses v5.1 releases. SemBind and SEAL use the first 32
+prompts with method-specific images and edit targets. Rejection counts alone
+cannot establish whether an intended edit succeeded."""
 from __future__ import annotations
 
 import argparse
@@ -70,23 +60,23 @@ def load_gdino_helper(gdino_path: str, device: str = "cuda"):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--prompts", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/step1_carrier_audit/prompts_96.json")
-    parser.add_argument("--sd21", type=str, default="/data2/liyanlei/genstego_sota_assets/modelscope_models/stable-diffusion-2-1-base")
-    parser.add_argument("--gdino", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/grounding-dino-tiny")
-    parser.add_argument("--clip", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/clip-vit-large-patch14")
-    parser.add_argument("--blip2", type=str, default="/data2/liyanlei/watermark_research/models/seal/blip2-flan-t5-xl")
-    parser.add_argument("--sscd", type=str, default="/data2/liyanlei/watermark_research/models/sscd/sscd_disc_mixup.torchscript.pt")
-    parser.add_argument("--dinov2", type=str, default="/data2/liyanlei/watermark_research/models/sembind/dinov2-giant")
-    parser.add_argument("--sembind-repo", type=str, default="/data2/liyanlei/watermark_research/third_party/SemBind")
-    parser.add_argument("--sembind-ckpt", type=str, default="/data2/liyanlei/watermark_research/models/sembind/sembind_masker.pth")
-    parser.add_argument("--seal-repo", type=str, default="/data2/liyanlei/watermark_research/third_party/SEAL")
-    parser.add_argument("--mpnet", type=str, default="/data2/liyanlei/watermark_research/models/seal/caption-embedding-pinned")
-    parser.add_argument("--wm3-code", type=str, default="/data2/liyanlei/watermark3_patch_code")
-    parser.add_argument("--v51-dir", type=str, default="/data2/liyanlei/watermark2_claimbind/run_v5_1_forensic")
-    parser.add_argument("--sota-base-dir", type=str, default="/data2/liyanlei/watermark3_pilot/v4_fair_sota")
-    parser.add_argument("--sota-patch-dir", type=str, default="/data2/liyanlei/watermark3_pilot/v4_fair_sota_patch")
-    parser.add_argument("--out-dir", type=str, default="/data2/liyanlei/watermark2_claimbind/run_v6_diffusion_sota")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prompts", metavar="FILE", required=True, help="Path to the 96-prompt calibration and evaluation file")
+    parser.add_argument("--sd21", metavar="DIR", required=True, help="SD 2.1 base model directory")
+    parser.add_argument("--gdino", metavar="DIR", required=True, help="Grounding DINO model directory")
+    parser.add_argument("--clip", metavar="DIR", required=True, help="CLIP ViT-L/14 model directory")
+    parser.add_argument("--blip2", metavar="DIR", required=True, help="BLIP-2 model directory")
+    parser.add_argument("--sscd", metavar="FILE", required=True, help="SSCD TorchScript file")
+    parser.add_argument("--dinov2", metavar="DIR", required=True, help="DINOv2 model directory")
+    parser.add_argument("--sembind-repo", metavar="DIR", required=True, help="SemBind source directory")
+    parser.add_argument("--sembind-ckpt", metavar="FILE", required=True, help="SemBind checkpoint file")
+    parser.add_argument("--seal-repo", metavar="DIR", required=True, help="SEAL source directory")
+    parser.add_argument("--mpnet", metavar="DIR", required=True, help="Caption embedding model directory")
+    parser.add_argument("--wm3-code", metavar="DIR", required=True, help="Directory containing the external baseline adapters")
+    parser.add_argument("--v51-dir", metavar="DIR", required=True, help="Archived v5.1 run directory")
+    parser.add_argument("--sota-base-dir", metavar="DIR", required=True, help="Directory of baseline releases")
+    parser.add_argument("--sota-patch-dir", metavar="DIR", required=True, help="Directory of supplementary baseline releases")
+    parser.add_argument("--out-dir", metavar="DIR", required=True, help="Destination for generated files and measurements")
     parser.add_argument("--n-test", type=int, default=64)
     parser.add_argument("--n-sota", type=int, default=32)
     parser.add_argument("--batch-size", type=int, default=4)
@@ -223,7 +213,7 @@ def main():
         dec = carrier.decode_and_score_blind(cb_clean_z[fid])
         cb_claims[fid] = unpack_l32(dec["l32_bits"], spatial_grounded=True) if (dec["detected"] and dec["crc_ok"]) else []
 
-    # Offload SD briefly? No, RTX 3090 24GB fits SD2.1 (~3GB) + GDINO (~0.7GB) effortlessly!
+    # Offload SD briefly? No, RTX 3090 24GB fits SD2.1 (~3GB) + GDINO (~0.7GB) effortlessly.
     gd_proc, gd_mod, detect_best_box = load_gdino_helper(args.gdino, device="cuda")
     cb_targets: Dict[int, Dict[str, Any]] = {}
     for f in test_fams:
@@ -239,7 +229,7 @@ def main():
             box = [128.0, 128.0, 384.0, 384.0]
         cb_targets[fid] = {"cls": cls_name, "color": orig_col, "box": box}
 
-    # Locate primary prompt object boxes on Official SemBind (Full-Mask) & Official SEAL test32 clean images!
+    # Locate primary prompt object boxes on Official SemBind (Full-Mask) & Official SEAL test32 clean images.
     def _find_primary_box(im: Image.Image, caption: str) -> Tuple[str, Optional[str], List[float]]:
         cands = parse_prompt_candidates(caption)
         for cand in cands:
@@ -265,7 +255,7 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
-    # Step 2: Generate REAL SD 2.1 Blended-Latent Diffusion Local Edits!
+    # Step 2: Generate REAL SD 2.1 Blended-Latent Diffusion Local Edits.
     print("[Stage 2/5] Generating REAL SD 2.1 Blended-Latent DiffusionRecolor & DiffusionObjectSwap (ClaimBind64 + SemBind32 + SEAL32)...", flush=True)
     editor = BlendedLatentDiffusionEditor(sd.pipe, device="cuda")
     lpips_fn = lpips.LPIPS(net="alex").to("cuda").eval()
@@ -388,7 +378,7 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
-    # Step 5: Verify Official SemBind (Full-Mask 100%) & Official SEAL (ICCV 2025) on Local Edits!
+    # Step 5: Verify Official SemBind (Full-Mask 100%) & Official SEAL (ICCV 2025) on Local Edits.
     print("[Stage 5/5] Verifying Official SemBind (Full-Mask) & Official SEAL on Local Object-Level Tampering...", flush=True)
     sb_ad = SemBindGSPPAdapter(b"FairSOTA_SemBind_MasterKey_2026!", mask_frac=1.0)
     sb_ext = OfficialSemBindExtractor(args.sembind_repo, args.dinov2, args.sembind_ckpt, device="cuda")
@@ -415,7 +405,7 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
-    # Aggregate ClaimBind test64 AND matched test32 subset!
+    # Aggregate ClaimBind test64 AND matched test32 subset.
     def _agg_cb(rows_sub: List[Dict[str, Any]]) -> Dict[str, Any]:
         n = len(rows_sub)
         fp = sum(1 for r in rows_sub if r["full_pass"])
@@ -490,27 +480,29 @@ def main():
     (out_dir / "claimbind_v6_records.json").write_text(json.dumps(cb_rows, indent=2, ensure_ascii=False), encoding="utf-8")
 
     md = [
-        "# ClaimBind (`watermark2`) Real Generative Diffusion Local-Tamper & Official SOTA Head-to-Head Report",
+        "# ClaimBind v6 · Local editing attempts",
         "",
         f"- **Generative Local Edits**: Real SD 2.1 Blended-Latent Diffusion (`DiffusionRecolor`: mean mask `{summary['diffusion_edit_stats_test64']['DiffusionRecolor']['mean_mask_frac']*100:.1f}%`, mean LPIPS `{summary['diffusion_edit_stats_test64']['DiffusionRecolor']['mean_lpips']}`; `DiffusionObjectSwap`: mean mask `{summary['diffusion_edit_stats_test64']['DiffusionObjectSwap']['mean_mask_frac']*100:.1f}%`, mean LPIPS `{summary['diffusion_edit_stats_test64']['DiffusionObjectSwap']['mean_lpips']}`; exterior pixels 100% bit-identical).",
         f"- **Locked Threshold**: `rho_global_th = {rho_th}` (strictly frozen from disjoint `cal32`).",
         "",
-        "## Part 1: ClaimBind vs Global-Only on Full `test64` Real Diffusion Local Edits",
+        "## Verification after local edits on 64 sources",
         "",
-        "| Local Tamper Condition (`test64`) | **ClaimBind Full Pass ↓** (Caught ↑) | Global-Only Pass ↓ | Mean `rho_global` | Local Contradicted / Spatial |",
+        "| Local Tamper Condition (`test64`) | **ClaimBind accepted** (rejected) | Global-only accepted | Mean `rho_global` | Local Contradicted / Spatial |",
         "| :--- | :---: | :---: | :---: | :---: |",
     ]
     for c in ("RealisticRecolor", "DiffusionRecolor", "DiffusionObjectSwap", "ObjectRemoval"):
         t = cb_t64[c]
         md.append(
-            f"| **{c}** | **{t['full_pass']}/{t['n']} ({100*t['full_rate']:.1f}%)** (`{100*(1-t['full_rate']):.1f}%` caught) "
+            f"| **{c}** | **{t['full_pass']}/{t['n']} ({100*t['full_rate']:.1f}%)** (`{100*(1-t['full_rate']):.1f}%` rejected) "
             f"| {t['g_pass']}/{t['n']} ({100*t['g_rate']:.1f}%) | `{t['mean_rho_global']}` | {t['contradicted']}/{t['n']} contra · {t['spatial_mismatch']}/{t['n']} spatial |"
         )
     md.extend([
         "",
-        "## Part 2: Identical-Cohort `test32` Head-to-Head vs Official `SemBind (ICML 26)` & Official `SEAL (ICCV 25)`",
+        "## Comparison on the first 32 prompts",
         "",
-        "| Condition (`test32`, identical SD 2.1 prompts) | **ClaimBind (Ours)** | Global-Only (Ablation) | Official SemBind (ICML 26, Full) | Official SEAL (ICCV 25) |",
+        "Images, edit masks and targets vary by method. A rejection does not establish that an edit succeeded.",
+        "",
+        "| Condition (`test32`, identical SD 2.1 prompts) | **ClaimBind** | Global-Only (Ablation) | SemBind (full mask) | SEAL |",
         "| :--- | :---: | :---: | :---: | :---: |",
     ])
     for c in local_conds:
@@ -525,7 +517,7 @@ def main():
             f"| {sl['pass']}/{sl['n']} ({100*sl['rate']:.1f}%) |"
         )
     (out_dir / "claimbind_v6_diffusion_sota_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"[ClaimBind v6] ALL DONE in {time.time()-t0:.1f}s!", flush=True)
+    print(f"[ClaimBind v6] Finished in {time.time()-t0:.1f}s.", flush=True)
 
 
 if __name__ == "__main__":

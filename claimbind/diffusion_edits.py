@@ -1,13 +1,8 @@
-"""
-Photorealistic SD 2.1 Blended-Latent Diffusion Local Tampering Engine (`watermark2`):
-  Addresses the reviewer critique that pixel-space HSV recoloring / Telea removal are synthetic
-  edits by implementing real generative diffusion local edits (Blended-Latent Diffusion / RePaint,
-  Avrahami et al., CVPR 2022) strictly inside the object foreground mask:
-    1. `DiffusionRecolor`: Photorealistically regenerates the target object in a contrasting color
-       inside the feathered GrabCut/box mask while preserving exterior background pixels bit-identically.
-    2. `DiffusionObjectSwap`: Photorealistically replaces the target object with a semantically
-       distinct substitute class (e.g., cat -> golden retriever, motorcycle -> bicycle, bus -> truck)
-       inside the object mask while keeping ~80-90% of the background scene untouched!
+"""Support the archived SD 2.1 local editing evaluation.
+
+The blended-latent procedure requests a change in color or object class inside
+a foreground mask. The caller records the attempted edit separately from the
+visual assessment of whether the requested change occurred.
 """
 from __future__ import annotations
 

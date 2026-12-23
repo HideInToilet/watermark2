@@ -1,0 +1,21 @@
+# 实验记录
+
+每组实验保留各自的分母、判定规则和输入摘要。带有同一来源编号的多次处理属于配对观测。编号只在对应实验内有效。
+
+| 研究问题 | 逐项记录 | 协议与结果 |
+|---|---|---|
+| 能否按生成意图写入并核验声明？ | [553 个来源的盲读](intent/base.csv) · [已知声明的视觉检查](intent/grounding.csv) | [签发协议](intent/protocol.json) · [各阶段计数](intent/base.json) · [框位置](intent/boxes.json) |
+| 增加物体类别检查有何代价？ | [类别排序](intent/rank.csv) | [分组结果](intent/rank.json) |
+| 读出方法能否改善压缩后的表现？ | [同一批图上的三种读出](conditional22/original.csv) | [读出协议](conditional22/protocol.json) · [配对统计](conditional22/results.json) · [错读复核](conditional22/verified_original.json) |
+| 视觉判断能否通过外部标注检查？ | [POPE 和 VSR 的 9,374 条记录](public_checks/observations.csv) | [数据与协议](public_checks/protocol.json) · [平衡准确率](public_checks/results.json) |
+| 分区生成怎样控制位置和颜色？ | [200 条提示的实验设计](../docs/region.md) | [生成](region22/protocol.json) · [检测](region22/mask_protocol.json) · [相似度](region22/similarity_protocol.json)，本目录仅含协议 |
+| 局部检查会改变哪些判定？ | [64 个来源的配对](paired/decisions.csv) · [视觉判读](paired/visual.csv) | [配对结果](paired/counts.json) · [重复核验](paired/replay_results.json) |
+
+## 如何读表
+
+- `i` 是来源编号，`group` 是签发方分组，`task` 是处理条件。`image` 用像素摘要匹配同一张图。关联不同读出时要同时核对来源、条件和图像摘要。
+- `exact` 表示盲读后与预期的 32 位声明逐位相同。`full` 表示完整核验通过。`full_exact` 要求两者同时成立。核验器作决定时不知道预期声明。
+- `WrongKey` 使用另一签发方的密钥，`Unsigned` 是同提示的未签发图，`Natural` 是真实照片。三类对照各自计数。
+- `paired/` 中的 `source` 是早期实验的匿名编号。v6 复用 v5.1 的签发图，外部方法比较又复用了前 32 条提示，不能把各版本样本相加。
+
+[历次实验报告与原始汇总](legacy/) · [按记录复算](../docs/reproduce.md) · [项目首页](../README.md)

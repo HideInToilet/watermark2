@@ -1,4 +1,6 @@
-# 553 个来源的端到端结果
+# 553 条提示中，哪些图能通过完整核验？
+
+**原图上最大的损失出现在物体和属性检查。** 553 张原图全部读对了声明，489 张通过全局检查，249 张还通过了物体和属性检查，最后有 218 张满足全部要求。以下统计使用原读出方法。[条件幅值读出](conditional.md)是在相同图像上的配对比较。
 
 [固定协议](../reports/intent/protocol.json)中的每条 GenEval 提示都完成了一次草图和一次签发。草图提供全局内容向量，结构化输入决定要写入的载荷。验证端先盲读，再检查成功读出的声明。声明是否与输入逐位一致只在决策后核对。
 
@@ -25,7 +27,7 @@
 
 553 次 SD 2.1 Reprompt 里，11 次通过全局，1 次完整通过。自然图、同提示未签发图、错密钥三种对照均为 0/553 次完整通过。五项正常图均达标且改写未通过的有 111 个来源。改写尝试本身不能证明声明被破坏。
 
-## 区分签发与视觉识别
+## 图像是否画出了要求的内容？
 
 [已知声明诊断](../reports/intent/grounding.csv)只把最初请求的物体及关系交给同一个视觉程序，分别检查草图、签发图和独立噪声的未签发图。这项检查不使用全局分数或盲读成功作为筛选条件。
 
@@ -43,8 +45,10 @@
 
 [配对区域生成实验](region.md)进一步固定签发方式和初始噪声，在 100 条方向与 100 条双物体颜色提示上检查生成设置的影响。
 
-## 资料与命令
+## 复核数据
 
-- [盲读记录](../reports/intent/base.csv)与[附加类别检查](../reports/intent/rank.csv)按来源、任务和 RGB 散列关联。加入 81 类前三要求后，原图完整通过从 218 降至 204，五项全部通过从 111 降至 100。独立标注见[公开视觉题](public_checks.md)。
+- [盲读记录](../reports/intent/base.csv)与[附加类别检查](../reports/intent/rank.csv)按来源、任务和 RGB 散列关联。加入 81 类前三要求后，原图完整通过从 218 降至 204，五项全部通过从 111 降至 100。[公开视觉题](public_checks.md)另用有人类标注的真实照片检验视觉规则。
 - `python -B -m experiments.intent_analysis` 从匿名表验证全部来源、读出阶段、几何判定与草图转移。`python -B -m experiments.public_analysis` 重算两组外部数据。两者均不加载模型。
 - 在配好模型、缓存和输入清单的实验机上，[原始生成程序](../experiments/run_relation_panel.py)之后依次执行 `python -B -m experiments.intent_post base`、`python -B -m experiments.intent_post rank`、`python -B -m experiments.intent_grounding`、`python -B -m experiments.export_boxes`。设定 `ROOT`、`PILOTBIND_CLIP` 与[编码协议中的环境变量](relation32.md)。模型步骤仅在获授权的单卡上运行。
+
+[返回项目首页](../README.md) · [复算指南](reproduce.md) · [实验记录](../reports/README.md)

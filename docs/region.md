@@ -1,4 +1,6 @@
-# 用区域生成检验相对方向和颜色
+# 区域生成对照方案
+
+本页说明如何在同一组提示上对比整句生成和分区生成。[记录目录](../reports/region22/)收录了三份实验协议。首页的 553 条结果来自整句生成，未合并这里的配对样本。
 
 [前一组实验](intent_results.md)在 100 条方向声明上全部读回原图载荷，只有 4 张完整通过。为区分生成和核验两个环节，对全部 100 条方向提示和 100 条双物体颜色提示做配对实验。
 
@@ -31,3 +33,5 @@ CUDA_VISIBLE_DEVICES="" python -B "$r/mask_check.py" vsr original region
 CUDA_VISIBLE_DEVICES="" python -B "$r/region_similarity.py" original
 CUDA_VISIBLE_DEVICES="" python -B "$r/region_similarity.py" region
 ```
+
+[返回项目首页](../README.md) · [复算指南](reproduce.md) · [实验记录](../reports/README.md)

@@ -1,4 +1,4 @@
-# ClaimBind v3 (`watermark2`) SD 2.1 Locked `cal32 -> test64` Final Report
+# ClaimBind v3 · Hybrid carrier
 
 - **Architecture**: Zero-Sign-Flip Co-Channel `HybridClaimCarrier` (`48-bit L32+CRC16` + Continuous Global Visual Anchor) + `4×4` Spatial Claims + `Grounding DINO + BLIP-2 + CLIP-L/14`
 - **Geometry**: `cos_z = 0.9503`, `cos_low (r<14) = 1.0`, `energy = 1631.4`, `Draft→Release LPIPS = 0.3341`

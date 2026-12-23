@@ -1,6 +1,6 @@
-# ClaimBind v5 (`watermark2`) Dual-Slot Color-Priority + Realistic Forensic SD 2.1 Report
+# ClaimBind v5 · Color-prioritized claims
 
-- **Architecture**: `HybridClaimCarrier` (`r<18` frozen) + Dual-Slot Color-Priority Selector (`57/64` color coverage!) + Blur3-Stable Fixed-Point Commit (`avg_passes = 2.97`, KS median `p = 0.5012`)
+- **Architecture**: `HybridClaimCarrier` (`r<18` frozen) + Dual-Slot Color-Priority Selector (`57/64` color coverage) + Blur3-Stable Fixed-Point Commit (`avg_passes = 2.97`, KS median `p = 0.5012`)
 - **Controls & Black-Box AUROC**: `COCO_Null = 0/64`, `UntouchedSibling = 0/64`, `Clean vs BlackBoxImprint AUROC = 1.0`, `Clean vs Reprompt AUROC = 0.9971`
 
 | Condition | **ClaimBind v5 Full Pass** | Global-Only Pass (Ablation) | Local VLM Confirmed | Exact `L32` | Mean `rho_global` | Local Contradicted / Spatial |

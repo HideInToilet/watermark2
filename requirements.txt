@@ -1,0 +1,5 @@
+# Offline report analysis and CPU tests (Python 3.10+).
+numpy>=1.26,<3
+scipy>=1.11,<2
+Pillow>=10,<13
+opencv-python-headless>=4.8,<5

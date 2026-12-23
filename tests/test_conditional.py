@@ -92,6 +92,8 @@ class RecountTest(unittest.TestCase):
 
         out = c.analyze()
         self.assertEqual(out, json.loads((c.HOME / "results.json").read_bytes()))
+        overview = (HOME / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(overview.count(c.summary(out)), 1)
         primary = out["paired"]["conditional"]["jpeg25"]
         self.assertEqual(
             [primary[k] for k in ("n", "reference", "candidate", "gained", "lost", "groups")],

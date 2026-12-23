@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[1] / "reports" / "run_v6_diffusion_sota"
+DATA = Path(__file__).resolve().parents[1] / "reports" / "legacy" / "run_v6_diffusion_sota"
 CONDITIONS = ("RealisticRecolor", "DiffusionRecolor", "DiffusionObjectSwap", "ObjectRemoval")
 
 

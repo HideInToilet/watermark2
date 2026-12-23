@@ -1,20 +1,4 @@
-"""
-ClaimBind v4 (watermark2) SD 2.1 Locked cal32 -> test64 Evaluation:
-  BREAKTHROUGH: Fixed-Point Self-Consistent Spectral-Shaped ClaimBind!
-  1. Spectral-Shaped Low-Drift HybridClaimCarrier:
-       - r < 18.0 (1,076 core layout DCT coords) 100% FROZEN (gamma = 0)
-       - 3-band waterfilled gamma: L32=(0.38, 0.58, 0.64), Global=(0.32, 0.46, 0.52)
-       - Exact per-band Bussgang Wiener readout + Soft-LLR List-3 CRC16
-  2. Closed-Loop Fixed-Point Self-Consistency Polish (Publisher-Side ONLY, max 1 re-commit):
-       - After Pass-2 Release I_2, publisher checks self-consistency:
-           all_claims_confirmed(I_2) AND cos(g_1, g(I_2)) >= 0.72.
-       - Converged seeds (~80-85%) release I_2 immediately (2 passes total).
-       - Layout-sensitive drifted seeds (~15-20%) perform ONE fixed-point re-commit
-         (claims_2, g_2) from I_2 into z_wm_2 (same sigma & g0 -> tiny delta ||z_wm_2 - z_wm_1||^2,
-         LPIPS(I_2, I_3) ~ 0.05-0.12!), collapsing Draft->Release self-contradiction to ~1-3%!
-  3. Zero-leakage cal32 -> test64 + ObjectRecolor + ObjectRemoval + Live 120-step ImprintStrong (N=12)
-     + Real COCO_Null (N=64) + UntouchedSibling (N=64) + KS normality audit on released z_wm!
-"""
+"""Measure the effects of checking draft consistency before the final signing pass."""
 from __future__ import annotations
 
 import argparse
@@ -57,15 +41,15 @@ def combine_global_unit(sscd_512: np.ndarray, clip_768: np.ndarray, w_sscd: floa
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--prompts", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/step1_carrier_audit/prompts_96.json")
-    parser.add_argument("--sd21", type=str, default="/data2/liyanlei/genstego_sota_assets/modelscope_models/stable-diffusion-2-1-base")
-    parser.add_argument("--gdino", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/grounding-dino-tiny")
-    parser.add_argument("--clip", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/clip-vit-large-patch14")
-    parser.add_argument("--blip2", type=str, default="/data2/liyanlei/watermark_research/models/seal/blip2-flan-t5-xl")
-    parser.add_argument("--sscd", type=str, default="/data2/liyanlei/watermark_research/models/sscd/sscd_disc_mixup.torchscript.pt")
-    parser.add_argument("--null-dir", type=str, default="/data2/liyanlei/watermark_research/datasets/confirmation100_relay_v11/rgb512")
-    parser.add_argument("--out-dir", type=str, default="/data2/liyanlei/watermark2_claimbind/run_v4_fixedpoint")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prompts", metavar="FILE", required=True, help="Path to the 96-prompt calibration and evaluation file")
+    parser.add_argument("--sd21", metavar="DIR", required=True, help="SD 2.1 base model directory")
+    parser.add_argument("--gdino", metavar="DIR", required=True, help="Grounding DINO model directory")
+    parser.add_argument("--clip", metavar="DIR", required=True, help="CLIP ViT-L/14 model directory")
+    parser.add_argument("--blip2", metavar="DIR", required=True, help="BLIP-2 model directory")
+    parser.add_argument("--sscd", metavar="FILE", required=True, help="SSCD TorchScript file")
+    parser.add_argument("--null-dir", metavar="DIR", required=True, help="Directory of negative control images")
+    parser.add_argument("--out-dir", metavar="DIR", required=True, help="Destination for generated files and measurements")
     parser.add_argument("--n-cal", type=int, default=32)
     parser.add_argument("--n-test", type=int, default=64)
     parser.add_argument("--n-imprint", type=int, default=12)
@@ -176,7 +160,7 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
-    # STAGE 2c: Publisher-Side Fixed-Point Self-Consistency Check on I_2 (ZERO test leakage!)
+    # STAGE 2c: Publisher-Side Fixed-Point Self-Consistency Check on I_2
     print(f"[Stage 2c] Running publisher-side Fixed-Point Self-Consistency Gate (cos_thr={args.fp_cos_thresh})...", flush=True)
     engine = GroundedClaimEngine(args.gdino, args.clip, args.blip2, args.sscd, device="cuda")
     recommit_fams: List[Dict[str, Any]] = []
@@ -197,7 +181,7 @@ def main():
         if claims_ok and cos_12 >= args.fp_cos_thresh:
             p2_self_ok += 1
         else:
-            # Single Fixed-Point Re-Commit from I_2 (same sigma & g0 -> tiny contraction delta!)
+            # Single Fixed-Point Re-Commit from I_2 (same sigma & g0 -> same initial noise)
             sel2, _ = engine.select_verified_claims_on_draft(im2, fam["caption"])
             l32_2 = pack_l32(sel2)
             emb2 = carrier.embed_hybrid(draft_meta[fid], g_2, l32_2)
@@ -446,7 +430,7 @@ def main():
         json.dump(eval_rows, fh, indent=2, ensure_ascii=False)
 
     md = [
-        "# ClaimBind v4 (`watermark2`) Fixed-Point Self-Consistent SD 2.1 Locked `cal32 -> test64` Report",
+        "# ClaimBind v4 · Draft consistency",
         "",
         f"- **Architecture**: Spectral-Shaped Low-Drift `HybridClaimCarrier` (`r<18` 100% frozen, `48-bit L32+CRC16` + Continuous `[SSCD; CLIP]` Anchor) + **Fixed-Point Self-Consistent Commit** (`avg_passes = {avg_passes:.2f}`, re-commit on `{len(recommit_fams)}/{len(fams)}`, `Pass2→Pass3 LPIPS = {summary['geometry']['fixedpoint_p2_to_p3_lpips']}`)",
         f"- **Geometry & Normality**: `cos_z = {summary['geometry']['mean_cos_z']}`, `cos_low (r<18) = 1.0`, `energy = {summary['geometry']['mean_energy']}`, `Draft→Pass2 LPIPS = {summary['geometry']['draft_to_pass2_lpips']}`, `KS normality median p = {summary['geometry']['ks_normality_median_p']}`",
@@ -466,7 +450,7 @@ def main():
             f"| `{t['mean_rho_global']}` | {t['contradicted']}/{t['n']} contra · {t['spatial_mismatch']}/{t['n']} spatial |"
         )
     (out_dir / "claimbind_v4_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"[ClaimBind v4] DONE in {time.time()-t0:.1f}s!", flush=True)
+    print(f"[ClaimBind v4] Finished in {time.time()-t0:.1f}s.", flush=True)
 
 
 if __name__ == "__main__":

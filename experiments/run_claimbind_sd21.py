@@ -1,15 +1,4 @@
-"""
-ClaimBind (watermark2) End-to-End SD 2.1 Evaluation on Locked cal32 -> test64 (prompts_96.json).
-
-Head-to-head controlled comparison on the EXACT 96 prompt families from the lab benchmark:
-  1. OpenLoop_MidBand_LegacyLab : Open-loop prompt claims + Goldilocks Mid-Band + legacy Lab color rule
-  2. OpenLoop_MidBand_VLM       : Open-loop prompt claims + Goldilocks Mid-Band + BLIP-2/CLIP/GDINO verifier
-  3. ClaimBind_Draft15_Full     : MAIN METHOD — Closed-loop 15-step Draft Verify-Before-Commit +
-                                  Spatial 3x3 L32 + Visual G32 (SSCD+CLIP) + Goldilocks Mid-Band +
-                                  BLIP-2/CLIP/GDINO verifier
-
-Stage-batched execution (SD 2.1 loaded once -> unloaded -> Verifier stack loaded once) for ~35 min runtime.
-"""
+"""Compare early ClaimBind carriers on 32 calibration prompts and 64 evaluation prompts."""
 from __future__ import annotations
 
 import argparse
@@ -287,15 +276,15 @@ def auroc(pos: List[float], neg: List[float]) -> float:
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--prompts", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/step1_carrier_audit/prompts_96.json")
-    parser.add_argument("--sd21", type=str, default="/data2/liyanlei/genstego_sota_assets/modelscope_models/stable-diffusion-2-1-base")
-    parser.add_argument("--gdino", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/grounding-dino-tiny")
-    parser.add_argument("--clip", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/clip-vit-large-patch14")
-    parser.add_argument("--blip2", type=str, default="/data2/liyanlei/watermark_research/models/seal/blip2-flan-t5-xl")
-    parser.add_argument("--sscd", type=str, default="/data2/liyanlei/watermark_research/models/sscd/sscd_disc_mixup.torchscript.pt")
-    parser.add_argument("--null-dir", type=str, default="/data2/liyanlei/watermark_research/datasets/confirmation100_relay_v11/rgb512")
-    parser.add_argument("--out-dir", type=str, default="/data2/liyanlei/watermark2_claimbind/run_v2_pilotslot")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prompts", metavar="FILE", required=True, help="Path to the 96-prompt calibration and evaluation file")
+    parser.add_argument("--sd21", metavar="DIR", required=True, help="SD 2.1 base model directory")
+    parser.add_argument("--gdino", metavar="DIR", required=True, help="Grounding DINO model directory")
+    parser.add_argument("--clip", metavar="DIR", required=True, help="CLIP ViT-L/14 model directory")
+    parser.add_argument("--blip2", metavar="DIR", required=True, help="BLIP-2 model directory")
+    parser.add_argument("--sscd", metavar="FILE", required=True, help="SSCD TorchScript file")
+    parser.add_argument("--null-dir", metavar="DIR", required=True, help="Directory of negative control images")
+    parser.add_argument("--out-dir", metavar="DIR", required=True, help="Destination for generated files and measurements")
     parser.add_argument("--carrier", type=str, choices=("pilot_slot", "midband_sign"), default="pilot_slot")
     parser.add_argument("--n-cal", type=int, default=32)
     parser.add_argument("--n-test", type=int, default=64)
@@ -329,7 +318,7 @@ def main():
     simhash = GlobalSimHash32(master_key)
 
     # -----------------------------------------------------------------------
-    # STAGE 1: Generate 15-step Drafts for ClaimBind_Draft15 + Untouched Siblings
+    # Generate drafts and untouched controls using the configured step count.
     # -----------------------------------------------------------------------
     print("[Stage 1] Generating 15-step Drafts (r<14 frozen, Nonce+Det stamped) & Same-Prompt Siblings...", flush=True)
     sd = SD21Wrapper(args.sd21, device="cuda")
@@ -469,8 +458,7 @@ def main():
             draft_release_lpips.append(float(lpips_fn(t_d, t_r).item()))
     print(f"  Mean Draft15 -> Release LPIPS: {np.mean(draft_release_lpips):.4f}", flush=True)
 
-    # Prepare local edits on test64 using GroundingDINO? Wait: we already know target object boxes from Draft15!
-    # Actually, let's get exact boxes on Clean releases right after SD2.1 or detect quickly with GDINO (tiny, 0.7GB)!
+    # Locate target objects on the released images before editing.
     from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
     gd_proc = AutoProcessor.from_pretrained(args.gdino, local_files_only=True)
     gd_mod = AutoModelForZeroShotObjectDetection.from_pretrained(args.gdino, local_files_only=True).to("cuda").eval()
@@ -520,7 +508,7 @@ def main():
             inv_queue.append((f"{arm}|test|Blur3|{fid}", bl3_p))
             inv_queue.append((f"{arm}|test|Resize0.75|{fid}", r75_p))
 
-            # Local semantic edits targeting the first committed claim's object!
+            # Local semantic edits targeting the first committed claim's object.
             rec = commit_records[fid]
             claims_list = rec["draft_claims"] if arm == "draft15" else rec["open_claims"]
             if claims_list:
@@ -814,18 +802,19 @@ def main():
         json.dump(eval_rows, fh, indent=2, ensure_ascii=False)
 
     # Render Markdown report
+    null_control = f"COCO_Null FPR = {null_fp}/{null_n}" if null_n else "COCO_Null was not evaluated"
     lines = [
-        "# ClaimBind (`watermark2`) SD 2.1 Locked `cal32 -> test64` Evaluation Report",
+        "# ClaimBind · SD 2.1 calibration and evaluation",
         "",
         f"- **Protocol**: `cal={len(cal_fams)}`, `test={len(test_fams)}`, `ImprintStrong={len(imprint_fams)}`, `COCO_Null={null_n}`, `Draft={args.draft_steps} steps`, `Gen={args.gen_steps} steps`",
         f"- **Elapsed**: `{summary['protocol']['elapsed_sec']}s`",
-        f"- **Draft15 -> Release Drift**: `cos_low (r<14) = {summary['geometry']['draft15']['mean_cos_low_r14']:.4f}`, `cos_z = {summary['geometry']['draft15']['mean_cos_z']:.4f}`, `LPIPS = {summary['draft15_to_release_lpips_mean']:.4f}`",
-        f"- **Controls**: `COCO_Null FPR = {null_fp}/{null_n}`, `UntouchedSibling FPR = {sib_fp}/{sib_n}`",
-        f"- **ImprintStrong Cover Fidelity (LPIPS)**: `draft15 = {summary['imprint_cover_lpips_mean']['draft15']:.4f}`, `openloop = {summary['imprint_cover_lpips_mean']['openloop']:.4f}`",
+        f"- **Draft -> Release Drift**: `cos_low (r<14) = {summary['geometry']['draft15']['mean_cos_low_r14']:.4f}`, `cos_z = {summary['geometry']['draft15']['mean_cos_z']:.4f}`, `LPIPS = {summary['draft15_to_release_lpips_mean']:.4f}`",
+        f"- **Controls**: `{null_control}`, `UntouchedSibling FPR = {sib_fp}/{sib_n}`",
+        f"- **ImprintStrong Cover Fidelity (LPIPS)**: `draft = {summary['imprint_cover_lpips_mean']['draft15']:.4f}`, `openloop = {summary['imprint_cover_lpips_mean']['openloop']:.4f}`",
         "",
-        "## Head-to-Head Locked `test64` Table (Full End-to-End Pass / N)",
+        f"## Full verification on {len(test_fams)} sources",
         "",
-        "| Condition | OpenLoop + Legacy Lab | OpenLoop + VLM/CLIP | **ClaimBind Draft15 (Full VLM+Spatial)** | Draft15 Exact Cert | Draft15 Local Contradicted / Spatial Mismatch |",
+        "| Condition | OpenLoop + Legacy Lab | OpenLoop + VLM/CLIP | **ClaimBind Draft (Full VLM+Spatial)** | Draft Exact Cert | Draft Local Contradicted / Spatial Mismatch |",
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
     ]
     for cond in conditions:
@@ -842,9 +831,9 @@ def main():
         )
     lines += [
         "",
-        f"- **Clean vs ImprintStrong `G32` AUROC**: `OpenLoop = {summary['arms']['openloop']['auroc_clean_vs_imprint_g']}`, **`ClaimBind Draft15 = {summary['arms']['draft15']['auroc_clean_vs_imprint_g']}`**",
+        f"- **Clean vs ImprintStrong `G32` AUROC**: `OpenLoop = {summary['arms']['openloop']['auroc_clean_vs_imprint_g']}`, **`ClaimBind Draft = {summary['arms']['draft15']['auroc_clean_vs_imprint_g']}`**",
         "",
-        "## Sample Human-Readable Forensic Verdicts (`ClaimBind Draft15`)",
+        "## Examples of local decisions (`ClaimBind Draft`)",
         "",
     ]
     for ex in summary["sample_forensic_explanations"]:
@@ -853,7 +842,7 @@ def main():
             lines.append(f"  - {s}")
 
     (out_dir / "claimbind_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"[ClaimBind] DONE in {time.time() - t0:.1f}s! Report written to {out_dir / 'claimbind_report.md'}", flush=True)
+    print(f"[ClaimBind] Finished in {time.time() - t0:.1f}s. Report written to {out_dir / 'claimbind_report.md'}", flush=True)
 
 
 if __name__ == "__main__":

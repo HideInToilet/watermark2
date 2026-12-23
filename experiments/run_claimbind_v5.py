@@ -1,20 +1,4 @@
-"""
-ClaimBind v5 (`watermark2`) SD 2.1 Locked `cal32 -> test64` Full Forensic Evaluation:
-  Upgrades over ClaimBind v4 (directly addressing all remaining failure modes & reviewer critiques):
-    1. Dual-Slot Color-Priority Claim Selector (`select_verified_claims_v5`):
-         - Eliminates the 25% non-color gap (16/64 images in v4) -> ~95%+ color-claim coverage!
-    2. Blur-Resilient Dual-Crop Local VLM Verifier + Publisher Blur3 Self-Consistency Gate:
-         - Publisher verifies committed claims on BOTH I_2 and synthetic Blur3(I_2) (zero test
-           leakage!), boosting Clean/JPEG25/Blur3/Resize0.75 while tightening ObjectRecolor!
-    3. Reviewer-Proof Threat Model Evaluation:
-         - Legacy `ObjectRecolor` (apples-to-apples vs v1-v4)
-         - `RealisticRecolor` (GrabCut foreground-segmented object-only recoloring — no crude oval!)
-         - `ObjectRemoval` (inpainted removal)
-         - `BlackBoxImprint` (100% public-image DDIM_inv(I_release) target — ZERO access to z_wm!)
-         - `RepromptSD21` (cross-prompt black-box regeneration forgery)
-         - `COCO_Null-64` & `UntouchedSibling-64` controls + KS normality audit on released z_wm!
-         - In-script Global-Only vs ClaimBind v5 head-to-head comparison proving local forensic value!
-"""
+"""Evaluate color-prioritized claims after checking the draft and its blurred version."""
 from __future__ import annotations
 
 import argparse
@@ -63,15 +47,15 @@ def combine_global_unit(sscd_512: np.ndarray, clip_768: np.ndarray, w_sscd: floa
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--prompts", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/step1_carrier_audit/prompts_96.json")
-    parser.add_argument("--sd21", type=str, default="/data2/liyanlei/genstego_sota_assets/modelscope_models/stable-diffusion-2-1-base")
-    parser.add_argument("--gdino", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/grounding-dino-tiny")
-    parser.add_argument("--clip", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/clip-vit-large-patch14")
-    parser.add_argument("--blip2", type=str, default="/data2/liyanlei/watermark_research/models/seal/blip2-flan-t5-xl")
-    parser.add_argument("--sscd", type=str, default="/data2/liyanlei/watermark_research/models/sscd/sscd_disc_mixup.torchscript.pt")
-    parser.add_argument("--null-dir", type=str, default="/data2/liyanlei/watermark_research/datasets/confirmation100_relay_v11/rgb512")
-    parser.add_argument("--out-dir", type=str, default="/data2/liyanlei/watermark2_claimbind/run_v5_forensic")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prompts", metavar="FILE", required=True, help="Path to the 96-prompt calibration and evaluation file")
+    parser.add_argument("--sd21", metavar="DIR", required=True, help="SD 2.1 base model directory")
+    parser.add_argument("--gdino", metavar="DIR", required=True, help="Grounding DINO model directory")
+    parser.add_argument("--clip", metavar="DIR", required=True, help="CLIP ViT-L/14 model directory")
+    parser.add_argument("--blip2", metavar="DIR", required=True, help="BLIP-2 model directory")
+    parser.add_argument("--sscd", metavar="FILE", required=True, help="SSCD TorchScript file")
+    parser.add_argument("--null-dir", metavar="DIR", required=True, help="Directory of negative control images")
+    parser.add_argument("--out-dir", metavar="DIR", required=True, help="Destination for generated files and measurements")
     parser.add_argument("--n-cal", type=int, default=32)
     parser.add_argument("--n-test", type=int, default=64)
     parser.add_argument("--n-imprint", type=int, default=16)
@@ -134,7 +118,7 @@ def main():
     import torch
     torch.cuda.empty_cache()
 
-    # STAGE 2a: Dual-Slot Color-Priority Draft Claim Selection (with Blur3 self-stability!)
+    # STAGE 2a: Dual-Slot Color-Priority Draft Claim Selection (with a Blur3 consistency check)
     print("[Stage 2a] Selecting v5 Dual-Slot Color-Priority Claims + Global Anchors...", flush=True)
     engine = GroundedClaimEngine(args.gdino, args.clip, args.blip2, args.sscd, device="cuda")
     commit_records: Dict[int, Dict[str, Any]] = {}
@@ -187,7 +171,7 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
-    # STAGE 2c: Iterative Publisher-Side Fixed-Point + Blur3 Self-Consistency Loop (max 2 polish passes, ZERO test leakage!)
+    # STAGE 2c: Iterative Publisher-Side Fixed-Point + Blur3 Self-Consistency Loop (max 2 polish passes)
     total_extra_passes = 0
     for fp_round in range(1, args.max_fp_iters + 1):
         print(f"[Stage 2c.{fp_round}] Publisher Fixed-Point + Blur3 Self-Consistency Gate (cos_thr={args.fp_cos_thresh})...", flush=True)
@@ -234,7 +218,7 @@ def main():
         print(f"  Round {fp_round}: converged={ok_cnt}/{len(check_fams)}, re-committing {len(recommit_fams)}/{len(check_fams)}", flush=True)
         if not recommit_fams:
             break
-        # Render re-committed images immediately so next round (if any) can audit them!
+        # Render re-committed images immediately so next round (if any) can audit them.
         sd_fp = SD21Wrapper(args.sd21, device="cuda")
         for i in range(0, len(recommit_fams), args.batch_size):
             batch = recommit_fams[i : i + args.batch_size]
@@ -319,8 +303,8 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
-    # Invert Clean releases FIRST so BlackBoxImprint & RepromptSD21 use 100% PUBLIC-IMAGE DDIM inversion!
-    print("  Inverting test Clean releases for 100% Black-Box Public-Image Imprint & Reprompt...", flush=True)
+    # Invert Clean releases FIRST so BlackBoxImprint & RepromptSD21 use public-image DDIM inversion.
+    print("  Inverting test Clean releases for public-image Imprint & Reprompt...", flush=True)
     pub_inv_map: Dict[int, np.ndarray] = {}
     need_pub = test_fams[: max(args.n_imprint, args.n_reprompt)]
     for i in range(0, len(need_pub), args.batch_size):
@@ -329,10 +313,10 @@ def main():
         for f, zh in zip(chunk, zhs):
             pub_inv_map[int(f["id"])] = zh.astype(np.float32)
 
-    # 100% Black-Box Public-Image Imprint (targets DDIM_inv(I_release), ZERO access to z_wm!)
+    # Use only the released image for the Imprint control.
     imprint_fams = test_fams[: args.n_imprint]
     imp_lpips = []
-    print(f"  Running 100% Black-Box Public-Image 120-step Imprint on N={len(imprint_fams)}...", flush=True)
+    print(f"  Running public-image 120-step Imprint on N={len(imprint_fams)}...", flush=True)
     for f in imprint_fams:
         fid = int(f["id"])
         adv_im, lp_v = sd.run_imprint_attack(
@@ -343,7 +327,7 @@ def main():
         ip = img_dir / f"bb_imprint_{fid}.png"; adv_im.save(ip); imp_lpips.append(lp_v)
         inv_queue.append((f"test|BlackBoxImprint|{fid}", ip))
 
-    # 100% Black-Box Cross-Prompt Reprompt (SD 2.1)
+    # Cross-prompt Reprompt (SD 2.1)
     reprompt_fams = test_fams[: args.n_reprompt]
     print(f"  Running Black-Box SD 2.1 Reprompt on N={len(reprompt_fams)}...", flush=True)
     for i in range(0, len(reprompt_fams), args.batch_size):
@@ -479,9 +463,9 @@ def main():
     (out_dir / "claimbind_v5_records.json").write_text(json.dumps(eval_rows, indent=2, ensure_ascii=False), encoding="utf-8")
 
     md = [
-        "# ClaimBind v5 (`watermark2`) Dual-Slot Color-Priority + Realistic Forensic SD 2.1 Report",
+        "# ClaimBind v5 · Color-prioritized claims",
         "",
-        f"- **Architecture**: `HybridClaimCarrier` (`r<18` frozen) + Dual-Slot Color-Priority Selector (`{n_col_final}/{len(test_fams)}` color coverage!) + Blur3-Stable Fixed-Point Commit (`avg_passes = {avg_passes:.2f}`, KS median `p = {summary['geometry']['ks_normality_median_p']}`)",
+        f"- **Architecture**: `HybridClaimCarrier` (`r<18` frozen) + Dual-Slot Color-Priority Selector (`{n_col_final}/{len(test_fams)}` color coverage) + Blur3-Stable Fixed-Point Commit (`avg_passes = {avg_passes:.2f}`, KS median `p = {summary['geometry']['ks_normality_median_p']}`)",
         f"- **Controls & Black-Box AUROC**: `COCO_Null = {null_fp}/{len(null_paths)}`, `UntouchedSibling = {sib_fp}/{len(test_fams)}`, `Clean vs BlackBoxImprint AUROC = {summary['auroc_clean_vs_bb_imprint']}`, `Clean vs Reprompt AUROC = {summary['auroc_clean_vs_reprompt']}`",
         "",
         "| Condition | **ClaimBind v5 Full Pass** | Global-Only Pass (Ablation) | Local VLM Confirmed | Exact `L32` | Mean `rho_global` | Local Contradicted / Spatial |",
@@ -497,7 +481,7 @@ def main():
             f"| `{t['mean_rho_global']}` | {t['contradicted']}/{t['n']} contra · {t['spatial_mismatch']}/{t['n']} spatial |"
         )
     (out_dir / "claimbind_v5_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"[ClaimBind v5] DONE in {time.time()-t0:.1f}s!", flush=True)
+    print(f"[ClaimBind v5] Finished in {time.time()-t0:.1f}s.", flush=True)
 
 
 if __name__ == "__main__":

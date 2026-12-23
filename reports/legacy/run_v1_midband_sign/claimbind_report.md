@@ -1,14 +1,15 @@
-# ClaimBind (`watermark2`) SD 2.1 Locked `cal32 -> test64` Evaluation Report
+# ClaimBind v1 · Mid-band signs
+The draft used 15 steps. The JSON field `draft15` labels the draft arm across both versions.
 
 - **Protocol**: `cal=32`, `test=64`, `ImprintStrong=12`, `COCO_Null=0`, `Draft=15 steps`, `Gen=50 steps`
 - **Elapsed**: `5166.4s`
-- **Draft15 -> Release Drift**: `cos_low (r<14) = 1.0000`, `cos_z = 0.7454`, `LPIPS = 0.5119`
-- **Controls**: `COCO_Null FPR = 0/0`, `UntouchedSibling FPR = 0/64`
-- **ImprintStrong Cover Fidelity (LPIPS)**: `draft15 = 0.0173`, `openloop = 0.0182`
+- **Draft -> Release Drift**: `cos_low (r<14) = 1.0000`, `cos_z = 0.7454`, `LPIPS = 0.5119`
+- **Controls**: `COCO_Null was not evaluated`, `UntouchedSibling FPR = 0/64`
+- **ImprintStrong Cover Fidelity (LPIPS)**: `draft = 0.0173`, `openloop = 0.0182`
 
-## Head-to-Head Locked `test64` Table (Full End-to-End Pass / N)
+## Full verification on 64 sources
 
-| Condition | OpenLoop + Legacy Lab | OpenLoop + VLM/CLIP | **ClaimBind Draft15 (Full VLM+Spatial)** | Draft15 Exact Cert | Draft15 Local Contradicted / Spatial Mismatch |
+| Condition | OpenLoop + Legacy Lab | OpenLoop + VLM/CLIP | **ClaimBind Draft (Full VLM+Spatial)** | Draft Exact Cert | Draft Local Contradicted / Spatial Mismatch |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Clean | 29/64 (45.3%) | 46/64 (71.9%) | **49/64 (76.6%)** | 64/64 (100.0%) | 2/64 contra · 2/64 spatial |
 | JPEG90 | 29/64 (45.3%) | 47/64 (73.4%) | **47/64 (73.4%)** | 64/64 (100.0%) | 3/64 contra · 2/64 spatial |
@@ -19,9 +20,9 @@
 | ObjectRemoval | 9/64 (14.1%) | 15/64 (23.4%) | **11/61 (18.0%)** | 59/61 (96.7%) | 29/61 contra · 3/61 spatial |
 | ImprintStrong | 2/12 (16.7%) | 9/12 (75.0%) | **7/12 (58.3%)** | 12/12 (100.0%) | 1/12 contra · 0/12 spatial |
 
-- **Clean vs ImprintStrong `G32` AUROC**: `OpenLoop = 0.6263`, **`ClaimBind Draft15 = 0.6966`**
+- **Clean vs ImprintStrong `G32` AUROC**: `OpenLoop = 0.6263`, **`ClaimBind Draft = 0.6966`**
 
-## Sample Human-Readable Forensic Verdicts (`ClaimBind Draft15`)
+## Examples of local decisions (`ClaimBind Draft`)
 
 - **[Clean | id=812610007 | verdict=`Authentic` | G_soft=`0.5`]** `A documentary photograph of a brown motorcycle along an empty canal path.`
   - CONFIRMED: 'small motorcycle present @ bottom-center (cell 8)' localized (score=0.96, VLM=5.02).

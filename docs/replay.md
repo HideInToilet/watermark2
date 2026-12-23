@@ -1,4 +1,6 @@
-# 重新读取和物体类别复核
+# 重复核验与物体类别复核
+
+对[早期实验](paired.md)重新计算后，816 次查询中有 815 次得到相同的完整判定。给核验器增加类别排序能纠正部分误放，也会拒绝更多原本通过的正常图。
 
 在同一批图像上重新做 50 步空提示 DDIM 反演、载荷恢复与视觉判定。816 次查询包含 32 个校准来源各 4 项、64 个评测来源各 10 项，另有 32 次 Reprompt 和 16 次 Imprint。评测用的来源在各条件中重复出现。该实验衡量复现性与验证规则的取舍，无法增加独立样本数。
 
@@ -29,4 +31,6 @@
 
 - [逐次读取](../reports/paired/replay.csv)包含存档标志、重跑的检测、CRC、相关度、软修正次数与逐条声明的类别检查。每条声明依序记录类型、判定、排名、计数一致性和额外尺度判定。C 开头代表校准来源，S 开头沿用原配对编号。
 - [协议](../reports/paired/replay_protocol.json)记录输入与代码摘要，[汇总](../reports/paired/replay_results.json)保留所有条件和未决范围。从仓库根目录运行 `python -B -m experiments.replay_analysis` 和 `python -B -m unittest discover -s tests -p test_replay.py`，无需图像或 GPU。
-- [远端程序](../experiments/replay/)依次执行 `claim_archive.py`、`claim_replay.py`、`rank_archive.py`、`export_replay.py`。在独立工作目录中放置这四个文件，并使 `ROOT` 指向工作目录、`ROOT/claim` 指向本仓库，将两者加入 `PYTHONPATH`。设置 `C5` 和 `C6` 为保存原始图像与记录的两个归档目录，模型位置沿用[关系实验](relation32.md)，另将 `PILOTBIND_CLIP` 指向 CLIP-L/14。前两步在已授权且按 UUID 选定的 7 号卡上运行，后两步使用 CPU 并将 `CUDA_VISIBLE_DEVICES` 置空。私有图像和反演缓存留在实验主机。归档的固定实验密钥仅用于复核。
+- [远端程序](../experiments/replay/)依次执行 `claim_archive.py`、`claim_replay.py`、`rank_archive.py`、`export_replay.py`。在独立工作目录中放置这四个文件，并使 `ROOT` 指向工作目录、`ROOT/claim` 指向本仓库，将两者加入 `PYTHONPATH`。设置 `C5` 和 `C6` 为保存原始图像与记录的两个归档目录，模型位置沿用[关系实验](relation32.md)，另将 `PILOTBIND_CLIP` 指向 CLIP-L/14。前两步由实验机按单卡 UUID 运行，脚本会核对 `CARD=7` 的设备标记，后两步使用 CPU 并将 `CUDA_VISIBLE_DEVICES` 置空。私有图像和反演缓存留在实验主机。归档的固定实验密钥仅用于复核。
+
+[返回项目首页](../README.md) · [复算指南](reproduce.md) · [实验记录](../reports/README.md)

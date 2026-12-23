@@ -9,5 +9,12 @@ tmp/
 *.pt
 *.pth
 .env
+.env.*
+!.env.example
 
+# Keep generated images, model assets and run caches outside the public records.
 private_eval/
+/relation-work/
+/outputs/
+/inputs/
+/models/

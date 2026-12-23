@@ -1,4 +1,4 @@
-# ClaimBind v4 (`watermark2`) Fixed-Point Self-Consistent SD 2.1 Locked `cal32 -> test64` Report
+# ClaimBind v4 · Draft consistency
 
 - **Architecture**: Spectral-Shaped Low-Drift `HybridClaimCarrier` (`r<18` 100% frozen, `48-bit L32+CRC16` + Continuous `[SSCD; CLIP]` Anchor) + **Fixed-Point Self-Consistent Commit** (`avg_passes = 2.64`, re-commit on `61/96`, `Pass2→Pass3 LPIPS = 0.2677`)
 - **Geometry & Normality**: `cos_z = 0.9566`, `cos_low (r<18) = 1.0`, `energy = 1422.7`, `Draft→Pass2 LPIPS = 0.2812`, `KS normality median p = 0.4712`

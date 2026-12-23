@@ -1,6 +1,8 @@
-# 局部声明究竟补了什么
+# 怎样判断编辑是否违反了原声明？
 
-## 逐图判读的范围
+[64 个来源的对照表](paired.md)统计了哪些图被放行。这里进一步检查两个问题。原图是否支持签发时写入的声明？编辑是否让原来成立的声明失效？只有分清这两步，才能判断一次拒绝是否合理。
+
+## 判读规则和局限
 
 [逐图判定](../reports/paired/decisions.csv)覆盖 v5.1 和 v6 共用的 64 个来源，每个来源各有五种正常处理和四类局部编辑。公开序号由原始样本编号的固定散列次序确定。两版汇总中的通过、明确冲突、空间不符等计数均与逐图判定一致。v6 的扩散记录没有逐图精确读回字段，表内相应字段留空。用两版原始记录重建判定表时，运行 `python -B -m experiments.claim_pairs --archives V5_RECORDS V6_RECORDS --rows OUTPUT.csv`。
 
@@ -60,3 +62,5 @@ source,global_clean,full_clean,global_jpeg,full_jpeg,global_query,full_query,tru
 ```
 
 在仓库根目录运行 `python -B -m experiments.claim_value` 查看档案界限。逐图结果合并后，执行 `python -B -m experiments.claim_value --rows 文件.csv`。结果中 `unknown_informative` 是仍会影响净增的未决项数。`net_min` 和 `net_max` 给出该表的可行范围。一个来源会否得到正收益还能受人类标注误差影响。
+
+[返回项目首页](../README.md) · [复算指南](reproduce.md) · [实验记录](../reports/README.md)

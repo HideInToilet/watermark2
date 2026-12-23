@@ -1,13 +1,4 @@
-"""
-ClaimBind v3 (watermark2) SD 2.1 Locked cal32 -> test64 Evaluation:
-  - Zero-Sign-Flip HybridClaimCarrier (Exact N(0, I_d), energy ~1,580, cos_z ~0.952!):
-      * Sub-Channel A (6,240 coords): 48-bit Exact Readable Spatial-Object Certificate (L32 + CRC16)
-      * Sub-Channel B (5,760 coords): Zero-Quantization Continuous Visual Anchor (SSCD + CLIP)
-  - 100%-Non-Empty Closed-Loop Verify-Before-Commit Draft Selection + Color-Priority Claims
-  - Multi-Evidence Grounding DINO + BLIP-2 Flan-T5-XL + CLIP-ViT-L/14 Human-Readable Forensics
-  - Locked cal32 -> test64 + ObjectRecolor + ObjectRemoval + Live 120-step ImprintStrong (N=12)
-    + Real COCO_Null (N=64) + UntouchedSibling (N=64)
-"""
+"""Evaluate the hybrid carrier and its global and local readouts on the 64-source study."""
 from __future__ import annotations
 
 import argparse
@@ -49,15 +40,15 @@ def combine_global_unit(sscd_512: np.ndarray, clip_768: np.ndarray, w_sscd: floa
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--prompts", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/step1_carrier_audit/prompts_96.json")
-    parser.add_argument("--sd21", type=str, default="/data2/liyanlei/genstego_sota_assets/modelscope_models/stable-diffusion-2-1-base")
-    parser.add_argument("--gdino", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/grounding-dino-tiny")
-    parser.add_argument("--clip", type=str, default="/data2/liyanlei/watermark_research/shijie_g32_l32_eval/models/clip-vit-large-patch14")
-    parser.add_argument("--blip2", type=str, default="/data2/liyanlei/watermark_research/models/seal/blip2-flan-t5-xl")
-    parser.add_argument("--sscd", type=str, default="/data2/liyanlei/watermark_research/models/sscd/sscd_disc_mixup.torchscript.pt")
-    parser.add_argument("--null-dir", type=str, default="/data2/liyanlei/watermark_research/datasets/confirmation100_relay_v11/rgb512")
-    parser.add_argument("--out-dir", type=str, default="/data2/liyanlei/watermark2_claimbind/run_v3_hybrid")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prompts", metavar="FILE", required=True, help="Path to the 96-prompt calibration and evaluation file")
+    parser.add_argument("--sd21", metavar="DIR", required=True, help="SD 2.1 base model directory")
+    parser.add_argument("--gdino", metavar="DIR", required=True, help="Grounding DINO model directory")
+    parser.add_argument("--clip", metavar="DIR", required=True, help="CLIP ViT-L/14 model directory")
+    parser.add_argument("--blip2", metavar="DIR", required=True, help="BLIP-2 model directory")
+    parser.add_argument("--sscd", metavar="FILE", required=True, help="SSCD TorchScript file")
+    parser.add_argument("--null-dir", metavar="DIR", required=True, help="Directory of negative control images")
+    parser.add_argument("--out-dir", metavar="DIR", required=True, help="Destination for generated files and measurements")
     parser.add_argument("--n-cal", type=int, default=32)
     parser.add_argument("--n-test", type=int, default=64)
     parser.add_argument("--n-imprint", type=int, default=12)
@@ -372,7 +363,7 @@ def main():
         json.dump(eval_rows, fh, indent=2, ensure_ascii=False)
 
     md = [
-        "# ClaimBind v3 (`watermark2`) SD 2.1 Locked `cal32 -> test64` Final Report",
+        "# ClaimBind v3 · Hybrid carrier",
         "",
         f"- **Architecture**: Zero-Sign-Flip Co-Channel `HybridClaimCarrier` (`48-bit L32+CRC16` + Continuous Global Visual Anchor) + `4×4` Spatial Claims + `Grounding DINO + BLIP-2 + CLIP-L/14`",
         f"- **Geometry**: `cos_z = {summary['geometry']['mean_cos_z']}`, `cos_low (r<14) = {summary['geometry']['mean_cos_low']}`, `energy = {summary['geometry']['mean_energy']}`, `Draft→Release LPIPS = {summary['geometry']['draft_to_release_lpips']}`",
@@ -392,7 +383,7 @@ def main():
             f"| `{t['mean_rho_global']}` | {t['contradicted']}/{t['n']} contra · {t['spatial_mismatch']}/{t['n']} spatial |"
         )
     (out_dir / "claimbind_v3_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"[ClaimBind v3] DONE in {time.time()-t0:.1f}s!", flush=True)
+    print(f"[ClaimBind v3] Finished in {time.time()-t0:.1f}s.", flush=True)
 
 
 if __name__ == "__main__":
