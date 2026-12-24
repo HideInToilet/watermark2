@@ -8,7 +8,7 @@ ClaimBind 在 SD 2.1 生成的图像中嵌入全局特征和一条 32 位局部�
 
 ## 与其他水印方法的比较
 
-各方法用同一组 32 条提示和 SD 2.1 分别生成签发图。要求原图、JPEG 25、模糊和缩放四项都通过时，**ClaimBind、50% 掩码的 SemBind 和 SEAL 均为 28/32**。单看 JPEG 25，ClaimBind 多通过一张，但这 29 张中有一张对应的原图未通过。
+各方法用同一组 32 条提示和 SD 2.1 分别生成签发图。按首次核验结果，要求原图、JPEG 25、模糊和缩放四项都通过时，**ClaimBind、50% 掩码的 SemBind 和 SEAL 均为 28/32**。
 
 ### 正常处理
 
@@ -21,6 +21,8 @@ ClaimBind 在 SD 2.1 生成的图像中嵌入全局特征和一条 32 位局部�
 | SemBind GS++（100% 掩码） | 28 | 21 | 26 | 27 | 6–21 |
 | SEAL | 32 | 28 | 32 | 32 | 28 |
 | Tripwire-WM（单编码器复现） | 29 | 28 | 28 | 28 | 17–28 |
+
+ClaimBind 首次通过 JPEG 25 的 29 张图中，有一张对应的原图未通过。[重复核验](docs/replay.md)时，来源 `S50` 的 JPEG 25 从拒绝变为通过，四项全过的来源也从 28 个变为 29 个。相差一张的结果不足以确定方法排名。
 
 JPEG 25 用于测试强压缩后的水印保留。[Tree-Ring](https://github.com/YuxinWenRick/tree-ring-watermark/blob/3015283d9cf82e90b628f02ad2121bd37408ca9a/scripts/tree_ring.sh#L4)、[Gaussian Shading](https://github.com/bsmhmmlf/Gaussian-Shading/blob/09c678fadc7545acf7be12647ddf2a5e66f6a9dc/scripts/run.sh#L7) 和 [SEAL](https://github.com/Kasraarabi/SEAL/blob/4efde3dd0dd3e62a5ccd4b3756a0785cd0d714ab/image_transformations.py#L72) 的公开脚本都使用这一质量参数。[SemBind 论文](https://arxiv.org/html/2601.20310v1)表 5、6 用 JPEG 70。这里列出的通过数全部来自本组实验。
 

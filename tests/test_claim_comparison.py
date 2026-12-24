@@ -95,6 +95,21 @@ class ComparisonTests(unittest.TestCase):
                 counts.append(interval(*bounds))
             self.assertEqual(self.detail.count(row(label, *counts)), 1)
 
+    def test_replay_sensitivity(self):
+        # The full replay suite independently reproduces this summary from replay.csv.
+        saved = json.loads((ROOT / "reports/paired/replay_results.json").read_bytes())
+        diff = saved["matches"]["replay"]
+        self.assertEqual(diff["changed"], [["S50", "JPEG25", 3]])
+        self.assertEqual(diff["cells"]["01"], 1)
+        self.assertEqual(diff["cells"].get("10", 0), 0)
+        again = {s: dict(r) for s, r in self.claim.items()}
+        for s, t, _ in diff["changed"]:
+            self.assertEqual(again[s][t], 0)
+            again[s][t] = 1
+        kept = [r for r in again.values() if all(r[t] for t in self.normal)]
+        self.assertEqual((len(self.kept), len(kept)), (28, 29))
+        self.assertEqual([sum(not r[t] for r in kept) for t in claim_pairs.EDITS], [27, 9, 19, 27])
+
     def test_baseline_records(self):
         # An optional second checkout allows validation against the original files.
         directory = os.environ.get("WATERMARK3_ROOT")
