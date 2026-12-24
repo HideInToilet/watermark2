@@ -4,6 +4,7 @@
 
 | 实验 | 逐项记录 | 协议与结果 |
 |---|---|---|
+| [共用提示的跨方法比较](../docs/paired.md#外部方法的-32-条共用提示) | [32 个来源与基线摘录](paired/shared32.json) · [ClaimBind 逐图判定](paired/decisions.csv) | [编辑通过数](legacy/run_v6_diffusion_sota/claimbind_v6_diffusion_sota_summary.json) · [复算与原始文件核对](../docs/reproduce.md) |
 | [GenEval 声明核验](../docs/intent_results.md) | [553 个来源的盲读](intent/base.csv) · [已知声明的视觉检查](intent/grounding.csv) | [签发协议](intent/protocol.json) · [各阶段计数](intent/base.json) · [检测框位置](intent/boxes.json) |
 | [物体类别复核](../docs/replay.md) | [类别排序](intent/rank.csv) | [分组结果](intent/rank.json) |
 | [压缩后的声明读回](../docs/conditional.md) | [同一批图上的三种读出](conditional22/original.csv) | [读出协议](conditional22/protocol.json) · [配对统计](conditional22/results.json) · [错读复核](conditional22/verified_original.json) |

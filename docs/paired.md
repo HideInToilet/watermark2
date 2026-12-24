@@ -53,12 +53,46 @@
 
 ## 外部方法的 32 条共用提示
 
-v6 只取前 32 条提示与 SemBind、SEAL 比较。三种方法分别签发，编辑对象、掩码和随机数都可能不同。换物后，ClaimBind 通过 10/32、全掩码 SemBind 通过 7/32、SEAL 通过 19/32。现有记录无法据此判断同一目标被成功替换时哪种方法更可靠。
+### 来源与方法
+
+[首页两张对照表](../README.md)取自同一批 32 条提示。这是原有实验的事后核对。各方法独立签发 512 × 512 图像，比较单位是提示来源。彼此共用的只有输入提示和指定处理，签发像素、密钥、校准方式及计算成本各异。通过数按各自的认证规则统计，不代表在同一误报率下的检出率。
+
+| 方法 | 判定与记录 |
+|---|---|
+| ClaimBind v5.1 | [v6 汇总](../reports/legacy/run_v6_diffusion_sota/claimbind_v6_diffusion_sota_summary.json)沿用 v5.1 签发图和全局阈值 0.4618。按原始记录的 `in_test32` 标记，在[匿名逐图表](../reports/paired/decisions.csv)中取[这 32 个来源](../reports/paired/shared32.json)的 `full`。 |
+| SemBind GS++ | [论文](https://arxiv.org/html/2601.20310v1)第 4.1 节指定 50% 掩码。[基础实验](https://github.com/HideInToilet/watermark3/blob/48c0fb0aa0a2e01df2bcbd419d70307d5d47da9f/reports/v4_1_fair_sota/geopilot_v4_baselines_summary.json)中 `SemBind_ICML26` 对应 8,192/16,384 个位置。[补充实验](https://github.com/HideInToilet/watermark3/blob/48c0fb0aa0a2e01df2bcbd419d70307d5d47da9f/reports/v4_1_fair_sota/sota_fair_patch_summary.json)中 `SemBind_FullMask_ICML26` 使用全部位置。两组各有自己的签发图。 |
+| [SEAL](https://github.com/Kasraarabi/SEAL) | 基础实验中的 `SEAL_ICCV25`。图像描述经语义编码后与反演结果分块匹配，距离小于 2.3 的块至少达到 12 个才通过。 |
+| [Tripwire-WM](https://arxiv.org/abs/2611.25226) | 基础实验中的 `Tripwire_AppD`。使用单个 SemBind 编码器的前 128 位和校准集确定的分数阈值。结论限于这个复现配置。 |
+
+### 正常处理与计数范围
+
+五种配置共有的正常条件是原图、JPEG 25、高斯模糊和缩放。压缩使用 Pillow 的 `quality=25`。模糊的存档名称是 `Blur3`，[实际半径为 1.2 像素](../experiments/run_claimbind_sd21.py)。缩放采用双三次插值，先缩至 384 × 384，再恢复原尺寸。三项处理各自从原图开始。用 Pillow 10.4.0 和 libjpeg-turbo 3.0.0 重新处理五种配置各 32 张签发图，三项处理所得的 480 张图均与存档的 RGB 像素一致。公开数据只含匿名判定及汇总，像素核对需要原图。
+
+复核掩码比例时需区分代码版本。基础实验使用 `watermark3` 提交 `9e5f269` 的半掩码实现，补充实验使用提交 `fcfc91b` 的全掩码配置。[当前适配器](https://github.com/HideInToilet/watermark3/blob/48c0fb0aa0a2e01df2bcbd419d70307d5d47da9f/experiments/run_geopilot_v4_sota.py#L159-L167)默认取 1.0，复现基础实验需指定 `mask_frac=0.5`。
+
+对于外部方法，[摘录](../reports/paired/shared32.json)保留原始文件的版本、SHA-256 和 `test32` 各条件下的 `wm` 计数。只知道四项通过数 $a_1,\ldots,a_4$ 时，四项全过的来源数介于 $\max(0,\sum a_i-3n)$ 和 $\min a_i$ 之间。半掩码 SemBind 与 SEAL 在原图、模糊和缩放上均为 32/32，因此四项交集恰好等于 JPEG 25 的 28/32。ClaimBind 的交集由逐图记录直接计算。来源 `S08` 的压缩图通过、原图未通过。
+
+这个比较没有 ClaimBind 的 JPEG 70 记录，也没有其他方法对应的 JPEG 90 记录。各自的缺项均不插值。另一个 [553 条提示的读出实验](conditional.md)只比较 ClaimBind 内部的解码方法。
+
+### 局部编辑的可比范围
+
+[v6 代码](../experiments/run_claimbind_v6_diffusion_sota.py)读取全掩码 SemBind 和 SEAL 的签发图，核验四类编辑。ClaimBind 优先选择声明中的颜色目标，另外两种方法从提示词候选物体中定位目标。定位失败时采用的候选框、掩码和扩散随机种子也可能不同。只有 ClaimBind 有[逐图判读](claim_value.md)。因此，编辑后仍通过的图可能保留了声明，拒绝也可能源于水印读出失败。
+
+同时考虑正常图保留与编辑图拒绝时，先取四项正常条件都通过的来源，再检查指定编辑是否被拒绝。对照方法缺少逐图交集。若四项交集在 $[L,U]$ 内、编辑后通过 $a$ 次，则同时满足这两个条件的来源数在 $[\max(0,L-a),\min(U,n-a)]$ 内。下表每行分母为 32，区间是计数上下界。
+
+| 编辑尝试 | ClaimBind v5.1 | SemBind GS++（100% 掩码） | SEAL |
+|---|---:|---:|---:|
+| 前景改色 | 27 | 0–6 | 0–2 |
+| 扩散改色 | 9 | 0–7 | 0–1 |
+| 扩散换物 | 18 | 0–21 | 9–13 |
+| 移除物体 | 26 | 0–21 | 13–17 |
+
+换物一行中，全掩码 SemBind 的范围包含 ClaimBind 的 18 个来源。只凭这些汇总无法确定两者在该条件下的先后。其他行即使区间分开，也只描述这批编辑尝试，缺少三方共同的语义真值。
 
 <details>
-<summary>查看原图通过且编辑尝试被拒绝的数量范围</summary>
+<summary>仅用 v6 汇总推算原图通过且编辑被拒绝的数量范围</summary>
 
-外部方法缺少匹配的 JPEG 25 记录，这里只要求原图通过。若 $n$ 个来源中原图通过 $c$ 次、处理后通过 $a$ 次，原图通过且处理后被拒绝的交集介于 $\max(0,c-a)$ 与 $\min(c,n-a)$ 之间。没有逐来源配对时，两端均可达到。
+以下计算只用 v6 中三方共有的原图和编辑通过数，未加入其他实验的记录。若 $n$ 个来源中原图通过 $c$ 次、处理后通过 $a$ 次，原图通过且处理后被拒绝的交集介于 $\max(0,c-a)$ 与 $\min(c,n-a)$ 之间。没有逐来源配对时，两端均可达到。
 
 | 编辑尝试 | ClaimBind | SemBind | SEAL | ClaimBind 减 SemBind |
 |---|---:|---:|---:|---:|

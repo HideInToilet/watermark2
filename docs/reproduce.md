@@ -2,19 +2,24 @@
 
 仓库提供匿名逐项记录、固定协议和分析代码。**复算已有结果可以在普通电脑上完成。** 重新生成图片、运行视觉模型需要另外准备实验环境与原始输入。
 
-## 首页两组实验的复算
+## 首页实验的复算
 
 使用 Python 3.10 或更高版本，在仓库根目录运行。建议在独立虚拟环境中安装依赖。
 
 ```sh
 python -m pip install -r requirements.txt
+python -B -m unittest discover -s tests -p "test_claim_comparison.py"
 python -B -m experiments.conditional_analysis --summary
 python -B -m experiments.claim_pairs
 ```
 
+`test_claim_comparison.py` 按[共用提示的匿名编号](../reports/paired/shared32.json)选出 32 个来源，复算 ClaimBind 的通过数，核对[局部编辑汇总](../reports/legacy/run_v6_diffusion_sota/claimbind_v6_diffusion_sota_summary.json)和两个对照表。外部方法只有各项计数，测试按交集上下界检查[联合结果](paired.md#外部方法的-32-条共用提示)。
+
+如需逐项核对基线摘录，将环境变量 `WATERMARK3_ROOT` 指向 [watermark3 的指定版本](https://github.com/HideInToilet/watermark3/tree/48c0fb0aa0a2e01df2bcbd419d70307d5d47da9f)根目录，再运行同一条测试命令。它会额外检查两个原始 JSON 的 SHA-256、每项分母和认证通过数。未设置该变量时只跳过外部原文件校验。
+
 `conditional_analysis` 用来源、处理条件和像素摘要匹配 [4,977 条读出记录](../reports/conditional22/original.csv)与[原始判定](../reports/intent/base.csv)，并核对[视觉结果](../reports/intent/grounding.csv)。程序逐个来源求五项条件的交集，再检查同一来源的改写图是否通过。最后两行应分别为 **111 与 120**、**111 与 119**。省略 `--summary` 可查看合并通道的对照、各类提示的计数和配对区间。
 
-`claim_pairs` 从 [64 个来源的逐图判定](../reports/paired/decisions.csv)复算局部编辑结果。首页第二张表的两行分别对应输出中的 `five.normal` 和 `five.attempts.DiffusionObjectSwap`，两列取 `global_pass` 和 `full`。
+`claim_pairs` 从 [64 个来源的逐图判定](../reports/paired/decisions.csv)复算局部核验消融。首页消融表的两行分别对应输出中的 `five.normal` 和 `five.attempts.DiffusionObjectSwap`，两列取 `global_pass` 和 `full`。
 
 ## 各项实验的复算命令
 

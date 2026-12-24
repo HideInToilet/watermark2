@@ -1,0 +1,36 @@
+{
+  "n": 32,
+  "claimbind": {
+    "membership": "v6 in_test32, mapped by experiments.claim_pairs.export",
+    "decisions_sha256": "fa4b425b7245f41bed43e55ec4690589264d233245184e237959a07164aedf08",
+    "sources": [
+      "S02", "S04", "S08", "S09", "S14", "S16", "S17", "S18",
+      "S19", "S20", "S21", "S22", "S23", "S25", "S26", "S27",
+      "S29", "S30", "S34", "S35", "S38", "S39", "S40", "S44",
+      "S50", "S52", "S53", "S54", "S58", "S59", "S60", "S63"
+    ]
+  },
+  "baseline_repository": "https://github.com/HideInToilet/watermark3",
+  "revision": "48c0fb0aa0a2e01df2bcbd419d70307d5d47da9f",
+  "conditions": ["Clean", "JPEG25", "Blur3", "Resize0.75"],
+  "archives": [
+    {
+      "path": "reports/v4_1_fair_sota/geopilot_v4_baselines_summary.json",
+      "sha256": "82d36532262a85811d467ab48cddffe430972b411c2c13f1faa2e0d942b24c1b",
+      "section": "baselines",
+      "wm": {
+        "Tripwire_AppD": [29, 28, 28, 28],
+        "SemBind_ICML26": [32, 28, 32, 32],
+        "SEAL_ICCV25": [32, 28, 32, 32]
+      }
+    },
+    {
+      "path": "reports/v4_1_fair_sota/sota_fair_patch_summary.json",
+      "sha256": "7d91c29c26fb2285c05ac172b2dae5ba890b77130d828c43a8bb9ae2dbd6f871",
+      "section": "",
+      "wm": {
+        "SemBind_FullMask_ICML26": [28, 21, 26, 27]
+      }
+    }
+  ]
+}
