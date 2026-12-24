@@ -41,7 +41,7 @@ python -B -m unittest discover -s tests -p 'test_relation32.py'
 
 在远端 Linux 实验机上重新生成时将 `RELATION_WORK` 指向独立工作目录，`GENEVAL_INPUT` 指向上述固定版本的 JSONL，`RELATION_PHOTOS` 指向 COCO 2017 test 的 JPEG 目录。使用已获授权的单卡 UUID 设置 `CUDA_VISIBLE_DEVICES`，设置 `PILOTBIND_REMOTE=1`、`HF_HUB_OFFLINE=1` 和 `TRANSFORMERS_OFFLINE=1`。本地模型路径由远端的 `PILOTBIND_SD21`、`PILOTBIND_SSCD`、`GDINO`、`CLIP`、`BLIP` 提供。程序按批次保存中间结果，协议漂移时停止。模型、私有图像和中间特征保留在实验主机上。
 
-在新的工作目录使用当前协议，旧缓存需匹配[原始代码版本](reproduce.md)。从仓库根目录执行以下两步。
+在独立工作目录中生成新协议时，从仓库根目录执行以下两步。读取旧缓存前，请先[核对脚本版本](reproduce.md#版本与旧缓存)。
 
 ```sh
 python -B -m experiments.run_relation_panel --seal

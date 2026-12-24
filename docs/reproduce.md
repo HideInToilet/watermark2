@@ -53,6 +53,8 @@ python -B -m unittest discover -s tests -q
 
 ### 版本与旧缓存
 
-协议记录了当次运行的源码摘要。若需要逐字节核对 [GenEval 签发协议](../reports/intent/protocol.json)中的旧脚本或读取按它封存的缓存，请使用[对应版本的源码](https://github.com/HideInToilet/watermark2/tree/6b884d0182431d336d467b4e31e5ef10bf3e6d76)。当前版本使用可配置的实验路径，脚本文件摘要会不同。新实验应使用独立目录重新生成协议，保留原协议和存档。离线复算直接使用当前仓库即可。
+离线复算直接使用当前仓库。重新签发时，请在独立工作目录生成新协议，保留原协议和存档。
+
+读取旧缓存时，脚本须与 [GenEval 签发协议](../reports/intent/protocol.json) 的 `scripts` 字段逐项匹配。提交 `6b884d0182431d336d467b4e31e5ef10bf3e6d76` 的 10 个脚本均符合记录的 SHA-256 摘要。当前的 [run_claimbind_sd21.py](../experiments/run_claimbind_sd21.py) 和 [run_claimbind_v5.py](../experiments/run_claimbind_v5.py) 通过参数接收实验路径，文件摘要与该协议不同。
 
 [项目首页](../README.md) · [实验记录索引](../reports/README.md)
