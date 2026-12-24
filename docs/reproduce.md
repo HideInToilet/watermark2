@@ -2,22 +2,25 @@
 
 仓库提供匿名逐项记录、固定协议和分析代码。**复算已有结果可以在普通电脑上完成。** 重新生成图片、运行视觉模型需要另外准备实验环境与原始输入。
 
-## 从原始记录得到首页表格
+## 首页两组实验的复算
 
 使用 Python 3.10 或更高版本，在仓库根目录运行。建议在独立虚拟环境中安装依赖。
 
 ```sh
 python -m pip install -r requirements.txt
 python -B -m experiments.conditional_analysis --summary
+python -B -m experiments.claim_pairs
 ```
 
-程序先用来源、处理条件和像素摘要匹配 [4,977 条读出记录](../reports/conditional22/original.csv)与[原始判定](../reports/intent/base.csv)，并核对[视觉结果](../reports/intent/grounding.csv)。它逐个来源求五项条件的交集，再检查同一来源的改写图是否通过。最后两行应分别为 **111 与 120**、**111 与 119**。省略 `--summary` 可查看合并通道的对照、各类提示的计数和配对区间。
+`conditional_analysis` 用来源、处理条件和像素摘要匹配 [4,977 条读出记录](../reports/conditional22/original.csv)与[原始判定](../reports/intent/base.csv)，并核对[视觉结果](../reports/intent/grounding.csv)。程序逐个来源求五项条件的交集，再检查同一来源的改写图是否通过。最后两行应分别为 **111 与 120**、**111 与 119**。省略 `--summary` 可查看合并通道的对照、各类提示的计数和配对区间。
 
-## 按问题复算
+`claim_pairs` 从 [64 个来源的逐图判定](../reports/paired/decisions.csv)复算局部编辑结果。首页第二张表的两行分别对应输出中的 `five.normal` 和 `five.attempts.DiffusionObjectSwap`，两列取 `global_pass` 和 `full`。
+
+## 各项实验的复算命令
 
 下列命令读取仓库内的 CSV 或 JSON，不调用生成模型。结果写到终端。运行测试可同时校验数据完整性、编码边界和文档中的关键数字。
 
-| 目标 | 在根目录运行 | 如何解读 |
+| 实验 | 在根目录运行 | 结果说明 |
 |---|---|---|
 | 553 条生成意图的各阶段结果 | `python -B -m experiments.intent_analysis` | [区分读出与完整核验](intent_results.md) |
 | 压缩后的三种读出 | `python -B -m experiments.conditional_analysis` | [同一来源上的得失](conditional.md) |
